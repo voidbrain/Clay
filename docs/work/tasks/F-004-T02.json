@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "F-004-T02",
+  "parent": "F-004",
+  "title": "The Misato prompt edits the mock through the MCP operations",
+  "goal": "Change a mock by asking NERV's assistant",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-10 in chat: Clay plans mocks and boards before pages are built, used by NERV (a page) and later by Blueprints; \"plan but dont change priority\": planned at the bottom of the solution order",
+    "A prompt in Clay sends the request to Misato through NERV; Misato's changes reach the mock only through the MCP operations, validated and attributed",
+    "Tests with an invented request cover an accepted and a refused change"
+  ],
+  "dependsOn": [
+    "F-004-T01",
+    "F-001-T03"
+  ],
+  "resources": [
+    "projects/clay/**",
+    "mcp/**"
+  ],
+  "capabilities": [
+    "typescript",
+    "angular",
+    "mcp"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private photos in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "npm run build",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner",
+    "A missing Bricks part is a Bricks record first (Bricks first), never a Clay-only part"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "4 h agent",
+    "basis": "Estimated 2026-12-10 from the owner's chat; not a measurement.",
+    "reviewed": "2026-12-10",
+    "agentHours": 4,
+    "baselineAgentHours": 4,
+    "estimateAgentHours": 4
+  },
+  "areas": [
+    "prompts",
+    "mcp"
+  ],
+  "category": "code"
+}

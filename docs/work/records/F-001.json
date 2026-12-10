@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-001",
+  "kind": "feature",
+  "title": "Page spec and mocks: a page written as Bricks parts with invented data, rendered, edited by agents and compared with the built page",
+  "priority": "P3",
+  "opened": "2026-12-10",
+  "reviewed": "2026-12-10"
+}

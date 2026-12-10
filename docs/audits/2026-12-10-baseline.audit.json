@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-10T17:53:50.576Z",
+  "baseline": "26d830700a1d24bfff5b42324c025b8b905be1a3",
+  "report": "docs/audits/2026-12-10-baseline.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-10-baseline.md: The empty library projects/clay/ (public-api.ts exports nothing), angular.json, tsconfig files: read in full",
+      "limits": "No product code yet."
+    },
+    "logic": {
+      "result": "not-applicable",
+      "evidence": "docs/audits/2026-12-10-baseline.md: No product logic exists: the library is empty by design until F-001",
+      "limits": "Reassess at the next audit after F-001-T01."
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-10-baseline.md: One Vitest smoke spec (projects/clay/src/public-api.spec.ts) passes; coverage table docs/agents/coverage.md",
+      "limits": "No browser suite yet (F-001-T02 adds it)."
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-10-baseline.md: README, AGENTS, area notes, style guide and backlog rules written for Clay against the workspace",
+      "limits": "Style guide defers to Bricks: Clay ships no tokens."
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-10-baseline.md: Template v12.9.2 (core + angular): copied files byte-identical, adapted files filled, every harness check run locally",
+      "limits": "CI first runs on the first PR."
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-10-baseline.md: No secrets, no network code, no published package; privacy rule for the owner's sketch photos in AGENTS.md",
+      "limits": "Dependency audit on warn (audit.dependencies default)."
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-10-baseline.md: Library build to dist/clay passes locally; CI on pull requests and pushes to main",
+      "limits": "Nothing deployed or published; branch protection and required checks are owner settings, not set."
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-10-baseline.md: Owner plan recorded as F-001 to F-004 (12 planned steps, 42 h) and the adoption as F-005",
+      "limits": "First ledger."
+    }
+  },
+  "findings": []
+}

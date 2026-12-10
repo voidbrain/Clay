@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "F-005-T01",
+  "parent": "F-005",
+  "title": "Apply harness v12.9.2 and scaffold the empty Angular library workspace",
+  "goal": "Every later step runs on the same rules and checks",
+  "status": "implemented",
+  "acceptance": [
+    "Owner 2026-12-10 approved creating the repository; set up as the Bricks workspace is (Angular 22 library, Vitest, ESLint, Prettier)",
+    "check:freshness, check:backlog, check:work, check:queue, check:rules, check:tooling, check:conventions, format, lint, typecheck, test, build pass locally and in CI",
+    "No product code: the library exports nothing yet"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md",
+    ".harness.json",
+    "package.json",
+    "angular.json",
+    "docs/**",
+    "tools/**",
+    ".github/**",
+    "projects/clay/**"
+  ],
+  "capabilities": [
+    "typescript",
+    "angular",
+    "harness"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private photos in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "npm run build",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner",
+    "A missing Bricks part is a Bricks record first (Bricks first), never a Clay-only part"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent left: record the first PR's CI and close",
+    "basis": "Estimated 2026-12-10 at the start of the work; not a measurement.",
+    "reviewed": "2026-12-10",
+    "agentHours": 0.25,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
+  },
+  "areas": [
+    "harness"
+  ],
+  "category": "code",
+  "prs": [
+    {
+      "pr": 1,
+      "note": "Harness v12.9.2, workspace and plan"
+    }
+  ]
+}

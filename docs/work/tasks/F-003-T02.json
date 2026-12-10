@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "F-003-T02",
+  "parent": "F-003",
+  "title": "A photo of a paper sketch becomes a board or a spec through a vision model, evaluated first",
+  "goal": "Start a mock from paper",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-10 in chat: Clay plans mocks and boards before pages are built, used by NERV (a page) and later by Blueprints; \"plan but dont change priority\": planned at the bottom of the solution order",
+    "A vision model is evaluated first on invented sketches (method, cases and results recorded) before the conversion is wired",
+    "A sketch photo becomes a board or a spec that validates; the first real test is the owner's sketch of NERV's river",
+    "The owner's photo stays private: it is read from outside the repository and never committed; committed tests use invented sketches only"
+  ],
+  "dependsOn": [
+    "F-002-T01",
+    "F-001-T01"
+  ],
+  "resources": [
+    "projects/clay/**",
+    "mcp/**",
+    "docs/**"
+  ],
+  "capabilities": [
+    "typescript",
+    "vision-model-evaluation"
+  ],
+  "privacy": "The owner's photo stays private and never enters Git; tests and fixtures use invented sketches only.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "npm run build",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner",
+    "A missing Bricks part is a Bricks record first (Bricks first), never a Clay-only part"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "4 h agent",
+    "basis": "Estimated 2026-12-10 from the owner's chat; not a measurement.",
+    "reviewed": "2026-12-10",
+    "agentHours": 4,
+    "baselineAgentHours": 4,
+    "estimateAgentHours": 4
+  },
+  "areas": [
+    "bricks-mapping"
+  ],
+  "category": "evaluation"
+}

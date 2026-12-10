@@ -49,5 +49,11 @@
   "areas": [
     "harness"
   ],
-  "category": "code"
+  "category": "code",
+  "prs": [
+    {
+      "pr": 1,
+      "note": "Harness v12.9.2, workspace and plan"
+    }
+  ]
 }

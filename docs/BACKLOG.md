@@ -29,10 +29,10 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
-|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-005-t01"></a>F-005-T01 — Apply harness v12.9.2 and scaffold the empty Angular library workspace | 2 h | 0 h | 0.25 h | Implemented; verification pending | harness |
-| 🟢 Small | **Total** | 2 h | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-005-t01"></a>F-005-T01 — Apply harness v12.9.2 and scaffold the empty Angular library workspace | 2 h | 0 h | 0.25 h | Implemented; verification pending | harness | [PR #1](https://github.com/voidbrain/Clay/pull/1) Harness v12.9.2, workspace and plan |
+| 🟢 Small | **Total** | 2 h | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -41,7 +41,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: F-005-T01: [PR #1](https://github.com/voidbrain/Clay/pull/1) Harness v12.9.2, workspace and plan. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |

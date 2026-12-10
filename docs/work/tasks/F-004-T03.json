@@ -42,7 +42,7 @@
     "estimateAgentHours": 4
   },
   "areas": [
-    "prompts"
+    "app"
   ],
   "category": "code"
 }

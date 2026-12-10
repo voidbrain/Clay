@@ -1,10 +1,20 @@
 {
   "areas": [
-    { "id": "specs", "title": "Page specs and mocks: format, renderer, compare" },
-    { "id": "board", "title": "Drawing board" },
-    { "id": "bricks-mapping", "title": "From drawing to Bricks parts" },
-    { "id": "prompts", "title": "Prompts: Misato and Claude" },
-    { "id": "mcp", "title": "MCP server for agents" },
-    { "id": "harness", "title": "Repository, harness and checks" }
+    {
+      "id": "mocks-and-mcp",
+      "title": "Mocks, specs and MCP tools"
+    },
+    {
+      "id": "app",
+      "title": "Clay app: drawing board and prompts"
+    },
+    {
+      "id": "bricks-adoption",
+      "title": "Bricks in Clay: parts from drawings"
+    },
+    {
+      "id": "maintenance",
+      "title": "Audits, tests, settings and harness"
+    }
   ]
 }

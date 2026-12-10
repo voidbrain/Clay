@@ -47,7 +47,7 @@
     "estimateAgentHours": 2
   },
   "areas": [
-    "harness"
+    "maintenance"
   ],
   "category": "code",
   "prs": [

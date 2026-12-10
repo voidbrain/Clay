@@ -31,7 +31,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-005-t01"></a>F-005-T01 — Apply harness v12.9.2 and scaffold the empty Angular library workspace | 2 h | 0 h | 0.25 h | Implemented; verification pending | harness | [PR #1](https://github.com/voidbrain/Clay/pull/1) Harness v12.9.2, workspace and plan |
+| 🟢 Small | <a id="f-005-t01"></a>F-005-T01 — Apply harness v12.9.2 and scaffold the empty Angular library workspace | 2 h | 0 h | 0.25 h | Implemented; verification pending | maintenance | [PR #1](https://github.com/voidbrain/Clay/pull/1) Harness v12.9.2, workspace and plan |
 | 🟢 Small | **Total** | 2 h | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
 
 <details>
@@ -72,10 +72,10 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
 |---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-001-t01"></a>F-001-T01 — Design the spec format: a page as Bricks parts with invented data, its file layout and storage in Git | 2 h | 0 h | 2 h | Planned | — | [F-001-T02](#f-001-t02), [F-001-T03](#f-001-t03), [F-002-T01](#f-002-t01), [F-003-T01](#f-003-t01), [F-003-T02](#f-003-t02), [F-004-T03](#f-004-t03) | specs |
-| 🟡 Medium | <a id="f-001-t02"></a>F-001-T02 — Renderer: a spec becomes a real interactive Bricks page with invented data | 4 h | 0 h | 4 h | Planned | [F-001-T01](#f-001-t01) | [F-001-T04](#f-001-t04) | specs |
-| 🟡 Medium | <a id="f-001-t03"></a>F-001-T03 — MCP server: agents read and edit specs and boards by validated operations | 4 h | 0 h | 4 h | Planned | [F-001-T01](#f-001-t01) | [F-004-T02](#f-004-t02) | specs, mcp |
-| 🟡 Medium | <a id="f-001-t04"></a>F-001-T04 — Compare: a live page screenshot beside or over its mock, with a fade slider, before and after a build | 3 h | 0 h | 3 h | Planned | [F-001-T02](#f-001-t02) | — | specs |
+| 🟡 Medium | <a id="f-001-t01"></a>F-001-T01 — Design the spec format: a page as Bricks parts with invented data, its file layout and storage in Git | 2 h | 0 h | 2 h | Planned | — | [F-001-T02](#f-001-t02), [F-001-T03](#f-001-t03), [F-002-T01](#f-002-t01), [F-003-T01](#f-003-t01), [F-003-T02](#f-003-t02), [F-004-T03](#f-004-t03) | mocks-and-mcp |
+| 🟡 Medium | <a id="f-001-t02"></a>F-001-T02 — Renderer: a spec becomes a real interactive Bricks page with invented data | 4 h | 0 h | 4 h | Planned | [F-001-T01](#f-001-t01) | [F-001-T04](#f-001-t04) | mocks-and-mcp |
+| 🟡 Medium | <a id="f-001-t03"></a>F-001-T03 — MCP server: agents read and edit specs and boards by validated operations | 4 h | 0 h | 4 h | Planned | [F-001-T01](#f-001-t01) | [F-004-T02](#f-004-t02) | mocks-and-mcp |
+| 🟡 Medium | <a id="f-001-t04"></a>F-001-T04 — Compare: a live page screenshot beside or over its mock, with a fade slider, before and after a build | 3 h | 0 h | 3 h | Planned | [F-001-T02](#f-001-t02) | — | mocks-and-mcp |
 | 🟣 Very large | **Total** | 13 h | 0 h (0 of 4 steps recorded) | 13 h | 0 of 4 completed | | | |
 
 <details>
@@ -116,10 +116,10 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-002-t01"></a>F-002-T01 — Board on Bricks' board surface: boxes, notes, arrows, groups and images, saved as files | 4 h | 0 h | 4 h | Planned | [F-001-T01](#f-001-t01) | [F-002-T02](#f-002-t02), [F-002-T03](#f-002-t03), [F-002-T04](#f-002-t04), [F-003-T01](#f-003-t01), [F-003-T02](#f-003-t02) | board | — |
-| 🟡 Medium | <a id="f-002-t02"></a>F-002-T02 — A palette of Bricks parts: drag onto the board, move and resize | 4 h | 0 h | 4 h | Planned | [F-002-T01](#f-002-t01) | — | board | — |
-| 🟡 Medium | <a id="f-002-t03"></a>F-002-T03 — Freehand drawing: a rough rectangle snaps to a box | 3 h | 0 h | 3 h | Planned | [F-002-T01](#f-002-t01) | — | board | — |
-| 🟡 Medium | <a id="f-002-t04"></a>F-002-T04 — A board attached to a blueprint, saved in the blueprint's private folder | 1.5 h | 0 h | 1.5 h | Planned | [F-002-T01](#f-002-t01) | — | board | [PR #3](https://github.com/voidbrain/Clay/pull/3) planned |
+| 🟡 Medium | <a id="f-002-t01"></a>F-002-T01 — Board on Bricks' board surface: boxes, notes, arrows, groups and images, saved as files | 4 h | 0 h | 4 h | Planned | [F-001-T01](#f-001-t01) | [F-002-T02](#f-002-t02), [F-002-T03](#f-002-t03), [F-002-T04](#f-002-t04), [F-003-T01](#f-003-t01), [F-003-T02](#f-003-t02) | app | — |
+| 🟡 Medium | <a id="f-002-t02"></a>F-002-T02 — A palette of Bricks parts: drag onto the board, move and resize | 4 h | 0 h | 4 h | Planned | [F-002-T01](#f-002-t01) | — | app | — |
+| 🟡 Medium | <a id="f-002-t03"></a>F-002-T03 — Freehand drawing: a rough rectangle snaps to a box | 3 h | 0 h | 3 h | Planned | [F-002-T01](#f-002-t01) | — | app | — |
+| 🟡 Medium | <a id="f-002-t04"></a>F-002-T04 — A board attached to a blueprint, saved in the blueprint's private folder | 1.5 h | 0 h | 1.5 h | Planned | [F-002-T01](#f-002-t01) | — | app | [PR #3](https://github.com/voidbrain/Clay/pull/3) planned |
 | 🟣 Very large | **Total** | 12.5 h | 0 h (0 of 4 steps recorded) | 12.5 h | 0 of 4 completed | | | | |
 
 <details>
@@ -160,8 +160,8 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
 |---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-003-t01"></a>F-003-T01 — A drawn box or group becomes the nearest Bricks part, or a Bricks record proposal when none fits | 4 h | 0 h | 4 h | Planned | [F-002-T01](#f-002-t01), [F-001-T01](#f-001-t01) | — | bricks-mapping |
-| 🟡 Medium | <a id="f-003-t02"></a>F-003-T02 — A photo of a paper sketch becomes a board or a spec through a vision model, evaluated first | 4 h | 0 h | 4 h | Planned | [F-002-T01](#f-002-t01), [F-001-T01](#f-001-t01) | — | bricks-mapping |
+| 🟡 Medium | <a id="f-003-t01"></a>F-003-T01 — A drawn box or group becomes the nearest Bricks part, or a Bricks record proposal when none fits | 4 h | 0 h | 4 h | Planned | [F-002-T01](#f-002-t01), [F-001-T01](#f-001-t01) | — | bricks-adoption |
+| 🟡 Medium | <a id="f-003-t02"></a>F-003-T02 — A photo of a paper sketch becomes a board or a spec through a vision model, evaluated first | 4 h | 0 h | 4 h | Planned | [F-002-T01](#f-002-t01), [F-001-T01](#f-001-t01) | — | bricks-adoption |
 | 🔴 Large | **Total** | 8 h | 0 h (0 of 2 steps recorded) | 8 h | 0 of 2 completed | | | |
 
 <details>
@@ -202,9 +202,9 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
 |---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-004-t01"></a>F-004-T01 — Design two prompts like NERV's code page: Misato through NERV and Claude as a coding agent run | 2 h | 0 h | 2 h | Planned | — | [F-004-T02](#f-004-t02), [F-004-T03](#f-004-t03) | prompts |
-| 🟡 Medium | <a id="f-004-t02"></a>F-004-T02 — The Misato prompt edits the mock through the MCP operations | 4 h | 0 h | 4 h | Planned | [F-004-T01](#f-004-t01), [F-001-T03](#f-001-t03) | — | prompts, mcp |
-| 🟡 Medium | <a id="f-004-t03"></a>F-004-T03 — The Claude prompt runs a coding agent on the mock spec and shows the diff to approve | 4 h | 0 h | 4 h | Planned | [F-004-T01](#f-004-t01), [F-001-T01](#f-001-t01) | — | prompts |
+| 🟡 Medium | <a id="f-004-t01"></a>F-004-T01 — Design two prompts like NERV's code page: Misato through NERV and Claude as a coding agent run | 2 h | 0 h | 2 h | Planned | — | [F-004-T02](#f-004-t02), [F-004-T03](#f-004-t03) | app |
+| 🟡 Medium | <a id="f-004-t02"></a>F-004-T02 — The Misato prompt edits the mock through the MCP operations | 4 h | 0 h | 4 h | Planned | [F-004-T01](#f-004-t01), [F-001-T03](#f-001-t03) | — | app |
+| 🟡 Medium | <a id="f-004-t03"></a>F-004-T03 — The Claude prompt runs a coding agent on the mock spec and shows the diff to approve | 4 h | 0 h | 4 h | Planned | [F-004-T01](#f-004-t01), [F-001-T01](#f-001-t01) | — | app |
 | 🟣 Very large | **Total** | 10 h | 0 h (0 of 3 steps recorded) | 10 h | 0 of 3 completed | | | |
 
 <details>

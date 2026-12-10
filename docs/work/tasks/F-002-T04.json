@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "F-002-T04",
+  "parent": "F-002",
+  "title": "A board attached to a blueprint, saved in the blueprint's private folder",
+  "goal": "A 🏗️ Blueprints page embeds one Clay board per blueprint for its notes, images and sketches; the board is saved in the blueprint's private folder and its images go to the files folder by hash",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-10 in chat: \"blueprints all yes\", yes to Q8 of the Blueprints evaluation (coordinator docs/ideas/blueprints.md, \"Evaluation (F-027-T05, 2026-12-10)\"): \"Notes, images and sketches on a blueprint page are a Clay board kept in the blueprint's private folder, so Blueprints draws no boards of its own\"",
+    "Serves blueprints:F-004-T01 (the blueprint page): a board opened for a blueprint reads and writes its file under a storage root the caller names (the blueprint's private folder), never in this public repository; an image placed on it is stored as files/<sha256>.<ext> and the board keeps only the hash",
+    "Tests with an invented blueprint and a temporary folder: saved, reopened, an image by hash; nothing written inside the repository"
+  ],
+  "dependsOn": [
+    "F-002-T01"
+  ],
+  "resources": [
+    "projects/clay/**",
+    "docs/**"
+  ],
+  "capabilities": [
+    "angular",
+    "typescript"
+  ],
+  "privacy": "Neutral invented data only; the blueprint folder and its images are the owner's private data and never enter this public repository.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "npm run build",
+    "CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-10 in the F-027-T05 evaluation; not a measurement.",
+    "reviewed": "2026-12-10",
+    "agentHours": 1.5,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "board"
+  ]
+}

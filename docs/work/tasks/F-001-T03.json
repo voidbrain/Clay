@@ -9,7 +9,8 @@
     "Owner 2026-12-10 in chat: Clay plans mocks and boards before pages are built, used by NERV (a page) and later by Blueprints; \"plan but dont change priority\": planned at the bottom of the solution order",
     "An MCP server in Node 24 TypeScript lists, reads and edits specs and boards through named operations, each validated against the schema before the file is written",
     "An invalid operation is refused with its reason and leaves the file unchanged; tests cover valid and invalid operations",
-    "How to start it and connect an agent is in the README"
+    "How to start it and connect an agent is in the README",
+    "2026-12-11, not started (Queue A batch 21, agent context). Notes for whoever builds it: the board format is F-002 (planned), so this step can cover page specs only and leave boards to a step after F-002-T01, or wait for it (a scope choice to record when starting); validatePageSpec in projects/clay/src/spec/ is framework-free, so the server can import it; 🚦 Coordinator's src/mcp.mjs is a small hand-written MCP server over HTTP without the SDK, a model to follow or to compare with the SDK; the place is projects/clay-mcp/ (AGENTS.md, Queue A batch 19's assumption still to confirm)."
   ],
   "dependsOn": [
     "F-001-T01"
@@ -48,5 +49,11 @@
     "specs",
     "mcp"
   ],
-  "category": "code"
+  "category": "code",
+  "prs": [
+    {
+      "pr": 6,
+      "note": "Queue A batch 21"
+    }
+  ]
 }

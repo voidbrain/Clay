@@ -60,7 +60,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟣 Very large | 13 h | — | [F-002-T01](#f-002-t01), [F-003-T01](#f-003-t01), [F-003-T02](#f-003-t02), [F-004-T02](#f-004-t02), [F-004-T03](#f-004-t03) | 🤖 | — | — |
 
-💻 **→** Next: F-001-T01 — Design the spec format: a page as Bricks parts with invented data, its file layout and storage in Git (Planned).
+💻 **→** Next: F-001-T01 — Design the spec format: a page as Bricks parts with invented data, its file layout and storage in Git (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -72,7 +72,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
 |---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-001-t01"></a>F-001-T01 — Design the spec format: a page as Bricks parts with invented data, its file layout and storage in Git | 2 h | 0 h | 2 h | Planned | — | [F-001-T02](#f-001-t02), [F-001-T03](#f-001-t03), [F-002-T01](#f-002-t01), [F-003-T01](#f-003-t01), [F-003-T02](#f-003-t02), [F-004-T03](#f-004-t03) | specs |
+| 🟡 Medium | <a id="f-001-t01"></a>F-001-T01 — Design the spec format: a page as Bricks parts with invented data, its file layout and storage in Git | 2 h | 0 h | 2 h | Implemented; verification pending | — | [F-001-T02](#f-001-t02), [F-001-T03](#f-001-t03), [F-002-T01](#f-002-t01), [F-003-T01](#f-003-t01), [F-003-T02](#f-003-t02), [F-004-T03](#f-004-t03) | specs |
 | 🟡 Medium | <a id="f-001-t02"></a>F-001-T02 — Renderer: a spec becomes a real interactive Bricks page with invented data | 4 h | 0 h | 4 h | Planned | [F-001-T01](#f-001-t01) | [F-001-T04](#f-001-t04) | specs |
 | 🟡 Medium | <a id="f-001-t03"></a>F-001-T03 — MCP server: agents read and edit specs and boards by validated operations | 4 h | 0 h | 4 h | Planned | [F-001-T01](#f-001-t01) | [F-004-T02](#f-004-t02) | specs, mcp |
 | 🟡 Medium | <a id="f-001-t04"></a>F-001-T04 — Compare: a live page screenshot beside or over its mock, with a fade slider, before and after a build | 3 h | 0 h | 3 h | Planned | [F-001-T02](#f-001-t02) | — | specs |

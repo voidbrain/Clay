@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
-import { PAGE_SPEC_LIMITS, validatePageSpec } from './spec';
+import { PAGE_SPEC_LIMITS, validatePageSpec, type PageSpec } from './spec';
 
-const valid = () => ({
+const valid = (): PageSpec => ({
   version: 1,
   kind: 'page',
   id: 'relay-status',
@@ -51,7 +51,7 @@ describe('page spec format, version 1 (F-001-T01)', () => {
   it('rejects unknown fields, on the spec and on a part', () => {
     expect(errors({ ...valid(), style: 'red' })).toContain('style: unknown field');
     const spec = valid();
-    (spec.parts[0] as Record<string, unknown>)['onClick'] = 'x';
+    (spec.parts[0] as unknown as Record<string, unknown>)['onClick'] = 'x';
     expect(errors(spec)).toContain('parts[0].onClick: unknown field');
   });
 

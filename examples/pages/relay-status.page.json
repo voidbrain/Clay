@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "kind": "page",
+  "id": "relay-status",
+  "title": "Relay status",
+  "description": "An invented example: three relays of a mesh, their state and a detail panel.",
+  "parts": [
+    {
+      "id": "header",
+      "part": "bx-status-row",
+      "inputs": { "label": "Mesh", "tone": "ok" },
+      "text": "3 relays up, last sync 2 minutes ago"
+    },
+    {
+      "id": "relays",
+      "part": "bx-data-table",
+      "inputs": {
+        "label": "Relays",
+        "columns": [
+          { "id": "name", "label": "Relay", "sortable": true },
+          { "id": "queue", "label": "Queue", "align": "end" }
+        ],
+        "rows": [
+          { "id": "north", "cells": { "name": "Relay north", "queue": "4" } },
+          { "id": "south", "cells": { "name": "Relay south", "queue": "0" } },
+          { "id": "east", "cells": { "name": "Relay east", "queue": "12" } }
+        ]
+      }
+    },
+    {
+      "id": "detail",
+      "part": "bx-card",
+      "inputs": { "label": "Relay north" },
+      "children": [
+        { "id": "detail-state", "part": "bx-badge", "inputs": { "tone": "ok" }, "text": "Up" },
+        {
+          "id": "detail-floor",
+          "part": "bx-floor-plan",
+          "proposed": "No Bricks part shows where a relay stands on a floor plan"
+        }
+      ]
+    }
+  ]
+}

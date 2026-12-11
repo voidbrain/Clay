@@ -250,7 +250,12 @@
     "pauseGapMinutes": 15
   },
   "conventions": {
-    "pureDirs": [],
+    "pureDirs": [
+      [
+        "projects/clay/src/spec/",
+        []
+      ]
+    ],
     "sourceDirs": [
       "projects"
     ]

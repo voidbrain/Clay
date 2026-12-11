@@ -6,9 +6,12 @@
   "goal": "Draft the trace view in Clay: page spec and mock, with the Bricks parts it maps to",
   "status": "planned",
   "acceptance": [
-    "A page spec under examples/pages (validatePageSpec passes) and a mock at 1440 and 390 px: nested steps (planner, tools, model calls, child processes) on a time axis, model, tokens in and out, duration, the slowest step marked, a step's detail; which Bricks parts exist and the one to propose (bx-trace); invented data; the owner reviews the mock before Bricks builds"
+    "A page spec under examples/pages (validatePageSpec passes) and a mock at 1440 and 390 px: nested steps (planner, tools, model calls, child processes) on a time axis, model, tokens in and out, duration, the slowest step marked, a step's detail; which Bricks parts exist and the one to propose (bx-trace); invented data; the owner reviews the mock before Bricks builds",
+    "Input from 𖣂 NERV (owner 2026-12-12: \"trace-view is in nerv. do we need to pass context to Clay? how?\"): read, never copy into Clay's data, NERV's docs/design/F-211-trace.md (span shape, where the trace appears, today's page screenshots) and test/fixtures/trace-sample.json (invented) with `git -C ~/Projects/NERV/NERV show origin/main:<path>`; the page spec cites both paths and the NERV step; the mock uses that sample; the result goes back to NERV as the spec path named in nerv:F-211-T02 and bricks:F-050-T01"
   ],
-  "dependsOn": [],
+  "dependsOn": [
+    "nerv:F-211-T01"
+  ],
   "resources": [
     "AGENTS.md"
   ],
@@ -34,6 +37,10 @@
     {
       "pr": 7,
       "note": "recorded"
+    },
+    {
+      "pr": 8,
+      "note": "NERV input"
     }
   ],
   "areas": [

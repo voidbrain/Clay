@@ -1,13 +1,14 @@
 ## Project conventions (Clay)
 
-The project is **Clay** 🗿: mocks and boards before pages are built. A mock is a drawing (also from a photo of a paper sketch) that becomes 🧱 Bricks parts, or proposes a new Bricks part when none fits; a page is written as a spec of Bricks parts with invented data and rendered for real. It is used by 𖣂 NERV (a page) and later by 🏗️ Blueprints. The repository is `https://github.com/voidbrain/Clay` (public); the default branch is `main`. It is an Angular 22 workspace (standalone components, signals, OnPush, strict TypeScript and templates), set up as Bricks' is, with one library `clay` (`projects/clay/`), packaged as `@voidbrain/clay`; an MCP server in Node 24 TypeScript is planned (F-001-T03). Nothing is deployed or published yet.
+The project is **Clay** 🗿: mocks and boards before pages are built. A mock is a drawing (also from a photo of a paper sketch) that becomes 🧱 Bricks parts, or proposes a new Bricks part when none fits; a page is written as a spec of Bricks parts with invented data and rendered for real. It is used by 𖣂 NERV (a page) and later by 🏗️ Blueprints. The repository is `https://github.com/voidbrain/Clay` (public); the default branch is `main`. It is an Angular 22 workspace (standalone components, signals, OnPush, strict TypeScript and templates), set up as Bricks' is, with one library `clay` (`projects/clay/`), packaged as `@voidbrain/clay`; an MCP server in Node 24 TypeScript is planned (F-001-T03) in `projects/clay-mcp/`, a package beside the library run by Node's native TypeScript (no build step), reading specs through the framework-free spec module. Nothing is deployed or published yet.
 
 ### Architecture
 
 - `projects/clay/` is the library: the editor and pages, built from Bricks parts. Its public API is `projects/clay/src/public-api.ts`, empty until F-001.
 - **Bricks first**: a generic UI part (board surface, handles, snapping, any control) starts in 🧱 Bricks (`voidbrain/bricks`) as a Bricks record; Clay composes Bricks parts and never keeps its own copy of one. A missing part is a Bricks step first, named in the Clay step that needs it.
+- A page spec is JSON (`validatePageSpec`, version 1): Bricks parts by selector with invented inputs, text and children, and a `proposed` reason for a part Bricks lacks. Specs live in the repository of the page they describe, as `clay/pages/<id>.page.json`, boards as `clay/boards/<id>.board.json` (board format: F-002); Clay's own examples are in `examples/pages/`.
 - Boards and mocks are files in Git; agents change them only through validated operations (the MCP server, F-001-T03), never by free edits.
-- Framework-free folders: none yet. One listed in `conventions.pureDirs` (`.harness.json`) and in `PURE_GLOBS` (`eslint.config.mjs`) stays plain TypeScript, enforced by ESLint `no-restricted-imports` and `npm run check:conventions`.
+- Framework-free folders: `projects/clay/src/spec/` (the page spec format and its validation, read by the library and the MCP server). One listed in `conventions.pureDirs` (`.harness.json`) and in `PURE_GLOBS` (`eslint.config.mjs`) stays plain TypeScript, enforced by ESLint `no-restricted-imports` and `npm run check:conventions`.
 
 ### Style guide
 

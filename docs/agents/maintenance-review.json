@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-10T17:53:43.542Z",
+  "reviewed": "2026-12-11T04:43:20.389Z",
   "policy": "44e7e1704d796b13086f080786f331692541494fcaa4b8c503fe7a347d03b0fd",
   "inputs": {
-    "AGENTS.md": "56f1e96aad0af6cafb6fb808fbe87754fe164e19951e28dadb75b3f1c9b0ee57",
+    "AGENTS.md": "b71209a0fa48cedd741e72268a81fe3e6c894fc3fc20e6931df240d5d0ff0099",
     "docs/BACKLOG-RULES.md": "b40991cae9e0328fe988e15ec05e697e11e9d935f49c39c0d705997098d1a56d",
     "docs/agents/architecture-review.md": "510f31a98b5d3baf8ea2a86609588c81d67b55c49918f70e9aeb05c9d9b9af5b",
     "docs/agents/areas.md": "a97fcc6215df21e9e454df3a52a571896d52046b969cf5ce9d663c2a84957375",
@@ -98,7 +98,7 @@
     {
       "kind": "none",
       "disposition": "no-change",
-      "evidence": "First adoption at template v12.9.2 (2026-12-10): every maintenance input read and adapted to Clay; no project rule, tool or skill changed beyond the template adaptation; checks pass locally. No timing was recorded, so requireMeasurement stays off (template default)."
+      "evidence": "Input changed by F-001-T01: AGENTS.md project lines now name the page spec format, its framework-free folder, where specs and boards live and where the MCP server goes; no rule, tool or skill changes, no new friction evidence"
     }
   ]
 }

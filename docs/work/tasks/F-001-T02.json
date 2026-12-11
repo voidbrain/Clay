@@ -8,7 +8,8 @@
   "acceptance": [
     "Owner 2026-12-10 in chat: Clay plans mocks and boards before pages are built, used by NERV (a page) and later by Blueprints; \"plan but dont change priority\": planned at the bottom of the solution order",
     "A Clay component renders a valid spec as live Bricks parts with its invented data; an invalid spec shows its validation errors instead",
-    "Unit tests for rendering and rejection; a browser test with one axe pass on the rendered example (docs/agents/angular.md, \"Accessibility Requirements\")"
+    "Unit tests for rendering and rejection; a browser test with one axe pass on the rendered example (docs/agents/angular.md, \"Accessibility Requirements\")",
+    "2026-12-11, not started (Queue A batch 21, agent context: the batch spent it on 🚦 Coordinator:F-043-T01, F-043-T03 and 🧱 Bricks:F-029-T02). Notes for whoever builds it: Clay has no @voidbrain/bricks dependency yet (0.21.0 is published and has every selector examples/pages/relay-status.page.json names: bx-status-row and bx-data-table in patterns, bx-card and bx-badge in components); Bricks exports no selector-to-class map, so the renderer keeps its own registry of the parts it can render (selector → component class, created with ViewContainerRef.createComponent and setInput, text and children as projected nodes), and a selector or input outside it is a validation error shown like the spec's; the browser test with axe needs a page to serve (a small demo app or a Bricks-style catalogue project) and Playwright with @axe-core/playwright, which the workspace does not have yet, nor a CI job that installs a browser."
   ],
   "dependsOn": [
     "F-001-T01"

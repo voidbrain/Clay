@@ -72,7 +72,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-006-t01"></a>F-006-T01 — Draft the trace view in Clay: page spec and mock, with the Bricks parts it maps to | — | 0 h | 2 h | Planned | `nerv:F-211-T01` | — | specs | [PR #7](https://github.com/voidbrain/Clay/pull/7) recorded |
+| 🟡 Medium | <a id="f-006-t01"></a>F-006-T01 — Draft the trace view in Clay: page spec and mock, with the Bricks parts it maps to | — | 0 h | 2 h | Planned | `nerv:F-211-T01` | — | specs | [PR #7](https://github.com/voidbrain/Clay/pull/7) recorded; [PR #8](https://github.com/voidbrain/Clay/pull/8) NERV input |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | | | |
 
 <details>
@@ -82,7 +82,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-006-T01: [PR #7](https://github.com/voidbrain/Clay/pull/7) recorded. — |
+| PR / evidence | Steps: F-006-T01: [PR #7](https://github.com/voidbrain/Clay/pull/7) recorded; [PR #8](https://github.com/voidbrain/Clay/pull/8) NERV input. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-11 |

@@ -45,5 +45,11 @@
   "areas": [
     "specs"
   ],
-  "category": "docs"
+  "category": "docs",
+  "prs": [
+    {
+      "pr": 5,
+      "note": "Queue A batch 19"
+    }
+  ]
 }

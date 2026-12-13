@@ -42,7 +42,12 @@
     "agentHours": 2
   },
   "category": "evaluation",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 16,
+      "note": "2026-12-13 gap review proposals 9, 12"
+    }
+  ],
   "areas": [
     "mcp"
   ]

@@ -157,8 +157,8 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | 🟢 Small | <a id="f-001-t01"></a>F-001-T01 — Design the spec format: a page as Bricks parts with invented data, its file layout and storage in Git | 2 h | 0 h | 0.25 h | Implemented; verification pending | — | [F-001-T02](#f-001-t02), [F-001-T03](#f-001-t03), [F-002-T01](#f-002-t01), [F-003-T01](#f-003-t01), [F-003-T02](#f-003-t02), [F-004-T03](#f-004-t03) | specs | [PR #5](https://github.com/voidbrain/Clay/pull/5) Queue A batch 19 |
 | 🟡 Medium | <a id="f-001-t02"></a>F-001-T02 — Renderer: a spec becomes a real interactive Bricks page with invented data | 4 h | 0 h | 4 h | Planned | [F-001-T01](#f-001-t01) | [F-001-T04](#f-001-t04), [F-001-T05](#f-001-t05) | specs | [PR #6](https://github.com/voidbrain/Clay/pull/6) Queue A batch 21 |
 | 🟡 Medium | <a id="f-001-t03"></a>F-001-T03 — MCP server: agents read and edit specs and boards by validated operations | 4 h | 0 h | 4 h | Planned | [F-001-T01](#f-001-t01) | [F-004-T02](#f-004-t02), [F-008-T01](#f-008-t01) | specs, mcp | [PR #6](https://github.com/voidbrain/Clay/pull/6) Queue A batch 21 |
-| 🟡 Medium | <a id="f-001-t05"></a>F-001-T05 — Open a mock: a small Clay app shows a spec file from a path, in its theme and mode, at its sizes; Playwright with axe in CI | 3 h | 0 h | 3 h | Planned | [F-001-T02](#f-001-t02) | [F-001-T04](#f-001-t04), [F-008-T01](#f-008-t01) | — | — |
-| 🟡 Medium | <a id="f-001-t04"></a>F-001-T04 — Compare: a live page screenshot beside or over its mock, with a fade slider, before and after a build | 3 h | 0 h | 3 h | Planned | [F-001-T02](#f-001-t02), [F-001-T05](#f-001-t05), `bricks:F-052-T02` | — | specs | — |
+| 🟡 Medium | <a id="f-001-t05"></a>F-001-T05 — Open a mock: a small Clay app shows a spec file from a path, in its theme and mode, at its sizes; Playwright with axe in CI | 3 h | 0 h | 3 h | Planned | [F-001-T02](#f-001-t02) | [F-001-T04](#f-001-t04), [F-008-T01](#f-008-t01) | — | [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded |
+| 🟡 Medium | <a id="f-001-t04"></a>F-001-T04 — Compare: a live page screenshot beside or over its mock, with a fade slider, before and after a build | 3 h | 0 h | 3 h | Planned | [F-001-T02](#f-001-t02), [F-001-T05](#f-001-t05), `bricks:F-052-T02` | — | specs | [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded |
 | 🟣 Very large | **Total** | 16 h | 0 h (0 of 5 steps recorded) | 14.25 h | 0 of 5 completed | | | | |
 
 <details>
@@ -168,7 +168,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-001-T01: [PR #5](https://github.com/voidbrain/Clay/pull/5) Queue A batch 19 · F-001-T02: [PR #6](https://github.com/voidbrain/Clay/pull/6) Queue A batch 21 · F-001-T03: [PR #6](https://github.com/voidbrain/Clay/pull/6) Queue A batch 21. — |
+| PR / evidence | Steps: F-001-T01: [PR #5](https://github.com/voidbrain/Clay/pull/5) Queue A batch 19 · F-001-T02: [PR #6](https://github.com/voidbrain/Clay/pull/6) Queue A batch 21 · F-001-T03: [PR #6](https://github.com/voidbrain/Clay/pull/6) Queue A batch 21 · F-001-T04: [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded · F-001-T05: [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |
@@ -241,11 +241,11 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-008-t01"></a>F-008-T01 — Brief, page spec and mock of the blueprint page, saved in 🏗️ Blueprints' docs/design/F-004/ | 2 h | 0 h | 2 h | Planned | [F-007-T01](#f-007-t01), [F-001-T03](#f-001-t03), [F-001-T05](#f-001-t05), `bricks:F-053-T02` | [F-008-T02](#f-008-t02) |
-| 🟢 Small | <a id="f-008-t02"></a>F-008-T02 — 🧑 Owner: approve the blueprint page mock (light and dark, 1440 and 390 px) | 0.25 h | 0 h | 0.25 h | Planned | [F-008-T01](#f-008-t01) | — |
-| 🟡 Medium | **Total** | 2.25 h | 0 h (0 of 2 steps recorded) | 2.25 h | 0 of 2 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
+|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-008-t01"></a>F-008-T01 — Brief, page spec and mock of the blueprint page, saved in 🏗️ Blueprints' docs/design/F-004/ | 2 h | 0 h | 2 h | Planned | [F-007-T01](#f-007-t01), [F-001-T03](#f-001-t03), [F-001-T05](#f-001-t05), `bricks:F-053-T02` | [F-008-T02](#f-008-t02) | [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded |
+| 🟢 Small | <a id="f-008-t02"></a>F-008-T02 — 🧑 Owner: approve the blueprint page mock (light and dark, 1440 and 390 px) | 0.25 h | 0 h | 0.25 h | Planned | [F-008-T01](#f-008-t01) | — | [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded |
+| 🟡 Medium | **Total** | 2.25 h | 0 h (0 of 2 steps recorded) | 2.25 h | 0 of 2 completed | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -254,7 +254,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: F-008-T01: [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded · F-008-T02: [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-13 |

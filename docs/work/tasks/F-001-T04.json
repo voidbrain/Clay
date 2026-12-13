@@ -48,5 +48,11 @@
   "areas": [
     "specs"
   ],
-  "category": "code"
+  "category": "code",
+  "prs": [
+    {
+      "pr": 10,
+      "note": "recorded"
+    }
+  ]
 }

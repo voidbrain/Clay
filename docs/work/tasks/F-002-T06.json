@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "F-002-T06",
+  "parent": "F-002",
+  "title": "Tool palette wired to the board: select, line, arrow, rectangle, ellipse, text, lasso, pan and zoom",
+  "goal": "Draw on a Clay board as in an image editor",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-13 ~22:30 (via the coordinator): 'a Photoshop-style tool palette for Clay: select, line, arrow, rectangle, ellipse and other shapes, text, a freehand lasso to select, pan and zoom. A vertical tool strip, one tool active at a time, keyboard shortcuts, tooltips'",
+    "🧱 Bricks:F-055-T02 bx-tool-palette in a bricks:F-055-T01 bx-floating-panel beside the board; each tool drives the board's own operations (bricks:F-054-T01 rectangles and text, F-054-T03 arrows, F-054-T05 lines, ellipses and lasso, the board's pan and zoom); Clay adds no drawing part of its own",
+    "Tests: each tool creates or selects through validated board operations; axe clean"
+  ],
+  "dependsOn": [
+    "F-002-T01",
+    "bricks:F-055-T01",
+    "bricks:F-055-T02",
+    "bricks:F-054-T05"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2.5 h agent",
+    "basis": "Estimated 2026-12-13 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-13",
+    "agentHours": 2.5,
+    "estimateAgentHours": 2.5,
+    "baselineAgentHours": 2.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 13,
+      "note": "recorded"
+    }
+  ]
+}

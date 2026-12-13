@@ -8,10 +8,13 @@
   "acceptance": [
     "Owner 2026-12-10 in chat: Clay plans mocks and boards before pages are built, used by NERV (a page) and later by Blueprints; \"plan but dont change priority\": planned at the bottom of the solution order",
     "A compare view shows a screenshot of the live page beside or over the rendered mock, with a fade slider between them",
-    "Before and after a build are both shown; tests cover the view; axe clean"
+    "Before and after a build are both shown; tests cover the view; axe clean",
+    "2026-12-13 (usable path, F-001 notes): Bricks first: the view is 🧱 Bricks bx-mock-compare (bricks:F-052-T01 beside, bricks:F-052-T02 overlay with the fade slider); Clay captures the live page by URL with F-001-T05 Playwright at the brief sizes and feeds the mock render and the capture to it. Estimate kept at 3 h"
   ],
   "dependsOn": [
-    "F-001-T02"
+    "F-001-T02",
+    "F-001-T05",
+    "bricks:F-052-T02"
   ],
   "resources": [
     "projects/clay/**",
@@ -37,7 +40,7 @@
     "size": "medium",
     "estimate": "3 h agent",
     "basis": "Estimated 2026-12-10 from the owner's chat; not a measurement.",
-    "reviewed": "2026-12-10",
+    "reviewed": "2026-12-13",
     "agentHours": 3,
     "baselineAgentHours": 3,
     "estimateAgentHours": 3
@@ -45,5 +48,11 @@
   "areas": [
     "specs"
   ],
-  "category": "code"
+  "category": "code",
+  "prs": [
+    {
+      "pr": 10,
+      "note": "recorded"
+    }
+  ]
 }

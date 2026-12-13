@@ -35,10 +35,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h agent",
+    "estimate": "0.25 h agent left: confirm PR #5 CI and close",
     "basis": "Estimated 2026-12-10 from the owner's chat; not a measurement.",
-    "reviewed": "2026-12-10",
-    "agentHours": 2,
+    "reviewed": "2026-12-13",
+    "agentHours": 0.25,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2
   },

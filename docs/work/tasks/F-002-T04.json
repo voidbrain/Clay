@@ -8,7 +8,8 @@
   "acceptance": [
     "Owner 2026-12-10 in chat: \"blueprints all yes\", yes to Q8 of the Blueprints evaluation (coordinator docs/ideas/blueprints.md, \"Evaluation (F-027-T05, 2026-12-10)\"): \"Notes, images and sketches on a blueprint page are a Clay board kept in the blueprint's private folder, so Blueprints draws no boards of its own\"",
     "Serves blueprints:F-004-T01 (the blueprint page): a board opened for a blueprint reads and writes its file under a storage root the caller names (the blueprint's private folder), never in this public repository; an image placed on it is stored as files/<sha256>.<ext> and the board keeps only the hash",
-    "Tests with an invented blueprint and a temporary folder: saved, reopened, an image by hash; nothing written inside the repository"
+    "Tests with an invented blueprint and a temporary folder: saved, reopened, an image by hash; nothing written inside the repository",
+    "2026-12-13: embedded on the blueprint page by 🏗️ Blueprints:F-004-T04"
   ],
   "dependsOn": [
     "F-002-T01"

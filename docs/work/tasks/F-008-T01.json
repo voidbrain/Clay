@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "F-008-T01",
+  "parent": "F-008",
+  "title": "Brief, page spec and mock of the blueprint page, saved in 🏗️ Blueprints' docs/design/F-004/",
+  "goal": "Brief, page spec and mock of the blueprint page, saved in 🏗️ Blueprints' docs/design/F-004/",
+  "status": "planned",
+  "acceptance": [
+    "A brief (F-007-T01) and a page spec for the blueprint page (BOM rows, Markdown notes, drop zone and preview slot, the board slot of F-002-T04), with invented data, rendered by F-001-T05 in 🧱 Bricks' Blueprint theme (bricks:F-053) light and dark at 1440 and 390 px; saved in 🏗️ Blueprints' repository under docs/design/F-004/ (never in Clay's); the owner approves it before 🏗️ Blueprints:F-004-T01 is built and compares the built page with it (F-001-T04)"
+  ],
+  "dependsOn": [
+    "F-007-T01",
+    "F-001-T03",
+    "F-001-T05",
+    "bricks:F-053-T02"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-13 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-13",
+    "agentHours": 2,
+    "estimateAgentHours": 2,
+    "baselineAgentHours": 2
+  },
+  "category": "docs",
+  "prs": [
+    {
+      "pr": 10,
+      "note": "recorded"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "F-001-T06",
+  "parent": "F-001",
+  "title": "Style switcher: the board and the mock in any Bricks theme, live",
+  "goal": "See one mock in each theme (Simple, dark, Blueprint) without editing its brief",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-13 ~22:30 (via the coordinator): 'a style switcher in Clay: switch the board's and the mock's Bricks theme live (Simple, dark, and the new Blueprint theme), so one mock is seen in each theme'",
+    "🧱 Bricks:F-055-T03 bx-theme-switch in F-001-T05's app sets theme, mode and accent on the mock and the board live; the brief's theme stays the default; a switch is never written into the spec",
+    "Browser test: the example spec in two themes, axe clean in each"
+  ],
+  "dependsOn": [
+    "F-001-T05",
+    "bricks:F-055-T03"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-13 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-13",
+    "agentHours": 1.5,
+    "estimateAgentHours": 1.5,
+    "baselineAgentHours": 1.5
+  },
+  "category": "code",
+  "prs": []
+}

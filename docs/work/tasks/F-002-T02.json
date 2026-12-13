@@ -9,10 +9,12 @@
     "Owner 2026-12-10 in chat: Clay plans mocks and boards before pages are built, used by NERV (a page) and later by Blueprints; \"plan but dont change priority\": planned at the bottom of the solution order",
     "A palette lists the Bricks parts; a part is dragged onto the board, moved and resized, by pointer and by keyboard",
     "A part Bricks lacks (handles, snapping) gets a Bricks step first, named here before this step continues",
-    "Tests cover drop, move and resize; axe clean"
+    "Tests cover drop, move and resize; axe clean",
+    "2026-12-13 ~22:30 (owner via the coordinator: \"a Bricks parts panel in Clay: a floating panel listing Bricks elements to drag onto the board\"): this step is that panel, not a second one: the palette lives in a 🧱 Bricks:F-055-T01 bx-floating-panel (drag, minimise, position kept). Re-estimated 4 h → 5 h"
   ],
   "dependsOn": [
-    "F-002-T01"
+    "F-002-T01",
+    "bricks:F-055-T01"
   ],
   "resources": [
     "projects/clay/**"
@@ -35,12 +37,12 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "4 h agent",
+    "estimate": "5 h agent",
     "basis": "Estimated 2026-12-10 from the owner's chat; not a measurement.",
-    "reviewed": "2026-12-10",
-    "agentHours": 4,
+    "reviewed": "2026-12-13",
+    "agentHours": 5,
     "baselineAgentHours": 4,
-    "estimateAgentHours": 4
+    "estimateAgentHours": 5
   },
   "areas": [
     "board"

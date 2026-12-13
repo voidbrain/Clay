@@ -1,10 +1,10 @@
 # <a id="top"></a>🗿 Clay backlog
 
-Current work ledger, reviewed 10 December 2026 against main `26d8307`. First ledger: harness v12.9.2 applied on `chore/harness-and-plan` with an empty Angular library workspace (F-005), and the owner's plan recorded as F-001 to F-004, all planned, nothing started.
+Current work ledger, reviewed 13 December 2026 against main `2a0e62d`. Health sweep #14: PRs #1–#9 (7) merged with no failing check; 1 implemented steps closed on green main CI, 1 records archived. Harness reconcile not done here.
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 54.25 h across 21 open steps of 8 features. Generated from the task files.
+**Remaining effort:** 54 h across 19 open steps of 7 features. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -47,48 +47,6 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Opened | 2026-12-13 |
 | Verification | Pending |
 | Reviewed | 2026-12-13 |
-
-</details>
-
----
-
-### <a id="f-005"></a>[✨ F-005](#top)
-
-**Harness and workspace: project harness v12.9.2 and an empty Angular library workspace**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-005-T01 — Apply harness v12.9.2 and scaffold the empty Angular library workspace (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Owner 2026-12-10 approved creating the repository ("Clay, capital, 🗿, public"). It had only a licence: no agent rules, backlog, checks or CI. |
-| **Reproduce** | Before this change: no AGENTS.md, no package.json, no CI on voidbrain/Clay. |
-| **Check** | AGENTS.md, the backlog rules and records, the harness tools at v12.9.2 (core + angular), an Angular 22 library workspace with an empty `@voidbrain/clay` library, and a CI workflow running format, lint, type check, unit tests with coverage, build and the harness checks, all green on the first PR. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-005-t01"></a>F-005-T01 — Apply harness v12.9.2 and scaffold the empty Angular library workspace | 2 h | 0 h | 0.25 h | Implemented; verification pending | harness | [PR #1](https://github.com/voidbrain/Clay/pull/1) Harness v12.9.2, workspace and plan |
-| 🟢 Small | <a id="f-005-t02"></a>F-005-T02 — Reconcile to Harness 13.1.1 with built backlog views | — | 0 h | 0 h | Implemented; verification pending | harness | [PR #12](https://github.com/voidbrain/Clay/pull/12) Harness reconcile to 13.1.1 |
-| 🟢 Small | **Total** | 2 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.25 h | 0 of 2 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-005.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-005-T01: [PR #1](https://github.com/voidbrain/Clay/pull/1) Harness v12.9.2, workspace and plan · F-005-T02: [PR #12](https://github.com/voidbrain/Clay/pull/12) Harness reconcile to 13.1.1. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-10 |
-| Verification | Pending |
-| Reviewed | 2026-12-10 |
 
 </details>
 

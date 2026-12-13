@@ -27,7 +27,9 @@
     "estimate": "3 h agent",
     "basis": "Estimated 2026-12-13 at agent speed. Not a measurement.",
     "reviewed": "2026-12-13",
-    "agentHours": 3
+    "agentHours": 3,
+    "estimateAgentHours": 3,
+    "baselineAgentHours": 3
   },
   "category": "docs",
   "prs": [

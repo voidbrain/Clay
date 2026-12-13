@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "F-008-T02",
+  "parent": "F-008",
+  "title": "🧑 Owner: approve the blueprint page mock (light and dark, 1440 and 390 px)",
+  "goal": "The blueprint page is built from a mock the owner agreed",
+  "status": "planned",
+  "acceptance": [
+    "The owner opens the mock with npm run clay:open -- ~/Projects/NERV/Blueprints/docs/design/F-004/blueprint-page.page.json (F-001-T05) and answers 'ok' or names what to change; the agent records an 'ok' in 🏗️ Blueprints' F-004 notes as the approved mock (0.25 h agent; owner time about 10 minutes)"
+  ],
+  "dependsOn": [
+    "F-008-T01"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-13 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-13",
+    "agentHours": 0.25,
+    "estimateAgentHours": 0.25,
+    "baselineAgentHours": 0.25
+  },
+  "category": "owner-check",
+  "prs": []
+}

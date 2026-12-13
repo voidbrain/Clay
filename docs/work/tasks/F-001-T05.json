@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "F-001-T05",
+  "parent": "F-001",
+  "title": "Open a mock: a small Clay app shows a spec file from a path, in its theme and mode, at its sizes; Playwright with axe in CI",
+  "goal": "The owner sees an agent's draft rendered with real Bricks parts",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-13 in chat: 'use clay to draft blueprints? how long to clay usable since practically not yet started?'; this step is on the usable path written in F-001's notes",
+    "A small Angular app in this workspace (projects/clay-app/) opens a page spec from a path given on the command line (npm run clay:open -- <path>, a path in another project's repository included), renders it with F-001-T02's renderer and @voidbrain/bricks, in the theme, mode and sizes the brief names (F-007-T01; for example 1440 and 390 px)",
+    "Playwright with @axe-core/playwright and a CI job that installs one browser; the browser test with an axe pass on the example spec, moved here from F-001-T02, runs in it",
+    "README: how to open a mock; invented data only"
+  ],
+  "dependsOn": [
+    "F-001-T02"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "3 h agent",
+    "basis": "Estimated 2026-12-13 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-13",
+    "agentHours": 3,
+    "estimateAgentHours": 3,
+    "baselineAgentHours": 3
+  },
+  "category": "code",
+  "prs": []
+}

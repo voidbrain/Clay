@@ -203,7 +203,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | 🟡 Medium | <a id="f-002-t02"></a>F-002-T02 — A palette of Bricks parts: drag onto the board, move and resize | 4 h | 0 h | 4 h | Planned | [F-002-T01](#f-002-t01) | — | board | — |
 | 🟡 Medium | <a id="f-002-t03"></a>F-002-T03 — Freehand drawing: a rough rectangle snaps to a box | 3 h | 0 h | 3 h | Planned | [F-002-T01](#f-002-t01) | — | board | — |
 | 🟡 Medium | <a id="f-002-t04"></a>F-002-T04 — A board attached to a blueprint, saved in the blueprint's private folder | 1.5 h | 0 h | 1.5 h | Planned | [F-002-T01](#f-002-t01) | — | board | [PR #3](https://github.com/voidbrain/Clay/pull/3) planned |
-| 🟡 Medium | <a id="f-002-t05"></a>F-002-T05 — Ecosystem schema board: project cards from the solution list | 2 h | 0 h | 2 h | Planned | [F-002-T01](#f-002-t01), [F-001-T05](#f-001-t05), `bricks:F-054-T02`, `bricks:F-054-T04` | — | — | — |
+| 🟡 Medium | <a id="f-002-t05"></a>F-002-T05 — Ecosystem schema board: project cards from the solution list | 2 h | 0 h | 2 h | Planned | [F-002-T01](#f-002-t01), [F-001-T05](#f-001-t05), `bricks:F-054-T02`, `bricks:F-054-T04` | — | — | [PR #11](https://github.com/voidbrain/Clay/pull/11) recorded |
 | 🟣 Very large | **Total** | 14.5 h | 0 h (0 of 5 steps recorded) | 14.5 h | 0 of 5 completed | | | | |
 
 <details>
@@ -213,7 +213,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-002-T04: [PR #3](https://github.com/voidbrain/Clay/pull/3) planned. — |
+| PR / evidence | Steps: F-002-T04: [PR #3](https://github.com/voidbrain/Clay/pull/3) planned · F-002-T05: [PR #11](https://github.com/voidbrain/Clay/pull/11) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |

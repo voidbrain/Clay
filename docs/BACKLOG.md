@@ -4,7 +4,7 @@ Current work ledger, reviewed 13 December 2026 against main `2a0e62d`. Health sw
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 61 h across 22 open steps of 7 features. Generated from the task files.
+**Remaining effort:** 61.5 h across 23 open steps of 8 features. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -42,6 +42,47 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: F-007-T01: [PR #9](https://github.com/voidbrain/Clay/pull/9) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-13 |
+| Verification | Pending |
+| Reviewed | 2026-12-13 |
+
+</details>
+
+---
+
+### <a id="f-009"></a>[✨ F-009](#top)
+
+**Reconcile to 🦺 Harness 13.2.0**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-009-T01 — Copy the changed files from v13.2.0, carry the adapted diffs, move the stamp (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Harness v13.2.0 (2026-12-14) changes copied tools (backlog-index tar from a file, merged-worktree warning, record-number clashes, work-items refusals) and three adapted backlog pages; this repository is on 13.1.1 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update and the adapted pages to reconcile |
+| **Check** | check-harness matches v13.2.0; CI's work-items check step has GH_TOKEN; checks and CI green |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-009-t01"></a>F-009-T01 — Copy the changed files from v13.2.0, carry the adapted diffs, move the stamp | — | 0 h | 0.5 h | Implemented; verification pending | harness | [PR #17](https://github.com/voidbrain/Clay/pull/17) Harness v13.2.0 reconcile |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-009.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-009-T01: [PR #17](https://github.com/voidbrain/Clay/pull/17) Harness v13.2.0 reconcile. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-13 |

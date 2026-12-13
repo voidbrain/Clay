@@ -7,12 +7,12 @@
   "status": "planned",
   "acceptance": [
     "Owner 2026-12-13 ~22:30 (via the coordinator): 'a style switcher in Clay: switch the board's and the mock's Bricks theme live (Simple, dark, and the new Blueprint theme), so one mock is seen in each theme'",
-    "🧱 Bricks:F-055-T03 bx-theme-switch in F-001-T05's app sets theme, mode and accent on the mock and the board live; the brief's theme stays the default; a switch is never written into the spec",
+    "🧱 Bricks:F-056-T03 bx-theme-switch in F-001-T05's app sets theme, mode and accent on the mock and the board live; the brief's theme stays the default; a switch is never written into the spec",
     "Browser test: the example spec in two themes, axe clean in each"
   ],
   "dependsOn": [
     "F-001-T05",
-    "bricks:F-055-T03"
+    "bricks:F-056-T03"
   ],
   "resources": [
     "AGENTS.md"

@@ -47,5 +47,11 @@
   "areas": [
     "board"
   ],
-  "category": "code"
+  "category": "code",
+  "prs": [
+    {
+      "pr": 13,
+      "note": "recorded"
+    }
+  ]
 }

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-002",
+  "kind": "feature",
+  "title": "Drawing board: boxes, notes, arrows, groups, images and Bricks parts on Bricks' board surface, saved as files",
+  "priority": "P3",
+  "opened": "2026-12-10",
+  "reviewed": "2026-12-10"
+}

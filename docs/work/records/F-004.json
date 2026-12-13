@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-004",
+  "kind": "feature",
+  "title": "Prompts in Clay: one for Misato (NERV's assistant) and one for Claude (a coding agent), each changing the mock with the owner's approval",
+  "priority": "P3",
+  "opened": "2026-12-10",
+  "reviewed": "2026-12-10"
+}

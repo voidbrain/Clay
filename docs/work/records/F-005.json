@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-005",
+  "kind": "feature",
+  "title": "Harness and workspace: project harness v12.9.2 and an empty Angular library workspace",
+  "priority": "P2",
+  "opened": "2026-12-10",
+  "reviewed": "2026-12-10"
+}

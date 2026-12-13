@@ -4,12 +4,53 @@ Current work ledger, reviewed 10 December 2026 against main `26d8307`. First led
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 45.75 h across 15 open steps of 6 features. Generated from the task files.
+**Remaining effort:** 48.75 h across 16 open steps of 7 features. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
 
 Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = remaining agent time (🟢 up to 1 h · 🟡 4 h · 🔴 8 h · 🟣 more); `h` = agent hours, owner time apart; a step status is not the record's acceptance.
+
+### <a id="f-007"></a>[✨ F-007](#top)
+
+**A mock starts from a brief: what exists, what it must hold, where it is saved**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔺 P1 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-007-T01 — The brief format and Clay asking only for what is missing (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-13 in chat, after 𖣂 NERV's River was built for three days without matching its approved mock: 'clay needs context of already existing' and 'ok clay context. but for nerv ecosystem and external. page to mock can already exist, can not. inspiration folders and links? notes, element to be included, text description? yes? what else'. Today a Clay mock has no defined inputs, so it can drift from what can be built and from what the owner asked. |
+| **Reproduce** | Ask Clay for a mock of a page: nothing tells it whether the page exists, which design system and theme apply, what must be on it, which mocks were already approved, or where the result is saved |
+| **Check** | Every mock starts from a brief, saved beside the mock, with: the target (a 𖣂 NERV-ecosystem project or an external one; an existing page, with its URL or a screenshot taken at the start, or a new page); the design system (🧱 Bricks parts and the project's style guide, tokens and theme, or for an external project its brand or style guide, or none); mocks already approved for nearby screens; inspiration folders and links (kept as links or files by hash, never copied into Clay's public repository); notes and a text description (goal, who uses it, the main task); elements and data that must be included (with a sample data shape, invented data only) and what must be avoided; sizes (for example 1440 px and 390 px), themes, languages and states (empty, loading, error, many items); accessibility needs; and how the owner will judge it (the zones to compare). Clay asks only for what is missing. The mock and its brief are saved in the target project's repository (docs/design/<feature>/, named by the feature record's mock field, 🦺 Harness:F-145), or for an external project in a private folder the owner names, never in Clay's repository |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-007-t01"></a>F-007-T01 — The brief format and Clay asking only for what is missing | — | 0 h | 3 h | Planned | [PR #9](https://github.com/voidbrain/Clay/pull/9) recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-007.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-007-T01: [PR #9](https://github.com/voidbrain/Clay/pull/9) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-13 |
+| Verification | Pending |
+| Reviewed | 2026-12-13 |
+
+</details>
+
+---
 
 ### <a id="f-005"></a>[✨ F-005](#top)
 

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-007",
+  "kind": "feature",
+  "title": "A mock starts from a brief: what exists, what it must hold, where it is saved",
+  "priority": "P1",
+  "opened": "2026-12-13",
+  "reviewed": "2026-12-13"
+}

@@ -4,13 +4,14 @@
   "parent": "F-001",
   "title": "Design the spec format: a page as Bricks parts with invented data, its file layout and storage in Git",
   "goal": "One agreed format for mocks before any renderer or tool reads it",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner 2026-12-10 in chat: Clay plans mocks and boards before pages are built, used by NERV (a page) and later by Blueprints; \"plan but dont change priority\": planned at the bottom of the solution order",
     "A spec format (schema with version) describing a page as Bricks parts, their inputs and invented data; its folder layout and file naming for specs and boards in Git",
     "Schema validation with tests for valid and invalid specs; one neutral example spec committed",
     "Where the MCP server lives in this repository (a Node 24 TypeScript package beside the library) is decided and written in AGENTS.md",
-    "2026-12-11 (Queue A batch 19): implemented. projects/clay/src/spec/spec.ts (framework-free, PAGE_SPEC_LIMITS, validatePageSpec with path-named errors), tests failing first, examples/pages/relay-status.page.json. Assumptions, cheap to undo: specs live in the repository of the page they describe (clay/pages/<id>.page.json, clay/boards/<id>.board.json); whether a bx- selector and its inputs exist in Bricks is checked by the renderer (F-001-T02), not the format; the MCP server goes in projects/clay-mcp/ (AGENTS.md)"
+    "2026-12-11 (Queue A batch 19): implemented. projects/clay/src/spec/spec.ts (framework-free, PAGE_SPEC_LIMITS, validatePageSpec with path-named errors), tests failing first, examples/pages/relay-status.page.json. Assumptions, cheap to undo: specs live in the repository of the page they describe (clay/pages/<id>.page.json, clay/boards/<id>.board.json); whether a bx- selector and its inputs exist in Bricks is checked by the renderer (F-001-T02), not the format; the MCP server goes in projects/clay-mcp/ (AGENTS.md)",
+    "Closed 2026-12-14 (reconciliation sweep): merged in #5 on green CI; projects/clay/src/spec/spec.ts with spec.spec.ts, examples/pages/relay-status.page.json and the projects/clay-mcp/ location in AGENTS.md are on main 507ca93. The format's assumptions stay cheap to undo in F-001-T02 and F-001-T03."
   ],
   "dependsOn": [],
   "resources": [
@@ -38,7 +39,7 @@
     "estimate": "0.25 h agent left: confirm PR #5 CI and close",
     "basis": "Estimated 2026-12-10 from the owner's chat; not a measurement.",
     "reviewed": "2026-12-13",
-    "agentHours": 0.25,
+    "agentHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2
   },

@@ -15,3 +15,11 @@ Health sweep #14: PRs #1–#9 (7) merged with no failing check; 1 implemented st
 Closed, each with its PRs and the green main run of its last PR's landing commit on the step: F-005-T01. Archived: F-005.
 
 Kept implemented: F-001-T01 (a design step: judgement).
+
+## 2026-12-14 — main `507ca93`
+
+Reconciliation sweep #20: PRs #10–#19 (10) merged on green CI; 5 implemented steps closed, F-009, F-010 and F-011 archived.
+
+PRs and records: #10: F-001, F-008; #11: F-002; #12: F-005; #13: F-001, F-002; #14: records-only health sweep, no record; #15: F-001, F-002; #16: F-001, F-011; #17: F-005, F-009; #18: F-005, F-010; #19: F-011.
+
+Closed on their merged PR and green CI: F-001-T01 (#5: spec format, validation tests, example spec, MCP location in AGENTS.md), F-005-T02 (#12; F-005 was archived on 2026-12-13, so only the step closes), F-009-T01 (#17), F-010-T01 (#18), F-011-T01 (#19). No step stays planned with merged work: #16 recorded F-001-T07 and #7, #8 recorded F-006-T01; neither is built yet.

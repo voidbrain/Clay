@@ -2,6 +2,17 @@
 
 Closed records, moved from the [active backlog](../BACKLOG.md) with their full history. Dated evidence, not current status.
 
+<!-- archive-recap:start -->
+## Weekly closure recaps
+
+Closed records in this archive, grouped by closing date (Monday–Sunday). Links open the first section for that week; current status stays in the active backlog.
+
+| Closing week | Features closed | Bugs closed |
+|---|---:|---:|
+| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
+<!-- archive-recap:end -->
+
+<a id="archive-week-2026-12-07"></a>
 ## Closed 2026-12-13
 
 ### F-005

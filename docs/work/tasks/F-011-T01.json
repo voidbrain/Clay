@@ -31,7 +31,12 @@
     "agentHours": 1
   },
   "category": "docs",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 19,
+      "note": "first periodic reviews"
+    }
+  ],
   "areas": [
     "harness"
   ]

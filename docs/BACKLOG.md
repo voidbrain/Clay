@@ -4,7 +4,7 @@ Current work ledger, reviewed 14 December 2026 against main `507ca93`. Reconcili
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 60.75 h across 21 open steps of 7 features. Generated from the task files.
+**Remaining effort:** 61.75 h across 23 open steps of 8 features. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -47,6 +47,48 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Opened | 2026-12-13 |
 | Verification | Pending |
 | Reviewed | 2026-12-13 |
+
+</details>
+
+---
+
+### <a id="f-012"></a>[✨ F-012](#top)
+
+**Reconcile Harness v14.1.0 (hand-built UI baseline)**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-012-T01 — Copy the changed files from v14.1.0, carry the adapted diffs, move the stamp (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Harness v14.1.0 (2026-12-14) is a minor: check:conventions can report hand-built UI the shared library's role map lists (conventions.uiRoles) and hold it to docs/ui-baseline.json, which every reconcile lowers; copied tools and procedure pages changed (procedure pages split by trigger, work:close outcome fix). This repository is on 14.0.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update and the adapted pages to reconcile |
+| **Check** | check-harness --strict matches v14.1.0; checks and CI green |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-012-t01"></a>F-012-T01 — Copy the changed files from v14.1.0, carry the adapted diffs, move the stamp | — | 0 h | 0.5 h | Implemented; verification pending | harness | [PR #21](https://github.com/voidbrain/Clay/pull/21) Harness v14.1.0 reconcile |
+| 🟢 Small | <a id="f-012-t02"></a>F-012-T02 — Point conventions.uiRoles at Bricks' role map and write the first docs/ui-baseline.json | — | 0 h | 0.5 h | Planned | bricks-mapping | [PR #21](https://github.com/voidbrain/Clay/pull/21) Harness v14.1.0 reconcile |
+| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 1 h | 0 of 2 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-012.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-012-T01: [PR #21](https://github.com/voidbrain/Clay/pull/21) Harness v14.1.0 reconcile · F-012-T02: [PR #21](https://github.com/voidbrain/Clay/pull/21) Harness v14.1.0 reconcile. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
 
 </details>
 

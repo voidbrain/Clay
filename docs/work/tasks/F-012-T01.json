@@ -36,6 +36,10 @@
     {
       "pr": 21,
       "note": "Harness v14.1.0 reconcile"
+    },
+    {
+      "pr": 23,
+      "note": "closing sweep 2026-12-14"
     }
   ],
   "areas": [

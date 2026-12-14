@@ -18,7 +18,7 @@ Kept implemented: F-001-T01 (a design step: judgement).
 
 ## 2026-12-14 — main `507ca93`
 
-Reconciliation sweep (this PR): PRs #10–#19 (10) merged on green CI; 5 implemented steps closed, F-009, F-010 and F-011 archived.
+Reconciliation sweep #20: PRs #10–#19 (10) merged on green CI; 5 implemented steps closed, F-009, F-010 and F-011 archived.
 
 PRs and records: #10: F-001, F-008; #11: F-002; #12: F-005; #13: F-001, F-002; #14: records-only health sweep, no record; #15: F-001, F-002; #16: F-001, F-011; #17: F-005, F-009; #18: F-005, F-010; #19: F-011.
 

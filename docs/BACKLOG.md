@@ -4,7 +4,7 @@ Current work ledger, reviewed 13 December 2026 against main `2a0e62d`. Health sw
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 62 h across 24 open steps of 9 features. Generated from the task files.
+**Remaining effort:** 63 h across 25 open steps of 10 features. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -263,6 +263,47 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Opened | 2026-12-10 |
 | Verification | Pending |
 | Reviewed | 2026-12-10 |
+
+</details>
+
+---
+
+### <a id="f-011"></a>[✨ F-011](#top)
+
+**First periodic reviews: token, architecture and skills**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-011-T01 — Run the token, architecture and skills reviews and write the dated reports (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | reviews.token, reviews.architecture and reviews.skills are set to 30 days in .harness.json (F-001-T07, #16) and none has run: check:freshness reports all three missing |
+| **Reproduce** | npm run check:freshness lists Review token, architecture and skills as missing |
+| **Check** | docs/reviews/token, docs/reviews/architecture and docs/reviews/skills each hold a dated report; check:freshness no longer lists them |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-011-t01"></a>F-011-T01 — Run the token, architecture and skills reviews and write the dated reports | — | 0 h | 1 h | Implemented; verification pending | harness | [PR #19](https://github.com/voidbrain/Clay/pull/19) first periodic reviews |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-011.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-011-T01: [PR #19](https://github.com/voidbrain/Clay/pull/19) first periodic reviews. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
 
 </details>
 

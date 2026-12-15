@@ -196,6 +196,48 @@ describe('MCP over stdio (F-001-T03)', () => {
     },
   );
 
+  it(
+    'answers a line over 1 MiB with an error, drops it and keeps serving (B-001-T01)',
+    { timeout: 10000 },
+    async () => {
+      const child = spawn(process.execPath, ['projects/clay-mcp/src/server.ts', dir]);
+      let out = '';
+      child.stdout.on('data', (d: Buffer) => (out += d.toString()));
+      const answers = () =>
+        new Promise<Record<string, unknown>[]>((done) => {
+          const tick = () => {
+            const lines = out.split('\n').filter(Boolean);
+            if (lines.length >= 3) done(lines.map((l) => JSON.parse(l)));
+            else setTimeout(tick, 10);
+          };
+          tick();
+        });
+      /** A valid ping padded to `bytes` bytes, the newline not counted. */
+      const ping = (id: number, bytes: number) => {
+        const head = `{"jsonrpc":"2.0","id":${id},"method":"ping","params":{"pad":"`;
+        return head + 'x'.repeat(bytes - head.length - 3) + '"}}';
+      };
+      try {
+        const limit = 1024 * 1024;
+        const over = ping(1, limit + 1);
+        // The oversized line arrives in pieces, as a pipe delivers it.
+        for (let i = 0; i < over.length; i += 65536) child.stdin.write(over.slice(i, i + 65536));
+        child.stdin.write('\n' + ping(2, limit) + '\n');
+        child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 3, method: 'ping' }) + '\n');
+        const [tooLong, atLimit, after] = await answers();
+        assert.deepEqual(tooLong, {
+          jsonrpc: '2.0',
+          id: null,
+          error: { code: -32600, message: 'line over 1048576 bytes: dropped' },
+        });
+        assert.deepEqual(atLimit, { jsonrpc: '2.0', id: 2, result: {} });
+        assert.deepEqual(after, { jsonrpc: '2.0', id: 3, result: {} });
+      } finally {
+        child.kill();
+      }
+    },
+  );
+
   it('answers no notification and refuses an unknown method', () => {
     assert.equal(handle(folder, { jsonrpc: '2.0', method: 'notifications/initialized' }), null);
     assert.deepEqual(handle(folder, { jsonrpc: '2.0', id: 9, method: 'resources/list' }), {

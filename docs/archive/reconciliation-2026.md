@@ -23,3 +23,7 @@ Reconciliation sweep #20: PRs #10–#19 (10) merged on green CI; 5 implemented s
 PRs and records: #10: F-001, F-008; #11: F-002; #12: F-005; #13: F-001, F-002; #14: records-only health sweep, no record; #15: F-001, F-002; #16: F-001, F-011; #17: F-005, F-009; #18: F-005, F-010; #19: F-011.
 
 Closed on their merged PR and green CI: F-001-T01 (#5: spec format, validation tests, example spec, MCP location in AGENTS.md), F-005-T02 (#12; F-005 was archived on 2026-12-13, so only the step closes), F-009-T01 (#17), F-010-T01 (#18), F-011-T01 (#19). No step stays planned with merged work: #16 recorded F-001-T07 and #7, #8 recorded F-006-T01; neither is built yet.
+
+## 2026-12-15 — main `75ea5a9`
+
+Closed F-014 (F-014-T01) on its merged PR #24 and green CI: the 14.2.2 reconcile is on main. Closed in #28, the 14.4.0 reconcile, because `check:overlap` read the two reconcile steps as alike.

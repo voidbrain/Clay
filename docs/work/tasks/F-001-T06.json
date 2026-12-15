@@ -4,11 +4,12 @@
   "parent": "F-001",
   "title": "Style switcher: the board and the mock in any Bricks theme, live",
   "goal": "See one mock in each theme (Simple, dark, Blueprint) without editing its brief",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner 2026-12-13 ~22:30 (via the coordinator): 'a style switcher in Clay: switch the board's and the mock's Bricks theme live (Simple, dark, and the new Blueprint theme), so one mock is seen in each theme'",
     "🧱 Bricks:F-056-T03 bx-theme-switch in F-001-T05's app sets theme, mode and accent on the mock and the board live; the brief's theme stays the default; a switch is never written into the spec",
-    "Browser test: the example spec in two themes, axe clean in each"
+    "Browser test: the example spec in two themes, axe clean in each",
+    "2026-12-15, implemented on branch queue/cl4-1215 (queue CL4): clay-open's sizes page holds 🧱 Bricks' bx-theme-switch (0.34.0, idPrefix clay-theme) bound to a choice that starts from the brief's theme and mode; it sets the page's body live and the page paints the same choice on every frame's body (same origin) when it loads and on every switch, so frames change without a reload; a frame keeps a theme its page already set and only a frame opened alone falls back to the brief. The file is never written. Frame addresses are now made once (a frame's load ran change detection and handed it a new address, reloading it in a loop). Browser test e2e/theme-switch.spec.mts: the example spec in base light then simple dark, page and both frames checked for the theme and mode, one axe pass on the page and each frame in each theme, the file unchanged. Blueprint: 🧱 Bricks has no blueprint theme yet (🧱 Bricks:F-053-T01 planned; THEMES in 0.34 is base, plain, eva, simple); the switch lists Bricks' themes, so Blueprint appears with the Bricks release that adds it, with a dependency bump and no Clay code. Evidence: the browser suite (open, compare, theme-switch) 8 passed locally, typecheck and check:fast green. README (Open a mock) and STYLE-GUIDE (clay-open) updated"
   ],
   "dependsOn": [
     "F-001-T05",

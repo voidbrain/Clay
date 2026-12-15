@@ -33,7 +33,7 @@ Other MCP clients take the same command and arguments as a stdio server. Without
 
 ## Open a mock
 
-`npm run clay:open` builds the mock viewer (`projects/clay-app/`) and serves one page spec (`.page.json`) or board (`.board.json`) from any path, another project's repository included, in the theme, mode and sizes the mock's [brief](docs/brief.md) names. The page shows the file once per size, each in a frame of that width; reload it to see the file's latest edit. Ctrl-C stops it.
+`npm run clay:open` builds the mock viewer (`projects/clay-app/`) and serves one page spec (`.page.json`) or board (`.board.json`) from any path, another project's repository included, in the theme, mode and sizes the mock's [brief](docs/brief.md) names. The page shows the file once per size, each in a frame of that width; reload it to see the file's latest edit. Its Theme, Mode and Accent switch (🧱 Bricks' `bx-theme-switch`) shows the page and every frame in another Bricks theme live; the brief's theme stays the default and the file is never written. Ctrl-C stops it.
 
 ```bash
 npm run clay:open -- examples/pages/relay-status.page.json

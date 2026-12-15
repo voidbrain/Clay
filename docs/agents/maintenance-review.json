@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-15T12:08:57.102Z",
+  "reviewed": "2026-12-15T12:18:46.111Z",
   "policy": "84ea164baa18992ca8d0ac7969e57c989635ab87683e35ac57d5e639f2542718",
   "inputs": {
-    "AGENTS.md": "ab9d06ad8564e31c06601f4834a08e5e12c15dc4801baa31b9cd8a399364eea9",
+    "AGENTS.md": "7c80f2954930ad090edc40268587cbd9b15adb1294eee1f7098e74741d14248f",
     "docs/BACKLOG-RULES.md": "1b7e34bc74f8cf2b56a2063f520bde883e51b82fa089e7b7fa37d47a2623aa48",
     "docs/agents/architecture-review.md": "510f31a98b5d3baf8ea2a86609588c81d67b55c49918f70e9aeb05c9d9b9af5b",
     "docs/agents/areas.md": "0e9b5970d09ea46d4c83d1167eadf7ea1191671cf1242dbdd51a08a901258d72",
@@ -152,6 +152,12 @@
       "disposition": "no-change",
       "target": "docs/agents/parallel-work-landing.md",
       "evidence": "F-017-T01: Harness 14.5.0 -> 14.5.1 copied tools/merge-when-green.mjs and docs/agents/parallel-work-landing.md (ready PRs land within ten rounds while others get new heads, B-184) byte for byte; no project rule changes."
+    },
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "AGENTS.md",
+      "evidence": "2026-12-15 (F-001-T08; queue/cl3-1215): AGENTS.md project lines only: the MCP server reads and writes board files too, and agents edit boards through edit_board (Bricks' board operations, attributed to the agent) instead of having no board tool. No harness rule changed; the safety block is untouched (check:rules)."
     },
     {
       "kind": "none",

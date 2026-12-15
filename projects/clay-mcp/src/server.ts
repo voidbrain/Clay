@@ -7,7 +7,6 @@
  */
 import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { createInterface } from 'node:readline';
 import {
   applyBoardFileOps,
   parseBoardFile,
@@ -23,6 +22,8 @@ const PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SUFFIX = '.page.json';
 const BOARD_SUFFIX = '.board.json';
+/** The longest stdin line the server holds (B-001-T01): a longer one is answered with an error and dropped. */
+const MAX_LINE_BYTES = 1024 * 1024;
 
 class Refused extends Error {}
 
@@ -196,6 +197,37 @@ export function callTool(folder: SpecFolder, name: string, args: Args, boards?: 
 
 type Message = { jsonrpc?: string; id?: string | number | null; method?: string; params?: Args };
 
+/**
+ * Splits a byte stream into lines of at most `max` bytes, the newline not counted. A longer line is reported once,
+ * as soon as it passes the limit, and its bytes are dropped up to its newline, so it is never held whole.
+ */
+function lineSplitter(max: number, onLine: (line: string) => void, onTooLong: () => void) {
+  let held: Buffer[] = [];
+  let size = 0;
+  let dropping = false;
+  return (chunk: Buffer) => {
+    let start = 0;
+    while (start < chunk.length) {
+      const nl = chunk.indexOf(0x0a, start);
+      const end = nl === -1 ? chunk.length : nl;
+      if (!dropping) {
+        size += end - start;
+        if (size > max) {
+          dropping = true;
+          held = [];
+          onTooLong();
+        } else held.push(chunk.subarray(start, end));
+      }
+      if (nl === -1) return;
+      if (!dropping) onLine(Buffer.concat(held).toString('utf8'));
+      held = [];
+      size = 0;
+      dropping = false;
+      start = nl + 1;
+    }
+  };
+}
+
 /** Answers one JSON-RPC message; a notification gets no answer (null). */
 export function handle(folder: SpecFolder, m: Message, boards?: BoardFolder) {
   if (m.id === undefined || m.id === null) return null;
@@ -239,8 +271,7 @@ function main(dir: string | undefined, boardsDir: string | undefined) {
   const folder = new SpecFolder(dir);
   const boards = boardsDir === undefined ? undefined : new BoardFolder(boardsDir);
   const send = (out: object) => process.stdout.write(JSON.stringify(out) + '\n');
-  const lines = createInterface({ input: process.stdin });
-  lines.on('line', (line) => {
+  const onLine = (line: string) => {
     if (!line.trim()) return;
     let m: Message;
     try {
@@ -264,7 +295,17 @@ function main(dir: string | undefined, boardsDir: string | undefined) {
         error: { code: -32603, message: (e as Error).message },
       });
     }
-  });
+  };
+  const tooLong = () =>
+    send({
+      jsonrpc: '2.0',
+      id: null,
+      error: { code: -32600, message: `line over ${MAX_LINE_BYTES} bytes: dropped` },
+    });
+  const split = lineSplitter(MAX_LINE_BYTES, onLine, tooLong);
+  process.stdin.on('data', split);
+  // A last line without its newline is still a line, as readline read it.
+  process.stdin.on('end', () => split(Buffer.from('\n')));
 }
 
 if (import.meta.main) main(process.argv[2], process.argv[3]);

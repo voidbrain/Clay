@@ -4,7 +4,7 @@ Current work ledger, reviewed 15 December 2026 against main `399dd75`. Closed F-
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 67 h across 27 open steps of 9 features and 1 other record. Generated from the task files.
+**Remaining effort:** 67.25 h across 27 open steps of 9 features and 1 other record. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -477,9 +477,9 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2.25 h | [F-007-T01](#f-007-t01), [F-001-T03](#f-001-t03), [F-001-T05](#f-001-t05), `bricks:F-053-T02` | — | ⏳ | — | — |
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 2.5 h | [F-007-T01](#f-007-t01), [F-001-T03](#f-001-t03), [F-001-T05](#f-001-t05), `bricks:F-053-T02` | — | 🤖 | — | — |
 
-💻 **→** Next: F-008-T01 — Brief, page spec and mock of the blueprint page, saved in 🏗️ Blueprints' docs/design/F-004/ (Planned).
+💻 **→** Next: F-008-T01 — Brief, page spec and mock of the blueprint page, saved in 🏗️ Blueprints' docs/design/F-004/ (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -489,11 +489,19 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
-|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-008-t01"></a>F-008-T01 — Brief, page spec and mock of the blueprint page, saved in 🏗️ Blueprints' docs/design/F-004/ | 2 h | 0 h | 2 h | Planned | [F-007-T01](#f-007-t01), [F-001-T03](#f-001-t03), [F-001-T05](#f-001-t05), `bricks:F-053-T02` | [F-008-T02](#f-008-t02) | [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded |
-| 🟢 Small | <a id="f-008-t02"></a>F-008-T02 — 🧑 Owner: approve the blueprint page mock (light and dark, 1440 and 390 px) | 0.25 h | 0 h | 0.25 h | Planned | [F-008-T01](#f-008-t01) | — | [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded |
-| 🟡 Medium | **Total** | 2.25 h | 0 h (0 of 2 steps recorded) | 2.25 h | 0 of 2 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-008-t01"></a>F-008-T01 — Brief, page spec and mock of the blueprint page, saved in 🏗️ Blueprints' docs/design/F-004/ | 2 h | 0 h | 2 h | Implemented; verification pending | [F-007-T01](#f-007-t01), [F-001-T03](#f-001-t03), [F-001-T05](#f-001-t05), `bricks:F-053-T02` | [F-008-T03](#f-008-t03) | — | [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded; [PR #39](https://github.com/voidbrain/Clay/pull/39) implemented |
+| 🟢 Small | <a id="f-008-t03"></a>F-008-T03 — The blueprint page mock in 🧱 Bricks' Blueprint theme, light and dark, at 1440 and 390 px | — | 0 h | 0.5 h | Planned | [F-008-T01](#f-008-t01), `bricks:F-053-T02` | — | specs | — |
+| 🟡 Medium | **Total** | 2.25 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 2.5 h | 1 of 3 completed | | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-008-t02"></a>F-008-T02 — 🧑 Owner: approve the blueprint page mock (light and dark, 1440 and 390 px) | 0.25 h | 0 h | Completed | [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded; [PR #39](https://github.com/voidbrain/Clay/pull/39) closed: owner approval recorded |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -502,7 +510,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-008-T01: [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded · F-008-T02: [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded. — |
+| PR / evidence | Steps: F-008-T01: [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded; [PR #39](https://github.com/voidbrain/Clay/pull/39) implemented · F-008-T02: [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded; [PR #39](https://github.com/voidbrain/Clay/pull/39) closed: owner approval recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-13 |

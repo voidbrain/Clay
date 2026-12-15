@@ -1,7 +1,7 @@
 /*
  * The named operations agents use on page specs (F-001-T03). Each one changes a copy of the spec; the store writes
- * the result only when validatePageSpec accepts it, so an agent never edits a spec file freely. Page specs only:
- * board operations follow F-002-T01 as a later step.
+ * the result only when validatePageSpec accepts it, so an agent never edits a spec file freely. Board operations
+ * are Bricks' own (board-tools.ts, F-001-T08).
  */
 import { validatePageSpec, type PageSpec, type SpecPart } from '../../clay/src/spec/spec.ts';
 

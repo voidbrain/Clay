@@ -167,6 +167,10 @@ describe('MCP over stdio (F-001-T03)', () => {
             'update_part',
             'move_part',
             'remove_part',
+            'list_boards',
+            'read_board',
+            'create_board',
+            'edit_board',
           ],
         );
         send({

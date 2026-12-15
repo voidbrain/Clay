@@ -1,10 +1,10 @@
 # <a id="top"></a>🗿 Clay backlog
 
-Current work ledger, reviewed 15 December 2026 against main `75ea5a9`. Closed F-014 (F-014-T01) on its merged PR #24 and green CI: the 14.2.2 reconcile is on main. Closed in #28, the 14.4.0 reconcile, because `check:overlap` read the two reconcile steps as alike.
+Current work ledger, reviewed 15 December 2026 against main `399dd75`. Closed F-015 (F-015-T01) on its merged PR #28 and green CI: the 14.4.0 reconcile is on main. Closed in the 14.5.0 reconcile (F-016), because `check:overlap` reads the two reconcile steps as alike.
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 65.25 h across 25 open steps of 9 features. Generated from the task files.
+**Remaining effort:** 65 h across 25 open steps of 9 features. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -292,37 +292,37 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 ---
 
-### <a id="f-015"></a>[✨ F-015](#top)
+### <a id="f-016"></a>[✨ F-016](#top)
 
-**Reconcile Harness 14.2.2 -> 14.4.0**
+**Reconcile Harness 14.4.0 -> 14.5.0**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-015-T01 — Copy the changed files from v14.4.0, reconcile AGENTS and move the stamp (Implemented; verification pending).
+💻 **→** Next: F-016-T01 — Copy the changed files from v14.5.0 and move the stamp (Implemented; verification pending).
 
 | | |
 |---|---|
-| **Issue** | Harness v14.3.0 and v14.4.0 (2026-12-15) are agent-speed releases: the Claude Code guard refuses an unbriefed agent, a PR update and a manual merge (B-178, B-179); ci-status and check-freshness read optional mainWorkflows (F-146); merge-when-green reads a conflict again before the PR goes back (B-180); new.mjs skips IDs on unmerged pushed branches, about 5x faster (B-181); check-conventions treats a declared public API as used (B-182). This repository is on 14.2.2 |
+| **Issue** | Harness v14.5.0 (2026-12-15) is a minor released at agent speed: agent lanes free their installs (parallel-work.md "Free the lane's disk", the brief rule in tools/new.mjs), a new tools/worktree-sweep.mjs (npm run worktree:sweep; --check-disk is the free-disk guard), tools/install-deps.mjs refuses below disk.minFreeGB of free disk, and tools/check-freshness.mjs lists other worktrees holding installs (F-147). This repository is on 14.4.0 |
 | **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
-| **Check** | check-harness --strict matches v14.4.0; checks and CI green |
+| **Check** | check-harness --strict matches v14.5.0; checks and CI green |
 
 **Feature steps**
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-015-t01"></a>F-015-T01 — Copy the changed files from v14.4.0, reconcile AGENTS and move the stamp | — | 0 h | 0.5 h | Implemented; verification pending | harness | [PR #28](https://github.com/voidbrain/Clay/pull/28) recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="f-016-t01"></a>F-016-T01 — Copy the changed files from v14.5.0 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | harness | [PR #29](https://github.com/voidbrain/Clay/pull/29) recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-015.md)
+[Full notes & evidence](work/records/F-016.md)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-015-T01: [PR #28](https://github.com/voidbrain/Clay/pull/28) recorded. — |
+| PR / evidence | Steps: F-016-T01: [PR #29](https://github.com/voidbrain/Clay/pull/29) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-15 |

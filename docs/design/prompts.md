@@ -9,7 +9,7 @@ A design note for Clay's two prompts, modelled on 𖣂 NERV's code page: one box
 | Reaches | Misato, NERV's assistant, through NERV (Clay shown on NERV's page) | Claude as a coding agent run, started by NERV's agent runner and shown in its job view |
 | Good for | Small, direct edits to the open mock: "add a card titled Orders below the header", "aggiungi una card con il titolo Ordini sotto l'intestazione" | Work across files: a new mock from its brief, a mock rebuilt after the brief changed, a spec and its board together |
 | Reads | The open mock (spec or board) and its brief | The target repository's checkout on its own branch: briefs, mocks, the style guide, the existing pages |
-| May change | Only the open mock, only through Clay's MCP operations (page specs: `set_page`, `add_part`, `update_part`, `move_part`, `remove_part`; boards: Bricks' board operations once the server carries them) | Mock files and briefs under the target's `docs/design/<feature>/`, only through Clay's MCP operations for specs and boards; the brief as text |
+| May change | Only the open mock, only through Clay's MCP operations (page specs: `set_page`, `add_part`, `update_part`, `move_part`, `remove_part`; boards: Bricks' board operations once the server carries them) | Mock files and briefs under the target's `docs/design/<feature>/`, only through Clay's MCP operations (page specs today; boards once the server carries board operations); the brief as text |
 | May not change | Any other file, any other mock, the brief, Clay's own code | Source code, records, settings, anything outside `docs/design/<feature>/`; it never merges |
 | Each change | One validated operation, attributed to Misato (`by`), refused with its reason when invalid | Commits on its branch, each named for the operations it made |
 | Owner approves | Before it is written: the operation and the mock as it would look after it, then Apply or Discard | After the run: the diff of the mock files and the rendered mock beside the previous one, as a pull request the owner merges or closes |
@@ -26,7 +26,7 @@ A design note for Clay's two prompts, modelled on 𖣂 NERV's code page: one box
 ## Claude prompt
 
 1. The owner types a task: "draft the orders page mock from its brief".
-2. NERV starts a coding agent run on a new branch of the target repository, with the task, the brief and a standing brief: change only `docs/design/<feature>/`, and specs and boards only through Clay's MCP server.
+2. NERV starts a coding agent run on a new branch of the target repository, with the task, the brief and a standing brief: change only `docs/design/<feature>/`, and mocks only through Clay's MCP server.
 3. The run's progress shows in NERV's job view.
 4. At the end the run opens a pull request. Clay shows its diff and the mock rendered before and after; the owner merges or closes it. The agent never merges.
 

@@ -144,6 +144,12 @@ function main(dir: string | undefined) {
     } catch {
       return send({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'parse error' } });
     }
+    if (typeof m !== 'object' || m === null || Array.isArray(m))
+      return send({
+        jsonrpc: '2.0',
+        id: null,
+        error: { code: -32600, message: 'invalid request' },
+      });
     try {
       const out = handle(folder, m);
       if (out) send(out);

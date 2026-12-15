@@ -76,7 +76,8 @@ export const TOOLS = [
   },
   {
     name: 'move_part',
-    description: 'Moves a part, with its children, on the page or inside another part.',
+    description:
+      'Moves a part, with its children, on the page or inside another part; index counts positions after the part is taken out.',
     inputSchema: schema({ id, partId, ...place }, ['id', 'partId']),
   },
   {

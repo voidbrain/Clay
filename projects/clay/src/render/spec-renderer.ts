@@ -17,6 +17,7 @@ import {
   inject,
   input,
   reflectComponentType,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { BxAlert } from '@voidbrain/bricks/components';
@@ -103,16 +104,19 @@ export class ClaySpecRenderer {
     effect(() => {
       const checked = this.checked();
       const outlet = this.outlet();
-      this.clear(outlet);
-      if (!checked.ok) return;
-      for (const p of checked.spec.parts) {
-        const { component, content, part } = this.prepare(p);
-        const ref = outlet.createComponent(component, {
-          environmentInjector: this.env,
-          projectableNodes: content,
-        });
-        this.setInputs(ref, part);
-      }
+      // Only the spec and the outlet are tracked; creating the parts reads nothing this effect should follow.
+      untracked(() => {
+        this.clear(outlet);
+        if (!checked.ok) return;
+        for (const p of checked.spec.parts) {
+          const { component, content, part } = this.prepare(p);
+          const ref = outlet.createComponent(component, {
+            environmentInjector: this.env,
+            projectableNodes: content,
+          });
+          this.setInputs(ref, part);
+        }
+      });
     });
     inject(DestroyRef).onDestroy(() => this.clear(this.outlet()));
   }

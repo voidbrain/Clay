@@ -44,6 +44,7 @@ Bricks' spacing and layout foundations.
 Each Clay component composed from Bricks parts gets one short entry here when it ships.
 
 - **`clay-spec-renderer`** (`projects/clay/src/render/`): a page spec as live Bricks parts with its invented data. A spec it cannot render shows a `bx-alert` (danger) listing each error by path; a proposed part shows as a `bx-empty-state` titled "Proposed part: <selector>" with its reason. The parts it can render are listed in `render/registry.ts`.
+- **`clay-board`** (`projects/clay/src/board/`): a board file (`<id>.board.json`) on Bricks' `bx-board-card`; each edit is applied to the file through Bricks' board operations and emitted as the new file text. A file that does not load shows a `bx-alert` (danger) listing its errors.
 
 ## UI families
 
@@ -56,6 +57,8 @@ Clay will draw every family with 🧱 Bricks parts; Bricks keeps the family list
 | Rendered page part | the Bricks part the spec names | `clay-spec-renderer` creates it; no Clay copy |
 | Spec errors | `bx-alert` | tone `danger` |
 | Proposed part | `bx-empty-state` | until its Bricks record ships the part |
+| Board (boxes, notes, groups, arrows) | `bx-board-card` | `clay-board` loads and saves the file |
+| Board file errors | `bx-alert` | tone `danger` |
 
 ## Accessibility
 

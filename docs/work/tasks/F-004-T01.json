@@ -4,11 +4,12 @@
   "parent": "F-004",
   "title": "Design two prompts like NERV's code page: Misato through NERV and Claude as a coding agent run",
   "goal": "Agree who each prompt reaches, what it may change and how the owner approves",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner 2026-12-10 in chat: Clay plans mocks and boards before pages are built, used by NERV (a page) and later by Blueprints; \"plan but dont change priority\": planned at the bottom of the solution order",
     "A design note: the Misato prompt (NERV's assistant, through NERV) and the Claude prompt (a coding agent run), what each may change, and how the owner approves each change",
-    "What NERV must offer for the Misato prompt is named for NERV's own backlog, not tracked here"
+    "What NERV must offer for the Misato prompt is named for NERV's own backlog, not tracked here",
+    "2026-12-15, implemented on branch queue/cly-1215 (queue CLY): docs/design/prompts.md, a design note for the owner to agree: the Misato prompt reaches NERV's assistant through NERV, changes only the open mock through Clay's MCP operations, attributed to Misato, and the owner approves each change before it is written (a dry run, then Apply or Discard); the Claude prompt starts a coding agent run on a branch of the target repository, changes only docs/design/<feature>/ (specs and boards only through the MCP server), and the owner approves by merging or closing its pull request, the agent never merges. What NERV must offer is listed for NERV's own backlog (its Clay page is nerv:F-175-T04), not tracked here and not opened from this queue (one repository). Next: the owner agrees or changes the note; F-004-T02 gained the dry run it needs. Evidence: check:fast green locally"
   ],
   "dependsOn": [],
   "resources": [

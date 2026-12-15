@@ -57,6 +57,12 @@ const CANDIDATES: readonly Candidate[] = [
     }),
   },
   {
+    part: 'bx-empty-state',
+    words: /\b(empty|nothing|vuot[oa]|nessun[oa]?)\b/i,
+    shape: () => 0,
+    fill: (label) => ({ inputs: { title: label } }),
+  },
+  {
     part: 'bx-status-row',
     words: /\b(status|state|stato)\b/i,
     shape: (w, h) => (h <= 60 && w >= 4 * h ? SHAPE : 0),
@@ -66,12 +72,6 @@ const CANDIDATES: readonly Candidate[] = [
         inputs: { label: name!.trim() || label, status: rest.join(':').trim() || 'Unknown' },
       };
     },
-  },
-  {
-    part: 'bx-empty-state',
-    words: /\b(empty|nothing|vuot[oa]|nessun[oa]?)\b/i,
-    shape: () => 0,
-    fill: (label) => ({ inputs: { title: label } }),
   },
   {
     part: 'bx-badge',
@@ -131,12 +131,13 @@ export function boardToSpec(board: BoardFile): BoardToSpecResult {
     matches.push({ item: item.id, part: null });
     const name = kebab(item.label).slice(0, 40).replace(/-+$/, '') || id;
     const proposed = `No Bricks part fits the drawn box "${item.label}" (${item.w} × ${item.h})`;
-    proposals.push({
-      item: item.id,
-      title: `A Bricks part for "${item.label}" (bx-${name}), proposed by 🗿 Clay`,
-      issue: `${proposed} on the board "${board.title}"; Clay keeps it as a proposed part until Bricks has one.`,
-      check: `bx-${name} exists in @voidbrain/bricks with a test and a catalogue entry, and Clay's board "${board.id}" matches the box to it.`,
-    });
+    if (!proposals.some((p) => p.title.includes(`(bx-${name})`)))
+      proposals.push({
+        item: item.id,
+        title: `A Bricks part for "${item.label}" (bx-${name}), proposed by 🗿 Clay`,
+        issue: `${proposed} on the board "${board.title}"; Clay keeps it as a proposed part until Bricks has one.`,
+        check: `bx-${name} exists in @voidbrain/bricks with a test and a catalogue entry, and Clay's board "${board.id}" matches the box to it.`,
+      });
     return { id, part: `bx-${name}`, proposed };
   };
 

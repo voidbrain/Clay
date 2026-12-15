@@ -34,15 +34,34 @@ const named = (args: Args): Args => {
   return copy;
 };
 
+/** What the edited mock looks like: the title, and each part's id with its children's ids. */
+const outcome = (spec: PageSpec) => ({
+  title: spec.title,
+  parts: spec.parts.map((p) => [p.id, ...(p.children ?? []).map((k) => k.id)].join(' > ')),
+});
+/** What each request on the mock asks for. */
+const DOES: Record<string, ReturnType<typeof outcome>> = {
+  'set-page': { title: 'Open orders', parts: ['header', 'list', 'detail > state'] },
+  'add-part': { title: 'Orders', parts: ['header', 'new-part', 'list', 'detail > state'] },
+  'update-part': { title: 'Orders', parts: ['header', 'list', 'detail > state'] },
+  'move-part': { title: 'Orders', parts: ['header', 'detail > state', 'list'] },
+  'remove-part': { title: 'Orders', parts: ['header', 'list', 'detail'] },
+};
+
 describe('Gauntlet pack clay-v1 (F-001-T07)', () => {
   const calls = pack.cases.filter((c) => c.expected.value.decision === 'tool');
 
-  it('pairs every request in Italian and English with the same tool', () => {
-    const tools = (lang: string) =>
+  it('pairs every request in Italian and English with the same expected call', () => {
+    // The add_part pair is the acceptance's example: its card label is in the request's language.
+    const calls = (lang: string) =>
       pack.cases
         .filter((c) => c.id.includes(`-${lang}-`))
-        .map((c) => `${c.id.replace(`-${lang}-`, '-')} ${c.expected.value.tool ?? 'ask'}`);
-    assert.deepEqual(tools('it'), tools('en'));
+        .map((c) => {
+          const v = structuredClone(c.expected.value);
+          if (v.tool === 'add_part') delete ((v.args!['part'] as Args)['inputs'] as Args)['label'];
+          return [c.id.replace(`-${lang}-`, '-'), v];
+        });
+    assert.deepEqual(calls('it'), calls('en'));
     assert.ok(pack.cases.some((c) => c.id.includes('holdout')));
   });
 
@@ -69,6 +88,7 @@ describe('Gauntlet pack clay-v1 (F-001-T07)', () => {
       assert.equal(args['id'], mock.id);
       const r = edit(mock, tool!, full);
       assert.ok(r.ok, r.ok ? '' : r.reason);
+      assert.deepEqual(outcome(r.spec), DOES[c.id.replace(/-(it|en)-.*$/, '')]);
     });
   }
 

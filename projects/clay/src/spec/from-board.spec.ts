@@ -29,6 +29,8 @@ describe('from a board to Bricks parts (F-003-T01)', () => {
       box('nothing', 'Nothing here yet', 200, 100, { y: 240 }),
       box('vuoto', 'Nessun ordine', 200, 100, { y: 360 }),
       box('detail', 'Order detail', 200, 100, { y: 480 }),
+      box('empty', 'Empty state', 300, 120, { y: 600 }),
+      box('stato', 'Stato vuoto', 300, 120, { y: 740 }),
     ]);
     expect(r.spec.parts.map((p) => p.part)).toEqual([
       'bx-data-table',
@@ -36,6 +38,8 @@ describe('from a board to Bricks parts (F-003-T01)', () => {
       'bx-empty-state',
       'bx-empty-state',
       'bx-card',
+      'bx-empty-state',
+      'bx-empty-state',
     ]);
     expect(r.proposals).toEqual([]);
   });
@@ -89,6 +93,19 @@ describe('from a board to Bricks parts (F-003-T01)', () => {
     expect(p!.title).toContain('bx-floor-plan');
     expect(p!.issue).toContain('Orders sketch');
     expect(p!.check).toContain('bx-floor-plan exists in @voidbrain/bricks');
+  });
+
+  it('proposes one Bricks record for the same missing part drawn twice', () => {
+    const r = convert([
+      box('a', 'Floor plan', 400, 260),
+      box('b', 'Floor plan', 400, 260, { y: 300 }),
+    ]);
+    expect(r.spec.parts.map((p) => p.part)).toEqual(['bx-floor-plan', 'bx-floor-plan']);
+    expect(r.matches).toEqual([
+      { item: 'a', part: null },
+      { item: 'b', part: null },
+    ]);
+    expect(r.proposals.map((p) => p.item)).toEqual(['a']);
   });
 
   it('makes kebab-case part ids from any board id, without repeats', () => {

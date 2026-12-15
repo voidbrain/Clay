@@ -128,6 +128,9 @@ jobs:
       - name: MCP server tests (projects/clay-mcp, Node's own runner)
         run: npm run test:mcp
 
+      - name: Gauntlet pack validates against the pinned gauntlet-protocol (F-001-T07)
+        run: npm run check:gauntlet
+
       - name: Code coverage table (optional enforcement)
         run: node tools/coverage-table.mjs --check --github
 

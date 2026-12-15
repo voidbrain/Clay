@@ -9,10 +9,12 @@
     "Owner 2026-12-10 in chat: \"blueprints all yes\", yes to Q8 of the Blueprints evaluation (coordinator docs/ideas/blueprints.md, \"Evaluation (F-027-T05, 2026-12-10)\"): \"Notes, images and sketches on a blueprint page are a Clay board kept in the blueprint's private folder, so Blueprints draws no boards of its own\"",
     "Serves blueprints:F-004-T01 (the blueprint page): a board opened for a blueprint reads and writes its file under a storage root the caller names (the blueprint's private folder), never in this public repository; an image placed on it is stored as files/<sha256>.<ext> and the board keeps only the hash",
     "Tests with an invented blueprint and a temporary folder: saved, reopened, an image by hash; nothing written inside the repository",
-    "2026-12-13: embedded on the blueprint page by 🏗️ Blueprints:F-004-T04"
+    "2026-12-13: embedded on the blueprint page by 🏗️ Blueprints:F-004-T04",
+    "2026-12-15, skipped by queue CL2 (branch queue/cl2-1215): an image placed on the board needs an image item on 🧱 Bricks' board surface, which @voidbrain/bricks 0.33.0 lacks (BOARD_ITEM_KINDS: box, note, group) and no Bricks record holds yet; F-002-T07 already names that Bricks need (opening the Bricks record is its first action), so this step now depends on it and is not worked around with a Clay-only image item. The storage root (the board read and written under the blueprint's private folder) lands with the image store in one step once F-002-T07 is done"
   ],
   "dependsOn": [
-    "F-002-T01"
+    "F-002-T01",
+    "F-002-T07"
   ],
   "resources": [
     "projects/clay/**",
@@ -46,6 +48,10 @@
     {
       "pr": 3,
       "note": "planned"
+    },
+    {
+      "pr": 26,
+      "note": "recorded"
     }
   ],
   "areas": [

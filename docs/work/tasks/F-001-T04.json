@@ -4,12 +4,13 @@
   "parent": "F-001",
   "title": "Compare: a live page screenshot beside or over its mock, with a fade slider, before and after a build",
   "goal": "See how far the built page is from the agreed mock",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner 2026-12-10 in chat: Clay plans mocks and boards before pages are built, used by NERV (a page) and later by Blueprints; \"plan but dont change priority\": planned at the bottom of the solution order",
     "A compare view shows a screenshot of the live page beside or over the rendered mock, with a fade slider between them",
     "Before and after a build are both shown; tests cover the view; axe clean",
-    "2026-12-13 (usable path, F-001 notes): Bricks first: the view is 🧱 Bricks bx-mock-compare (bricks:F-052-T01 beside, bricks:F-052-T02 overlay with the fade slider); Clay captures the live page by URL with F-001-T05 Playwright at the brief sizes and feeds the mock render and the capture to it. Estimate kept at 3 h"
+    "2026-12-13 (usable path, F-001 notes): Bricks first: the view is 🧱 Bricks bx-mock-compare (bricks:F-052-T01 beside, bricks:F-052-T02 overlay with the fade slider); Clay captures the live page by URL with F-001-T05 Playwright at the brief sizes and feeds the mock render and the capture to it. Estimate kept at 3 h",
+    "2026-12-15, implemented on branch queue/cl3-1215 (queue CL3): npm run clay:compare -- <page spec> --url <built page> [the clay:open options] (projects/clay-app/cli/compare.ts, capture.ts) builds clay-app, serves the spec, and with Playwright's chromium takes a full-page screenshot of the mock frame (/?size=<px>) and of the built page at each brief size into .clay/compare/<spec name>/ (git-ignored), keeping the previous screenshot of the built page as before-<px>.png (a new address starts again), and writes compare.json; the server serves only that manifest and its mock-, before- and after- pictures. The view at /?compare (clay-compare, projects/clay-app/src/compare.ts) shows per size a bx-card with After the build and Before the build, each Bricks' bx-mock-compare (beside, or over the mock with the fade slider). Bricks bumped to ^0.34.0, the first release with bx-mock-compare. Assumption: before and after a build means two runs of clay:compare, one before the build and one after, not a build Clay starts itself. Evidence: npm run test:app 9 Node tests (argument checks with invalid input, manifest rotation, the compare folder served and nothing else from it), e2e/compare.spec.mts 3 passed locally (before kept, beside and over with the fade at 80 %, one axe pass on /?compare) and e2e/open.spec.mts 4 passed, typecheck green. README (Compare with the built page) and STYLE-GUIDE (clay-compare, UI family row) updated"
   ],
   "dependsOn": [
     "F-001-T02",

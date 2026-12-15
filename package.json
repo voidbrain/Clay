@@ -18,6 +18,7 @@
     "test:app": "node --test \"projects/clay-app/test/*.test.ts\"",
     "test:browser": "playwright test",
     "clay:open": "node projects/clay-app/cli/open.ts",
+    "clay:compare": "node projects/clay-app/cli/compare.ts",
     "check:gauntlet": "gauntlet validate --pack=evals/gauntlet/clay-v1.json",
     "typecheck": "tsc -p projects/clay/tsconfig.lib.json --noEmit --noUnusedLocals --noUnusedParameters && tsc -p projects/clay/tsconfig.spec.json --noEmit && tsc -p projects/clay-mcp/tsconfig.json && tsc -p projects/clay-app/tsconfig.app.json --noEmit && tsc -p projects/clay-app/tsconfig.cli.json",
     "lint": "eslint .",
@@ -75,7 +76,7 @@
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
-    "@voidbrain/bricks": "^0.33.0",
+    "@voidbrain/bricks": "^0.34.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

@@ -62,6 +62,7 @@ export default tseslint.config(
       'tools/verification.mjs',
       'tools/work-items.mjs',
       'tools/work-usage.mjs',
+      'tools/worktree-sweep.mjs',
     ],
   },
   eslint.configs.recommended,

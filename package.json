@@ -26,6 +26,7 @@
     "coverage": "ng test clay --watch=false --coverage --coverage-reporters=json-summary --coverage-include=\"projects/clay/**/*.ts\" --coverage-exclude=\"**/*.spec.ts\" && node tools/coverage-table.mjs --write",
     "check:conventions": "node tools/check-conventions.mjs",
     "deps:install": "node tools/install-deps.mjs",
+    "worktree:sweep": "node tools/worktree-sweep.mjs",
     "deps:audit": "node tools/dependency-audit.mjs",
     "check:backlog": "node tools/check-backlog.mjs",
     "check:source-sizes": "node tools/check-source-sizes.mjs",

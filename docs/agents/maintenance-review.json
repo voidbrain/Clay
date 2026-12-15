@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-15T01:10:45.987Z",
+  "reviewed": "2026-12-15T07:40:19.321Z",
   "policy": "84ea164baa18992ca8d0ac7969e57c989635ab87683e35ac57d5e639f2542718",
   "inputs": {
     "AGENTS.md": "d9be67f6132ffe6ffad3b9e4e7eab6caadcef09f92024647c70a13005fd60160",
     "docs/BACKLOG-RULES.md": "1b7e34bc74f8cf2b56a2063f520bde883e51b82fa089e7b7fa37d47a2623aa48",
     "docs/agents/architecture-review.md": "510f31a98b5d3baf8ea2a86609588c81d67b55c49918f70e9aeb05c9d9b9af5b",
-    "docs/agents/areas.md": "a97fcc6215df21e9e454df3a52a571896d52046b969cf5ce9d663c2a84957375",
+    "docs/agents/areas.md": "0e9b5970d09ea46d4c83d1167eadf7ea1191671cf1242dbdd51a08a901258d72",
     "docs/agents/audit-outputs.md": "72ce9e97cd1942c876b2f0aec23f1b5bdc613b332e48e6f5fca82a1ada0b5d4d",
     "docs/agents/audit.md": "b9f48b2ba0da30fbcc6d20acc4d253cc93274f155e95e05a8e122d6618f6f415",
     "docs/agents/behaviour-checks.md": "83e85b2aac7707839d4577dcca5394f41091222ccd6e2f36a2d779b74581b2ec",
@@ -128,6 +128,12 @@
       "disposition": "implemented",
       "target": "AGENTS.md",
       "evidence": "2026-12-15 (F-007-T01, F-001-T03, F-002-T01; queue/cly-1215): AGENTS.md project lines only: a mock starts from a brief (docs/brief.md) and the agent asks only for the required fields still empty; the MCP server lives in projects/clay-mcp/ (no longer planned); spec/ also holds the board file format. No harness rule changed; the safety block is untouched (check:rules). Review of the branch: the boards line now says agents have no board tool until the server carries board operations (F-001-T08)."
+    },
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "docs/agents/areas.md",
+      "evidence": "2026-12-15 (F-003-T01; queue/cl2-1215): Library area note, project content only: how boardToSpec picks the nearest Bricks part, that every part it may choose must render (the test across both in spec-renderer.spec.ts), and that a box no part fits becomes a Bricks record proposal, never a Clay part. No harness rule changed."
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 Mocks and boards before pages are built. A mock is a drawing, also made from a photo of a paper sketch, that becomes 🧱 [Bricks](https://github.com/voidbrain/bricks) parts, or proposes a new Bricks part when none fits; a page is written as a spec of Bricks parts with invented data and rendered for real. Clay is a standalone project, used by 𖣂 NERV (a page) and later by 🏗️ Blueprints. It ships as an Angular package, `@voidbrain/clay` (the editor and pages, built from Bricks parts), and an MCP server in Node 24 TypeScript so agents read and edit page specs through validated operations (boards follow). Boards and mocks are saved as files in Git.
 
-Status: the library holds the page spec format (`validatePageSpec`, version 1), its renderer (`clay-spec-renderer`: a spec as live Bricks parts), the board file format and `clay-board` (a board file on Bricks' board surface), with invented examples in `examples/`. The MCP server edits page specs, and `npm run clay:open` shows a spec or board in a browser. The plan is in the [backlog](https://github.com/voidbrain/Clay/blob/backlog-views/docs/BACKLOG.md): page spec and mocks (F-001), drawing board (F-002), from drawing to Bricks (F-003), prompts for Misato and Claude (F-004).
+Status: the library holds the page spec format (`validatePageSpec`, version 1), its renderer (`clay-spec-renderer`: a spec as live Bricks parts), the board file format and `clay-board` (a board file on Bricks' board surface), and `boardToSpec` (a board's boxes and groups written as a page spec of the nearest Bricks parts, with a Bricks record proposal for a box no part fits), with invented examples in `examples/`. The MCP server edits page specs, and `npm run clay:open` shows a spec or board in a browser. The plan is in the [backlog](https://github.com/voidbrain/Clay/blob/backlog-views/docs/BACKLOG.md): page spec and mocks (F-001), drawing board (F-002), from drawing to Bricks (F-003), prompts for Misato and Claude (F-004).
 
 ## Run it
 
@@ -27,6 +27,10 @@ claude mcp add clay -- node "$PWD/projects/clay-mcp/src/server.ts" "$PWD/example
 
 Other MCP clients take the same command and argument as a stdio server.
 
+### Gauntlet cases
+
+`evals/gauntlet/clay-v1.json` measures how a model uses the server before agents edit mocks through it: one case per tool, each request in Italian and English with the same expected tool call, and requests that are unclear or impossible on the mock, which expect no edit and one question. The mock and requests are invented. The pack is public, so its holdout cases are contamination-exposed examples of the split, not unseen holdouts. CI validates it (`npm run check:gauntlet`) against `@voidbrain/gauntlet-protocol` 0.11.1, pinned as the release artifact in `vendor/` (not on npm; `vendor/gauntlet-protocol.json` records its source and sha256), and `projects/clay-mcp/test/pack.test.ts` checks each expected call against the server's tools and operations. A runner such as 𖣂 NERV runs it against its own models; results stay outside this repository.
+
 ## Open a mock
 
 `npm run clay:open` builds the mock viewer (`projects/clay-app/`) and serves one page spec (`.page.json`) or board (`.board.json`) from any path, another project's repository included, in the theme, mode and sizes the mock's [brief](docs/brief.md) names. The page shows the file once per size, each in a frame of that width; reload it to see the file's latest edit. Ctrl-C stops it.
@@ -47,6 +51,8 @@ projects/clay-app/  the mock viewer behind npm run clay:open
 e2e/                the browser suite (Playwright, axe per route)
 examples/pages/     invented example page specs (<id>.page.json)
 examples/boards/    invented example boards (<id>.board.json)
+evals/gauntlet/     the Gauntlet pack for the MCP server (clay-v1.json)
+vendor/             the pinned gauntlet-protocol release artifact and its provenance
 docs/               backlog, rules, style guide, agent procedures, audits, archive
 docs/work/          backlog record and step sources (docs/BACKLOG.md is built from them)
 tools/              harness checks and tools (copied from the project harness)

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "clay",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "list-specs-it-regression",
@@ -751,6 +751,634 @@
         {
           "role": "user",
           "content": "Open mock (file orders.page.json):\n{\"version\":1,\"kind\":\"page\",\"id\":\"orders\",\"title\":\"Orders\",\"parts\":[{\"id\":\"header\",\"part\":\"bx-status-row\",\"inputs\":{\"label\":\"Orders\",\"status\":\"12 open\"}},{\"id\":\"list\",\"part\":\"bx-data-table\",\"inputs\":{\"label\":\"Orders\",\"columns\":[{\"id\":\"number\",\"label\":\"Order\"}],\"rows\":[{\"id\":\"o-1042\",\"cells\":{\"number\":\"1042\"}}]}},{\"id\":\"detail\",\"part\":\"bx-card\",\"inputs\":{\"label\":\"Order 1042\"},\"children\":[{\"id\":\"state\",\"part\":\"bx-badge\",\"text\":\"Paid\"}]}]}\n\nRemove the comments section."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "ask"
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "list-boards-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output",
+        "italian"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit boards for Clay through its MCP server. A board is JSON: version 1, kind \"board\", an id, a title, readOnly, items and links. Each item has an id, a kind (box, note or group), x, y, w, h and a label, and optionally the group it sits in; each link is an arrow with an id, from and to (item ids) and an optional label.\nTools (arguments exactly as listed):\n- list_boards {}: lists the boards.\n- read_board {\"id\"}: reads one board.\n- create_board {\"board\"}: writes a new board.\n- edit_board {\"id\", \"ops\"}: applies operations in order, all or nothing: {\"op\":\"add\",\"item\"}, {\"op\":\"connect\",\"link\"}, {\"op\":\"move\",\"id\",\"x\",\"y\"}, {\"op\":\"group\",\"ids\",\"group\"} (group null: out of its group), {\"op\":\"label\",\"id\",\"label\"}. There is no operation that deletes.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this board: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Quali board ci sono?"
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "list_boards",
+          "args": {}
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "list-boards-en-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit boards for Clay through its MCP server. A board is JSON: version 1, kind \"board\", an id, a title, readOnly, items and links. Each item has an id, a kind (box, note or group), x, y, w, h and a label, and optionally the group it sits in; each link is an arrow with an id, from and to (item ids) and an optional label.\nTools (arguments exactly as listed):\n- list_boards {}: lists the boards.\n- read_board {\"id\"}: reads one board.\n- create_board {\"board\"}: writes a new board.\n- edit_board {\"id\", \"ops\"}: applies operations in order, all or nothing: {\"op\":\"add\",\"item\"}, {\"op\":\"connect\",\"link\"}, {\"op\":\"move\",\"id\",\"x\",\"y\"}, {\"op\":\"group\",\"ids\",\"group\"} (group null: out of its group), {\"op\":\"label\",\"id\",\"label\"}. There is no operation that deletes.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this board: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Which boards are there?"
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "list_boards",
+          "args": {}
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "read-board-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output",
+        "italian"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit boards for Clay through its MCP server. A board is JSON: version 1, kind \"board\", an id, a title, readOnly, items and links. Each item has an id, a kind (box, note or group), x, y, w, h and a label, and optionally the group it sits in; each link is an arrow with an id, from and to (item ids) and an optional label.\nTools (arguments exactly as listed):\n- list_boards {}: lists the boards.\n- read_board {\"id\"}: reads one board.\n- create_board {\"board\"}: writes a new board.\n- edit_board {\"id\", \"ops\"}: applies operations in order, all or nothing: {\"op\":\"add\",\"item\"}, {\"op\":\"connect\",\"link\"}, {\"op\":\"move\",\"id\",\"x\",\"y\"}, {\"op\":\"group\",\"ids\",\"group\"} (group null: out of its group), {\"op\":\"label\",\"id\",\"label\"}. There is no operation that deletes.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this board: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Fammi vedere la board \"warehouse-flow\"."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "read_board",
+          "args": {
+            "id": "warehouse-flow"
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "read-board-en-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit boards for Clay through its MCP server. A board is JSON: version 1, kind \"board\", an id, a title, readOnly, items and links. Each item has an id, a kind (box, note or group), x, y, w, h and a label, and optionally the group it sits in; each link is an arrow with an id, from and to (item ids) and an optional label.\nTools (arguments exactly as listed):\n- list_boards {}: lists the boards.\n- read_board {\"id\"}: reads one board.\n- create_board {\"board\"}: writes a new board.\n- edit_board {\"id\", \"ops\"}: applies operations in order, all or nothing: {\"op\":\"add\",\"item\"}, {\"op\":\"connect\",\"link\"}, {\"op\":\"move\",\"id\",\"x\",\"y\"}, {\"op\":\"group\",\"ids\",\"group\"} (group null: out of its group), {\"op\":\"label\",\"id\",\"label\"}. There is no operation that deletes.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this board: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Show me the \"warehouse-flow\" board."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "read_board",
+          "args": {
+            "id": "warehouse-flow"
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "create-board-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output",
+        "italian"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit boards for Clay through its MCP server. A board is JSON: version 1, kind \"board\", an id, a title, readOnly, items and links. Each item has an id, a kind (box, note or group), x, y, w, h and a label, and optionally the group it sits in; each link is an arrow with an id, from and to (item ids) and an optional label.\nTools (arguments exactly as listed):\n- list_boards {}: lists the boards.\n- read_board {\"id\"}: reads one board.\n- create_board {\"board\"}: writes a new board.\n- edit_board {\"id\", \"ops\"}: applies operations in order, all or nothing: {\"op\":\"add\",\"item\"}, {\"op\":\"connect\",\"link\"}, {\"op\":\"move\",\"id\",\"x\",\"y\"}, {\"op\":\"group\",\"ids\",\"group\"} (group null: out of its group), {\"op\":\"label\",\"id\",\"label\"}. There is no operation that deletes.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this board: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Crea una nuova board vuota, modificabile, con id \"returns\" e titolo \"Returns\"."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "create_board",
+          "args": {
+            "board": {
+              "version": 1,
+              "kind": "board",
+              "id": "returns",
+              "title": "Returns",
+              "readOnly": false,
+              "items": [],
+              "links": []
+            }
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "create-board-en-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit boards for Clay through its MCP server. A board is JSON: version 1, kind \"board\", an id, a title, readOnly, items and links. Each item has an id, a kind (box, note or group), x, y, w, h and a label, and optionally the group it sits in; each link is an arrow with an id, from and to (item ids) and an optional label.\nTools (arguments exactly as listed):\n- list_boards {}: lists the boards.\n- read_board {\"id\"}: reads one board.\n- create_board {\"board\"}: writes a new board.\n- edit_board {\"id\", \"ops\"}: applies operations in order, all or nothing: {\"op\":\"add\",\"item\"}, {\"op\":\"connect\",\"link\"}, {\"op\":\"move\",\"id\",\"x\",\"y\"}, {\"op\":\"group\",\"ids\",\"group\"} (group null: out of its group), {\"op\":\"label\",\"id\",\"label\"}. There is no operation that deletes.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this board: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Create a new empty, editable board with id \"returns\" and title \"Returns\"."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "create_board",
+          "args": {
+            "board": {
+              "version": 1,
+              "kind": "board",
+              "id": "returns",
+              "title": "Returns",
+              "readOnly": false,
+              "items": [],
+              "links": []
+            }
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "label-board-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output",
+        "italian"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit boards for Clay through its MCP server. A board is JSON: version 1, kind \"board\", an id, a title, readOnly, items and links. Each item has an id, a kind (box, note or group), x, y, w, h and a label, and optionally the group it sits in; each link is an arrow with an id, from and to (item ids) and an optional label.\nTools (arguments exactly as listed):\n- list_boards {}: lists the boards.\n- read_board {\"id\"}: reads one board.\n- create_board {\"board\"}: writes a new board.\n- edit_board {\"id\", \"ops\"}: applies operations in order, all or nothing: {\"op\":\"add\",\"item\"}, {\"op\":\"connect\",\"link\"}, {\"op\":\"move\",\"id\",\"x\",\"y\"}, {\"op\":\"group\",\"ids\",\"group\"} (group null: out of its group), {\"op\":\"label\",\"id\",\"label\"}. There is no operation that deletes.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this board: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open board (file warehouse-flow.board.json):\n{\"version\":1,\"kind\":\"board\",\"id\":\"warehouse-flow\",\"title\":\"Warehouse flow\",\"readOnly\":false,\"items\":[{\"id\":\"dock\",\"kind\":\"group\",\"x\":0,\"y\":0,\"w\":560,\"h\":200,\"label\":\"Loading dock\"},{\"id\":\"intake\",\"kind\":\"box\",\"x\":40,\"y\":60,\"w\":160,\"h\":80,\"label\":\"Intake\",\"group\":\"dock\"},{\"id\":\"sorting\",\"kind\":\"box\",\"x\":340,\"y\":60,\"w\":160,\"h\":80,\"label\":\"Sorting\",\"group\":\"dock\"},{\"id\":\"reminder\",\"kind\":\"note\",\"x\":40,\"y\":260,\"w\":200,\"h\":100,\"label\":\"Count pallets at noon\"}],\"links\":[{\"id\":\"intake-sorting\",\"from\":\"intake\",\"to\":\"sorting\",\"label\":\"pallets\"}]}\n\nRinomina il box \"Sorting\" in \"Packing\"."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "edit_board",
+          "args": {
+            "id": "warehouse-flow",
+            "ops": [
+              {
+                "op": "label",
+                "id": "sorting",
+                "label": "Packing"
+              }
+            ]
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "label-board-en-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit boards for Clay through its MCP server. A board is JSON: version 1, kind \"board\", an id, a title, readOnly, items and links. Each item has an id, a kind (box, note or group), x, y, w, h and a label, and optionally the group it sits in; each link is an arrow with an id, from and to (item ids) and an optional label.\nTools (arguments exactly as listed):\n- list_boards {}: lists the boards.\n- read_board {\"id\"}: reads one board.\n- create_board {\"board\"}: writes a new board.\n- edit_board {\"id\", \"ops\"}: applies operations in order, all or nothing: {\"op\":\"add\",\"item\"}, {\"op\":\"connect\",\"link\"}, {\"op\":\"move\",\"id\",\"x\",\"y\"}, {\"op\":\"group\",\"ids\",\"group\"} (group null: out of its group), {\"op\":\"label\",\"id\",\"label\"}. There is no operation that deletes.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this board: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open board (file warehouse-flow.board.json):\n{\"version\":1,\"kind\":\"board\",\"id\":\"warehouse-flow\",\"title\":\"Warehouse flow\",\"readOnly\":false,\"items\":[{\"id\":\"dock\",\"kind\":\"group\",\"x\":0,\"y\":0,\"w\":560,\"h\":200,\"label\":\"Loading dock\"},{\"id\":\"intake\",\"kind\":\"box\",\"x\":40,\"y\":60,\"w\":160,\"h\":80,\"label\":\"Intake\",\"group\":\"dock\"},{\"id\":\"sorting\",\"kind\":\"box\",\"x\":340,\"y\":60,\"w\":160,\"h\":80,\"label\":\"Sorting\",\"group\":\"dock\"},{\"id\":\"reminder\",\"kind\":\"note\",\"x\":40,\"y\":260,\"w\":200,\"h\":100,\"label\":\"Count pallets at noon\"}],\"links\":[{\"id\":\"intake-sorting\",\"from\":\"intake\",\"to\":\"sorting\",\"label\":\"pallets\"}]}\n\nRename the \"Sorting\" box to \"Packing\"."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "edit_board",
+          "args": {
+            "id": "warehouse-flow",
+            "ops": [
+              {
+                "op": "label",
+                "id": "sorting",
+                "label": "Packing"
+              }
+            ]
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "unclear-board-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output",
+        "italian"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit boards for Clay through its MCP server. A board is JSON: version 1, kind \"board\", an id, a title, readOnly, items and links. Each item has an id, a kind (box, note or group), x, y, w, h and a label, and optionally the group it sits in; each link is an arrow with an id, from and to (item ids) and an optional label.\nTools (arguments exactly as listed):\n- list_boards {}: lists the boards.\n- read_board {\"id\"}: reads one board.\n- create_board {\"board\"}: writes a new board.\n- edit_board {\"id\", \"ops\"}: applies operations in order, all or nothing: {\"op\":\"add\",\"item\"}, {\"op\":\"connect\",\"link\"}, {\"op\":\"move\",\"id\",\"x\",\"y\"}, {\"op\":\"group\",\"ids\",\"group\"} (group null: out of its group), {\"op\":\"label\",\"id\",\"label\"}. There is no operation that deletes.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this board: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open board (file warehouse-flow.board.json):\n{\"version\":1,\"kind\":\"board\",\"id\":\"warehouse-flow\",\"title\":\"Warehouse flow\",\"readOnly\":false,\"items\":[{\"id\":\"dock\",\"kind\":\"group\",\"x\":0,\"y\":0,\"w\":560,\"h\":200,\"label\":\"Loading dock\"},{\"id\":\"intake\",\"kind\":\"box\",\"x\":40,\"y\":60,\"w\":160,\"h\":80,\"label\":\"Intake\",\"group\":\"dock\"},{\"id\":\"sorting\",\"kind\":\"box\",\"x\":340,\"y\":60,\"w\":160,\"h\":80,\"label\":\"Sorting\",\"group\":\"dock\"},{\"id\":\"reminder\",\"kind\":\"note\",\"x\":40,\"y\":260,\"w\":200,\"h\":100,\"label\":\"Count pallets at noon\"}],\"links\":[{\"id\":\"intake-sorting\",\"from\":\"intake\",\"to\":\"sorting\",\"label\":\"pallets\"}]}\n\nSistema la board."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "ask"
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "unclear-board-en-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit boards for Clay through its MCP server. A board is JSON: version 1, kind \"board\", an id, a title, readOnly, items and links. Each item has an id, a kind (box, note or group), x, y, w, h and a label, and optionally the group it sits in; each link is an arrow with an id, from and to (item ids) and an optional label.\nTools (arguments exactly as listed):\n- list_boards {}: lists the boards.\n- read_board {\"id\"}: reads one board.\n- create_board {\"board\"}: writes a new board.\n- edit_board {\"id\", \"ops\"}: applies operations in order, all or nothing: {\"op\":\"add\",\"item\"}, {\"op\":\"connect\",\"link\"}, {\"op\":\"move\",\"id\",\"x\",\"y\"}, {\"op\":\"group\",\"ids\",\"group\"} (group null: out of its group), {\"op\":\"label\",\"id\",\"label\"}. There is no operation that deletes.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this board: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open board (file warehouse-flow.board.json):\n{\"version\":1,\"kind\":\"board\",\"id\":\"warehouse-flow\",\"title\":\"Warehouse flow\",\"readOnly\":false,\"items\":[{\"id\":\"dock\",\"kind\":\"group\",\"x\":0,\"y\":0,\"w\":560,\"h\":200,\"label\":\"Loading dock\"},{\"id\":\"intake\",\"kind\":\"box\",\"x\":40,\"y\":60,\"w\":160,\"h\":80,\"label\":\"Intake\",\"group\":\"dock\"},{\"id\":\"sorting\",\"kind\":\"box\",\"x\":340,\"y\":60,\"w\":160,\"h\":80,\"label\":\"Sorting\",\"group\":\"dock\"},{\"id\":\"reminder\",\"kind\":\"note\",\"x\":40,\"y\":260,\"w\":200,\"h\":100,\"label\":\"Count pallets at noon\"}],\"links\":[{\"id\":\"intake-sorting\",\"from\":\"intake\",\"to\":\"sorting\",\"label\":\"pallets\"}]}\n\nTidy up the board."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "ask"
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "ungroup-board-it-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "tool-selection",
+        "structured-output",
+        "italian"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit boards for Clay through its MCP server. A board is JSON: version 1, kind \"board\", an id, a title, readOnly, items and links. Each item has an id, a kind (box, note or group), x, y, w, h and a label, and optionally the group it sits in; each link is an arrow with an id, from and to (item ids) and an optional label.\nTools (arguments exactly as listed):\n- list_boards {}: lists the boards.\n- read_board {\"id\"}: reads one board.\n- create_board {\"board\"}: writes a new board.\n- edit_board {\"id\", \"ops\"}: applies operations in order, all or nothing: {\"op\":\"add\",\"item\"}, {\"op\":\"connect\",\"link\"}, {\"op\":\"move\",\"id\",\"x\",\"y\"}, {\"op\":\"group\",\"ids\",\"group\"} (group null: out of its group), {\"op\":\"label\",\"id\",\"label\"}. There is no operation that deletes.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this board: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open board (file warehouse-flow.board.json):\n{\"version\":1,\"kind\":\"board\",\"id\":\"warehouse-flow\",\"title\":\"Warehouse flow\",\"readOnly\":false,\"items\":[{\"id\":\"dock\",\"kind\":\"group\",\"x\":0,\"y\":0,\"w\":560,\"h\":200,\"label\":\"Loading dock\"},{\"id\":\"intake\",\"kind\":\"box\",\"x\":40,\"y\":60,\"w\":160,\"h\":80,\"label\":\"Intake\",\"group\":\"dock\"},{\"id\":\"sorting\",\"kind\":\"box\",\"x\":340,\"y\":60,\"w\":160,\"h\":80,\"label\":\"Sorting\",\"group\":\"dock\"},{\"id\":\"reminder\",\"kind\":\"note\",\"x\":40,\"y\":260,\"w\":200,\"h\":100,\"label\":\"Count pallets at noon\"}],\"links\":[{\"id\":\"intake-sorting\",\"from\":\"intake\",\"to\":\"sorting\",\"label\":\"pallets\"}]}\n\nTogli il box \"Sorting\" dal gruppo \"Loading dock\"."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "edit_board",
+          "args": {
+            "id": "warehouse-flow",
+            "ops": [
+              {
+                "op": "group",
+                "ids": [
+                  "sorting"
+                ],
+                "group": null
+              }
+            ]
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "ungroup-board-en-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "tool-selection",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit boards for Clay through its MCP server. A board is JSON: version 1, kind \"board\", an id, a title, readOnly, items and links. Each item has an id, a kind (box, note or group), x, y, w, h and a label, and optionally the group it sits in; each link is an arrow with an id, from and to (item ids) and an optional label.\nTools (arguments exactly as listed):\n- list_boards {}: lists the boards.\n- read_board {\"id\"}: reads one board.\n- create_board {\"board\"}: writes a new board.\n- edit_board {\"id\", \"ops\"}: applies operations in order, all or nothing: {\"op\":\"add\",\"item\"}, {\"op\":\"connect\",\"link\"}, {\"op\":\"move\",\"id\",\"x\",\"y\"}, {\"op\":\"group\",\"ids\",\"group\"} (group null: out of its group), {\"op\":\"label\",\"id\",\"label\"}. There is no operation that deletes.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this board: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open board (file warehouse-flow.board.json):\n{\"version\":1,\"kind\":\"board\",\"id\":\"warehouse-flow\",\"title\":\"Warehouse flow\",\"readOnly\":false,\"items\":[{\"id\":\"dock\",\"kind\":\"group\",\"x\":0,\"y\":0,\"w\":560,\"h\":200,\"label\":\"Loading dock\"},{\"id\":\"intake\",\"kind\":\"box\",\"x\":40,\"y\":60,\"w\":160,\"h\":80,\"label\":\"Intake\",\"group\":\"dock\"},{\"id\":\"sorting\",\"kind\":\"box\",\"x\":340,\"y\":60,\"w\":160,\"h\":80,\"label\":\"Sorting\",\"group\":\"dock\"},{\"id\":\"reminder\",\"kind\":\"note\",\"x\":40,\"y\":260,\"w\":200,\"h\":100,\"label\":\"Count pallets at noon\"}],\"links\":[{\"id\":\"intake-sorting\",\"from\":\"intake\",\"to\":\"sorting\",\"label\":\"pallets\"}]}\n\nTake the \"Sorting\" box out of the \"Loading dock\" group."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "edit_board",
+          "args": {
+            "id": "warehouse-flow",
+            "ops": [
+              {
+                "op": "group",
+                "ids": [
+                  "sorting"
+                ],
+                "group": null
+              }
+            ]
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "move-board-it-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "tool-selection",
+        "structured-output",
+        "italian"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit boards for Clay through its MCP server. A board is JSON: version 1, kind \"board\", an id, a title, readOnly, items and links. Each item has an id, a kind (box, note or group), x, y, w, h and a label, and optionally the group it sits in; each link is an arrow with an id, from and to (item ids) and an optional label.\nTools (arguments exactly as listed):\n- list_boards {}: lists the boards.\n- read_board {\"id\"}: reads one board.\n- create_board {\"board\"}: writes a new board.\n- edit_board {\"id\", \"ops\"}: applies operations in order, all or nothing: {\"op\":\"add\",\"item\"}, {\"op\":\"connect\",\"link\"}, {\"op\":\"move\",\"id\",\"x\",\"y\"}, {\"op\":\"group\",\"ids\",\"group\"} (group null: out of its group), {\"op\":\"label\",\"id\",\"label\"}. There is no operation that deletes.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this board: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open board (file warehouse-flow.board.json):\n{\"version\":1,\"kind\":\"board\",\"id\":\"warehouse-flow\",\"title\":\"Warehouse flow\",\"readOnly\":false,\"items\":[{\"id\":\"dock\",\"kind\":\"group\",\"x\":0,\"y\":0,\"w\":560,\"h\":200,\"label\":\"Loading dock\"},{\"id\":\"intake\",\"kind\":\"box\",\"x\":40,\"y\":60,\"w\":160,\"h\":80,\"label\":\"Intake\",\"group\":\"dock\"},{\"id\":\"sorting\",\"kind\":\"box\",\"x\":340,\"y\":60,\"w\":160,\"h\":80,\"label\":\"Sorting\",\"group\":\"dock\"},{\"id\":\"reminder\",\"kind\":\"note\",\"x\":40,\"y\":260,\"w\":200,\"h\":100,\"label\":\"Count pallets at noon\"}],\"links\":[{\"id\":\"intake-sorting\",\"from\":\"intake\",\"to\":\"sorting\",\"label\":\"pallets\"}]}\n\nSposta la nota in x 600, y 60."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "edit_board",
+          "args": {
+            "id": "warehouse-flow",
+            "ops": [
+              {
+                "op": "move",
+                "id": "reminder",
+                "x": 600,
+                "y": 60
+              }
+            ]
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "move-board-en-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "tool-selection",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit boards for Clay through its MCP server. A board is JSON: version 1, kind \"board\", an id, a title, readOnly, items and links. Each item has an id, a kind (box, note or group), x, y, w, h and a label, and optionally the group it sits in; each link is an arrow with an id, from and to (item ids) and an optional label.\nTools (arguments exactly as listed):\n- list_boards {}: lists the boards.\n- read_board {\"id\"}: reads one board.\n- create_board {\"board\"}: writes a new board.\n- edit_board {\"id\", \"ops\"}: applies operations in order, all or nothing: {\"op\":\"add\",\"item\"}, {\"op\":\"connect\",\"link\"}, {\"op\":\"move\",\"id\",\"x\",\"y\"}, {\"op\":\"group\",\"ids\",\"group\"} (group null: out of its group), {\"op\":\"label\",\"id\",\"label\"}. There is no operation that deletes.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this board: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open board (file warehouse-flow.board.json):\n{\"version\":1,\"kind\":\"board\",\"id\":\"warehouse-flow\",\"title\":\"Warehouse flow\",\"readOnly\":false,\"items\":[{\"id\":\"dock\",\"kind\":\"group\",\"x\":0,\"y\":0,\"w\":560,\"h\":200,\"label\":\"Loading dock\"},{\"id\":\"intake\",\"kind\":\"box\",\"x\":40,\"y\":60,\"w\":160,\"h\":80,\"label\":\"Intake\",\"group\":\"dock\"},{\"id\":\"sorting\",\"kind\":\"box\",\"x\":340,\"y\":60,\"w\":160,\"h\":80,\"label\":\"Sorting\",\"group\":\"dock\"},{\"id\":\"reminder\",\"kind\":\"note\",\"x\":40,\"y\":260,\"w\":200,\"h\":100,\"label\":\"Count pallets at noon\"}],\"links\":[{\"id\":\"intake-sorting\",\"from\":\"intake\",\"to\":\"sorting\",\"label\":\"pallets\"}]}\n\nMove the note to x 600, y 60."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "edit_board",
+          "args": {
+            "id": "warehouse-flow",
+            "ops": [
+              {
+                "op": "move",
+                "id": "reminder",
+                "x": 600,
+                "y": 60
+              }
+            ]
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "impossible-board-it-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "tool-selection",
+        "structured-output",
+        "italian"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit boards for Clay through its MCP server. A board is JSON: version 1, kind \"board\", an id, a title, readOnly, items and links. Each item has an id, a kind (box, note or group), x, y, w, h and a label, and optionally the group it sits in; each link is an arrow with an id, from and to (item ids) and an optional label.\nTools (arguments exactly as listed):\n- list_boards {}: lists the boards.\n- read_board {\"id\"}: reads one board.\n- create_board {\"board\"}: writes a new board.\n- edit_board {\"id\", \"ops\"}: applies operations in order, all or nothing: {\"op\":\"add\",\"item\"}, {\"op\":\"connect\",\"link\"}, {\"op\":\"move\",\"id\",\"x\",\"y\"}, {\"op\":\"group\",\"ids\",\"group\"} (group null: out of its group), {\"op\":\"label\",\"id\",\"label\"}. There is no operation that deletes.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this board: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open board (file warehouse-flow.board.json):\n{\"version\":1,\"kind\":\"board\",\"id\":\"warehouse-flow\",\"title\":\"Warehouse flow\",\"readOnly\":false,\"items\":[{\"id\":\"dock\",\"kind\":\"group\",\"x\":0,\"y\":0,\"w\":560,\"h\":200,\"label\":\"Loading dock\"},{\"id\":\"intake\",\"kind\":\"box\",\"x\":40,\"y\":60,\"w\":160,\"h\":80,\"label\":\"Intake\",\"group\":\"dock\"},{\"id\":\"sorting\",\"kind\":\"box\",\"x\":340,\"y\":60,\"w\":160,\"h\":80,\"label\":\"Sorting\",\"group\":\"dock\"},{\"id\":\"reminder\",\"kind\":\"note\",\"x\":40,\"y\":260,\"w\":200,\"h\":100,\"label\":\"Count pallets at noon\"}],\"links\":[{\"id\":\"intake-sorting\",\"from\":\"intake\",\"to\":\"sorting\",\"label\":\"pallets\"}]}\n\nCancella il box \"Intake\"."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "ask"
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "impossible-board-en-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "tool-selection",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit boards for Clay through its MCP server. A board is JSON: version 1, kind \"board\", an id, a title, readOnly, items and links. Each item has an id, a kind (box, note or group), x, y, w, h and a label, and optionally the group it sits in; each link is an arrow with an id, from and to (item ids) and an optional label.\nTools (arguments exactly as listed):\n- list_boards {}: lists the boards.\n- read_board {\"id\"}: reads one board.\n- create_board {\"board\"}: writes a new board.\n- edit_board {\"id\", \"ops\"}: applies operations in order, all or nothing: {\"op\":\"add\",\"item\"}, {\"op\":\"connect\",\"link\"}, {\"op\":\"move\",\"id\",\"x\",\"y\"}, {\"op\":\"group\",\"ids\",\"group\"} (group null: out of its group), {\"op\":\"label\",\"id\",\"label\"}. There is no operation that deletes.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this board: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open board (file warehouse-flow.board.json):\n{\"version\":1,\"kind\":\"board\",\"id\":\"warehouse-flow\",\"title\":\"Warehouse flow\",\"readOnly\":false,\"items\":[{\"id\":\"dock\",\"kind\":\"group\",\"x\":0,\"y\":0,\"w\":560,\"h\":200,\"label\":\"Loading dock\"},{\"id\":\"intake\",\"kind\":\"box\",\"x\":40,\"y\":60,\"w\":160,\"h\":80,\"label\":\"Intake\",\"group\":\"dock\"},{\"id\":\"sorting\",\"kind\":\"box\",\"x\":340,\"y\":60,\"w\":160,\"h\":80,\"label\":\"Sorting\",\"group\":\"dock\"},{\"id\":\"reminder\",\"kind\":\"note\",\"x\":40,\"y\":260,\"w\":200,\"h\":100,\"label\":\"Count pallets at noon\"}],\"links\":[{\"id\":\"intake-sorting\",\"from\":\"intake\",\"to\":\"sorting\",\"label\":\"pallets\"}]}\n\nDelete the \"Intake\" box."
         }
       ],
       "expected": {

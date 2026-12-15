@@ -214,9 +214,9 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | 🟡 Medium | <a id="f-001-t05"></a>F-001-T05 — Open a mock: a small Clay app shows a spec file from a path, in its theme and mode, at its sizes; Playwright with axe in CI | 3 h | 0 h | 3 h | Implemented; verification pending | [F-001-T02](#f-001-t02) | [F-001-T04](#f-001-t04), [F-001-T06](#f-001-t06), [F-002-T05](#f-002-t05), [F-008-T01](#f-008-t01) | — | [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded; [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded; [PR #27](https://github.com/voidbrain/Clay/pull/27) implemented |
 | 🟡 Medium | <a id="f-001-t07"></a>F-001-T07 — Gauntlet cases for Clay's MCP server (clay-v1), Italian and English | — | 0 h | 2 h | Implemented; verification pending | [F-001-T03](#f-001-t03) | [F-001-T09](#f-001-t09) | mcp | [PR #16](https://github.com/voidbrain/Clay/pull/16) 2026-12-13 gap review proposals 9, 12; [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded |
 | 🟡 Medium | <a id="f-001-t08"></a>F-001-T08 — MCP server: board operations on board files | — | 0 h | 2 h | Implemented; verification pending | [F-001-T03](#f-001-t03), [F-002-T01](#f-002-t01) | [F-001-T09](#f-001-t09) | mcp | [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded; [PR #31](https://github.com/voidbrain/Clay/pull/31) queue CL3 |
+| 🟢 Small | <a id="f-001-t09"></a>F-001-T09 — Gauntlet cases for the MCP server's board tools (clay-v1) | — | 0 h | 1 h | Implemented; verification pending | [F-001-T07](#f-001-t07), [F-001-T08](#f-001-t08) | — | mcp | [PR #31](https://github.com/voidbrain/Clay/pull/31) queue CL3; [PR #33](https://github.com/voidbrain/Clay/pull/33) queue CL |
 | 🟡 Medium | <a id="f-001-t04"></a>F-001-T04 — Compare: a live page screenshot beside or over its mock, with a fade slider, before and after a build | 3 h | 0 h | 3 h | Planned | [F-001-T02](#f-001-t02), [F-001-T05](#f-001-t05), `bricks:F-052-T02` | — | specs | [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded |
 | 🟡 Medium | <a id="f-001-t06"></a>F-001-T06 — Style switcher: the board and the mock in any Bricks theme, live | 1.5 h | 0 h | 1.5 h | Planned | [F-001-T05](#f-001-t05), `bricks:F-056-T03` | — | — | [PR #13](https://github.com/voidbrain/Clay/pull/13) recorded; [PR #15](https://github.com/voidbrain/Clay/pull/15) Bricks ref F-055 to F-056 |
-| 🟢 Small | <a id="f-001-t09"></a>F-001-T09 — Gauntlet cases for the MCP server's board tools (clay-v1) | — | 0 h | 1 h | Planned | [F-001-T07](#f-001-t07), [F-001-T08](#f-001-t08) | — | mcp | [PR #31](https://github.com/voidbrain/Clay/pull/31) queue CL3 |
 | 🟣 Very large | **Total** | 17.5 h (6 of 9 steps) | 0 h (0 of 9 steps recorded) | 20.5 h | 1 of 9 completed | | | | |
 
 <details><summary>Done steps (1)</summary>
@@ -234,7 +234,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-001-T01: [PR #5](https://github.com/voidbrain/Clay/pull/5) Queue A batch 19 · F-001-T02: [PR #6](https://github.com/voidbrain/Clay/pull/6) Queue A batch 21; [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded · F-001-T03: [PR #6](https://github.com/voidbrain/Clay/pull/6) Queue A batch 21; [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded · F-001-T04: [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded · F-001-T05: [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded; [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded; [PR #27](https://github.com/voidbrain/Clay/pull/27) implemented · F-001-T06: [PR #13](https://github.com/voidbrain/Clay/pull/13) recorded; [PR #15](https://github.com/voidbrain/Clay/pull/15) Bricks ref F-055 to F-056 · F-001-T07: [PR #16](https://github.com/voidbrain/Clay/pull/16) 2026-12-13 gap review proposals 9, 12; [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded · F-001-T08: [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded; [PR #31](https://github.com/voidbrain/Clay/pull/31) queue CL3 · F-001-T09: [PR #31](https://github.com/voidbrain/Clay/pull/31) queue CL3. — |
+| PR / evidence | Steps: F-001-T01: [PR #5](https://github.com/voidbrain/Clay/pull/5) Queue A batch 19 · F-001-T02: [PR #6](https://github.com/voidbrain/Clay/pull/6) Queue A batch 21; [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded · F-001-T03: [PR #6](https://github.com/voidbrain/Clay/pull/6) Queue A batch 21; [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded · F-001-T04: [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded · F-001-T05: [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded; [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded; [PR #27](https://github.com/voidbrain/Clay/pull/27) implemented · F-001-T06: [PR #13](https://github.com/voidbrain/Clay/pull/13) recorded; [PR #15](https://github.com/voidbrain/Clay/pull/15) Bricks ref F-055 to F-056 · F-001-T07: [PR #16](https://github.com/voidbrain/Clay/pull/16) 2026-12-13 gap review proposals 9, 12; [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded · F-001-T08: [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded; [PR #31](https://github.com/voidbrain/Clay/pull/31) queue CL3 · F-001-T09: [PR #31](https://github.com/voidbrain/Clay/pull/31) queue CL3; [PR #33](https://github.com/voidbrain/Clay/pull/33) queue CL. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |
@@ -251,9 +251,9 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-001-T01 — Bound the stdin line length in the MCP server (Planned).
+💻 **→** Next: B-001-T01 — Bound the stdin line length in the MCP server (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -265,7 +265,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-001-t01"></a>B-001-T01 — Bound the stdin line length in the MCP server | — | 0 h | 1 h | Planned | mcp | [PR #31](https://github.com/voidbrain/Clay/pull/31) recorded |
+| 🟢 Small | <a id="b-001-t01"></a>B-001-T01 — Bound the stdin line length in the MCP server | — | 0 h | 1 h | Implemented; verification pending | mcp | [PR #31](https://github.com/voidbrain/Clay/pull/31) recorded; [PR #33](https://github.com/voidbrain/Clay/pull/33) queue CL |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
 
 <details>
@@ -275,7 +275,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-001-T01: [PR #31](https://github.com/voidbrain/Clay/pull/31) recorded. — |
+| PR / evidence | Steps: B-001-T01: [PR #31](https://github.com/voidbrain/Clay/pull/31) recorded; [PR #33](https://github.com/voidbrain/Clay/pull/33) queue CL. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-15 |

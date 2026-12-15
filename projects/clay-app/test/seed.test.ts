@@ -1,9 +1,17 @@
 import assert from 'node:assert/strict';
-import { copyFileSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import {
+  chmodSync,
+  copyFileSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, describe, it } from 'node:test';
-import type { Server } from 'node:http';
+import { request, type Server } from 'node:http';
 import { parseBoardFile } from '../../clay/src/spec/board.ts';
 import { solutionBoard } from '../cli/seed.ts';
 import { serveMock } from '../cli/server.ts';
@@ -119,5 +127,57 @@ describe('clay:open saves the owner board edits (F-002-T05)', () => {
     const foreign = await put(before, 'http://example.test');
     assert.equal(foreign.status, 403);
     assert.equal(readFileSync(file, 'utf8'), before);
+  });
+
+  it('takes the page opened at localhost on the same port as its own origin', async () => {
+    const res = await put(readFileSync(file, 'utf8'), `http://localhost:${PORT}`);
+    assert.equal(res.status, 204);
+    const other = await put(readFileSync(file, 'utf8'), `http://localhost:${PORT + 1}`);
+    assert.equal(other.status, 403);
+  });
+
+  it('keeps the board file mode when it saves', async () => {
+    chmodSync(file, 0o600);
+    const res = await put(readFileSync(file, 'utf8'));
+    assert.equal(res.status, 204);
+    assert.equal(statSync(file).mode & 0o777, 0o600);
+    chmodSync(file, 0o644);
+  });
+
+  it('answers 500 when the write fails, leaves no temp file and keeps serving', async () => {
+    const before = readFileSync(file, 'utf8');
+    chmodSync(folder, 0o555);
+    try {
+      const res = await put(before);
+      assert.equal(res.status, 500);
+      assert.match(await res.text(), /not saved/);
+    } finally {
+      chmodSync(folder, 0o755);
+    }
+    assert.equal(existsSync(`${file}.saving`), false);
+    assert.equal(readFileSync(file, 'utf8'), before);
+    assert.equal((await fetch(base)).status, 200);
+  });
+
+  it('refuses a board over 1 MB with 413 and keeps serving', async () => {
+    const before = readFileSync(file, 'utf8');
+    const res = await put(' '.repeat(1_100_000) + before);
+    assert.equal(res.status, 413);
+    assert.equal(readFileSync(file, 'utf8'), before);
+    assert.equal((await fetch(base)).status, 200);
+  });
+
+  it('survives an upload aborted half way and leaves the file as it was', async () => {
+    const before = readFileSync(file, 'utf8');
+    await new Promise<void>((done) => {
+      const req = request(base, {
+        method: 'PUT',
+        headers: { origin: `http://127.0.0.1:${PORT}`, 'content-length': '5000' },
+      });
+      req.on('error', () => done());
+      req.write(before.slice(0, 100), () => setTimeout(() => (req.destroy(), done()), 50));
+    });
+    assert.equal(readFileSync(file, 'utf8'), before);
+    assert.equal((await fetch(base)).status, 200);
   });
 });

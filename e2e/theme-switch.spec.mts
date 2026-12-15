@@ -14,10 +14,15 @@ const FILE = join(import.meta.dirname, '..', 'examples', 'pages', 'relay-status.
 const PORT = 4507;
 const SIZES = [1440, 390];
 const AXE = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
-const RUN = `axe.run(document).then((r) => r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, targets: v.nodes.map((n) => n.target.join(' ')) })))`;
+// The page's own pass leaves its frames out: each frame gets its own pass.
+const RUN = `axe.run({ exclude: [['iframe']] }).then((r) => r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, targets: v.nodes.map((n) => n.target.join(' ')) })))`;
 
-/** One axe verdict for a page or frame, as it is now (no navigation, so the switched theme stays). */
+/**
+ * One axe verdict for a page or frame, as it is now (no navigation, so the switched theme stays), once the switch's
+ * colour transitions have ended.
+ */
 async function axe(target: Page | Frame, route: string) {
+  await target.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
   await target.evaluate(AXE);
   return verdict(route, await target.evaluate(RUN));
 }

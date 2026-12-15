@@ -69,7 +69,7 @@ interface Opened {
       @if (size) {
         <main>
           @if (o.kind === 'board') {
-            <clay-board [source]="o.text" author="owner" />
+            <clay-board [source]="o.text" author="owner" (save)="store($event)" />
           } @else if (spec(); as s) {
             @if (s.ok) {
               <clay-spec-renderer [spec]="s.value" />
@@ -145,6 +145,17 @@ export class ClayOpen {
       const choice = this.choice();
       for (const f of this.frames()) this.paint(f.nativeElement, choice);
     });
+  }
+
+  /** Writes the owner's edit to the open board file (F-002-T05); the server keeps only a valid board. */
+  protected store(text: string) {
+    fetch('/clay/open.json', { method: 'PUT', body: text })
+      .then(async (r) => {
+        if (!r.ok) throw new Error(await r.text());
+      })
+      .catch((e: Error) =>
+        this.failed.set(`The edit was not saved: ${e.message}. Reload to see the file as saved.`),
+      );
   }
 
   /** Sets the switch's choice on a frame's page (same origin), when it loads and on every switch. */

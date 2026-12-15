@@ -40,7 +40,16 @@ npm run clay:open -- examples/pages/relay-status.page.json
 npm run clay:open -- ../NERV/clay/pages/<id>.page.json --theme simple --mode dark --sizes 1440,390
 ```
 
-Options: `--theme` (`base`, `plain`, `eva`, `simple`; default `base`), `--mode` (`light` or `dark`; default `light`), `--sizes` (widths in px, default `1440,390`), `--port` (default 4310). The viewer only shows the file: a board edited there is not saved. Examples use invented data only.
+Options: `--theme` (`base`, `plain`, `eva`, `simple`; default `base`), `--mode` (`light` or `dark`; default `light`), `--sizes` (widths in px, default `1440,390`), `--port` (default 4310). A page spec is only shown; a board edited there is saved to its file after each edit, only when it passes the board rules (Bricks' board surface version 2: boxes, notes, groups, text labels, project cards, resizing, and arrows solid, dashed or dotted with ends on a side). Examples use invented data only.
+
+## Ecosystem schema
+
+`npm run clay:seed` writes a new board with one 🧱 Bricks project card per repository in a solution's `.solution.json` (🚦 Coordinator's, read from its `origin/main`, never copied into Clay): the solution first, then its repositories, each with its emoji and label and an empty description, four to a row. It never overwrites a board; open the board with `clay:open` to draw on it.
+
+```bash
+npm run clay:seed -- ../Coordinator ../Coordinator/docs/design/ecosystem/ecosystem.board.json
+npm run clay:open -- ../Coordinator/docs/design/ecosystem/ecosystem.board.json
+```
 
 ## Compare with the built page
 

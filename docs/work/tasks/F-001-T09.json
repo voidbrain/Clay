@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "F-001-T09",
+  "parent": "F-001",
+  "title": "Gauntlet cases for the MCP server's board tools (clay-v1)",
+  "goal": "A model's use of the board tools is measured as the page spec tools are",
+  "status": "planned",
+  "acceptance": [
+    "Recorded 2026-12-15 from F-001-T08 (queue CL3): F-001-T07 said board operations join the pack when the server carries them, and F-001-T08 shipped list_boards, read_board, create_board and edit_board. Case pairs for each board tool in evals/gauntlet/clay-v1.json (a new pack version), each request in Italian and English with the same expected call, on an invented board mock; an unclear or impossible board request expects one question; pack.test.ts checks the expected calls against BOARD_TOOLS and applies edit_board's operations with applyBoardFileOps"
+  ],
+  "dependsOn": [
+    "F-001-T07",
+    "F-001-T08"
+  ],
+  "resources": [
+    "evals/gauntlet/**",
+    "projects/clay-mcp/test/pack.test.ts",
+    "README.md"
+  ],
+  "capabilities": [
+    "mcp",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private photos in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "npx gauntlet validate --pack=evals/gauntlet/clay-v1.json",
+    "CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-15",
+    "agentHours": 1
+  },
+  "category": "code",
+  "areas": [
+    "mcp"
+  ]
+}

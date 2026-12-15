@@ -11,7 +11,8 @@
     "Recognition tested with invented strokes (rectangles, near-rectangles, other shapes)"
   ],
   "dependsOn": [
-    "F-002-T01"
+    "F-002-T01",
+    "bricks:F-082-T01"
   ],
   "resources": [
     "projects/clay/**"

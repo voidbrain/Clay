@@ -48,5 +48,11 @@
   "areas": [
     "bricks-mapping"
   ],
-  "category": "evaluation"
+  "category": "evaluation",
+  "prs": [
+    {
+      "pr": 26,
+      "note": "recorded"
+    }
+  ]
 }

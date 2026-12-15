@@ -47,5 +47,11 @@
   "areas": [
     "bricks-mapping"
   ],
-  "category": "code"
+  "category": "code",
+  "prs": [
+    {
+      "pr": 26,
+      "note": "recorded"
+    }
+  ]
 }

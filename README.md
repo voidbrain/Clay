@@ -26,6 +26,10 @@ claude mcp add clay -- node "$PWD/projects/clay-mcp/src/server.ts" "$PWD/example
 
 Other MCP clients take the same command and argument as a stdio server.
 
+### Gauntlet cases
+
+`evals/gauntlet/clay-v1.json` measures how a model uses the server before agents edit mocks through it: one case per tool, each request in Italian and English with the same expected tool call, and requests that are unclear or impossible on the mock, which expect no edit and one question. The mock and requests are invented. The pack is public, so its holdout cases are contamination-exposed examples of the split, not unseen holdouts. CI validates it (`npm run check:gauntlet`) against `@voidbrain/gauntlet-protocol` 0.11.1, pinned as the release artifact in `vendor/` (not on npm; `vendor/gauntlet-protocol.json` records its source and sha256), and `projects/clay-mcp/test/pack.test.ts` checks each expected call against the server's tools and operations. A runner such as 𖣂 NERV runs it against its own models; results stay outside this repository.
+
 ## Where things are
 
 ```
@@ -33,6 +37,8 @@ projects/clay/      the @voidbrain/clay library (public API: src/public-api.ts)
 projects/clay-mcp/  the MCP server (Node 24 TypeScript, no build step)
 examples/pages/     invented example page specs (<id>.page.json)
 examples/boards/    invented example boards (<id>.board.json)
+evals/gauntlet/     the Gauntlet pack for the MCP server (clay-v1.json)
+vendor/             the pinned gauntlet-protocol release artifact and its provenance
 docs/               backlog, rules, style guide, agent procedures, audits, archive
 docs/work/          backlog record and step sources (docs/BACKLOG.md is built from them)
 tools/              harness checks and tools (copied from the project harness)

@@ -4,11 +4,12 @@
   "parent": "F-001",
   "title": "Gauntlet cases for Clay's MCP server (clay-v1), Italian and English",
   "goal": "A model's use of Clay's MCP server is measured before agents edit specs and boards through it",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "evals/gauntlet/clay-v1.json, as gauntlet-protocol's project-pack guide says: @voidbrain/gauntlet-protocol pinned as an exact devDependency, gauntlet validate --pack=evals/gauntlet/clay-v1.json in CI (and --tools against a committed tools/list snapshot of the server once the protocol release supports it)",
     "Cases for each operation F-001-T03 ships (list, read and edit page specs; board operations join when they ship), each request in Italian and English with the same expected tool call, for example \"aggiungi una card con il titolo Ordini sotto l'intestazione\" and \"add a card titled Orders below the header\"; an unclear or impossible request expects no edit and one question; regression and holdout splits over invented specs, the holdouts marked contamination-exposed",
-    "Recorded 2026-12-13 from the 2026-12-13 gap review proposal 9 (coordinator:F-039-T03), accepted by the owner in chat (\"accept all\"): a step, not a skip, because agents will edit specs and boards through the server"
+    "Recorded 2026-12-13 from the 2026-12-13 gap review proposal 9 (coordinator:F-039-T03), accepted by the owner in chat (\"accept all\"): a step, not a skip, because agents will edit specs and boards through the server",
+    "2026-12-15, implemented on branch queue/cl2-1215 (queue CL2): evals/gauntlet/clay-v1.json (clay@1.0.0, 20 cases): one case pair per tool of F-001-T03 (list_specs, read_spec, create_spec, set_page, add_part, update_part, move_part, remove_part), each request in Italian and English with the same expected tool call (the add_part pair is the acceptance's example, its label in the request's language), and an unclear and an impossible request that expect {\"decision\":\"ask\"}: no edit, one question; an invented orders mock; move, remove and impossible are the holdouts, contamination-exposed (README, \"Gauntlet cases\"). @voidbrain/gauntlet-protocol is pinned exactly as the 0.11.1 release artifact in vendor/ (not on npm; the sha256 NERV and Grover vendor, provenance in vendor/gauntlet-protocol.json); CI runs npm run check:gauntlet. --tools waits: 0.12.0 (2026-12-14) adds it but has no release artifact, so projects/clay-mcp/test/pack.test.ts stands in, checking each expected call against the server's TOOLS schemas and applying it with edit() to the mock. Board operations join when the server carries them (F-001-T08). Evidence: gauntlet validate (valid, 20 cases), pack.test.ts (19 tests) and check:fast green locally; no model run"
   ],
   "dependsOn": [
     "F-001-T03"

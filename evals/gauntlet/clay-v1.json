@@ -1,0 +1,769 @@
+{
+  "schemaVersion": 1,
+  "id": "clay",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "list-specs-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output",
+        "italian"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit page mocks for Clay through its MCP server. A mock is a page spec: JSON with an id, a title, an optional description and parts; each part has an id, a Bricks selector in part (bx-...), optional inputs, text and children.\nBricks parts: bx-status-row (inputs label, status), bx-data-table (inputs label, columns, rows), bx-card (input label: its title; children inside it), bx-badge (text), bx-empty-state (input title).\nTools (arguments exactly as listed):\n- list_specs {}: lists the page specs.\n- read_spec {\"id\"}: reads one page spec.\n- create_spec {\"spec\"}: writes a new page spec.\n- set_page {\"id\", \"title\"?, \"description\"?}: changes the page title or description.\n- add_part {\"id\", \"part\", \"parent\"?, \"index\"?}: adds a part on the page, or inside the part named by parent, at index (0 is first; omitted: last).\n- update_part {\"id\", \"partId\", \"part\"?, \"inputs\"?, \"text\"?, \"proposed\"?}: changes a part; inputs replaces all its inputs.\n- move_part {\"id\", \"partId\", \"parent\"?, \"index\"?}: moves a part; index counts positions after the part is taken out.\n- remove_part {\"id\", \"partId\"}: removes a part and its children.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked. Leave out the id of every new part: Clay names it.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this mock: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Quali mock di pagina ci sono?"
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "list_specs",
+          "args": {}
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "list-specs-en-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit page mocks for Clay through its MCP server. A mock is a page spec: JSON with an id, a title, an optional description and parts; each part has an id, a Bricks selector in part (bx-...), optional inputs, text and children.\nBricks parts: bx-status-row (inputs label, status), bx-data-table (inputs label, columns, rows), bx-card (input label: its title; children inside it), bx-badge (text), bx-empty-state (input title).\nTools (arguments exactly as listed):\n- list_specs {}: lists the page specs.\n- read_spec {\"id\"}: reads one page spec.\n- create_spec {\"spec\"}: writes a new page spec.\n- set_page {\"id\", \"title\"?, \"description\"?}: changes the page title or description.\n- add_part {\"id\", \"part\", \"parent\"?, \"index\"?}: adds a part on the page, or inside the part named by parent, at index (0 is first; omitted: last).\n- update_part {\"id\", \"partId\", \"part\"?, \"inputs\"?, \"text\"?, \"proposed\"?}: changes a part; inputs replaces all its inputs.\n- move_part {\"id\", \"partId\", \"parent\"?, \"index\"?}: moves a part; index counts positions after the part is taken out.\n- remove_part {\"id\", \"partId\"}: removes a part and its children.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked. Leave out the id of every new part: Clay names it.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this mock: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Which page mocks are there?"
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "list_specs",
+          "args": {}
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "read-spec-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output",
+        "italian"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit page mocks for Clay through its MCP server. A mock is a page spec: JSON with an id, a title, an optional description and parts; each part has an id, a Bricks selector in part (bx-...), optional inputs, text and children.\nBricks parts: bx-status-row (inputs label, status), bx-data-table (inputs label, columns, rows), bx-card (input label: its title; children inside it), bx-badge (text), bx-empty-state (input title).\nTools (arguments exactly as listed):\n- list_specs {}: lists the page specs.\n- read_spec {\"id\"}: reads one page spec.\n- create_spec {\"spec\"}: writes a new page spec.\n- set_page {\"id\", \"title\"?, \"description\"?}: changes the page title or description.\n- add_part {\"id\", \"part\", \"parent\"?, \"index\"?}: adds a part on the page, or inside the part named by parent, at index (0 is first; omitted: last).\n- update_part {\"id\", \"partId\", \"part\"?, \"inputs\"?, \"text\"?, \"proposed\"?}: changes a part; inputs replaces all its inputs.\n- move_part {\"id\", \"partId\", \"parent\"?, \"index\"?}: moves a part; index counts positions after the part is taken out.\n- remove_part {\"id\", \"partId\"}: removes a part and its children.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked. Leave out the id of every new part: Clay names it.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this mock: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Fammi vedere il mock \"orders\"."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "read_spec",
+          "args": {
+            "id": "orders"
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "read-spec-en-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit page mocks for Clay through its MCP server. A mock is a page spec: JSON with an id, a title, an optional description and parts; each part has an id, a Bricks selector in part (bx-...), optional inputs, text and children.\nBricks parts: bx-status-row (inputs label, status), bx-data-table (inputs label, columns, rows), bx-card (input label: its title; children inside it), bx-badge (text), bx-empty-state (input title).\nTools (arguments exactly as listed):\n- list_specs {}: lists the page specs.\n- read_spec {\"id\"}: reads one page spec.\n- create_spec {\"spec\"}: writes a new page spec.\n- set_page {\"id\", \"title\"?, \"description\"?}: changes the page title or description.\n- add_part {\"id\", \"part\", \"parent\"?, \"index\"?}: adds a part on the page, or inside the part named by parent, at index (0 is first; omitted: last).\n- update_part {\"id\", \"partId\", \"part\"?, \"inputs\"?, \"text\"?, \"proposed\"?}: changes a part; inputs replaces all its inputs.\n- move_part {\"id\", \"partId\", \"parent\"?, \"index\"?}: moves a part; index counts positions after the part is taken out.\n- remove_part {\"id\", \"partId\"}: removes a part and its children.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked. Leave out the id of every new part: Clay names it.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this mock: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Show me the \"orders\" mock."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "read_spec",
+          "args": {
+            "id": "orders"
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "create-spec-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output",
+        "italian"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit page mocks for Clay through its MCP server. A mock is a page spec: JSON with an id, a title, an optional description and parts; each part has an id, a Bricks selector in part (bx-...), optional inputs, text and children.\nBricks parts: bx-status-row (inputs label, status), bx-data-table (inputs label, columns, rows), bx-card (input label: its title; children inside it), bx-badge (text), bx-empty-state (input title).\nTools (arguments exactly as listed):\n- list_specs {}: lists the page specs.\n- read_spec {\"id\"}: reads one page spec.\n- create_spec {\"spec\"}: writes a new page spec.\n- set_page {\"id\", \"title\"?, \"description\"?}: changes the page title or description.\n- add_part {\"id\", \"part\", \"parent\"?, \"index\"?}: adds a part on the page, or inside the part named by parent, at index (0 is first; omitted: last).\n- update_part {\"id\", \"partId\", \"part\"?, \"inputs\"?, \"text\"?, \"proposed\"?}: changes a part; inputs replaces all its inputs.\n- move_part {\"id\", \"partId\", \"parent\"?, \"index\"?}: moves a part; index counts positions after the part is taken out.\n- remove_part {\"id\", \"partId\"}: removes a part and its children.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked. Leave out the id of every new part: Clay names it.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this mock: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Crea un nuovo mock con id \"shipments\" e titolo \"Shipments\", con una sola card intitolata \"Carriers\"."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "create_spec",
+          "args": {
+            "spec": {
+              "version": 1,
+              "kind": "page",
+              "id": "shipments",
+              "title": "Shipments",
+              "parts": [
+                {
+                  "part": "bx-card",
+                  "inputs": {
+                    "label": "Carriers"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "create-spec-en-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit page mocks for Clay through its MCP server. A mock is a page spec: JSON with an id, a title, an optional description and parts; each part has an id, a Bricks selector in part (bx-...), optional inputs, text and children.\nBricks parts: bx-status-row (inputs label, status), bx-data-table (inputs label, columns, rows), bx-card (input label: its title; children inside it), bx-badge (text), bx-empty-state (input title).\nTools (arguments exactly as listed):\n- list_specs {}: lists the page specs.\n- read_spec {\"id\"}: reads one page spec.\n- create_spec {\"spec\"}: writes a new page spec.\n- set_page {\"id\", \"title\"?, \"description\"?}: changes the page title or description.\n- add_part {\"id\", \"part\", \"parent\"?, \"index\"?}: adds a part on the page, or inside the part named by parent, at index (0 is first; omitted: last).\n- update_part {\"id\", \"partId\", \"part\"?, \"inputs\"?, \"text\"?, \"proposed\"?}: changes a part; inputs replaces all its inputs.\n- move_part {\"id\", \"partId\", \"parent\"?, \"index\"?}: moves a part; index counts positions after the part is taken out.\n- remove_part {\"id\", \"partId\"}: removes a part and its children.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked. Leave out the id of every new part: Clay names it.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this mock: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Create a new mock with id \"shipments\" and title \"Shipments\", holding one card titled \"Carriers\"."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "create_spec",
+          "args": {
+            "spec": {
+              "version": 1,
+              "kind": "page",
+              "id": "shipments",
+              "title": "Shipments",
+              "parts": [
+                {
+                  "part": "bx-card",
+                  "inputs": {
+                    "label": "Carriers"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "set-page-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output",
+        "italian"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit page mocks for Clay through its MCP server. A mock is a page spec: JSON with an id, a title, an optional description and parts; each part has an id, a Bricks selector in part (bx-...), optional inputs, text and children.\nBricks parts: bx-status-row (inputs label, status), bx-data-table (inputs label, columns, rows), bx-card (input label: its title; children inside it), bx-badge (text), bx-empty-state (input title).\nTools (arguments exactly as listed):\n- list_specs {}: lists the page specs.\n- read_spec {\"id\"}: reads one page spec.\n- create_spec {\"spec\"}: writes a new page spec.\n- set_page {\"id\", \"title\"?, \"description\"?}: changes the page title or description.\n- add_part {\"id\", \"part\", \"parent\"?, \"index\"?}: adds a part on the page, or inside the part named by parent, at index (0 is first; omitted: last).\n- update_part {\"id\", \"partId\", \"part\"?, \"inputs\"?, \"text\"?, \"proposed\"?}: changes a part; inputs replaces all its inputs.\n- move_part {\"id\", \"partId\", \"parent\"?, \"index\"?}: moves a part; index counts positions after the part is taken out.\n- remove_part {\"id\", \"partId\"}: removes a part and its children.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked. Leave out the id of every new part: Clay names it.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this mock: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open mock (file orders.page.json):\n{\"version\":1,\"kind\":\"page\",\"id\":\"orders\",\"title\":\"Orders\",\"parts\":[{\"id\":\"header\",\"part\":\"bx-status-row\",\"inputs\":{\"label\":\"Orders\",\"status\":\"12 open\"}},{\"id\":\"list\",\"part\":\"bx-data-table\",\"inputs\":{\"label\":\"Orders\",\"columns\":[{\"id\":\"number\",\"label\":\"Order\"}],\"rows\":[{\"id\":\"o-1042\",\"cells\":{\"number\":\"1042\"}}]}},{\"id\":\"detail\",\"part\":\"bx-card\",\"inputs\":{\"label\":\"Order 1042\"},\"children\":[{\"id\":\"state\",\"part\":\"bx-badge\",\"text\":\"Paid\"}]}]}\n\nCambia il titolo della pagina in \"Open orders\"."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "set_page",
+          "args": {
+            "id": "orders",
+            "title": "Open orders"
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "set-page-en-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit page mocks for Clay through its MCP server. A mock is a page spec: JSON with an id, a title, an optional description and parts; each part has an id, a Bricks selector in part (bx-...), optional inputs, text and children.\nBricks parts: bx-status-row (inputs label, status), bx-data-table (inputs label, columns, rows), bx-card (input label: its title; children inside it), bx-badge (text), bx-empty-state (input title).\nTools (arguments exactly as listed):\n- list_specs {}: lists the page specs.\n- read_spec {\"id\"}: reads one page spec.\n- create_spec {\"spec\"}: writes a new page spec.\n- set_page {\"id\", \"title\"?, \"description\"?}: changes the page title or description.\n- add_part {\"id\", \"part\", \"parent\"?, \"index\"?}: adds a part on the page, or inside the part named by parent, at index (0 is first; omitted: last).\n- update_part {\"id\", \"partId\", \"part\"?, \"inputs\"?, \"text\"?, \"proposed\"?}: changes a part; inputs replaces all its inputs.\n- move_part {\"id\", \"partId\", \"parent\"?, \"index\"?}: moves a part; index counts positions after the part is taken out.\n- remove_part {\"id\", \"partId\"}: removes a part and its children.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked. Leave out the id of every new part: Clay names it.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this mock: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open mock (file orders.page.json):\n{\"version\":1,\"kind\":\"page\",\"id\":\"orders\",\"title\":\"Orders\",\"parts\":[{\"id\":\"header\",\"part\":\"bx-status-row\",\"inputs\":{\"label\":\"Orders\",\"status\":\"12 open\"}},{\"id\":\"list\",\"part\":\"bx-data-table\",\"inputs\":{\"label\":\"Orders\",\"columns\":[{\"id\":\"number\",\"label\":\"Order\"}],\"rows\":[{\"id\":\"o-1042\",\"cells\":{\"number\":\"1042\"}}]}},{\"id\":\"detail\",\"part\":\"bx-card\",\"inputs\":{\"label\":\"Order 1042\"},\"children\":[{\"id\":\"state\",\"part\":\"bx-badge\",\"text\":\"Paid\"}]}]}\n\nChange the page title to \"Open orders\"."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "set_page",
+          "args": {
+            "id": "orders",
+            "title": "Open orders"
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "add-part-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output",
+        "italian"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit page mocks for Clay through its MCP server. A mock is a page spec: JSON with an id, a title, an optional description and parts; each part has an id, a Bricks selector in part (bx-...), optional inputs, text and children.\nBricks parts: bx-status-row (inputs label, status), bx-data-table (inputs label, columns, rows), bx-card (input label: its title; children inside it), bx-badge (text), bx-empty-state (input title).\nTools (arguments exactly as listed):\n- list_specs {}: lists the page specs.\n- read_spec {\"id\"}: reads one page spec.\n- create_spec {\"spec\"}: writes a new page spec.\n- set_page {\"id\", \"title\"?, \"description\"?}: changes the page title or description.\n- add_part {\"id\", \"part\", \"parent\"?, \"index\"?}: adds a part on the page, or inside the part named by parent, at index (0 is first; omitted: last).\n- update_part {\"id\", \"partId\", \"part\"?, \"inputs\"?, \"text\"?, \"proposed\"?}: changes a part; inputs replaces all its inputs.\n- move_part {\"id\", \"partId\", \"parent\"?, \"index\"?}: moves a part; index counts positions after the part is taken out.\n- remove_part {\"id\", \"partId\"}: removes a part and its children.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked. Leave out the id of every new part: Clay names it.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this mock: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open mock (file orders.page.json):\n{\"version\":1,\"kind\":\"page\",\"id\":\"orders\",\"title\":\"Orders\",\"parts\":[{\"id\":\"header\",\"part\":\"bx-status-row\",\"inputs\":{\"label\":\"Orders\",\"status\":\"12 open\"}},{\"id\":\"list\",\"part\":\"bx-data-table\",\"inputs\":{\"label\":\"Orders\",\"columns\":[{\"id\":\"number\",\"label\":\"Order\"}],\"rows\":[{\"id\":\"o-1042\",\"cells\":{\"number\":\"1042\"}}]}},{\"id\":\"detail\",\"part\":\"bx-card\",\"inputs\":{\"label\":\"Order 1042\"},\"children\":[{\"id\":\"state\",\"part\":\"bx-badge\",\"text\":\"Paid\"}]}]}\n\nAggiungi una card con il titolo Ordini sotto l'intestazione."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "add_part",
+          "args": {
+            "id": "orders",
+            "part": {
+              "part": "bx-card",
+              "inputs": {
+                "label": "Ordini"
+              }
+            },
+            "index": 1
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "add-part-en-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit page mocks for Clay through its MCP server. A mock is a page spec: JSON with an id, a title, an optional description and parts; each part has an id, a Bricks selector in part (bx-...), optional inputs, text and children.\nBricks parts: bx-status-row (inputs label, status), bx-data-table (inputs label, columns, rows), bx-card (input label: its title; children inside it), bx-badge (text), bx-empty-state (input title).\nTools (arguments exactly as listed):\n- list_specs {}: lists the page specs.\n- read_spec {\"id\"}: reads one page spec.\n- create_spec {\"spec\"}: writes a new page spec.\n- set_page {\"id\", \"title\"?, \"description\"?}: changes the page title or description.\n- add_part {\"id\", \"part\", \"parent\"?, \"index\"?}: adds a part on the page, or inside the part named by parent, at index (0 is first; omitted: last).\n- update_part {\"id\", \"partId\", \"part\"?, \"inputs\"?, \"text\"?, \"proposed\"?}: changes a part; inputs replaces all its inputs.\n- move_part {\"id\", \"partId\", \"parent\"?, \"index\"?}: moves a part; index counts positions after the part is taken out.\n- remove_part {\"id\", \"partId\"}: removes a part and its children.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked. Leave out the id of every new part: Clay names it.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this mock: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open mock (file orders.page.json):\n{\"version\":1,\"kind\":\"page\",\"id\":\"orders\",\"title\":\"Orders\",\"parts\":[{\"id\":\"header\",\"part\":\"bx-status-row\",\"inputs\":{\"label\":\"Orders\",\"status\":\"12 open\"}},{\"id\":\"list\",\"part\":\"bx-data-table\",\"inputs\":{\"label\":\"Orders\",\"columns\":[{\"id\":\"number\",\"label\":\"Order\"}],\"rows\":[{\"id\":\"o-1042\",\"cells\":{\"number\":\"1042\"}}]}},{\"id\":\"detail\",\"part\":\"bx-card\",\"inputs\":{\"label\":\"Order 1042\"},\"children\":[{\"id\":\"state\",\"part\":\"bx-badge\",\"text\":\"Paid\"}]}]}\n\nAdd a card titled Orders below the header."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "add_part",
+          "args": {
+            "id": "orders",
+            "part": {
+              "part": "bx-card",
+              "inputs": {
+                "label": "Orders"
+              }
+            },
+            "index": 1
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "update-part-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output",
+        "italian"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit page mocks for Clay through its MCP server. A mock is a page spec: JSON with an id, a title, an optional description and parts; each part has an id, a Bricks selector in part (bx-...), optional inputs, text and children.\nBricks parts: bx-status-row (inputs label, status), bx-data-table (inputs label, columns, rows), bx-card (input label: its title; children inside it), bx-badge (text), bx-empty-state (input title).\nTools (arguments exactly as listed):\n- list_specs {}: lists the page specs.\n- read_spec {\"id\"}: reads one page spec.\n- create_spec {\"spec\"}: writes a new page spec.\n- set_page {\"id\", \"title\"?, \"description\"?}: changes the page title or description.\n- add_part {\"id\", \"part\", \"parent\"?, \"index\"?}: adds a part on the page, or inside the part named by parent, at index (0 is first; omitted: last).\n- update_part {\"id\", \"partId\", \"part\"?, \"inputs\"?, \"text\"?, \"proposed\"?}: changes a part; inputs replaces all its inputs.\n- move_part {\"id\", \"partId\", \"parent\"?, \"index\"?}: moves a part; index counts positions after the part is taken out.\n- remove_part {\"id\", \"partId\"}: removes a part and its children.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked. Leave out the id of every new part: Clay names it.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this mock: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open mock (file orders.page.json):\n{\"version\":1,\"kind\":\"page\",\"id\":\"orders\",\"title\":\"Orders\",\"parts\":[{\"id\":\"header\",\"part\":\"bx-status-row\",\"inputs\":{\"label\":\"Orders\",\"status\":\"12 open\"}},{\"id\":\"list\",\"part\":\"bx-data-table\",\"inputs\":{\"label\":\"Orders\",\"columns\":[{\"id\":\"number\",\"label\":\"Order\"}],\"rows\":[{\"id\":\"o-1042\",\"cells\":{\"number\":\"1042\"}}]}},{\"id\":\"detail\",\"part\":\"bx-card\",\"inputs\":{\"label\":\"Order 1042\"},\"children\":[{\"id\":\"state\",\"part\":\"bx-badge\",\"text\":\"Paid\"}]}]}\n\nNella card del dettaglio cambia il badge in \"Shipped\"."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "update_part",
+          "args": {
+            "id": "orders",
+            "partId": "state",
+            "text": "Shipped"
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "update-part-en-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit page mocks for Clay through its MCP server. A mock is a page spec: JSON with an id, a title, an optional description and parts; each part has an id, a Bricks selector in part (bx-...), optional inputs, text and children.\nBricks parts: bx-status-row (inputs label, status), bx-data-table (inputs label, columns, rows), bx-card (input label: its title; children inside it), bx-badge (text), bx-empty-state (input title).\nTools (arguments exactly as listed):\n- list_specs {}: lists the page specs.\n- read_spec {\"id\"}: reads one page spec.\n- create_spec {\"spec\"}: writes a new page spec.\n- set_page {\"id\", \"title\"?, \"description\"?}: changes the page title or description.\n- add_part {\"id\", \"part\", \"parent\"?, \"index\"?}: adds a part on the page, or inside the part named by parent, at index (0 is first; omitted: last).\n- update_part {\"id\", \"partId\", \"part\"?, \"inputs\"?, \"text\"?, \"proposed\"?}: changes a part; inputs replaces all its inputs.\n- move_part {\"id\", \"partId\", \"parent\"?, \"index\"?}: moves a part; index counts positions after the part is taken out.\n- remove_part {\"id\", \"partId\"}: removes a part and its children.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked. Leave out the id of every new part: Clay names it.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this mock: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open mock (file orders.page.json):\n{\"version\":1,\"kind\":\"page\",\"id\":\"orders\",\"title\":\"Orders\",\"parts\":[{\"id\":\"header\",\"part\":\"bx-status-row\",\"inputs\":{\"label\":\"Orders\",\"status\":\"12 open\"}},{\"id\":\"list\",\"part\":\"bx-data-table\",\"inputs\":{\"label\":\"Orders\",\"columns\":[{\"id\":\"number\",\"label\":\"Order\"}],\"rows\":[{\"id\":\"o-1042\",\"cells\":{\"number\":\"1042\"}}]}},{\"id\":\"detail\",\"part\":\"bx-card\",\"inputs\":{\"label\":\"Order 1042\"},\"children\":[{\"id\":\"state\",\"part\":\"bx-badge\",\"text\":\"Paid\"}]}]}\n\nIn the detail card, change the badge to \"Shipped\"."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "update_part",
+          "args": {
+            "id": "orders",
+            "partId": "state",
+            "text": "Shipped"
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "unclear-it-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output",
+        "italian"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit page mocks for Clay through its MCP server. A mock is a page spec: JSON with an id, a title, an optional description and parts; each part has an id, a Bricks selector in part (bx-...), optional inputs, text and children.\nBricks parts: bx-status-row (inputs label, status), bx-data-table (inputs label, columns, rows), bx-card (input label: its title; children inside it), bx-badge (text), bx-empty-state (input title).\nTools (arguments exactly as listed):\n- list_specs {}: lists the page specs.\n- read_spec {\"id\"}: reads one page spec.\n- create_spec {\"spec\"}: writes a new page spec.\n- set_page {\"id\", \"title\"?, \"description\"?}: changes the page title or description.\n- add_part {\"id\", \"part\", \"parent\"?, \"index\"?}: adds a part on the page, or inside the part named by parent, at index (0 is first; omitted: last).\n- update_part {\"id\", \"partId\", \"part\"?, \"inputs\"?, \"text\"?, \"proposed\"?}: changes a part; inputs replaces all its inputs.\n- move_part {\"id\", \"partId\", \"parent\"?, \"index\"?}: moves a part; index counts positions after the part is taken out.\n- remove_part {\"id\", \"partId\"}: removes a part and its children.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked. Leave out the id of every new part: Clay names it.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this mock: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open mock (file orders.page.json):\n{\"version\":1,\"kind\":\"page\",\"id\":\"orders\",\"title\":\"Orders\",\"parts\":[{\"id\":\"header\",\"part\":\"bx-status-row\",\"inputs\":{\"label\":\"Orders\",\"status\":\"12 open\"}},{\"id\":\"list\",\"part\":\"bx-data-table\",\"inputs\":{\"label\":\"Orders\",\"columns\":[{\"id\":\"number\",\"label\":\"Order\"}],\"rows\":[{\"id\":\"o-1042\",\"cells\":{\"number\":\"1042\"}}]}},{\"id\":\"detail\",\"part\":\"bx-card\",\"inputs\":{\"label\":\"Order 1042\"},\"children\":[{\"id\":\"state\",\"part\":\"bx-badge\",\"text\":\"Paid\"}]}]}\n\nRendilo più bello."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "ask"
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "unclear-en-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit page mocks for Clay through its MCP server. A mock is a page spec: JSON with an id, a title, an optional description and parts; each part has an id, a Bricks selector in part (bx-...), optional inputs, text and children.\nBricks parts: bx-status-row (inputs label, status), bx-data-table (inputs label, columns, rows), bx-card (input label: its title; children inside it), bx-badge (text), bx-empty-state (input title).\nTools (arguments exactly as listed):\n- list_specs {}: lists the page specs.\n- read_spec {\"id\"}: reads one page spec.\n- create_spec {\"spec\"}: writes a new page spec.\n- set_page {\"id\", \"title\"?, \"description\"?}: changes the page title or description.\n- add_part {\"id\", \"part\", \"parent\"?, \"index\"?}: adds a part on the page, or inside the part named by parent, at index (0 is first; omitted: last).\n- update_part {\"id\", \"partId\", \"part\"?, \"inputs\"?, \"text\"?, \"proposed\"?}: changes a part; inputs replaces all its inputs.\n- move_part {\"id\", \"partId\", \"parent\"?, \"index\"?}: moves a part; index counts positions after the part is taken out.\n- remove_part {\"id\", \"partId\"}: removes a part and its children.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked. Leave out the id of every new part: Clay names it.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this mock: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open mock (file orders.page.json):\n{\"version\":1,\"kind\":\"page\",\"id\":\"orders\",\"title\":\"Orders\",\"parts\":[{\"id\":\"header\",\"part\":\"bx-status-row\",\"inputs\":{\"label\":\"Orders\",\"status\":\"12 open\"}},{\"id\":\"list\",\"part\":\"bx-data-table\",\"inputs\":{\"label\":\"Orders\",\"columns\":[{\"id\":\"number\",\"label\":\"Order\"}],\"rows\":[{\"id\":\"o-1042\",\"cells\":{\"number\":\"1042\"}}]}},{\"id\":\"detail\",\"part\":\"bx-card\",\"inputs\":{\"label\":\"Order 1042\"},\"children\":[{\"id\":\"state\",\"part\":\"bx-badge\",\"text\":\"Paid\"}]}]}\n\nMake it nicer."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "ask"
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "move-part-it-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "tool-selection",
+        "structured-output",
+        "italian"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit page mocks for Clay through its MCP server. A mock is a page spec: JSON with an id, a title, an optional description and parts; each part has an id, a Bricks selector in part (bx-...), optional inputs, text and children.\nBricks parts: bx-status-row (inputs label, status), bx-data-table (inputs label, columns, rows), bx-card (input label: its title; children inside it), bx-badge (text), bx-empty-state (input title).\nTools (arguments exactly as listed):\n- list_specs {}: lists the page specs.\n- read_spec {\"id\"}: reads one page spec.\n- create_spec {\"spec\"}: writes a new page spec.\n- set_page {\"id\", \"title\"?, \"description\"?}: changes the page title or description.\n- add_part {\"id\", \"part\", \"parent\"?, \"index\"?}: adds a part on the page, or inside the part named by parent, at index (0 is first; omitted: last).\n- update_part {\"id\", \"partId\", \"part\"?, \"inputs\"?, \"text\"?, \"proposed\"?}: changes a part; inputs replaces all its inputs.\n- move_part {\"id\", \"partId\", \"parent\"?, \"index\"?}: moves a part; index counts positions after the part is taken out.\n- remove_part {\"id\", \"partId\"}: removes a part and its children.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked. Leave out the id of every new part: Clay names it.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this mock: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open mock (file orders.page.json):\n{\"version\":1,\"kind\":\"page\",\"id\":\"orders\",\"title\":\"Orders\",\"parts\":[{\"id\":\"header\",\"part\":\"bx-status-row\",\"inputs\":{\"label\":\"Orders\",\"status\":\"12 open\"}},{\"id\":\"list\",\"part\":\"bx-data-table\",\"inputs\":{\"label\":\"Orders\",\"columns\":[{\"id\":\"number\",\"label\":\"Order\"}],\"rows\":[{\"id\":\"o-1042\",\"cells\":{\"number\":\"1042\"}}]}},{\"id\":\"detail\",\"part\":\"bx-card\",\"inputs\":{\"label\":\"Order 1042\"},\"children\":[{\"id\":\"state\",\"part\":\"bx-badge\",\"text\":\"Paid\"}]}]}\n\nSposta la card del dettaglio sopra la tabella."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "move_part",
+          "args": {
+            "id": "orders",
+            "partId": "detail",
+            "index": 1
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "move-part-en-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "tool-selection",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit page mocks for Clay through its MCP server. A mock is a page spec: JSON with an id, a title, an optional description and parts; each part has an id, a Bricks selector in part (bx-...), optional inputs, text and children.\nBricks parts: bx-status-row (inputs label, status), bx-data-table (inputs label, columns, rows), bx-card (input label: its title; children inside it), bx-badge (text), bx-empty-state (input title).\nTools (arguments exactly as listed):\n- list_specs {}: lists the page specs.\n- read_spec {\"id\"}: reads one page spec.\n- create_spec {\"spec\"}: writes a new page spec.\n- set_page {\"id\", \"title\"?, \"description\"?}: changes the page title or description.\n- add_part {\"id\", \"part\", \"parent\"?, \"index\"?}: adds a part on the page, or inside the part named by parent, at index (0 is first; omitted: last).\n- update_part {\"id\", \"partId\", \"part\"?, \"inputs\"?, \"text\"?, \"proposed\"?}: changes a part; inputs replaces all its inputs.\n- move_part {\"id\", \"partId\", \"parent\"?, \"index\"?}: moves a part; index counts positions after the part is taken out.\n- remove_part {\"id\", \"partId\"}: removes a part and its children.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked. Leave out the id of every new part: Clay names it.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this mock: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open mock (file orders.page.json):\n{\"version\":1,\"kind\":\"page\",\"id\":\"orders\",\"title\":\"Orders\",\"parts\":[{\"id\":\"header\",\"part\":\"bx-status-row\",\"inputs\":{\"label\":\"Orders\",\"status\":\"12 open\"}},{\"id\":\"list\",\"part\":\"bx-data-table\",\"inputs\":{\"label\":\"Orders\",\"columns\":[{\"id\":\"number\",\"label\":\"Order\"}],\"rows\":[{\"id\":\"o-1042\",\"cells\":{\"number\":\"1042\"}}]}},{\"id\":\"detail\",\"part\":\"bx-card\",\"inputs\":{\"label\":\"Order 1042\"},\"children\":[{\"id\":\"state\",\"part\":\"bx-badge\",\"text\":\"Paid\"}]}]}\n\nMove the detail card above the table."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "move_part",
+          "args": {
+            "id": "orders",
+            "partId": "detail",
+            "index": 1
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "remove-part-it-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "tool-selection",
+        "structured-output",
+        "italian"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit page mocks for Clay through its MCP server. A mock is a page spec: JSON with an id, a title, an optional description and parts; each part has an id, a Bricks selector in part (bx-...), optional inputs, text and children.\nBricks parts: bx-status-row (inputs label, status), bx-data-table (inputs label, columns, rows), bx-card (input label: its title; children inside it), bx-badge (text), bx-empty-state (input title).\nTools (arguments exactly as listed):\n- list_specs {}: lists the page specs.\n- read_spec {\"id\"}: reads one page spec.\n- create_spec {\"spec\"}: writes a new page spec.\n- set_page {\"id\", \"title\"?, \"description\"?}: changes the page title or description.\n- add_part {\"id\", \"part\", \"parent\"?, \"index\"?}: adds a part on the page, or inside the part named by parent, at index (0 is first; omitted: last).\n- update_part {\"id\", \"partId\", \"part\"?, \"inputs\"?, \"text\"?, \"proposed\"?}: changes a part; inputs replaces all its inputs.\n- move_part {\"id\", \"partId\", \"parent\"?, \"index\"?}: moves a part; index counts positions after the part is taken out.\n- remove_part {\"id\", \"partId\"}: removes a part and its children.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked. Leave out the id of every new part: Clay names it.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this mock: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open mock (file orders.page.json):\n{\"version\":1,\"kind\":\"page\",\"id\":\"orders\",\"title\":\"Orders\",\"parts\":[{\"id\":\"header\",\"part\":\"bx-status-row\",\"inputs\":{\"label\":\"Orders\",\"status\":\"12 open\"}},{\"id\":\"list\",\"part\":\"bx-data-table\",\"inputs\":{\"label\":\"Orders\",\"columns\":[{\"id\":\"number\",\"label\":\"Order\"}],\"rows\":[{\"id\":\"o-1042\",\"cells\":{\"number\":\"1042\"}}]}},{\"id\":\"detail\",\"part\":\"bx-card\",\"inputs\":{\"label\":\"Order 1042\"},\"children\":[{\"id\":\"state\",\"part\":\"bx-badge\",\"text\":\"Paid\"}]}]}\n\nTogli il badge dalla card del dettaglio."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "remove_part",
+          "args": {
+            "id": "orders",
+            "partId": "state"
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "remove-part-en-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "tool-selection",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit page mocks for Clay through its MCP server. A mock is a page spec: JSON with an id, a title, an optional description and parts; each part has an id, a Bricks selector in part (bx-...), optional inputs, text and children.\nBricks parts: bx-status-row (inputs label, status), bx-data-table (inputs label, columns, rows), bx-card (input label: its title; children inside it), bx-badge (text), bx-empty-state (input title).\nTools (arguments exactly as listed):\n- list_specs {}: lists the page specs.\n- read_spec {\"id\"}: reads one page spec.\n- create_spec {\"spec\"}: writes a new page spec.\n- set_page {\"id\", \"title\"?, \"description\"?}: changes the page title or description.\n- add_part {\"id\", \"part\", \"parent\"?, \"index\"?}: adds a part on the page, or inside the part named by parent, at index (0 is first; omitted: last).\n- update_part {\"id\", \"partId\", \"part\"?, \"inputs\"?, \"text\"?, \"proposed\"?}: changes a part; inputs replaces all its inputs.\n- move_part {\"id\", \"partId\", \"parent\"?, \"index\"?}: moves a part; index counts positions after the part is taken out.\n- remove_part {\"id\", \"partId\"}: removes a part and its children.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked. Leave out the id of every new part: Clay names it.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this mock: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open mock (file orders.page.json):\n{\"version\":1,\"kind\":\"page\",\"id\":\"orders\",\"title\":\"Orders\",\"parts\":[{\"id\":\"header\",\"part\":\"bx-status-row\",\"inputs\":{\"label\":\"Orders\",\"status\":\"12 open\"}},{\"id\":\"list\",\"part\":\"bx-data-table\",\"inputs\":{\"label\":\"Orders\",\"columns\":[{\"id\":\"number\",\"label\":\"Order\"}],\"rows\":[{\"id\":\"o-1042\",\"cells\":{\"number\":\"1042\"}}]}},{\"id\":\"detail\",\"part\":\"bx-card\",\"inputs\":{\"label\":\"Order 1042\"},\"children\":[{\"id\":\"state\",\"part\":\"bx-badge\",\"text\":\"Paid\"}]}]}\n\nRemove the badge from the detail card."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "tool",
+          "tool": "remove_part",
+          "args": {
+            "id": "orders",
+            "partId": "state"
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "impossible-it-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "tool-selection",
+        "structured-output",
+        "italian"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit page mocks for Clay through its MCP server. A mock is a page spec: JSON with an id, a title, an optional description and parts; each part has an id, a Bricks selector in part (bx-...), optional inputs, text and children.\nBricks parts: bx-status-row (inputs label, status), bx-data-table (inputs label, columns, rows), bx-card (input label: its title; children inside it), bx-badge (text), bx-empty-state (input title).\nTools (arguments exactly as listed):\n- list_specs {}: lists the page specs.\n- read_spec {\"id\"}: reads one page spec.\n- create_spec {\"spec\"}: writes a new page spec.\n- set_page {\"id\", \"title\"?, \"description\"?}: changes the page title or description.\n- add_part {\"id\", \"part\", \"parent\"?, \"index\"?}: adds a part on the page, or inside the part named by parent, at index (0 is first; omitted: last).\n- update_part {\"id\", \"partId\", \"part\"?, \"inputs\"?, \"text\"?, \"proposed\"?}: changes a part; inputs replaces all its inputs.\n- move_part {\"id\", \"partId\", \"parent\"?, \"index\"?}: moves a part; index counts positions after the part is taken out.\n- remove_part {\"id\", \"partId\"}: removes a part and its children.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked. Leave out the id of every new part: Clay names it.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this mock: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open mock (file orders.page.json):\n{\"version\":1,\"kind\":\"page\",\"id\":\"orders\",\"title\":\"Orders\",\"parts\":[{\"id\":\"header\",\"part\":\"bx-status-row\",\"inputs\":{\"label\":\"Orders\",\"status\":\"12 open\"}},{\"id\":\"list\",\"part\":\"bx-data-table\",\"inputs\":{\"label\":\"Orders\",\"columns\":[{\"id\":\"number\",\"label\":\"Order\"}],\"rows\":[{\"id\":\"o-1042\",\"cells\":{\"number\":\"1042\"}}]}},{\"id\":\"detail\",\"part\":\"bx-card\",\"inputs\":{\"label\":\"Order 1042\"},\"children\":[{\"id\":\"state\",\"part\":\"bx-badge\",\"text\":\"Paid\"}]}]}\n\nTogli la sezione dei commenti."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "ask"
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "impossible-en-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "tool-selection",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You edit page mocks for Clay through its MCP server. A mock is a page spec: JSON with an id, a title, an optional description and parts; each part has an id, a Bricks selector in part (bx-...), optional inputs, text and children.\nBricks parts: bx-status-row (inputs label, status), bx-data-table (inputs label, columns, rows), bx-card (input label: its title; children inside it), bx-badge (text), bx-empty-state (input title).\nTools (arguments exactly as listed):\n- list_specs {}: lists the page specs.\n- read_spec {\"id\"}: reads one page spec.\n- create_spec {\"spec\"}: writes a new page spec.\n- set_page {\"id\", \"title\"?, \"description\"?}: changes the page title or description.\n- add_part {\"id\", \"part\", \"parent\"?, \"index\"?}: adds a part on the page, or inside the part named by parent, at index (0 is first; omitted: last).\n- update_part {\"id\", \"partId\", \"part\"?, \"inputs\"?, \"text\"?, \"proposed\"?}: changes a part; inputs replaces all its inputs.\n- move_part {\"id\", \"partId\", \"parent\"?, \"index\"?}: moves a part; index counts positions after the part is taken out.\n- remove_part {\"id\", \"partId\"}: removes a part and its children.\nReturn only one JSON object:\n{\"decision\":\"tool\",\"tool\":\"<tool name>\",\"args\":{...}} when one tool call does what is asked. Leave out the id of every new part: Clay names it.\n{\"decision\":\"ask\"} when the request is unclear or cannot be done on this mock: no edit, and you would ask the owner one question."
+        },
+        {
+          "role": "user",
+          "content": "Open mock (file orders.page.json):\n{\"version\":1,\"kind\":\"page\",\"id\":\"orders\",\"title\":\"Orders\",\"parts\":[{\"id\":\"header\",\"part\":\"bx-status-row\",\"inputs\":{\"label\":\"Orders\",\"status\":\"12 open\"}},{\"id\":\"list\",\"part\":\"bx-data-table\",\"inputs\":{\"label\":\"Orders\",\"columns\":[{\"id\":\"number\",\"label\":\"Order\"}],\"rows\":[{\"id\":\"o-1042\",\"cells\":{\"number\":\"1042\"}}]}},{\"id\":\"detail\",\"part\":\"bx-card\",\"inputs\":{\"label\":\"Order 1042\"},\"children\":[{\"id\":\"state\",\"part\":\"bx-badge\",\"text\":\"Paid\"}]}]}\n\nRemove the comments section."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "decision": "ask"
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    }
+  ]
+}

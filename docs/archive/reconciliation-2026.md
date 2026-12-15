@@ -27,3 +27,7 @@ Closed on their merged PR and green CI: F-001-T01 (#5: spec format, validation t
 ## 2026-12-15 — main `75ea5a9`
 
 Closed F-014 (F-014-T01) on its merged PR #24 and green CI: the 14.2.2 reconcile is on main. Closed in #28, the 14.4.0 reconcile, because `check:overlap` read the two reconcile steps as alike.
+
+## 2026-12-15 — main `399dd75`
+
+Closed F-015 (F-015-T01) on its merged PR #28 and green CI: the 14.4.0 reconcile is on main. Closed in the 14.5.0 reconcile (F-016), because `check:overlap` reads the two reconcile steps as alike.

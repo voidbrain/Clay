@@ -8,7 +8,8 @@
   "acceptance": [
     "Owner 2026-12-10 in chat: Clay plans mocks and boards before pages are built, used by NERV (a page) and later by Blueprints; \"plan but dont change priority\": planned at the bottom of the solution order",
     "Freehand strokes on the board; a stroke close to a rectangle becomes a box of that size and place",
-    "Recognition tested with invented strokes (rectangles, near-rectangles, other shapes)"
+    "Recognition tested with invented strokes (rectangles, near-rectangles, other shapes)",
+    "2026-12-15, skipped by queue CL3 (branch queue/cl3-1215, PR #35): freehand strokes on the board need a drawing mode on 🧱 Bricks' board surface (pointer strokes captured on nerv-board-card and a stroke or the recognised box added through its board operations), which @voidbrain/bricks 0.34.0 lacks (version 2 item kinds: box, note, group, image, text, project; no stroke or pen input) and no Bricks record holds yet: bricks:F-054-T05 (ellipse, line, lasso selection) and bricks:F-056-T02 (bx-tool-palette) are near it but draw no freehand stroke. Bricks need: a Bricks record for a freehand pen on the board surface that emits the stroke's points, opened first (Bricks first); the stroke-to-box recognition can then live in Clay with this step's tests. Not worked around with a Clay-only drawing layer"
   ],
   "dependsOn": [
     "F-002-T01",
@@ -44,5 +45,11 @@
   "areas": [
     "board"
   ],
-  "category": "code"
+  "category": "code",
+  "prs": [
+    {
+      "pr": 35,
+      "note": "skipped"
+    }
+  ]
 }

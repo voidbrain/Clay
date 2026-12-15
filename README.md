@@ -42,12 +42,22 @@ npm run clay:open -- ../NERV/clay/pages/<id>.page.json --theme simple --mode dar
 
 Options: `--theme` (`base`, `plain`, `eva`, `simple`; default `base`), `--mode` (`light` or `dark`; default `light`), `--sizes` (widths in px, default `1440,390`), `--port` (default 4310). The viewer only shows the file: a board edited there is not saved. Examples use invented data only.
 
+## Compare with the built page
+
+`npm run clay:compare` takes a screenshot of a page spec's mock and of the built page at the same address, at each of the brief's sizes, and serves a compare view at `http://127.0.0.1:4310/?compare`: per size, the mock with the built page after the build and before it, beside or over the mock with a fade slider (🧱 Bricks' `bx-mock-compare`). Run it once before a build and again after: each run keeps the last screenshot of the built page as "before". Screenshots go to `.clay/compare/<spec name>/` (ignored by Git); a new address starts again with no "before". Ctrl-C stops it.
+
+```bash
+npm run clay:compare -- examples/pages/relay-status.page.json --url http://127.0.0.1:4200/relay --sizes 1440,390
+```
+
+It takes the `clay:open` options; `--url` (an http or https address) is required, and only a `.page.json` compares: a board has no built page.
+
 ## Where things are
 
 ```
 projects/clay/      the @voidbrain/clay library (public API: src/public-api.ts)
 projects/clay-mcp/  the MCP server (Node 24 TypeScript, no build step)
-projects/clay-app/  the mock viewer behind npm run clay:open
+projects/clay-app/  the mock viewer behind npm run clay:open and clay:compare
 e2e/                the browser suite (Playwright, axe per route)
 examples/pages/     invented example page specs (<id>.page.json)
 examples/boards/    invented example boards (<id>.board.json)

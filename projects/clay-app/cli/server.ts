@@ -14,6 +14,8 @@ export interface OpenOptions {
   mode: Mode;
   sizes: number[];
   port: number;
+  /** A compare folder (F-001-T04): served at /clay/compare.json and /clay/compare/<picture>.png. */
+  compare?: string;
 }
 
 export const USAGE =
@@ -64,7 +66,11 @@ const TYPES: Record<string, string> = {
   '.js': 'text/javascript',
   '.css': 'text/css',
   '.ico': 'image/x-icon',
+  '.png': 'image/png',
 };
+
+/** The files a compare folder serves: its manifest and its pictures, nothing else from that folder. */
+const COMPARE_FILE = /^\/clay\/compare(\.json|\/(mock|before|after)-\d+\.png)$/;
 
 /** Serves the built app from `root` and the open file at /clay/open.json. Resolves once it listens. */
 export function serveMock(root: string, o: OpenOptions): Promise<Server> {
@@ -93,6 +99,23 @@ export function serveMock(root: string, o: OpenOptions): Promise<Server> {
       res
         .writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' })
         .end(JSON.stringify(body));
+      return;
+    }
+    if (o.compare && COMPARE_FILE.test(path)) {
+      const name = path === '/clay/compare.json' ? 'compare.json' : basename(path);
+      let body: Buffer;
+      try {
+        body = readFileSync(join(o.compare, name));
+      } catch {
+        res.writeHead(404).end('Not found');
+        return;
+      }
+      res
+        .writeHead(200, {
+          'content-type': TYPES[extname(name)] ?? 'application/json',
+          'cache-control': 'no-store',
+        })
+        .end(body);
       return;
     }
     const file = join(root, path === '/' ? 'index.html' : path);

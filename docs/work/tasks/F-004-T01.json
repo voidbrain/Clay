@@ -42,5 +42,11 @@
   "areas": [
     "prompts"
   ],
-  "category": "docs"
+  "category": "docs",
+  "prs": [
+    {
+      "pr": 25,
+      "note": "recorded"
+    }
+  ]
 }

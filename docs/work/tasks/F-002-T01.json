@@ -53,5 +53,11 @@
       "kind": "supersedes",
       "why": "Owner 2026-12-10: the drawing board moves to Clay, one version; NERV keeps only showing a Clay board on its page"
     }
+  ],
+  "prs": [
+    {
+      "pr": 25,
+      "note": "recorded"
+    }
   ]
 }

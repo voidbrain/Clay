@@ -1,0 +1,166 @@
+/*
+ * Clay's MCP server (F-001-T03): JSON-RPC 2.0 over stdio, one message per line, as MCP's stdio transport says.
+ * Hand-written, without the SDK, like 🚦 Coordinator's src/mcp.mjs. It serves one folder of page specs
+ * (`<id>.page.json`); a file is written only after its operation passed validatePageSpec, so a refused operation
+ * leaves it unchanged. Start: node projects/clay-mcp/src/server.ts <folder> (README, "MCP server").
+ */
+import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { createInterface } from 'node:readline';
+import { validatePageSpec, type PageSpec } from '../../clay/src/spec/spec.ts';
+import { edit, TOOLS, type Args } from './operations.ts';
+
+const PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05'];
+const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const SUFFIX = '.page.json';
+
+class Refused extends Error {}
+
+/** The spec store: one folder, a file per spec, named by its id. */
+export class SpecFolder {
+  readonly dir: string;
+  constructor(dir: string) {
+    this.dir = resolve(dir);
+  }
+
+  private path(id: unknown): string {
+    if (typeof id !== 'string' || !KEBAB.test(id)) throw new Refused('id: must be kebab-case');
+    return join(this.dir, id + SUFFIX);
+  }
+
+  list() {
+    return readdirSync(this.dir)
+      .filter((f) => f.endsWith(SUFFIX))
+      .sort()
+      .map((f) => {
+        const r = this.load(join(this.dir, f));
+        return r.ok ? { id: r.spec.id, title: r.spec.title } : { file: f, errors: r.errors };
+      });
+  }
+
+  private load(path: string) {
+    try {
+      return validatePageSpec(JSON.parse(readFileSync(path, 'utf8')));
+    } catch (e) {
+      return { ok: false as const, errors: [`file: ${(e as Error).message}`] };
+    }
+  }
+
+  read(id: unknown): PageSpec {
+    const path = this.path(id);
+    if (!existsSync(path)) throw new Refused(`no spec "${String(id)}"`);
+    const r = this.load(path);
+    if (!r.ok) throw new Refused(`the file does not load: ${r.errors.join('; ')}`);
+    if (r.spec.id !== id) throw new Refused(`the file names id "${r.spec.id}"`);
+    return r.spec;
+  }
+
+  /** Writes through a temporary file and a rename, so a reader never sees half a spec. */
+  private write(spec: PageSpec) {
+    const path = this.path(spec.id);
+    writeFileSync(path + '.tmp', JSON.stringify(spec, null, 2) + '\n');
+    renameSync(path + '.tmp', path);
+  }
+
+  create(value: unknown): PageSpec {
+    const r = validatePageSpec(value);
+    if (!r.ok) throw new Refused(r.errors.join('; '));
+    if (existsSync(this.path(r.spec.id))) throw new Refused(`spec "${r.spec.id}" exists`);
+    this.write(r.spec);
+    return r.spec;
+  }
+
+  apply(name: string, args: Args): PageSpec {
+    const r = edit(this.read(args['id']), name, args);
+    if (!r.ok) throw new Refused(r.reason);
+    this.write(r.spec);
+    return r.spec;
+  }
+}
+
+/** Runs one tool; a refusal is a tool error with its reason, never a write. */
+export function callTool(folder: SpecFolder, name: string, args: Args) {
+  const reply = (value: unknown, isError = false) => ({
+    content: [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value) }],
+    ...(isError ? { isError: true } : {}),
+  });
+  try {
+    if (name === 'list_specs') return reply(folder.list());
+    if (name === 'read_spec') return reply(folder.read(args['id']));
+    if (name === 'create_spec') return reply(folder.create(args['spec']));
+    return reply(folder.apply(name, args));
+  } catch (e) {
+    if (e instanceof Refused) return reply(`Refused: ${e.message}. The file is unchanged.`, true);
+    throw e;
+  }
+}
+
+type Message = { jsonrpc?: string; id?: string | number | null; method?: string; params?: Args };
+
+/** Answers one JSON-RPC message; a notification gets no answer (null). */
+export function handle(folder: SpecFolder, m: Message) {
+  if (m.id === undefined || m.id === null) return null;
+  const answer = (body: object) => ({ jsonrpc: '2.0', id: m.id, ...body });
+  const params = m.params ?? {};
+  switch (m.method) {
+    case 'initialize': {
+      const asked = String(params['protocolVersion']);
+      return answer({
+        result: {
+          protocolVersion: PROTOCOLS.includes(asked) ? asked : PROTOCOLS[0],
+          capabilities: { tools: { listChanged: false } },
+          serverInfo: { name: 'clay', version: '0.0.0' },
+        },
+      });
+    }
+    case 'ping':
+      return answer({ result: {} });
+    case 'tools/list':
+      return answer({ result: { tools: TOOLS } });
+    case 'tools/call': {
+      const name = String(params['name']);
+      if (!TOOLS.some((t) => t.name === name))
+        return answer({ error: { code: -32602, message: `unknown tool ${name}` } });
+      return answer({ result: callTool(folder, name, (params['arguments'] ?? {}) as Args) });
+    }
+    default:
+      return answer({ error: { code: -32601, message: `method not found: ${m.method}` } });
+  }
+}
+
+function main(dir: string | undefined) {
+  if (!dir || !existsSync(dir)) {
+    process.stderr.write('Usage: node projects/clay-mcp/src/server.ts <folder of page specs>\n');
+    process.exit(2);
+  }
+  const folder = new SpecFolder(dir);
+  const send = (out: object) => process.stdout.write(JSON.stringify(out) + '\n');
+  const lines = createInterface({ input: process.stdin });
+  lines.on('line', (line) => {
+    if (!line.trim()) return;
+    let m: Message;
+    try {
+      m = JSON.parse(line) as Message;
+    } catch {
+      return send({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'parse error' } });
+    }
+    if (typeof m !== 'object' || m === null || Array.isArray(m))
+      return send({
+        jsonrpc: '2.0',
+        id: null,
+        error: { code: -32600, message: 'invalid request' },
+      });
+    try {
+      const out = handle(folder, m);
+      if (out) send(out);
+    } catch (e) {
+      send({
+        jsonrpc: '2.0',
+        id: m.id ?? null,
+        error: { code: -32603, message: (e as Error).message },
+      });
+    }
+  });
+}
+
+if (import.meta.main) main(process.argv[2]);

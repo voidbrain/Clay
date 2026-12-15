@@ -1,0 +1,114 @@
+import { readFileSync } from 'node:fs';
+import { TestBed } from '@angular/core/testing';
+import { ClaySpecRenderer, checkRenderable } from './spec-renderer';
+
+const example = () => JSON.parse(readFileSync('examples/pages/relay-status.page.json', 'utf8'));
+
+async function render(spec: unknown) {
+  const fixture = TestBed.createComponent(ClaySpecRenderer);
+  fixture.componentRef.setInput('spec', spec);
+  await fixture.whenStable();
+  return { fixture, el: fixture.nativeElement as HTMLElement };
+}
+
+const page = (parts: unknown[]) => ({ version: 1, kind: 'page', id: 'p', title: 'P', parts });
+const errors = (value: unknown) => {
+  const r = checkRenderable(value);
+  return r.ok ? [] : r.errors;
+};
+
+describe('ClaySpecRenderer (F-001-T02)', () => {
+  it('renders the example spec as live Bricks parts with its invented data', async () => {
+    const { el } = await render(example());
+    expect(el.querySelector('bx-alert')).toBeNull();
+    const row = el.querySelector('bx-status-row')!;
+    expect(row.textContent).toContain('Mesh');
+    expect(row.textContent).toContain('3 relays up');
+    const table = el.querySelector('bx-data-table')!;
+    expect(table.querySelectorAll('tbody tr')).toHaveLength(3);
+    expect(table.textContent).toContain('Relay east');
+    const card = el.querySelector('bx-card')!;
+    expect(card.querySelector('bx-badge')!.textContent).toContain('Up');
+    const proposed = card.querySelector('bx-empty-state')!;
+    expect(proposed.textContent).toContain('Proposed part: bx-floor-plan');
+    expect(proposed.textContent).toContain('No Bricks part shows where a relay stands');
+  });
+
+  it('keeps the parts usable: a sortable header sorts the rows', async () => {
+    const { fixture, el } = await render(example());
+    const names = () =>
+      [...el.querySelectorAll('bx-data-table tbody tr')].map((r) =>
+        r.querySelector('td, th')!.textContent!.trim(),
+      );
+    expect(names()).toEqual(['Relay north', 'Relay south', 'Relay east']);
+    el.querySelector<HTMLButtonElement>('bx-data-table thead button')!.click();
+    await fixture.whenStable();
+    expect(names()).toEqual(['Relay east', 'Relay north', 'Relay south']);
+  });
+
+  it('shows the validation errors of an invalid spec instead of parts', async () => {
+    const { el } = await render({ ...example(), version: 2 });
+    expect(el.querySelector('bx-alert')!.textContent).toContain('version: must be 1');
+    expect(el.querySelector('bx-data-table')).toBeNull();
+  });
+
+  it('replaces the rendered parts when the spec changes', async () => {
+    const { fixture, el } = await render(example());
+    fixture.componentRef.setInput(
+      'spec',
+      page([{ id: 'b', part: 'bx-badge', inputs: { tone: 'warn' }, text: 'Late' }]),
+    );
+    await fixture.whenStable();
+    expect(el.querySelector('bx-data-table')).toBeNull();
+    expect(el.querySelector('bx-badge')!.textContent).toContain('Late');
+  });
+});
+
+describe('checkRenderable (F-001-T02)', () => {
+  it('accepts the example spec', () => {
+    expect(errors(example())).toEqual([]);
+  });
+
+  it('refuses a selector Clay cannot render', () => {
+    expect(errors(page([{ id: 'a', part: 'bx-unknown-part' }]))).toEqual([
+      'parts[0].part: Clay cannot render "bx-unknown-part" yet',
+    ]);
+  });
+
+  it('refuses an input the part does not have and a missing required input', () => {
+    expect(
+      errors(page([{ id: 'a', part: 'bx-status-row', inputs: { label: 'A', colour: 'red' } }])),
+    ).toEqual([
+      'parts[0].inputs.colour: "bx-status-row" has no such input',
+      'parts[0].inputs.status: "bx-status-row" needs it',
+    ]);
+  });
+
+  it('refuses text or parts inside a part with no content slot, nested parts included', () => {
+    expect(
+      errors(
+        page([
+          {
+            id: 'a',
+            part: 'bx-card',
+            children: [{ id: 'b', part: 'bx-empty-state', inputs: { title: 'T' }, text: 'x' }],
+          },
+        ]),
+      ),
+    ).toEqual(['parts[0].children[0]: "bx-empty-state" takes no text or parts inside it']);
+  });
+
+  it('refuses parts inside a proposed part', () => {
+    expect(
+      errors(
+        page([
+          { id: 'a', part: 'bx-new', proposed: 'Why', children: [{ id: 'b', part: 'bx-badge' }] },
+        ]),
+      ),
+    ).toEqual(['parts[0].children: a proposed part cannot hold parts']);
+  });
+
+  it('passes validation errors through unchanged', () => {
+    expect(errors({ kind: 'page' })).toContain('version: must be 1');
+  });
+});

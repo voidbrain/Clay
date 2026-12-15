@@ -23,7 +23,7 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 
 - It MUST pass all AXE checks.
 - It MUST follow all WCAG AA minimums, including focus management, color contrast, and ARIA attributes.
-- Clay has no browser suite yet. The step that renders its first page (F-001-T02) adds one, with one axe pass per page through the harness helper `tools/axe-routes.mjs` (F-109-T01; copy it then and add it to `copied` in `.harness.json`), tagged `@axe` so the CI snippet runs it as its own step. <!-- project -->
+- Clay has no browser suite yet. The step that opens a mock in a browser (F-001-T05) adds one, with one axe pass per page through the harness helper `tools/axe-routes.mjs` (F-109-T01; copy it then and add it to `copied` in `.harness.json`), tagged `@axe` so the CI snippet runs it as its own step. <!-- project -->
 
 ### Components
 

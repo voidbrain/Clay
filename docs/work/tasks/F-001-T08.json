@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "F-001-T08",
+  "parent": "F-001",
+  "title": "MCP server: board operations on board files",
+  "goal": "Agents edit boards through checked operations, as they edit page specs",
+  "status": "planned",
+  "acceptance": [
+    "Split from F-001-T03 on 2026-12-15 (queue CLY; review of queue/cly-1215): F-001-T03 shipped page specs only and promised board operations after F-002-T01, which is now implemented. The server lists, reads, creates and edits <id>.board.json files through Bricks' board operations (applyBoardFileOps in projects/clay/src/spec/board.ts), attributed to the agent, a refusal leaving the file unchanged; tests for valid and invalid operations; README and AGENTS.md updated (agents then have a board tool)"
+  ],
+  "dependsOn": [
+    "F-001-T03",
+    "F-002-T01"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-15",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 25,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "mcp"
+  ]
+}

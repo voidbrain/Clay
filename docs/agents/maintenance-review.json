@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-14T20:53:10.701Z",
+  "reviewed": "2026-12-15T01:10:45.987Z",
   "policy": "84ea164baa18992ca8d0ac7969e57c989635ab87683e35ac57d5e639f2542718",
   "inputs": {
-    "AGENTS.md": "8abc30752785f636e5966e1ea51497aceaac55d486be2fefb0458d1d50849821",
+    "AGENTS.md": "d9be67f6132ffe6ffad3b9e4e7eab6caadcef09f92024647c70a13005fd60160",
     "docs/BACKLOG-RULES.md": "1b7e34bc74f8cf2b56a2063f520bde883e51b82fa089e7b7fa37d47a2623aa48",
     "docs/agents/architecture-review.md": "510f31a98b5d3baf8ea2a86609588c81d67b55c49918f70e9aeb05c9d9b9af5b",
     "docs/agents/areas.md": "a97fcc6215df21e9e454df3a52a571896d52046b969cf5ce9d663c2a84957375",
@@ -122,6 +122,12 @@
       "disposition": "no-change",
       "target": "tools/work-items.mjs",
       "evidence": "F-014-T01: Harness 14.2.0 -> 14.2.2 copied tools/work-items.mjs (work:pr refuses a record ID unless --all-steps), tools/verification.mjs (JSDoc), tools/merge-when-green.mjs (train regenerates the archive recap), tools/check-conventions.mjs (skips ignored files) and docs/agents/pull-requests.md byte for byte; no project rule changes."
+    },
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "AGENTS.md",
+      "evidence": "2026-12-15 (F-007-T01, F-001-T03, F-002-T01; queue/cly-1215): AGENTS.md project lines only: a mock starts from a brief (docs/brief.md) and the agent asks only for the required fields still empty; the MCP server lives in projects/clay-mcp/ (no longer planned); spec/ also holds the board file format. No harness rule changed; the safety block is untouched (check:rules). Review of the branch: the boards line now says agents have no board tool until the server carries board operations (F-001-T08)."
     }
   ]
 }

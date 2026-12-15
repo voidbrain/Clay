@@ -8,8 +8,12 @@
     {
       "id": "header",
       "part": "bx-status-row",
-      "inputs": { "label": "Mesh", "tone": "ok" },
-      "text": "3 relays up, last sync 2 minutes ago"
+      "inputs": {
+        "label": "Mesh",
+        "status": "3 relays up",
+        "tone": "ok",
+        "detail": "Last sync 2 minutes ago"
+      }
     },
     {
       "id": "relays",

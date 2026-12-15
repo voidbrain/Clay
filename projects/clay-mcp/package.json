@@ -1,0 +1,11 @@
+{
+  "name": "@voidbrain/clay-mcp",
+  "version": "0.0.0",
+  "description": "Clay's MCP server: agents list, read and edit page specs through validated operations",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  }
+}

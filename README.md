@@ -1,8 +1,8 @@
 # 🗿 Clay
 
-Mocks and boards before pages are built. A mock is a drawing, also made from a photo of a paper sketch, that becomes 🧱 [Bricks](https://github.com/voidbrain/bricks) parts, or proposes a new Bricks part when none fits; a page is written as a spec of Bricks parts with invented data and rendered for real. Clay is a standalone project, used by 𖣂 NERV (a page) and later by 🏗️ Blueprints. It ships as an Angular package, `@voidbrain/clay` (the editor and pages, built from Bricks parts), and, planned, an MCP server in Node 24 TypeScript so agents read and edit mocks and boards through validated operations. Boards and mocks are saved as files in Git.
+Mocks and boards before pages are built. A mock is a drawing, also made from a photo of a paper sketch, that becomes 🧱 [Bricks](https://github.com/voidbrain/bricks) parts, or proposes a new Bricks part when none fits; a page is written as a spec of Bricks parts with invented data and rendered for real. Clay is a standalone project, used by 𖣂 NERV (a page) and later by 🏗️ Blueprints. It ships as an Angular package, `@voidbrain/clay` (the editor and pages, built from Bricks parts), and an MCP server in Node 24 TypeScript so agents read and edit page specs through validated operations (boards follow). Boards and mocks are saved as files in Git.
 
-Status: the workspace and checks are in place; the library holds the page spec format (`validatePageSpec`, version 1, with an invented example in `examples/pages/`). The plan is in the [backlog](https://github.com/voidbrain/Clay/blob/backlog-views/docs/BACKLOG.md): page spec and mocks (F-001), drawing board (F-002), from drawing to Bricks (F-003), prompts for Misato and Claude (F-004).
+Status: the library holds the page spec format (`validatePageSpec`, version 1), its renderer (`clay-spec-renderer`: a spec as live Bricks parts), the board file format and `clay-board` (a board file on Bricks' board surface), with invented examples in `examples/`. The MCP server edits page specs. The plan is in the [backlog](https://github.com/voidbrain/Clay/blob/backlog-views/docs/BACKLOG.md): page spec and mocks (F-001), drawing board (F-002), from drawing to Bricks (F-003), prompts for Misato and Claude (F-004).
 
 ## Run it
 
@@ -10,20 +10,33 @@ Node 24 or newer.
 
 ```bash
 npm ci
-npm test            # unit tests (Vitest through ng test clay)
+npm test            # unit tests (Vitest through ng test clay), then the MCP server's (node --test)
 npm run build       # library package in dist/clay
 npm run check:fast  # format, lint, type check and the backlog and harness checks
 ```
 
+## MCP server
+
+`projects/clay-mcp/` serves one folder of page specs (`<id>.page.json`) to an agent over stdio (JSON-RPC, MCP's stdio transport). Its tools: `list_specs`, `read_spec`, `create_spec`, `set_page`, `add_part`, `update_part`, `move_part`, `remove_part`. Each edit is checked with `validatePageSpec` before the file is written; a refused one returns its reason and leaves the file unchanged. Node runs the TypeScript directly; there is no build step.
+
+```bash
+node projects/clay-mcp/src/server.ts clay/pages           # start it on a folder of specs
+claude mcp add clay -- node "$PWD/projects/clay-mcp/src/server.ts" "$PWD/examples/pages"   # connect Claude Code
+```
+
+Other MCP clients take the same command and argument as a stdio server.
+
 ## Where things are
 
 ```
-projects/clay/   the @voidbrain/clay library (public API: src/public-api.ts)
-examples/pages/  invented example page specs (<id>.page.json)
-docs/            backlog, rules, style guide, agent procedures, audits, archive
-docs/work/       backlog record and step sources (docs/BACKLOG.md is built from them)
-tools/           harness checks and tools (copied from the project harness)
-.github/         CI and maintenance workflows, Dependabot
+projects/clay/      the @voidbrain/clay library (public API: src/public-api.ts)
+projects/clay-mcp/  the MCP server (Node 24 TypeScript, no build step)
+examples/pages/     invented example page specs (<id>.page.json)
+examples/boards/    invented example boards (<id>.board.json)
+docs/               backlog, rules, style guide, agent procedures, audits, archive
+docs/work/          backlog record and step sources (docs/BACKLOG.md is built from them)
+tools/              harness checks and tools (copied from the project harness)
+.github/            CI and maintenance workflows, Dependabot
 ```
 
 ## Working on it

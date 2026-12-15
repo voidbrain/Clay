@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "kind": "board",
+  "id": "relay-mesh",
+  "title": "Relay mesh",
+  "readOnly": false,
+  "items": [
+    { "id": "site", "kind": "group", "x": 0, "y": 0, "w": 520, "h": 220, "label": "Invented site" },
+    { "id": "north", "kind": "box", "x": 40, "y": 60, "w": 160, "h": 80, "label": "Relay north", "group": "site" },
+    { "id": "south", "kind": "box", "x": 320, "y": 60, "w": 160, "h": 80, "label": "Relay south", "group": "site" },
+    { "id": "todo", "kind": "note", "x": 40, "y": 280, "w": 200, "h": 100, "label": "Show the queue on each relay" }
+  ],
+  "links": [{ "id": "north-south", "from": "north", "to": "south", "label": "sync" }]
+}

@@ -1,0 +1,163 @@
+/*
+ * From a drawing to Bricks parts (F-003-T01): each box or group on a board file becomes the nearest 🧱 Bricks part,
+ * judged by its shape, size and label, and the page spec is written from them in reading order (top to bottom, then
+ * left to right; a group's boxes inside its part). A box no part fits becomes a proposed part, and Clay writes a
+ * Bricks record proposal for the owner to open in Bricks: Clay never adds the part itself (Bricks first). Sticky
+ * notes are remarks on the drawing, not parts, and stay out of the spec. Framework-free: no Angular imports here.
+ */
+import type { BoardItem } from '@voidbrain/bricks/contract';
+import type { BoardFile } from './board';
+import { validatePageSpec, type PageSpec, type SpecPart, type SpecValue } from './spec';
+
+/** A Bricks record for the owner to open in 🧱 Bricks, written when no part fits a drawn box. */
+export interface BricksProposal {
+  /** The board item it comes from. */
+  item: string;
+  title: string;
+  issue: string;
+  check: string;
+}
+
+/** Which Bricks part a drawn item became; `part` is null when none fits. */
+export interface PartMatch {
+  item: string;
+  part: string | null;
+}
+
+export type BoardToSpecResult =
+  | { ok: true; spec: PageSpec; matches: PartMatch[]; proposals: BricksProposal[] }
+  | { ok: false; errors: string[] };
+
+/** A label word that names a part counts more than a shape that looks like one; a shape alone is not enough. */
+const WORD = 2;
+const SHAPE = 1;
+
+interface Candidate {
+  part: string;
+  /** Words in the label that name this part, English and Italian. */
+  words: RegExp;
+  /** How much the drawn size and shape look like this part: 0, SHAPE, or WORD for a badge (its size alone gives it away). */
+  shape: (w: number, h: number) => number;
+  /** The part's inputs and text, invented from the label. */
+  fill: (label: string) => Pick<SpecPart, 'inputs' | 'text'>;
+}
+
+/** The parts a box can become, in the order that breaks a tie. */
+const CANDIDATES: readonly Candidate[] = [
+  {
+    part: 'bx-data-table',
+    words: /\b(table|list|rows|tabella|elenco|lista|righe)\b/i,
+    shape: (w, h) => (w >= 300 && h >= 150 ? SHAPE : 0),
+    fill: (label) => ({
+      inputs: {
+        label,
+        columns: [{ id: 'name', label: 'Name' }],
+        rows: [{ id: 'row-1', cells: { name: 'Example' } }],
+      },
+    }),
+  },
+  {
+    part: 'bx-status-row',
+    words: /\b(status|state|stato)\b/i,
+    shape: (w, h) => (h <= 60 && w >= 4 * h ? SHAPE : 0),
+    fill: (label) => {
+      const [name, ...rest] = label.split(':');
+      return {
+        inputs: { label: name!.trim() || label, status: rest.join(':').trim() || 'Unknown' },
+      };
+    },
+  },
+  {
+    part: 'bx-empty-state',
+    words: /\b(empty|nothing|vuot[oa]|nessun[oa]?)\b/i,
+    shape: () => 0,
+    fill: (label) => ({ inputs: { title: label } }),
+  },
+  {
+    part: 'bx-badge',
+    words: /\b(badge|tag|etichetta)\b/i,
+    shape: (w, h) => (w <= 120 && h <= 40 ? WORD : 0),
+    fill: (label) => ({ text: label }),
+  },
+  {
+    part: 'bx-card',
+    words: /\b(card|panel|detail|scheda|pannello|dettaglio)\b/i,
+    shape: () => 0,
+    fill: (label) => ({ inputs: { label } }),
+  },
+];
+
+/** The nearest Bricks part for a drawn box, or null when none scores enough. */
+function nearest(item: BoardItem): Candidate | null {
+  let best: Candidate | null = null;
+  let top = 1;
+  for (const c of CANDIDATES) {
+    const score = (c.words.test(item.label) ? WORD : 0) + c.shape(item.w, item.h);
+    if (score > top) [best, top] = [c, score];
+  }
+  return best;
+}
+
+const kebab = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+const readingOrder = (a: BoardItem, b: BoardItem) => a.y - b.y || a.x - b.x;
+
+/** Writes a page spec from a board's boxes and groups: the nearest Bricks parts, proposals where none fits. */
+export function boardToSpec(board: BoardFile): BoardToSpecResult {
+  const matches: PartMatch[] = [];
+  const proposals: BricksProposal[] = [];
+  const ids = new Set<string>();
+  const uniqueId = (base: string) => {
+    const root = kebab(base) || 'part';
+    let id = root;
+    for (let n = 2; ids.has(id); n++) id = `${root}-${n}`;
+    ids.add(id);
+    return id;
+  };
+
+  const box = (item: BoardItem): SpecPart => {
+    const id = uniqueId(item.id);
+    const found = nearest(item);
+    if (found) {
+      matches.push({ item: item.id, part: found.part });
+      return { id, part: found.part, ...found.fill(item.label) };
+    }
+    matches.push({ item: item.id, part: null });
+    const name = kebab(item.label).slice(0, 40).replace(/-+$/, '') || id;
+    const proposed = `No Bricks part fits the drawn box "${item.label}" (${item.w} × ${item.h})`;
+    proposals.push({
+      item: item.id,
+      title: `A Bricks part for "${item.label}" (bx-${name}), proposed by 🗿 Clay`,
+      issue: `${proposed} on the board "${board.title}"; Clay keeps it as a proposed part until Bricks has one.`,
+      check: `bx-${name} exists in @voidbrain/bricks with a test and a catalogue entry, and Clay's board "${board.id}" matches the box to it.`,
+    });
+    return { id, part: `bx-${name}`, proposed };
+  };
+
+  const drawn = board.items.filter((i) => i.kind !== 'note').sort(readingOrder);
+  const parts = drawn
+    .filter((i) => !i.group)
+    .map((item): SpecPart => {
+      if (item.kind !== 'group') return box(item);
+      const id = uniqueId(item.id);
+      matches.push({ item: item.id, part: 'bx-card' });
+      const inside = drawn.filter((i) => i.group === item.id).map(box);
+      const inputs: Record<string, SpecValue> = { label: item.label };
+      return { id, part: 'bx-card', inputs, ...(inside.length ? { children: inside } : {}) };
+    });
+
+  const checked = validatePageSpec({
+    version: 1,
+    kind: 'page',
+    id: board.id,
+    title: board.title,
+    parts,
+  });
+  return checked.ok ? { ok: true, spec: checked.spec, matches, proposals } : checked;
+}

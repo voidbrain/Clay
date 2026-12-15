@@ -13,7 +13,7 @@
     "build": "ng build clay",
     "watch": "ng build clay --watch --configuration development",
     "test": "ng test clay --watch=false && npm run -s test:mcp",
-    "test:mcp": "node --test projects/clay-mcp/test/",
+    "test:mcp": "node --test \"projects/clay-mcp/test/*.test.ts\"",
     "typecheck": "tsc -p projects/clay/tsconfig.lib.json --noEmit --noUnusedLocals --noUnusedParameters && tsc -p projects/clay/tsconfig.spec.json --noEmit && tsc -p projects/clay-mcp/tsconfig.json",
     "lint": "eslint .",
     "format": "prettier --write \"projects/**/*.{ts,css,html}\"",

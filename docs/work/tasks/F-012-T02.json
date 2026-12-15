@@ -6,9 +6,12 @@
   "goal": "Hold hand-built UI to a baseline that every reconcile lowers (Harness F-139-T04)",
   "status": "planned",
   "acceptance": [
-    "Once the installed @voidbrain/bricks ships ui-roles.json (🧱 Bricks:F-062-T01, Bricks#338, not on npm on 2026-12-14): conventions.uiRoles is node_modules/@voidbrain/bricks/ui-roles.json; node tools/check-conventions.mjs --baseline writes docs/ui-baseline.json from that day's counts; .harness.json records conventions.uiReconciled { version, total } (no previous at the first); check:conventions and check:freshness pass"
+    "Once the installed @voidbrain/bricks ships ui-roles.json (🧱 Bricks:F-062-T01, Bricks#338, not on npm on 2026-12-14): conventions.uiRoles is node_modules/@voidbrain/bricks/ui-roles.json; node tools/check-conventions.mjs --baseline writes docs/ui-baseline.json from that day's counts; .harness.json records conventions.uiReconciled { version, total } (no previous at the first); check:conventions and check:freshness pass",
+    "2026-12-15, skipped by queue CL2 (branch queue/cl2-1215): @voidbrain/bricks 0.33.0, the latest on npm, still ships no ui-roles.json (🧱 Bricks:F-062-T01 planned; its record PR Bricks#338 merged, the file not released), so conventions.uiRoles has nothing to point at; dependsOn now names bricks:F-062-T01"
   ],
-  "dependsOn": [],
+  "dependsOn": [
+    "bricks:F-062-T01"
+  ],
   "resources": [
     "AGENTS.md"
   ],

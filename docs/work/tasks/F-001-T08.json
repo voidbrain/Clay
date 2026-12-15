@@ -4,16 +4,20 @@
   "parent": "F-001",
   "title": "MCP server: board operations on board files",
   "goal": "Agents edit boards through checked operations, as they edit page specs",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "Split from F-001-T03 on 2026-12-15 (queue CLY; review of queue/cly-1215): F-001-T03 shipped page specs only and promised board operations after F-002-T01, which is now implemented. The server lists, reads, creates and edits <id>.board.json files through Bricks' board operations (applyBoardFileOps in projects/clay/src/spec/board.ts), attributed to the agent, a refusal leaving the file unchanged; tests for valid and invalid operations; README and AGENTS.md updated (agents then have a board tool)"
+    "Split from F-001-T03 on 2026-12-15 (queue CLY; review of queue/cly-1215): F-001-T03 shipped page specs only and promised board operations after F-002-T01, which is now implemented. The server lists, reads, creates and edits <id>.board.json files through Bricks' board operations (applyBoardFileOps in projects/clay/src/spec/board.ts), attributed to the agent, a refusal leaving the file unchanged; tests for valid and invalid operations; README and AGENTS.md updated (agents then have a board tool)",
+    "2026-12-15, implemented on branch queue/cl3-1215 (queue CL3), PR #31: the MCP server takes an optional second folder of boards (node projects/clay-mcp/src/server.ts <pages> <boards>) and lists four board tools (projects/clay-mcp/src/board-tools.ts): list_boards, read_board, create_board (validateBoardFile, refused when the id is taken) and edit_board, which applies Bricks' board operations through applyBoardFileOps in order, all or nothing, each stamped by: \"agent\" by the server (a by the agent sends is overwritten), and refuses a read-only board (a generated view); a refusal is a tool error with its reason and the file byte-identical; writes go through a temporary file and a rename; without a boards folder the board tools refuse. README (MCP server) and AGENTS.md (agents now have a board tool) updated; server.test.ts's tools/list expectation gained the four board tools (deliberate: the server now lists them). Evidence: 7 tests in projects/clay-mcp/test/boards.test.ts (list and read with a broken file, add/connect/move/label written as the agent, create and its refusals, invalid operations refused all or nothing with the file unchanged, read-only refused, no boards folder refused, tools/call); npm run test:mcp 34 passed locally (7 new), check:fast green. Board cases in the Gauntlet pack are follow-up F-001-T09 (pack.test.ts checks the page spec TOOLS only)",
+    "Review of PR #31 (coordinator, 2026-12-15), no blockers; fixed with failing tests committed first: create_board stamps by: \"agent\" on every item and link (an owner by the agent sends is overwritten) and refuses readOnly: true (a generated view is not an agent's to create); a refusal ending in a full stop no longer gets a second one. Evidence: boards.test.ts 10 tests, npm run test:mcp 37 passed, check:fast green. The pre-existing unbounded stdin line is B-001"
   ],
   "dependsOn": [
     "F-001-T03",
     "F-002-T01"
   ],
   "resources": [
-    "AGENTS.md"
+    "AGENTS.md",
+    "README.md",
+    "projects/clay-mcp/**"
   ],
   "capabilities": [
     "bounded-edit"
@@ -37,6 +41,10 @@
     {
       "pr": 25,
       "note": "recorded"
+    },
+    {
+      "pr": 31,
+      "note": "queue CL3"
     }
   ],
   "areas": [

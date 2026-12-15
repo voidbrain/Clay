@@ -1,8 +1,8 @@
 # 🗿 Clay
 
-Mocks and boards before pages are built. A mock is a drawing, also made from a photo of a paper sketch, that becomes 🧱 [Bricks](https://github.com/voidbrain/bricks) parts, or proposes a new Bricks part when none fits; a page is written as a spec of Bricks parts with invented data and rendered for real. Clay is a standalone project, used by 𖣂 NERV (a page) and later by 🏗️ Blueprints. It ships as an Angular package, `@voidbrain/clay` (the editor and pages, built from Bricks parts), and an MCP server in Node 24 TypeScript so agents read and edit page specs through validated operations (boards follow). Boards and mocks are saved as files in Git.
+Mocks and boards before pages are built. A mock is a drawing, also made from a photo of a paper sketch, that becomes 🧱 [Bricks](https://github.com/voidbrain/bricks) parts, or proposes a new Bricks part when none fits; a page is written as a spec of Bricks parts with invented data and rendered for real. Clay is a standalone project, used by 𖣂 NERV (a page) and later by 🏗️ Blueprints. It ships as an Angular package, `@voidbrain/clay` (the editor and pages, built from Bricks parts), and an MCP server in Node 24 TypeScript so agents read and edit page specs and boards through validated operations. Boards and mocks are saved as files in Git.
 
-Status: the library holds the page spec format (`validatePageSpec`, version 1), its renderer (`clay-spec-renderer`: a spec as live Bricks parts), the board file format and `clay-board` (a board file on Bricks' board surface), and `boardToSpec` (a board's boxes and groups written as a page spec of the nearest Bricks parts, with a Bricks record proposal for a box no part fits), with invented examples in `examples/`. The MCP server edits page specs, and `npm run clay:open` shows a spec or board in a browser. The plan is in the [backlog](https://github.com/voidbrain/Clay/blob/backlog-views/docs/BACKLOG.md): page spec and mocks (F-001), drawing board (F-002), from drawing to Bricks (F-003), prompts for Misato and Claude (F-004).
+Status: the library holds the page spec format (`validatePageSpec`, version 1), its renderer (`clay-spec-renderer`: a spec as live Bricks parts), the board file format and `clay-board` (a board file on Bricks' board surface), and `boardToSpec` (a board's boxes and groups written as a page spec of the nearest Bricks parts, with a Bricks record proposal for a box no part fits), with invented examples in `examples/`. The MCP server edits page specs and boards, and `npm run clay:open` shows a spec or board in a browser. The plan is in the [backlog](https://github.com/voidbrain/Clay/blob/backlog-views/docs/BACKLOG.md): page spec and mocks (F-001), drawing board (F-002), from drawing to Bricks (F-003), prompts for Misato and Claude (F-004).
 
 ## Run it
 
@@ -18,14 +18,14 @@ npm run build:app && npm run test:browser   # the browser suite: each example in
 
 ## MCP server
 
-`projects/clay-mcp/` serves one folder of page specs (`<id>.page.json`) to an agent over stdio (JSON-RPC, MCP's stdio transport). Its tools: `list_specs`, `read_spec`, `create_spec`, `set_page`, `add_part`, `update_part`, `move_part`, `remove_part`. Each edit is checked with `validatePageSpec` before the file is written; a refused one returns its reason and leaves the file unchanged. Node runs the TypeScript directly; there is no build step.
+`projects/clay-mcp/` serves one folder of page specs (`<id>.page.json`) and, when given a second folder, the boards in it (`<id>.board.json`) to an agent over stdio (JSON-RPC, MCP's stdio transport). Page spec tools: `list_specs`, `read_spec`, `create_spec`, `set_page`, `add_part`, `update_part`, `move_part`, `remove_part`; each edit is checked with `validatePageSpec` before the file is written. Board tools: `list_boards`, `read_board`, `create_board`, `edit_board`; `create_board` makes every item and link the agent's and refuses a read-only board; `edit_board` applies 🧱 Bricks' board operations (`add`, `connect`, `move`, `group`, `label`) in order, all or nothing, each attributed to the agent (`by: "agent"`), and refuses a read-only board. A refused call returns its reason and leaves the file unchanged. Node runs the TypeScript directly; there is no build step.
 
 ```bash
-node projects/clay-mcp/src/server.ts clay/pages           # start it on a folder of specs
-claude mcp add clay -- node "$PWD/projects/clay-mcp/src/server.ts" "$PWD/examples/pages"   # connect Claude Code
+node projects/clay-mcp/src/server.ts clay/pages clay/boards   # start it on a folder of specs and one of boards
+claude mcp add clay -- node "$PWD/projects/clay-mcp/src/server.ts" "$PWD/examples/pages" "$PWD/examples/boards"   # connect Claude Code
 ```
 
-Other MCP clients take the same command and argument as a stdio server.
+Other MCP clients take the same command and arguments as a stdio server. Without the boards folder the board tools refuse.
 
 ### Gauntlet cases
 

@@ -7,9 +7,12 @@
   "status": "planned",
   "acceptance": [
     "Split from F-002-T01 on 2026-12-15 (queue CLY, assumption cheap to undo): @voidbrain/bricks 0.33.0's board surface has items box, note and group only (BOARD_ITEM_KINDS), so images could not join F-002-T01 without a Clay-only part. Bricks first: an image item on the board surface (an image file by path or hash, alt text required, location metadata stripped) is a 🧱 Bricks record first; none exists yet (searched Bricks F-021, F-043, F-054, F-056 on 2026-12-15), so opening it is the first action",
-    "Once Bricks releases it: Clay's board file accepts and saves image items through Bricks' board operations, image files kept in Git beside the board as the style guide's Assets section says; tests for save, load and an invalid image item"
+    "Once Bricks releases it: Clay's board file accepts and saves image items through Bricks' board operations, image files kept in Git beside the board as the style guide's Assets section says; tests for save, load and an invalid image item",
+    "2026-12-15 Queue CL2 (branch queue/cl2-1215): skipped, Bricks part not released. The Bricks record exists: 🧱 Bricks:F-080-T01 (image item in the version-2 board contract, on F-043-T03), implemented on Bricks branch queue/by-1215, not merged or released; @voidbrain/bricks 0.33.0 still has box, note and group only. This step waits for the Bricks release carrying F-080-T01 and F-043-T03, then bumps Clay to it; no Clay-only image item"
   ],
-  "dependsOn": [],
+  "dependsOn": [
+    "bricks:F-080-T01"
+  ],
   "resources": [
     "AGENTS.md"
   ],
@@ -35,6 +38,10 @@
     {
       "pr": 25,
       "note": "recorded"
+    },
+    {
+      "pr": 34,
+      "note": "Queue CL2 skip recorded"
     }
   ],
   "areas": [

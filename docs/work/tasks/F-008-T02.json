@@ -4,9 +4,10 @@
   "parent": "F-008",
   "title": "🧑 Owner: approve the blueprint page mock (light and dark, 1440 and 390 px)",
   "goal": "The blueprint page is built from a mock the owner agreed",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
-    "The owner opens the mock with npm run clay:open -- ~/Projects/NERV/Blueprints/docs/design/F-004/blueprint-page.page.json (F-001-T05) and answers 'ok' or names what to change; the agent records an 'ok' in 🏗️ Blueprints' F-004 notes as the approved mock (0.25 h agent; owner time about 10 minutes)"
+    "The owner opens the mock with npm run clay:open -- ~/Projects/NERV/Blueprints/docs/design/F-004/blueprint-page.page.json (F-001-T05) and answers 'ok' or names what to change; the agent records an 'ok' in 🏗️ Blueprints' F-004 notes as the approved mock (0.25 h agent; owner time about 10 minutes)",
+    "Closed 2026-12-16: owner ~00:15 in chat, \"blueprint draft ok\", from the screenshots of 🏗️ Blueprints' docs/design/F-004/blueprint-page.page.json in Bricks' base theme, light and dark, 1440 and 390 px (F-008-T01, Clay #39, voidbrain/Blueprints#63). The approval covers the base-theme mock; the render in Bricks' Blueprint theme stays F-008-T03 (after bricks:F-053-T02). Recorded in Blueprints' F-004 notes"
   ],
   "dependsOn": [
     "F-008-T01"
@@ -26,10 +27,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent",
+    "estimate": "0 h left: closed 2026-12-16 on the owner's ok",
     "basis": "Estimated 2026-12-13 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-13",
-    "agentHours": 0.25,
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "estimateAgentHours": 0.25,
     "baselineAgentHours": 0.25
   },
@@ -38,6 +39,10 @@
     {
       "pr": 10,
       "note": "recorded"
+    },
+    {
+      "pr": 39,
+      "note": "closed: owner approval recorded"
     }
   ]
 }

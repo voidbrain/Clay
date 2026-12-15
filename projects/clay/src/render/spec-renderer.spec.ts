@@ -63,6 +63,21 @@ describe('ClaySpecRenderer (F-001-T02)', () => {
     expect(el.querySelector('bx-data-table')).toBeNull();
     expect(el.querySelector('bx-badge')!.textContent).toContain('Late');
   });
+
+  it('renders a Bricks file drop with its accept list and labels (F-008-T01)', async () => {
+    const { el } = await render(
+      page([
+        {
+          id: 'files',
+          part: 'bx-file-drop',
+          inputs: { accept: '.stl,.3mf', labels: { prompt: 'Drop a part file' } },
+        },
+      ]),
+    );
+    const drop = el.querySelector('bx-file-drop')!;
+    expect(drop.textContent).toContain('Drop a part file');
+    expect(drop.querySelector('input[type=file]')!.getAttribute('accept')).toBe('.stl,.3mf');
+  });
 });
 
 describe('checkRenderable (F-001-T02)', () => {

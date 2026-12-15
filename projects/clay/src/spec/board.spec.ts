@@ -81,3 +81,44 @@ describe('board file format, version 1 (F-002-T01)', () => {
     expect(r.ok).toBe(false);
   });
 });
+
+describe('board file on Bricks surface version 2 (F-002-T05)', () => {
+  const card = {
+    id: 'relay',
+    kind: 'project',
+    x: 0,
+    y: 0,
+    w: 240,
+    h: 140,
+    label: 'Relay',
+    icon: '📡',
+    description: '',
+  };
+
+  it('loads project cards and text labels, and takes describe, resize and arrow operations', () => {
+    const r = validateBoardFile({
+      ...load(),
+      items: [
+        ...load().items,
+        card,
+        { id: 'note-2', kind: 'text', x: 0, y: 300, w: 120, h: 40, label: 'Mesh' },
+      ],
+    });
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const after = applyBoardFileOps(r.file, [
+      { op: 'describe', by: 'owner', id: 'relay', description: 'Carries the queue' },
+      { op: 'resize', by: 'owner', id: 'north', w: 200, h: 100 },
+      { op: 'arrow', by: 'owner', id: 'north-south', style: 'dashed', fromSide: 'e', toSide: 'w' },
+    ]);
+    expect(after.ok).toBe(true);
+    if (!after.ok) return;
+    expect(after.file.items.find((i) => i.id === 'relay')!.description).toBe('Carries the queue');
+    expect(after.file.links[0]).toMatchObject({ style: 'dashed', fromSide: 'e', toSide: 'w' });
+  });
+
+  it('refuses a description on an item that is not a project card', () => {
+    const items = [{ ...load().items[1]!, description: 'no' }];
+    expect(errors({ ...load(), items, links: [] }).join()).toContain('only a project card');
+  });
+});

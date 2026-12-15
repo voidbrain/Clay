@@ -19,6 +19,7 @@
     "test:browser": "playwright test",
     "clay:open": "node projects/clay-app/cli/open.ts",
     "clay:compare": "node projects/clay-app/cli/compare.ts",
+    "clay:seed": "node projects/clay-app/cli/seed-ecosystem.ts",
     "check:gauntlet": "gauntlet validate --pack=evals/gauntlet/clay-v1.json",
     "typecheck": "tsc -p projects/clay/tsconfig.lib.json --noEmit --noUnusedLocals --noUnusedParameters && tsc -p projects/clay/tsconfig.spec.json --noEmit && tsc -p projects/clay-mcp/tsconfig.json && tsc -p projects/clay-app/tsconfig.app.json --noEmit && tsc -p projects/clay-app/tsconfig.cli.json",
     "lint": "eslint .",

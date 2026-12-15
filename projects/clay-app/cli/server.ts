@@ -1,12 +1,22 @@
 /*
  * Opens a mock (F-001-T05): `npm run clay:open -- <path>` serves the built clay-app and the one spec or board file it
  * names, in the theme, mode and sizes given (from the mock's brief, docs/brief.md). The file is read again on every
- * load, so a reload shows an agent's latest edit. Local only: it listens on 127.0.0.1.
+ * load, so a reload shows an agent's latest edit. Local only: it listens on 127.0.0.1. The owner's edits to a board
+ * come back as a PUT of the new board file, written only once it passes the board rules (F-002-T05).
  */
-import { existsSync, readFileSync } from 'node:fs';
-import { createServer, type Server } from 'node:http';
+import {
+  chmodSync,
+  existsSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
+import { createServer, type IncomingMessage, type Server } from 'node:http';
 import { basename, extname, join, normalize, resolve } from 'node:path';
 import { isMode, isThemeName, type Mode, type ThemeName } from '@voidbrain/bricks/themes';
+import { parseBoardFile, serializeBoardFile } from '../../clay/src/spec/board.ts';
 
 export interface OpenOptions {
   file: string;
@@ -72,6 +82,60 @@ const TYPES: Record<string, string> = {
 /** The files a compare folder serves: its manifest and its pictures, nothing else from that folder. */
 const COMPARE_FILE = /^\/clay\/compare(\.json|\/(mock|before|after)-\d+\.png)$/;
 
+/** The largest board file a PUT may send. */
+const MAX_BOARD = 1_000_000;
+
+/** The request's body, or null when it is over the cap (reading stops there) or the upload failed or was aborted. */
+function readBody(req: IncomingMessage): Promise<string | null> {
+  return new Promise((done) => {
+    const chunks: Buffer[] = [];
+    let size = 0;
+    req.on('data', (c: Buffer) => {
+      size += c.length;
+      if (size <= MAX_BOARD) chunks.push(c);
+      else {
+        req.removeAllListeners('data');
+        req.pause();
+        done(null);
+      }
+    });
+    req.on('end', () => done(Buffer.concat(chunks).toString('utf8')));
+    req.on('error', () => done(null));
+    req.on('aborted', () => done(null));
+    req.on('close', () => done(null));
+  });
+}
+
+/** This server's own page: 127.0.0.1 or localhost on its port. */
+const ownOrigin = (origin: string, port: number) =>
+  origin === `http://127.0.0.1:${port}` || origin === `http://localhost:${port}`;
+
+/**
+ * Writes the owner's edited board over the open file: only a board, only from this server's own page, only a file
+ * that passes the board rules; written beside with the file's mode and renamed, so a failed write leaves the file
+ * whole and no temp file behind.
+ */
+async function saveBoard(req: IncomingMessage, o: OpenOptions): Promise<[number, string]> {
+  if (!o.file.endsWith('.board.json')) return [405, 'Only a board is saved.'];
+  const origin = req.headers.origin;
+  if (origin !== undefined && !ownOrigin(origin, o.port)) return [403, 'Only the Clay page saves.'];
+  const text = await readBody(req);
+  // Over the cap, or an upload that broke off (its answer then goes nowhere).
+  if (text === null) return [413, 'The board is too large.'];
+  const r = parseBoardFile(text);
+  if (!r.ok) return [400, r.errors.join('\n')];
+  const temp = `${o.file}.saving`;
+  try {
+    writeFileSync(temp, serializeBoardFile(r.file));
+    chmodSync(temp, statSync(o.file).mode & 0o777);
+    renameSync(temp, o.file);
+  } catch (e) {
+    rmSync(temp, { force: true });
+    return [500, `The board was not saved: ${(e as NodeJS.ErrnoException).code ?? String(e)}.`];
+  }
+  return [204, ''];
+}
+
 /** Serves the built app from `root` and the open file at /clay/open.json. Resolves once it listens. */
 export function serveMock(root: string, o: OpenOptions): Promise<Server> {
   const server = createServer((req, res) => {
@@ -79,6 +143,19 @@ export function serveMock(root: string, o: OpenOptions): Promise<Server> {
       /^(\.\.[/\\])+/,
       '',
     );
+    if (path === '/clay/open.json' && req.method === 'PUT') {
+      void saveBoard(req, o)
+        .catch((e: unknown): [number, string] => [500, `The board was not saved: ${String(e)}.`])
+        .then(([status, message]) => {
+          if (res.destroyed) return;
+          // A body left unread (over the cap) is not drained: the connection closes after the answer.
+          if (!req.complete) res.setHeader('connection', 'close');
+          res
+            .writeHead(status, { 'content-type': 'text/plain' })
+            .end(message, () => !req.complete && req.destroy());
+        });
+      return;
+    }
     if (path === '/clay/open.json') {
       let text: string;
       try {

@@ -41,5 +41,11 @@
   "category": "code",
   "areas": [
     "mcp"
+  ],
+  "prs": [
+    {
+      "pr": 31,
+      "note": "queue CL3"
+    }
   ]
 }

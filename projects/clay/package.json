@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "description": "Clay: mocks and boards before building pages, composed from Bricks parts",
   "license": "MIT",
+  "type": "module",
   "repository": {
     "type": "git",
     "url": "https://github.com/voidbrain/Clay"

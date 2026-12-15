@@ -7,7 +7,7 @@
   "status": "implemented",
   "acceptance": [
     "A brief (F-007-T01) and a page spec for the blueprint page (BOM rows, Markdown notes, drop zone and preview slot, the board slot of F-002-T04), with invented data, rendered by F-001-T05 in 🧱 Bricks' Blueprint theme (bricks:F-053) light and dark at 1440 and 390 px; saved in 🏗️ Blueprints' repository under docs/design/F-004/ (never in Clay's); the owner approves it before 🏗️ Blueprints:F-004-T01 is built and compares the built page with it (F-001-T04)",
-    "2026-12-15, implemented on branch design/f004-mock-1215 (lane CM), Clay PR #CLAYPR and 🏗️ Blueprints PR #BPPR: Blueprints' docs/design/F-004/brief.md (the ten fields of docs/brief.md, filled from F-004's record and steps and the Blueprints style guide; nothing required was missing, so the owner was not asked) and docs/design/F-004/blueprint-page.page.json (header bx-status-row; bill of materials as bx-data-table with 8 invented rows plus a proposed bx-editable-table, bricks:F-067-T01; notes card with a sample note plus a proposed bx-markdown-editor, bricks:F-067-T02; files card with bx-file-drop, the file list and a proposed bx-model-viewer, bricks:F-043-T02; the Clay board slot as bx-empty-state, Clay:F-002-T04). Clay's renderer gained bx-file-drop (render/registry.ts, one test in spec-renderer.spec.ts). Assumption, stated in both PRs and the brief (cheap to redo): bricks:F-053-T02, the Blueprint theme, is still planned (F-053-T01 open as bricks#331), so the mock renders in Bricks' base theme; the Blueprint theme view is F-008-T03. Evidence: the spec passes validatePageSpec and renders with no error; npm run clay:open served it in base light and dark, screenshots at 1440 and 390 px looked at (one column, tables fit at 390, the three proposed parts and the board slot labelled); ng test clay 40 passed. Not done: axe on this spec (the CI axe suite runs Clay's own examples)"
+    "2026-12-15, implemented on branch design/f004-mock-1215 (lane CM), Clay PR #39 and 🏗️ Blueprints PR voidbrain/Blueprints#63: Blueprints' docs/design/F-004/brief.md (the ten fields of docs/brief.md, filled from F-004's record and steps and the Blueprints style guide; nothing required was missing, so the owner was not asked) and docs/design/F-004/blueprint-page.page.json (header bx-status-row; bill of materials as bx-data-table with 8 invented rows plus a proposed bx-editable-table, bricks:F-067-T01; notes card with a sample note plus a proposed bx-markdown-editor, bricks:F-067-T02; files card with bx-file-drop, the file list and a proposed bx-model-viewer, bricks:F-043-T02; the Clay board slot as bx-empty-state, Clay:F-002-T04). Clay's renderer gained bx-file-drop (render/registry.ts, one test in spec-renderer.spec.ts). Assumption, stated in both PRs and the brief (cheap to redo): bricks:F-053-T02, the Blueprint theme, is still planned (F-053-T01 open as bricks#331), so the mock renders in Bricks' base theme; the Blueprint theme view is F-008-T03. Evidence: the spec passes validatePageSpec and renders with no error; npm run clay:open served it in base light and dark, screenshots at 1440 and 390 px looked at (one column, tables fit at 390, the three proposed parts and the board slot labelled); ng test clay 40 passed. Not done: axe on this spec (the CI axe suite runs Clay's own examples)"
   ],
   "dependsOn": [
     "F-007-T01",
@@ -44,7 +44,7 @@
       "note": "recorded"
     },
     {
-      "pr": "CLAYPR",
+      "pr": 39,
       "note": "implemented"
     }
   ]

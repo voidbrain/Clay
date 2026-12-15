@@ -31,7 +31,12 @@
     "agentHours": 0.25
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 32,
+      "note": "recorded"
+    }
+  ],
   "areas": [
     "harness"
   ]

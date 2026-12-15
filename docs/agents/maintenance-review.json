@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-15T07:40:19.321Z",
+  "reviewed": "2026-12-15T08:35:44.334Z",
   "policy": "84ea164baa18992ca8d0ac7969e57c989635ab87683e35ac57d5e639f2542718",
   "inputs": {
-    "AGENTS.md": "d9be67f6132ffe6ffad3b9e4e7eab6caadcef09f92024647c70a13005fd60160",
+    "AGENTS.md": "ab9d06ad8564e31c06601f4834a08e5e12c15dc4801baa31b9cd8a399364eea9",
     "docs/BACKLOG-RULES.md": "1b7e34bc74f8cf2b56a2063f520bde883e51b82fa089e7b7fa37d47a2623aa48",
     "docs/agents/architecture-review.md": "510f31a98b5d3baf8ea2a86609588c81d67b55c49918f70e9aeb05c9d9b9af5b",
     "docs/agents/areas.md": "0e9b5970d09ea46d4c83d1167eadf7ea1191671cf1242dbdd51a08a901258d72",
@@ -134,6 +134,12 @@
       "disposition": "implemented",
       "target": "docs/agents/areas.md",
       "evidence": "2026-12-15 (F-003-T01; queue/cl2-1215): Library area note, project content only: how boardToSpec picks the nearest Bricks part, that every part it may choose must render (the test across both in spec-renderer.spec.ts), and that a box no part fits becomes a Bricks record proposal, never a Clay part. No harness rule changed."
+    },
+    {
+      "kind": "none",
+      "disposition": "no-change",
+      "target": "AGENTS.md",
+      "evidence": "F-015-T01: Harness 14.2.2 -> 14.4.0 copied tools/guard.mjs (Claude Code adapter refuses an unbriefed agent, a PR update and a manual merge, B-178/B-179), tools/new.mjs (B-181), tools/ci-status.mjs and tools/check-freshness.mjs (mainWorkflows, F-146), tools/merge-when-green.mjs (B-180) and tools/check-conventions.mjs (declared public API counts as used, B-182); docs/agents/angular.md (adapted) gains the public-API sentence, project lines kept byte for byte; AGENTS push-guard line takes the template wording; no project rule changes."
     }
   ]
 }

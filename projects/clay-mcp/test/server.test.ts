@@ -121,66 +121,76 @@ describe('page spec operations (F-001-T03)', () => {
 });
 
 describe('MCP over stdio (F-001-T03)', () => {
-  it('answers initialize, lists the tools and edits a spec through tools/call', async () => {
-    const child = spawn(process.execPath, ['projects/clay-mcp/src/server.ts', dir]);
-    const lines: string[] = [];
-    let buffer = '';
-    const next = () =>
-      new Promise<Record<string, unknown>>((done) => {
-        const tick = () => (lines.length ? done(JSON.parse(lines.shift()!)) : setTimeout(tick, 10));
-        tick();
+  it(
+    'answers initialize, lists the tools and edits a spec through tools/call',
+    { timeout: 10000 },
+    async () => {
+      const child = spawn(process.execPath, ['projects/clay-mcp/src/server.ts', dir]);
+      const lines: string[] = [];
+      let buffer = '';
+      const next = () =>
+        new Promise<Record<string, unknown>>((done) => {
+          const tick = () =>
+            lines.length ? done(JSON.parse(lines.shift()!)) : setTimeout(tick, 10);
+          tick();
+        });
+      child.stdout.on('data', (d: Buffer) => {
+        buffer += d.toString();
+        const parts = buffer.split('\n');
+        buffer = parts.pop()!;
+        lines.push(...parts);
       });
-    child.stdout.on('data', (d: Buffer) => {
-      buffer += d.toString();
-      const parts = buffer.split('\n');
-      buffer = parts.pop()!;
-      lines.push(...parts);
-    });
-    const send = (m: object) => child.stdin.write(JSON.stringify(m) + '\n');
-    try {
-      send({
-        jsonrpc: '2.0',
-        id: 1,
-        method: 'initialize',
-        params: { protocolVersion: '2025-06-18' },
-      });
-      assert.deepEqual((await next())['result'], {
-        protocolVersion: '2025-06-18',
-        capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: 'clay', version: '0.0.0' },
-      });
-      send({ jsonrpc: '2.0', method: 'notifications/initialized' });
-      send({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
-      const tools = (await next())['result'] as { tools: { name: string }[] };
-      assert.deepEqual(
-        tools.tools.map((t) => t.name),
-        [
-          'list_specs',
-          'read_spec',
-          'create_spec',
-          'set_page',
-          'add_part',
-          'update_part',
-          'move_part',
-          'remove_part',
-        ],
-      );
-      send({
-        jsonrpc: '2.0',
-        id: 3,
-        method: 'tools/call',
-        params: { name: 'set_page', arguments: { id: 'relay-status', title: 'Mesh' } },
-      });
-      assert.equal(((await next())['result'] as { isError?: boolean }).isError, undefined);
-      assert.equal(JSON.parse(readFileSync(file(), 'utf8')).title, 'Mesh');
-      send({ jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'rm_rf' } });
-      assert.equal(((await next())['error'] as { code: number }).code, -32602);
-      child.stdin.write('not json\n');
-      assert.equal(((await next())['error'] as { code: number }).code, -32700);
-    } finally {
-      child.kill();
-    }
-  });
+      const send = (m: object) => child.stdin.write(JSON.stringify(m) + '\n');
+      try {
+        send({
+          jsonrpc: '2.0',
+          id: 1,
+          method: 'initialize',
+          params: { protocolVersion: '2025-06-18' },
+        });
+        assert.deepEqual((await next())['result'], {
+          protocolVersion: '2025-06-18',
+          capabilities: { tools: { listChanged: false } },
+          serverInfo: { name: 'clay', version: '0.0.0' },
+        });
+        send({ jsonrpc: '2.0', method: 'notifications/initialized' });
+        send({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
+        const tools = (await next())['result'] as { tools: { name: string }[] };
+        assert.deepEqual(
+          tools.tools.map((t) => t.name),
+          [
+            'list_specs',
+            'read_spec',
+            'create_spec',
+            'set_page',
+            'add_part',
+            'update_part',
+            'move_part',
+            'remove_part',
+          ],
+        );
+        send({
+          jsonrpc: '2.0',
+          id: 3,
+          method: 'tools/call',
+          params: { name: 'set_page', arguments: { id: 'relay-status', title: 'Mesh' } },
+        });
+        assert.equal(((await next())['result'] as { isError?: boolean }).isError, undefined);
+        assert.equal(JSON.parse(readFileSync(file(), 'utf8')).title, 'Mesh');
+        send({ jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'rm_rf' } });
+        assert.equal(((await next())['error'] as { code: number }).code, -32602);
+        child.stdin.write('not json\n');
+        assert.equal(((await next())['error'] as { code: number }).code, -32700);
+        child.stdin.write('null\n5\n');
+        assert.equal(((await next())['error'] as { code: number }).code, -32600);
+        assert.equal(((await next())['error'] as { code: number }).code, -32600);
+        send({ jsonrpc: '2.0', id: 5, method: 'ping' });
+        assert.deepEqual((await next())['result'], {});
+      } finally {
+        child.kill();
+      }
+    },
+  );
 
   it('answers no notification and refuses an unknown method', () => {
     assert.equal(handle(folder, { jsonrpc: '2.0', method: 'notifications/initialized' }), null);

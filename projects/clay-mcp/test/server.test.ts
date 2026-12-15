@@ -196,6 +196,90 @@ describe('MCP over stdio (F-001-T03)', () => {
     },
   );
 
+  it(
+    'answers a line over 1 MiB with an error, drops it and keeps serving (B-001-T01)',
+    { timeout: 10000 },
+    async () => {
+      const child = spawn(process.execPath, ['projects/clay-mcp/src/server.ts', dir]);
+      let out = '';
+      child.stdout.on('data', (d: Buffer) => (out += d.toString()));
+      const answers = () =>
+        new Promise<Record<string, unknown>[]>((done) => {
+          const tick = () => {
+            const lines = out.split('\n').filter(Boolean);
+            if (lines.length >= 3) done(lines.map((l) => JSON.parse(l)));
+            else setTimeout(tick, 10);
+          };
+          tick();
+        });
+      /** A valid ping padded to `bytes` bytes, the newline not counted. */
+      const ping = (id: number, bytes: number) => {
+        const head = `{"jsonrpc":"2.0","id":${id},"method":"ping","params":{"pad":"`;
+        return head + 'x'.repeat(bytes - head.length - 3) + '"}}';
+      };
+      try {
+        const limit = 1024 * 1024;
+        const over = ping(1, limit + 1);
+        // The oversized line arrives in pieces, as a pipe delivers it.
+        for (let i = 0; i < over.length; i += 65536) child.stdin.write(over.slice(i, i + 65536));
+        child.stdin.write('\n' + ping(2, limit) + '\n');
+        child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 3, method: 'ping' }) + '\n');
+        const [tooLong, atLimit, after] = await answers();
+        assert.deepEqual(tooLong, {
+          jsonrpc: '2.0',
+          id: null,
+          error: { code: -32600, message: 'line over 1048576 bytes: dropped' },
+        });
+        assert.deepEqual(atLimit, { jsonrpc: '2.0', id: 2, result: {} });
+        assert.deepEqual(after, { jsonrpc: '2.0', id: 3, result: {} });
+      } finally {
+        child.kill();
+      }
+    },
+  );
+
+  /** Writes `input` to a fresh server, ends its stdin and returns every answer it gave before exiting. */
+  const session = (input: string) =>
+    new Promise<Record<string, unknown>[]>((done) => {
+      const child = spawn(process.execPath, ['projects/clay-mcp/src/server.ts', dir]);
+      let out = '';
+      child.stdout.on('data', (d: Buffer) => (out += d.toString()));
+      child.on('close', () =>
+        done(
+          out
+            .split('\n')
+            .filter(Boolean)
+            .map((l) => JSON.parse(l)),
+        ),
+      );
+      child.stdin.end(input);
+    });
+  const tooLong = {
+    jsonrpc: '2.0',
+    id: null,
+    error: { code: -32600, message: 'line over 1048576 bytes: dropped' },
+  };
+
+  it('answers a last line without its newline; an oversized one gets one error', async () => {
+    assert.deepEqual(await session('{"jsonrpc":"2.0","id":1,"method":"ping"}'), [
+      { jsonrpc: '2.0', id: 1, result: {} },
+    ]);
+    assert.deepEqual(await session('x'.repeat(1024 * 1024 + 1)), [tooLong]);
+  });
+
+  it('counts the limit in bytes: a multibyte line at 1 MiB is served, one byte more is dropped', async () => {
+    const head = '{"jsonrpc":"2.0","id":2,"method":"ping","params":{"pad":"';
+    const room = 1024 * 1024 - head.length - 3;
+    // "é" is two bytes in UTF-8: the line is exactly 1 MiB in bytes, about half that in characters.
+    const pad = 'é'.repeat(Math.floor(room / 2)) + 'x'.repeat(room % 2);
+    const atLimit = head + pad + '"}}';
+    assert.equal(Buffer.byteLength(atLimit), 1024 * 1024);
+    assert.deepEqual(await session(atLimit + '\n' + atLimit.replace('"id":2', '"id":3') + 'x\n'), [
+      { jsonrpc: '2.0', id: 2, result: {} },
+      tooLong,
+    ]);
+  });
+
   it('answers no notification and refuses an unknown method', () => {
     assert.equal(handle(folder, { jsonrpc: '2.0', method: 'notifications/initialized' }), null);
     assert.deepEqual(handle(folder, { jsonrpc: '2.0', id: 9, method: 'resources/list' }), {

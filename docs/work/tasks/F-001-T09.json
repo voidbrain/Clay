@@ -4,9 +4,10 @@
   "parent": "F-001",
   "title": "Gauntlet cases for the MCP server's board tools (clay-v1)",
   "goal": "A model's use of the board tools is measured as the page spec tools are",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "Recorded 2026-12-15 from F-001-T08 (queue CL3): F-001-T07 said board operations join the pack when the server carries them, and F-001-T08 shipped list_boards, read_board, create_board and edit_board. Case pairs for each board tool in evals/gauntlet/clay-v1.json (a new pack version), each request in Italian and English with the same expected call, on an invented board mock; an unclear or impossible board request expects one question; pack.test.ts checks the expected calls against BOARD_TOOLS and applies edit_board's operations with applyBoardFileOps"
+    "Recorded 2026-12-15 from F-001-T08 (queue CL3): F-001-T07 said board operations join the pack when the server carries them, and F-001-T08 shipped list_boards, read_board, create_board and edit_board. Case pairs for each board tool in evals/gauntlet/clay-v1.json (a new pack version), each request in Italian and English with the same expected call, on an invented board mock; an unclear or impossible board request expects one question; pack.test.ts checks the expected calls against BOARD_TOOLS and applies edit_board's operations with applyBoardFileOps",
+    "2026-12-15, implemented on branch queue/cl-1215 (queue CL): evals/gauntlet/clay-v1.json is version 1.1.0 with 16 new cases (36 in all), 8 Italian/English pairs on an invented board (warehouse-flow) under their own board system prompt: list_boards, read_board, create_board (an empty editable board), edit_board label (regression) and group to null and move (holdout); \"Tidy up the board\" (unclear, regression) and \"Delete the Intake box\" (impossible: Bricks has no delete operation, holdout) expect one question. pack.test.ts checks every expected call against TOOLS and BOARD_TOOLS (names, allowed and required arguments), create_board with validateBoardFile, and applies edit_board's operations with byAgent and applyBoardFileOps on the shown board, comparing each item's label, place and group with what the request asks; the coverage test now covers the board tools, and the ask test requires at least four board asks. README (Gauntlet cases) updated. Evidence: npx gauntlet validate --pack=evals/gauntlet/clay-v1.json valid (36 cases); node --test pack.test.ts 31 passed locally. No model was run: the pack is measured by a runner such as NERV"
   ],
   "dependsOn": [
     "F-001-T07",
@@ -46,6 +47,10 @@
     {
       "pr": 31,
       "note": "queue CL3"
+    },
+    {
+      "pr": 33,
+      "note": "queue CL"
     }
   ]
 }

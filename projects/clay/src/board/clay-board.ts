@@ -7,7 +7,12 @@ import { Component, computed, input, linkedSignal, output } from '@angular/core'
 import type { BoardOp } from '@voidbrain/bricks/contract';
 import { BxAlert } from '@voidbrain/bricks/components';
 import { BxBoardCard } from '@voidbrain/bricks/surfaces';
-import { applyBoardFileOps, parseBoardFile, serializeBoardFile } from '../spec/board';
+import {
+  BOARD_SURFACE,
+  applyBoardFileOps,
+  parseBoardFile,
+  serializeBoardFile,
+} from '../spec/board';
 
 @Component({
   selector: 'clay-board',
@@ -42,7 +47,11 @@ export class ClayBoard {
     const r = this.parsed();
     if (!r.ok) return null;
     const { title, readOnly, items, links } = r.file;
-    return { version: 1, component: 'nerv-board-card', props: { title, readOnly, items, links } };
+    return {
+      version: BOARD_SURFACE,
+      component: 'nerv-board-card',
+      props: { title, readOnly, items, links },
+    };
   });
   private readonly current = linkedSignal(() => {
     const r = this.parsed();

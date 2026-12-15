@@ -33,14 +33,23 @@ Other MCP clients take the same command and arguments as a stdio server. Without
 
 ## Open a mock
 
-`npm run clay:open` builds the mock viewer (`projects/clay-app/`) and serves one page spec (`.page.json`) or board (`.board.json`) from any path, another project's repository included, in the theme, mode and sizes the mock's [brief](docs/brief.md) names. The page shows the file once per size, each in a frame of that width; reload it to see the file's latest edit. Ctrl-C stops it.
+`npm run clay:open` builds the mock viewer (`projects/clay-app/`) and serves one page spec (`.page.json`) or board (`.board.json`) from any path, another project's repository included, in the theme, mode and sizes the mock's [brief](docs/brief.md) names. The page shows the file once per size, each in a frame of that width; reload it to see the file's latest edit. Its Theme, Mode and Accent switch (🧱 Bricks' `bx-theme-switch`) shows the page and every frame in another Bricks theme live; the brief's theme stays the default and the file is never written. Ctrl-C stops it.
 
 ```bash
 npm run clay:open -- examples/pages/relay-status.page.json
 npm run clay:open -- ../NERV/clay/pages/<id>.page.json --theme simple --mode dark --sizes 1440,390
 ```
 
-Options: `--theme` (`base`, `plain`, `eva`, `simple`; default `base`), `--mode` (`light` or `dark`; default `light`), `--sizes` (widths in px, default `1440,390`), `--port` (default 4310). The viewer only shows the file: a board edited there is not saved. Examples use invented data only.
+Options: `--theme` (`base`, `plain`, `eva`, `simple`; default `base`), `--mode` (`light` or `dark`; default `light`), `--sizes` (widths in px, default `1440,390`), `--port` (default 4310). A page spec is only shown; a board edited there is saved to its file after each edit, only when it passes the board rules (Bricks' board surface version 2: boxes, notes, groups, text labels, project cards, resizing, and arrows solid, dashed or dotted with ends on a side). Examples use invented data only.
+
+## Ecosystem schema
+
+`npm run clay:seed` writes a new board with one 🧱 Bricks project card per repository in a solution's `.solution.json` (🚦 Coordinator's, read from its `origin/main`, never copied into Clay): the solution first, then its repositories, each with its emoji and label and an empty description, four to a row. It never overwrites a board; open the board with `clay:open` to draw on it.
+
+```bash
+npm run clay:seed -- ../Coordinator ../Coordinator/docs/design/ecosystem/ecosystem.board.json
+npm run clay:open -- ../Coordinator/docs/design/ecosystem/ecosystem.board.json
+```
 
 ## Compare with the built page
 

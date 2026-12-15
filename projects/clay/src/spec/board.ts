@@ -1,7 +1,9 @@
 /*
  * The board file format, version 1 (F-002-T01): a board kept in Git as `clay/boards/<id>.board.json`, drawn on
  * 🧱 Bricks' board surface (boxes, notes, groups and arrows). The board itself is Bricks' board props, checked by
- * Bricks' `boardProps`; every edit goes through Bricks' validated `applyBoardOps`, never a free change.
+ * Bricks' `boardProps`; every edit goes through Bricks' validated `applyBoardOps`, never a free change. The board is
+ * Bricks' surface version 2 (F-054, for F-002-T05): it adds text labels, project cards, resizing and arrow styles and
+ * sides to version 1's boxes, notes, groups and arrows, so a version 1 board stays valid.
  * Framework-free: no Angular imports here, so the MCP server reads it too.
  */
 import {
@@ -10,7 +12,11 @@ import {
   type BoardItem,
   type BoardLink,
   type BoardSurface,
+  type BoardVersion,
 } from '@voidbrain/bricks/contract';
+
+/** The Bricks board surface version a board file is drawn on. */
+export const BOARD_SURFACE: BoardVersion = 2;
 
 export interface BoardFile {
   version: 1;
@@ -39,7 +45,7 @@ export function validateBoardFile(value: unknown): BoardFileResult {
   if (typeof id !== 'string' || !KEBAB.test(id)) errors.push('id: must be kebab-case');
   let props: BoardSurface['props'] | undefined;
   try {
-    props = boardProps(board);
+    props = boardProps(board, BOARD_SURFACE);
   } catch (e) {
     errors.push(`board: ${(e as Error).message}`);
   }
@@ -69,6 +75,6 @@ export function applyBoardFileOps(
   ops: readonly unknown[],
 ): { ok: true; file: BoardFile } | { ok: false; reason: string } {
   const { title, readOnly, items, links } = file;
-  const r = applyBoardOps({ title, readOnly, items, links }, ops);
+  const r = applyBoardOps({ title, readOnly, items, links }, ops, BOARD_SURFACE);
   return r.ok ? { ok: true, file: { ...file, ...r.props } } : r;
 }

@@ -55,7 +55,8 @@ export const BOARD_TOOLS = [
           maxItems: 100,
           items: {
             type: 'object',
-            description: '{ op: "add" | "connect" | "move" | "group" | "label", … }',
+            description:
+              '{ op: "add" | "connect" | "move" | "group" | "label" | "resize" | "describe" | "arrow", … }',
           },
         },
       },

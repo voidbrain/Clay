@@ -9,7 +9,8 @@
   },
   "peerDependencies": {
     "@angular/common": "^22.3.0",
-    "@angular/core": "^22.3.0"
+    "@angular/core": "^22.3.0",
+    "@voidbrain/bricks": "^0.33.0"
   },
   "exports": {
     ".": "./src/public-api.ts"

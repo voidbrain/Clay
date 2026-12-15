@@ -41,13 +41,21 @@ Bricks' spacing and layout foundations.
 
 ## Components
 
-None yet. Each Clay component composed from Bricks parts gets one short entry here when it ships.
+Each Clay component composed from Bricks parts gets one short entry here when it ships.
+
+- **`clay-spec-renderer`** (`projects/clay/src/render/`): a page spec as live Bricks parts with its invented data. A spec it cannot render shows a `bx-alert` (danger) listing each error by path; a proposed part shows as a `bx-empty-state` titled "Proposed part: <selector>" with its reason. The parts it can render are listed in `render/registry.ts`.
 
 ## UI families
 
 <!-- harness: a project with UI. One row per family of drawn things: a step or item, a group of them, a panel, a side panel or dialog, a table, a chart, a status mark. Name the one shared part that draws it (the shared library's part first, else this project's), its sizes or variants, and any project-local exception with its reason (also in the work's record). The audit's code area reads this list; a shared library keeps its own list, which consuming projects point at. A project without UI deletes this section. -->
 
-Clay will draw every family with 🧱 Bricks parts; Bricks keeps the family list in its own style guide. No Clay part and no local exception yet: each one gets a row here when it ships.
+Clay will draw every family with 🧱 Bricks parts; Bricks keeps the family list in its own style guide. No local exception: each one gets a row here when it ships.
+
+| Family | Drawn by | Notes |
+|---|---|---|
+| Rendered page part | the Bricks part the spec names | `clay-spec-renderer` creates it; no Clay copy |
+| Spec errors | `bx-alert` | tone `danger` |
+| Proposed part | `bx-empty-state` | until its Bricks record ships the part |
 
 ## Accessibility
 

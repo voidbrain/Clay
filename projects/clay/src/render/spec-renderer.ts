@@ -1,0 +1,153 @@
+/*
+ * Renders a page spec as live 🧱 Bricks parts with its invented data (F-001-T02). A spec that fails
+ * validatePageSpec, or names a part, input or content the registry cannot render, shows its errors instead.
+ * A proposed part (no Bricks part yet) shows as a Bricks empty state naming the part and why it is needed.
+ */
+import {
+  ApplicationRef,
+  Component,
+  ComponentRef,
+  DOCUMENT,
+  DestroyRef,
+  EnvironmentInjector,
+  ViewContainerRef,
+  computed,
+  createComponent,
+  effect,
+  inject,
+  input,
+  reflectComponentType,
+  viewChild,
+} from '@angular/core';
+import { BxAlert } from '@voidbrain/bricks/components';
+import { validatePageSpec, type PageSpec, type SpecPart } from '../spec/spec';
+import { RENDERABLE_PARTS } from './registry';
+
+type Checked = { ok: true; spec: PageSpec } | { ok: false; errors: string[] };
+
+/** The placeholder for a proposed part. */
+function proposedPart(p: SpecPart): SpecPart {
+  return {
+    id: p.id,
+    part: 'bx-empty-state',
+    inputs: { title: `Proposed part: ${p.part}`, hint: p.proposed ?? '' },
+  };
+}
+
+/** validatePageSpec, then whether every part can render: known selector, known and required inputs, content slot. */
+export function checkRenderable(value: unknown): Checked {
+  const result = validatePageSpec(value);
+  if (!result.ok) return result;
+  const errors: string[] = [];
+  const walk = (parts: SpecPart[], path: string) =>
+    parts.forEach((p, i) => {
+      const at = `${path}[${i}]`;
+      if (p.proposed !== undefined) {
+        if (p.children) errors.push(`${at}.children: a proposed part cannot hold parts`);
+        return;
+      }
+      const entry = RENDERABLE_PARTS[p.part];
+      if (!entry) {
+        errors.push(`${at}.part: Clay cannot render "${p.part}" yet`);
+        return;
+      }
+      const mirror = reflectComponentType(entry.component)!;
+      const names = new Set(mirror.inputs.map((x) => x.templateName));
+      for (const name of Object.keys(p.inputs ?? {}))
+        if (!names.has(name)) errors.push(`${at}.inputs.${name}: "${p.part}" has no such input`);
+      for (const name of entry.required ?? [])
+        if (p.inputs?.[name] === undefined)
+          errors.push(`${at}.inputs.${name}: "${p.part}" needs it`);
+      if ((p.text !== undefined || p.children) && !mirror.ngContentSelectors.includes('*'))
+        errors.push(`${at}: "${p.part}" takes no text or parts inside it`);
+      if (p.children) walk(p.children, `${at}.children`);
+    });
+  walk(result.spec.parts, 'parts');
+  return errors.length ? { ok: false, errors } : result;
+}
+
+@Component({
+  selector: 'clay-spec-renderer',
+  imports: [BxAlert],
+  template: `
+    @if (errors().length) {
+      <bx-alert tone="danger">
+        <p>This spec cannot render. Fix these errors and load it again:</p>
+        <ul>
+          @for (e of errors(); track $index) {
+            <li>{{ e }}</li>
+          }
+        </ul>
+      </bx-alert>
+    }
+    <ng-container #outlet />
+  `,
+})
+export class ClaySpecRenderer {
+  /** A page spec, parsed from its JSON file. */
+  readonly spec = input.required<unknown>();
+
+  private readonly outlet = viewChild.required('outlet', { read: ViewContainerRef });
+  private readonly checked = computed(() => checkRenderable(this.spec()));
+  protected readonly errors = computed(() => {
+    const c = this.checked();
+    return c.ok ? [] : c.errors;
+  });
+
+  private readonly env = inject(EnvironmentInjector);
+  private readonly app = inject(ApplicationRef);
+  private readonly doc = inject(DOCUMENT);
+  private inner: ComponentRef<unknown>[] = [];
+
+  constructor() {
+    effect(() => {
+      const checked = this.checked();
+      const outlet = this.outlet();
+      this.clear(outlet);
+      if (!checked.ok) return;
+      for (const p of checked.spec.parts) {
+        const { component, content, part } = this.prepare(p);
+        const ref = outlet.createComponent(component, {
+          environmentInjector: this.env,
+          projectableNodes: content,
+        });
+        this.setInputs(ref, part);
+      }
+    });
+    inject(DestroyRef).onDestroy(() => this.clear(this.outlet()));
+  }
+
+  private clear(outlet: ViewContainerRef) {
+    outlet.clear();
+    this.inner.forEach((r) => r.destroy());
+    this.inner = [];
+  }
+
+  /** The part's component class and its projected content: text, then the rendered children. */
+  private prepare(spec: SpecPart) {
+    const p = spec.proposed !== undefined ? proposedPart(spec) : spec;
+    const component = RENDERABLE_PARTS[p.part]!.component;
+    const slots = reflectComponentType(component)!.ngContentSelectors;
+    const nodes: Node[] = [];
+    if (p.text !== undefined) nodes.push(this.doc.createTextNode(p.text));
+    for (const child of p.children ?? []) nodes.push(this.renderInner(child));
+    const content = slots.map((s) => (s === '*' ? nodes : []));
+    return { component, content, part: p };
+  }
+
+  private renderInner(spec: SpecPart): Node {
+    const { component, content, part } = this.prepare(spec);
+    const ref = createComponent(component, {
+      environmentInjector: this.env,
+      projectableNodes: content,
+    });
+    this.setInputs(ref, part);
+    this.app.attachView(ref.hostView);
+    this.inner.push(ref);
+    return ref.location.nativeElement;
+  }
+
+  private setInputs(ref: ComponentRef<unknown>, p: SpecPart) {
+    for (const [name, value] of Object.entries(p.inputs ?? {})) ref.setInput(name, value);
+  }
+}

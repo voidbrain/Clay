@@ -134,8 +134,15 @@ export class BoardFolder {
     renameSync(path + '.tmp', path);
   }
 
+  /** Creates a board as the agent: every item and link is the agent's, and a read-only board is refused. */
   create(value: unknown): BoardFile {
     const r = validateBoardFile(value);
+    if (r.ok && r.file.readOnly)
+      throw new Refused('readOnly: an agent creates editable boards only');
+    if (r.ok) {
+      r.file.items = r.file.items.map((i) => ({ ...i, by: 'agent' }));
+      r.file.links = r.file.links.map((l) => ({ ...l, by: 'agent' }));
+    }
     if (!r.ok) throw new Refused(r.errors.join('; '));
     if (existsSync(this.path(r.file.id))) throw new Refused(`board "${r.file.id}" exists`);
     this.write(r.file);
@@ -179,7 +186,10 @@ export function callTool(folder: SpecFolder, name: string, args: Args, boards?: 
     if (name === 'create_spec') return reply(folder.create(args['spec']));
     return reply(folder.apply(name, args));
   } catch (e) {
-    if (e instanceof Refused) return reply(`Refused: ${e.message}. The file is unchanged.`, true);
+    if (e instanceof Refused) {
+      const stop = e.message.endsWith('.') ? '' : '.';
+      return reply(`Refused: ${e.message}${stop} The file is unchanged.`, true);
+    }
     throw e;
   }
 }

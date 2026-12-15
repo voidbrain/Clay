@@ -1,0 +1,11 @@
+{
+  "name": "@voidbrain/clay-app",
+  "version": "0.0.0",
+  "description": "Clay's mock viewer: opens one page spec or board file in its theme, mode and sizes",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  }
+}

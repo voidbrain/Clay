@@ -1,0 +1,112 @@
+/*
+ * Opens a mock (F-001-T05): `npm run clay:open -- <path>` serves the built clay-app and the one spec or board file it
+ * names, in the theme, mode and sizes given (from the mock's brief, docs/brief.md). The file is read again on every
+ * load, so a reload shows an agent's latest edit. Local only: it listens on 127.0.0.1.
+ */
+import { existsSync, readFileSync } from 'node:fs';
+import { createServer, type Server } from 'node:http';
+import { basename, extname, join, normalize, resolve } from 'node:path';
+import { isMode, isThemeName, type Mode, type ThemeName } from '@voidbrain/bricks/themes';
+
+export interface OpenOptions {
+  file: string;
+  theme: ThemeName;
+  mode: Mode;
+  sizes: number[];
+  port: number;
+}
+
+export const USAGE =
+  'Usage: npm run clay:open -- <path to a .page.json or .board.json> [--theme base|plain|eva|simple] [--mode light|dark] [--sizes 1440,390] [--port 4310]';
+
+const DEFAULTS = { theme: 'base', mode: 'light', sizes: '1440,390', port: '4310' };
+
+/** The command line, checked: one existing spec or board file and known flag values; otherwise an error to print. */
+export function parseOpenArgs(
+  argv: string[],
+): { ok: true; options: OpenOptions } | { ok: false; error: string } {
+  const files: string[] = [];
+  const flags: Record<string, string> = { ...DEFAULTS };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i]!;
+    if (!a.startsWith('--')) {
+      files.push(a);
+      continue;
+    }
+    const name = a.slice(2);
+    const value = argv[++i];
+    if (!(name in DEFAULTS)) return { ok: false, error: `Unknown option ${a}.` };
+    if (value === undefined) return { ok: false, error: `${a} needs a value.` };
+    flags[name] = value;
+  }
+  if (files.length !== 1) return { ok: false, error: 'Give exactly one file to open.' };
+  const file = resolve(files[0]!);
+  if (!/\.(page|board)\.json$/.test(file))
+    return { ok: false, error: `${files[0]}: not a .page.json or .board.json file.` };
+  if (!existsSync(file)) return { ok: false, error: `${files[0]}: no such file.` };
+  const { theme, mode } = flags;
+  if (!isThemeName(theme)) return { ok: false, error: `--theme ${theme}: not a Bricks theme.` };
+  if (!isMode(mode)) return { ok: false, error: `--mode ${mode}: use light or dark.` };
+  const sizes = flags['sizes']!.split(',').map(Number);
+  if (!sizes.every((s) => Number.isInteger(s) && s >= 200 && s <= 3840))
+    return {
+      ok: false,
+      error: `--sizes ${flags['sizes']}: widths in px from 200 to 3840, comma separated.`,
+    };
+  const port = Number(flags['port']);
+  if (!Number.isInteger(port) || port < 1 || port > 65535)
+    return { ok: false, error: `--port ${flags['port']}: not a port.` };
+  return { ok: true, options: { file, theme, mode, sizes, port } };
+}
+
+const TYPES: Record<string, string> = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.ico': 'image/x-icon',
+};
+
+/** Serves the built app from `root` and the open file at /clay/open.json. Resolves once it listens. */
+export function serveMock(root: string, o: OpenOptions): Promise<Server> {
+  const server = createServer((req, res) => {
+    const path = normalize(new URL(req.url ?? '/', 'http://x').pathname).replace(
+      /^(\.\.[/\\])+/,
+      '',
+    );
+    if (path === '/clay/open.json') {
+      let text: string;
+      try {
+        text = readFileSync(o.file, 'utf8');
+      } catch (e) {
+        res.writeHead(404, { 'content-type': 'text/plain' }).end(String(e));
+        return;
+      }
+      const name = basename(o.file);
+      const body = {
+        name,
+        kind: name.endsWith('.board.json') ? 'board' : 'page',
+        text,
+        theme: o.theme,
+        mode: o.mode,
+        sizes: o.sizes,
+      };
+      res
+        .writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' })
+        .end(JSON.stringify(body));
+      return;
+    }
+    const file = join(root, path === '/' ? 'index.html' : path);
+    try {
+      const body = readFileSync(file.startsWith(root) ? file : join(root, 'index.html'));
+      res
+        .writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' })
+        .end(body);
+    } catch {
+      res.writeHead(404).end('Not found');
+    }
+  });
+  return new Promise((done, fail) => {
+    server.once('error', fail);
+    server.listen(o.port, '127.0.0.1', () => done(server));
+  });
+}

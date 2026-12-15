@@ -22,6 +22,7 @@ export default tseslint.config(
       'coverage/**',
       // Copied harness tools stay byte-identical with the template (.harness.json, copied).
       'tools/archive-recap.mjs',
+      'tools/axe-routes.mjs',
       'tools/backlog-dependencies.mjs',
       'tools/backlog-queue.mjs',
       'tools/behaviour.mjs',

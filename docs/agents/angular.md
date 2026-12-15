@@ -23,7 +23,7 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 
 - It MUST pass all AXE checks.
 - It MUST follow all WCAG AA minimums, including focus management, color contrast, and ARIA attributes.
-- Clay has no browser suite yet. The step that opens a mock in a browser (F-001-T05) adds one, with one axe pass per page through the harness helper `tools/axe-routes.mjs` (F-109-T01; copy it then and add it to `copied` in `.harness.json`), tagged `@axe` so the CI snippet runs it as its own step. <!-- project -->
+- The browser suite (`e2e/`, Playwright, F-001-T05) opens Clay's examples in `projects/clay-app/` and runs one axe pass per route (the page listing the sizes and each size's frame) through the harness helper `tools/axe-routes.mjs`, tagged `@axe` so CI runs it as its own step. A new example or view adds its routes there. Locally: `npm run build:app`, then `npm run test:browser`. <!-- project -->
 
 ### Components
 

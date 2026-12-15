@@ -1,5 +1,12 @@
 import assert from 'node:assert/strict';
-import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, it } from 'node:test';
@@ -104,6 +111,52 @@ describe('board operations (F-001-T08)', () => {
     );
     refused('read_board', { id: '../secrets' }, /id: must be kebab-case/);
     refused('edit_board', { id: 'missing', ops: [] }, /no board "missing"/);
+  });
+
+  it('creates every item and link as the agent, whatever by it sends', () => {
+    const board = {
+      version: 1,
+      kind: 'board',
+      id: 'orders',
+      title: 'Orders',
+      readOnly: false,
+      items: [
+        { id: 'a', kind: 'box', x: 0, y: 0, w: 100, h: 60, label: 'A', by: 'owner' },
+        { id: 'b', kind: 'box', x: 200, y: 0, w: 100, h: 60, label: 'B' },
+      ],
+      links: [{ id: 'a-b', from: 'a', to: 'b', by: 'owner' }],
+    };
+    const made = ok('create_board', { board });
+    const saved = JSON.parse(readFileSync(join(dir, 'orders.board.json'), 'utf8'));
+    assert.deepEqual(made, saved);
+    assert.deepEqual(
+      [...saved.items, ...saved.links].map((x: { by?: string }) => x.by),
+      ['agent', 'agent', 'agent'],
+    );
+  });
+
+  it("refuses to create a read-only board: a generated view is not an agent's", () => {
+    const board = {
+      version: 1,
+      kind: 'board',
+      id: 'orders',
+      title: 'Orders',
+      readOnly: true,
+      items: [],
+      links: [],
+    };
+    const r = call('create_board', { board });
+    assert.equal(r.isError, true);
+    assert.match(text(r), /readOnly: an agent creates editable boards only/);
+    assert.equal(existsSync(join(dir, 'orders.board.json')), false);
+  });
+
+  it('ends a refusal with one full stop', () => {
+    const r = call('edit_board', {
+      id: 'relay-mesh',
+      ops: [{ op: 'move', id: 'zz', x: 0, y: 0 }],
+    });
+    assert.match(text(r), /'zz'\. The file is unchanged\.$/);
   });
 
   it('refuses to edit a read-only board', () => {

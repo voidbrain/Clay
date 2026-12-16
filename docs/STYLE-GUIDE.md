@@ -49,6 +49,12 @@ Each Clay component composed from Bricks parts gets one short entry here when it
 - **`clay-open`** (`projects/clay-app/`, the app behind `npm run clay:open`): an `h1` with the file name, a muted line with the brief's theme and mode, a `bx-theme-switch` (F-001-T06) that sets the page's and every frame's theme, mode and accent live, then one `bx-card` per size, headed "<width> px", holding a frame of the mock at that width (a native `iframe` with a `var(--bx-border)` border). Each frame renders the file with `clay-spec-renderer` or `clay-board`; a file that is not JSON or cannot be read shows a `bx-alert` (danger).
 - **`clay-compare`** (`projects/clay-app/src/compare.ts`, `/?compare`, behind `npm run clay:compare`): an `h1` "<file> and the built page", a muted line with the address, theme and mode, then one `bx-card` per size, headed "<width> px", holding two `h2` sections, "After the build" and "Before the build", each a `bx-mock-compare` with the mock as its one picture and the built page's screenshot (captioned and dated); with no earlier screenshot the slot says how to get one. Nothing to show is a `bx-alert` (danger).
 
+<!-- harness: one short entry per shared component: what it is for, its source file, its variants, what not to do. Each entry is a file of its own, docs/style-guide/entries/<slug>.md holding one list item (`npm run new -- style-entry --name N --text T`), so parallel PRs that add or change entries do not edit the same file; they show at the line below in name order, and `npm run new -- style-guide` prints the guide with them. Split a long one into docs/style-guide/<Component>.md. -->
+
+Component entries live one per file in `docs/style-guide/entries/`; `npm run new -- style-guide` prints this guide with them in place of the line below. The entries above predate the entry files and stay here until one changes. <!-- project -->
+
+<!-- style-entries -->
+
 ## UI families
 
 <!-- harness: a project with UI. One row per family of drawn things: a step or item, a group of them, a panel, a side panel or dialog, a table, a chart, a status mark. Name the one shared part that draws it (the shared library's part first, else this project's), its sizes or variants, and any project-local exception with its reason (also in the work's record). The audit's code area reads this list; a shared library keeps its own list, which consuming projects point at. A project without UI deletes this section. -->
@@ -84,4 +90,4 @@ None yet. Images on boards are files in Git with their location metadata strippe
 
 ## Keeping it in step
 
-A change that adds or alters a token, a text style, a shared component or the voice updates this guide in the same PR. A design doc that disagrees with the code becomes a backlog record.
+A change that adds or alters a token, a text style, a shared component or the voice updates this guide in the same PR (a component: its entry file under `docs/style-guide/entries/`). A design doc that disagrees with the code becomes a backlog record.

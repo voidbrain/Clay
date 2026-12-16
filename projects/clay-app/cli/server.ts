@@ -1,0 +1,212 @@
+/*
+ * Opens a mock (F-001-T05): `npm run clay:open -- <path>` serves the built clay-app and the one spec or board file it
+ * names, in the theme, mode and sizes given (from the mock's brief, docs/brief.md). The file is read again on every
+ * load, so a reload shows an agent's latest edit. Local only: it listens on 127.0.0.1. The owner's edits to a board
+ * come back as a PUT of the new board file, written only once it passes the board rules (F-002-T05).
+ */
+import {
+  chmodSync,
+  existsSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
+import { createServer, type IncomingMessage, type Server } from 'node:http';
+import { basename, extname, join, normalize, resolve } from 'node:path';
+import { isMode, isThemeName, type Mode, type ThemeName } from '@voidbrain/bricks/themes';
+import { parseBoardFile, serializeBoardFile } from '../../clay/src/spec/board.ts';
+
+export interface OpenOptions {
+  file: string;
+  theme: ThemeName;
+  mode: Mode;
+  sizes: number[];
+  port: number;
+  /** A compare folder (F-001-T04): served at /clay/compare.json and /clay/compare/<picture>.png. */
+  compare?: string;
+}
+
+export const USAGE =
+  'Usage: npm run clay:open -- <path to a .page.json or .board.json> [--theme base|plain|eva|simple] [--mode light|dark] [--sizes 1440,390] [--port 4310]';
+
+const DEFAULTS = { theme: 'base', mode: 'light', sizes: '1440,390', port: '4310' };
+
+/** The command line, checked: one existing spec or board file and known flag values; otherwise an error to print. */
+export function parseOpenArgs(
+  argv: string[],
+): { ok: true; options: OpenOptions } | { ok: false; error: string } {
+  const files: string[] = [];
+  const flags: Record<string, string> = { ...DEFAULTS };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i]!;
+    if (!a.startsWith('--')) {
+      files.push(a);
+      continue;
+    }
+    const name = a.slice(2);
+    const value = argv[++i];
+    if (!(name in DEFAULTS)) return { ok: false, error: `Unknown option ${a}.` };
+    if (value === undefined) return { ok: false, error: `${a} needs a value.` };
+    flags[name] = value;
+  }
+  if (files.length !== 1) return { ok: false, error: 'Give exactly one file to open.' };
+  const file = resolve(files[0]!);
+  if (!/\.(page|board)\.json$/.test(file))
+    return { ok: false, error: `${files[0]}: not a .page.json or .board.json file.` };
+  if (!existsSync(file)) return { ok: false, error: `${files[0]}: no such file.` };
+  const { theme, mode } = flags;
+  if (!isThemeName(theme)) return { ok: false, error: `--theme ${theme}: not a Bricks theme.` };
+  if (!isMode(mode)) return { ok: false, error: `--mode ${mode}: use light or dark.` };
+  const sizes = flags['sizes']!.split(',').map(Number);
+  if (!sizes.every((s) => Number.isInteger(s) && s >= 200 && s <= 3840))
+    return {
+      ok: false,
+      error: `--sizes ${flags['sizes']}: widths in px from 200 to 3840, comma separated.`,
+    };
+  const port = Number(flags['port']);
+  if (!Number.isInteger(port) || port < 1 || port > 65535)
+    return { ok: false, error: `--port ${flags['port']}: not a port.` };
+  return { ok: true, options: { file, theme, mode, sizes, port } };
+}
+
+const TYPES: Record<string, string> = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.ico': 'image/x-icon',
+  '.png': 'image/png',
+};
+
+/** The files a compare folder serves: its manifest and its pictures, nothing else from that folder. */
+const COMPARE_FILE = /^\/clay\/compare(\.json|\/(mock|before|after)-\d+\.png)$/;
+
+/** The largest board file a PUT may send. */
+const MAX_BOARD = 1_000_000;
+
+/** The request's body, or null when it is over the cap (reading stops there) or the upload failed or was aborted. */
+function readBody(req: IncomingMessage): Promise<string | null> {
+  return new Promise((done) => {
+    const chunks: Buffer[] = [];
+    let size = 0;
+    req.on('data', (c: Buffer) => {
+      size += c.length;
+      if (size <= MAX_BOARD) chunks.push(c);
+      else {
+        req.removeAllListeners('data');
+        req.pause();
+        done(null);
+      }
+    });
+    req.on('end', () => done(Buffer.concat(chunks).toString('utf8')));
+    req.on('error', () => done(null));
+    req.on('aborted', () => done(null));
+    req.on('close', () => done(null));
+  });
+}
+
+/** This server's own page: 127.0.0.1 or localhost on its port. */
+const ownOrigin = (origin: string, port: number) =>
+  origin === `http://127.0.0.1:${port}` || origin === `http://localhost:${port}`;
+
+/**
+ * Writes the owner's edited board over the open file: only a board, only from this server's own page, only a file
+ * that passes the board rules; written beside with the file's mode and renamed, so a failed write leaves the file
+ * whole and no temp file behind.
+ */
+async function saveBoard(req: IncomingMessage, o: OpenOptions): Promise<[number, string]> {
+  if (!o.file.endsWith('.board.json')) return [405, 'Only a board is saved.'];
+  const origin = req.headers.origin;
+  if (origin !== undefined && !ownOrigin(origin, o.port)) return [403, 'Only the Clay page saves.'];
+  const text = await readBody(req);
+  // Over the cap, or an upload that broke off (its answer then goes nowhere).
+  if (text === null) return [413, 'The board is too large.'];
+  const r = parseBoardFile(text);
+  if (!r.ok) return [400, r.errors.join('\n')];
+  const temp = `${o.file}.saving`;
+  try {
+    writeFileSync(temp, serializeBoardFile(r.file));
+    chmodSync(temp, statSync(o.file).mode & 0o777);
+    renameSync(temp, o.file);
+  } catch (e) {
+    rmSync(temp, { force: true });
+    return [500, `The board was not saved: ${(e as NodeJS.ErrnoException).code ?? String(e)}.`];
+  }
+  return [204, ''];
+}
+
+/** Serves the built app from `root` and the open file at /clay/open.json. Resolves once it listens. */
+export function serveMock(root: string, o: OpenOptions): Promise<Server> {
+  const server = createServer((req, res) => {
+    const path = normalize(new URL(req.url ?? '/', 'http://x').pathname).replace(
+      /^(\.\.[/\\])+/,
+      '',
+    );
+    if (path === '/clay/open.json' && req.method === 'PUT') {
+      void saveBoard(req, o)
+        .catch((e: unknown): [number, string] => [500, `The board was not saved: ${String(e)}.`])
+        .then(([status, message]) => {
+          if (res.destroyed) return;
+          // A body left unread (over the cap) is not drained: the connection closes after the answer.
+          if (!req.complete) res.setHeader('connection', 'close');
+          res
+            .writeHead(status, { 'content-type': 'text/plain' })
+            .end(message, () => !req.complete && req.destroy());
+        });
+      return;
+    }
+    if (path === '/clay/open.json') {
+      let text: string;
+      try {
+        text = readFileSync(o.file, 'utf8');
+      } catch (e) {
+        res.writeHead(404, { 'content-type': 'text/plain' }).end(String(e));
+        return;
+      }
+      const name = basename(o.file);
+      const body = {
+        name,
+        kind: name.endsWith('.board.json') ? 'board' : 'page',
+        text,
+        theme: o.theme,
+        mode: o.mode,
+        sizes: o.sizes,
+      };
+      res
+        .writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' })
+        .end(JSON.stringify(body));
+      return;
+    }
+    if (o.compare && COMPARE_FILE.test(path)) {
+      const name = path === '/clay/compare.json' ? 'compare.json' : basename(path);
+      let body: Buffer;
+      try {
+        body = readFileSync(join(o.compare, name));
+      } catch {
+        res.writeHead(404).end('Not found');
+        return;
+      }
+      res
+        .writeHead(200, {
+          'content-type': TYPES[extname(name)] ?? 'application/json',
+          'cache-control': 'no-store',
+        })
+        .end(body);
+      return;
+    }
+    const file = join(root, path === '/' ? 'index.html' : path);
+    try {
+      const body = readFileSync(file.startsWith(root) ? file : join(root, 'index.html'));
+      res
+        .writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' })
+        .end(body);
+    } catch {
+      res.writeHead(404).end('Not found');
+    }
+  });
+  return new Promise((done, fail) => {
+    server.once('error', fail);
+    server.listen(o.port, '127.0.0.1', () => done(server));
+  });
+}

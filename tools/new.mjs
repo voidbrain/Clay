@@ -1,9 +1,10 @@
 // One generator for the documents the rules used to describe in prose (F-119): `node tools/new.mjs <kind> [options]`.
 // Each kind is one template below; the checks (check:work, check:backlog) still enforce every format.
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, realpathSync } from 'node:fs';
+import { basename, join, relative } from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { settings, TASK_CATEGORIES } from './work-items.mjs';
+import { settings, TASK_CATEGORIES, MARK_KINDS, validMarks } from './work-items.mjs';
 import { AUDIT_AREAS } from './check-audits.mjs';
 import { load, neighbours, NEIGHBOURS } from './overlap.mjs';
 
@@ -40,13 +41,124 @@ function paths(root) {
   if (!c?.enabled) throw Error('new.mjs record|step needs workItems.enabled in .harness.json');
   return { records: join(root, c.records), tasks: join(root, c.tasks) };
 }
+// B-162: the record and step files the repository's open PRs add or change (their names, such as B-050.md or
+// F-185-T20.json), so parallel branches do not take the same next number; null when gh does not answer, said once.
+let openPrFiles;
+function openPrNames(root) {
+  if (openPrFiles !== undefined) return openPrFiles;
+  const { records, tasks } = paths(root);
+  const dirs = [records, tasks].map((d) => relative(root, d).split('\\').join('/') + '/');
+  const r = spawnSync('gh', ['pr', 'list', '--state', 'open', '--limit', '200', '--json', 'number,files'], {
+    cwd: root,
+    encoding: 'utf8',
+    timeout: 20_000,
+  });
+  try {
+    if (r.status !== 0) throw Error();
+    openPrFiles = JSON.parse(r.stdout).flatMap((pr) =>
+      (pr.files ?? []).filter((f) => dirs.some((d) => f.path?.startsWith(d))).map((f) => basename(f.path)),
+    );
+  } catch {
+    openPrFiles = null;
+    process.stderr.write(
+      '! new.mjs could not check open PRs (gh did not answer): an open PR may already use this ID.\n',
+    );
+  }
+  return openPrFiles;
+}
+
+// The default branch's name: .harness.json's defaultBranch, else origin's HEAD, else main.
+function defaultBranch(root) {
+  try {
+    const branch = JSON.parse(readFileSync(join(root, '.harness.json'), 'utf8')).defaultBranch;
+    if (branch) return branch;
+  } catch {
+    /* no stamp: the remote's HEAD, else main */
+  }
+  return (
+    spawnSync('git', ['-C', root, 'symbolic-ref', '--short', 'refs/remotes/origin/HEAD'], { encoding: 'utf8' })
+      .stdout?.trim()
+      .replace(/^origin\//, '') || 'main'
+  );
+}
+// B-167: the record and step files on origin's default branch (as last fetched), so a branch behind it does not take
+// a number main already has; none without git or the remote branch.
+function originNames(root) {
+  const { records, tasks } = paths(root);
+  const dirs = [records, tasks].map((d) => relative(root, d).split('\\').join('/') + '/');
+  const r = spawnSync('git', ['-C', root, 'ls-tree', '--name-only', `origin/${defaultBranch(root)}`, '--', ...dirs], {
+    encoding: 'utf8',
+  });
+  return r.status === 0
+    ? r.stdout
+        .split('\n')
+        .filter(Boolean)
+        .map((f) => basename(f))
+    : [];
+}
+// B-181: the record and step files the remote branches pushed in the last 30 days and not merged add or change against
+// the default branch (as last fetched), so a branch pushed without a PR keeps its IDs. A branch with no history in
+// common with it (an orphan) is skipped; one git cannot read, or not reached within 5 s in all, is named, once.
+let pushedFiles;
+function pushedNames(root) {
+  if (pushedFiles !== undefined) return pushedFiles;
+  const { records, tasks } = paths(root);
+  const dirs = [records, tasks].map((d) => relative(root, d).split('\\').join('/') + '/');
+  const deadline = Date.now() + 5_000;
+  const git = (...a) =>
+    spawnSync('git', ['-C', root, ...a], { encoding: 'utf8', timeout: Math.max(1, deadline - Date.now()) });
+  const since = Date.now() / 1000 - 30 * 86_400;
+  const base = `refs/remotes/origin/${defaultBranch(root)}`;
+  const refs = git(
+    'for-each-ref',
+    '--no-merged',
+    base,
+    '--format=%(committerdate:unix) %(symref) %(refname)',
+    'refs/remotes',
+  );
+  const unread = refs.status === 0 ? [] : ['refs/remotes'];
+  const late = [];
+  pushedFiles = [];
+  for (const line of refs.status === 0 ? refs.stdout.split('\n').filter(Boolean) : []) {
+    const [date, symref, ref] = line.split(' ');
+    if (symref || ref === base || Number(date) < since) continue;
+    const name = ref.replace('refs/remotes/', '');
+    if (Date.now() >= deadline) {
+      late.push(name);
+      continue;
+    }
+    const diff = git('diff', '--name-only', `${base}...${ref}`, '--', ...dirs);
+    if (diff.error || diff.signal) late.push(name);
+    else if (/no merge base/.test(diff.stderr)) continue;
+    else if (diff.status !== 0) unread.push(name);
+    else
+      pushedFiles.push(
+        ...diff.stdout
+          .split('\n')
+          .filter(Boolean)
+          .map((f) => basename(f)),
+      );
+  }
+  if (unread.length)
+    process.stderr.write(
+      `! new.mjs could not read the pushed branches ${unread.join(', ')}: a branch without a PR may already use this ID.\n`,
+    );
+  if (late.length)
+    process.stderr.write(
+      `! new.mjs read no further pushed branches after 5 s: ${late.join(', ')}: a branch without a PR may already use this ID.\n`,
+    );
+  return pushedFiles;
+}
 // The next unused number for B or F: record sources, step files, the ledger and archive headings all count, so an ID
-// is never reused.
+// is never reused; B-162: so do the record and step files open PRs add; B-181: and recently pushed branches.
 export function nextId(root, kind) {
   const { records, tasks } = paths(root);
   let max = 0;
   const see = (id) => id?.startsWith(kind + '-') && (max = Math.max(max, Number(id.slice(2, 5))));
   for (const dir of [records, tasks]) if (existsSync(dir)) for (const f of readdirSync(dir)) see(f);
+  for (const f of openPrNames(root) ?? []) see(f);
+  for (const f of pushedNames(root)) see(f);
+  for (const f of originNames(root)) see(f);
   const texts = [join(root, 'docs/BACKLOG.md')];
   const archive = join(root, 'docs/archive');
   if (existsSync(archive)) for (const f of readdirSync(archive)) if (f.endsWith('.md')) texts.push(join(archive, f));
@@ -55,8 +167,40 @@ export function nextId(root, kind) {
   return `${kind}-${String(max + 1).padStart(3, '0')}`;
 }
 
+// B-150: the areas docs/areas.json lists, or null when the project plans without them.
+function areaIds(root) {
+  try {
+    const ids = JSON.parse(readFileSync(join(root, 'docs/areas.json'), 'utf8')).areas.map((a) => a.id);
+    return ids.length ? ids : null;
+  } catch {
+    return null;
+  }
+}
+// The step's area: --area, else (inherit) its record's other steps' newest, checked against docs/areas.json.
+function areaOf(root, o, inherited) {
+  const ids = areaIds(root);
+  const area = o.area?.at(-1);
+  if (area !== undefined && ids && !ids.includes(area))
+    throw Error(`--area is one of docs/areas.json's areas: ${ids.join(', ')}`);
+  const areas = area !== undefined ? [area] : inherited;
+  if (!areas?.length && ids) throw Error(`--area is required (one of docs/areas.json's areas: ${ids.join(', ')})`);
+  return areas;
+}
+
+// F-138-T01: --marks "<kind>: <label>" (a rule, format, process, release or tool change a trend chart marks).
+function marksOf(value) {
+  const m = /^([a-z]+):\s*(.*)$/.exec(value ?? '');
+  const marks = m && { kind: m[1], label: m[2].trim() };
+  if (!marks || !validMarks(marks))
+    throw Error(
+      `--marks is "<kind>: <label>", the kind one of ${MARK_KINDS.join(', ')}, the label one line of 120 characters at most, without |`,
+    );
+  return marks;
+}
+
 export function step(root, parent, args, date = today()) {
-  const o = options(args, ['title', 'goal', 'acceptance', 'depends', 'hours', 'category']);
+  const o = options(args, ['title', 'goal', 'acceptance', 'depends', 'hours', 'category', 'area', 'marks']);
+  const marks = o.marks && marksOf(o.marks.at(-1));
   const { records, tasks } = paths(root);
   // F-127-T01: the step's kind of work; required once the project records workItems.categoryRequired.
   const category = o.category?.at(-1);
@@ -67,7 +211,31 @@ export function step(root, parent, args, date = today()) {
   if (!/^[BF]-\d{3}$/.test(parent) || !existsSync(join(records, parent + '.md')))
     throw Error(`No record ${parent} to add a step to`);
   const taken = existsSync(tasks) ? readdirSync(tasks).filter((f) => f.startsWith(parent + '-T')) : [];
-  const id = `${parent}-T${String(taken.length ? Math.max(...taken.map((f) => Number(f.slice(7, 9)))) + 1 : 1).padStart(2, '0')}`;
+  // B-162: a step number an open PR adds is taken too (its area is not inherited: that step is not on this branch);
+  // B-181: so is one a recently pushed branch adds.
+  const pending = [...(openPrNames(root) ?? []), ...pushedNames(root)].filter(
+    (f) => /^[BF]-\d{3}-T\d{2}\.json$/.test(f) && f.startsWith(parent + '-T'),
+  );
+  const inherited = taken
+    .sort()
+    .map((f) => {
+      try {
+        return JSON.parse(readFileSync(join(tasks, f), 'utf8')).areas;
+      } catch {
+        return undefined;
+      }
+    })
+    .filter((a) => Array.isArray(a) && a.length)
+    .at(-1);
+  const areas = areaOf(root, o, inherited);
+  const numbers = [...taken, ...pending].map((f) => Number(f.slice(7, 9)));
+  const next = numbers.length ? Math.max(...numbers) + 1 : 1;
+  // B-147: a step ID has two digits (T01..T99), so a record holds at most 99 steps.
+  if (next > 99)
+    throw Error(
+      `${parent} has used its 99 step numbers: continue in a new record (node tools/new.mjs record …) that names ${parent}`,
+    );
+  const id = `${parent}-T${String(next).padStart(2, '0')}`;
   const hours = hoursOf(o);
   const task = {
     version: 1,
@@ -91,7 +259,9 @@ export function step(root, parent, args, date = today()) {
       agentHours: hours,
     },
     ...(category === undefined ? {} : { category }),
+    ...(marks ? { marks } : {}),
     prs: [],
+    ...(areas?.length ? { areas } : {}),
   };
   const file = join(tasks, id + '.json');
   if (existsSync(file)) throw Error(`${file} exists`);
@@ -124,6 +294,8 @@ export function record(root, kind, args, date = today()) {
     'step',
     'hours',
     'category',
+    'area',
+    'marks',
   ]);
   const priority = one(o, 'priority', 'P3');
   if (!PRIORITY[priority]) throw Error('--priority is P1, P2 or P3');
@@ -141,6 +313,10 @@ export function record(root, kind, args, date = today()) {
     throw Error(`--category is required (one of ${TASK_CATEGORIES.join(', ')})`);
   if (category.length && !TASK_CATEGORIES.includes(category[1]))
     throw Error(`--category is one of ${TASK_CATEGORIES.join(', ')}`);
+  const marks = o.marks ? ['--marks', one(o, 'marks')] : [];
+  if (marks.length) marksOf(marks[1]); // F-138-T01: refused before the record is written
+  // B-150: refuse a missing or unknown area before writing the record; its first step takes it.
+  const area = (areaOf(root, o) ?? []).flatMap((a) => ['--area', a]);
   // F-125-T05: once the repository keeps a record as JSON, a new one is JSON and prose too, so the forms do not mix.
   const dir = paths(root).records;
   if (existsSync(dir) && readdirSync(dir).some((f) => /^[BF]-\d{3}\.json$/.test(f))) {
@@ -178,7 +354,7 @@ export function record(root, kind, args, date = today()) {
     const first = step(
       root,
       id,
-      ['--title', stepTitle, '--acceptance', one(o, 'check'), '--hours', String(hours), ...category],
+      ['--title', stepTitle, '--acceptance', one(o, 'check'), '--hours', String(hours), ...category, ...marks, ...area],
       date,
     );
     return { id, file, step: first.id };
@@ -223,7 +399,7 @@ ${human === 'No' ? '💻' : '🧑'} **→ Human action required: ${human}**<br /
   const first = step(
     root,
     id,
-    ['--title', stepTitle, '--acceptance', one(o, 'check'), '--hours', String(hours), ...category],
+    ['--title', stepTitle, '--acceptance', one(o, 'check'), '--hours', String(hours), ...category, ...marks, ...area],
     date,
   );
   return { id, file, step: first.id };
@@ -276,6 +452,8 @@ export function pr(args) {
 export const BRIEF_RULES = [
   'Work in your own git worktree created from origin/main after `git fetch`; never edit the primary checkout.',
   'Install with `npm ci --prefer-offline`; never symlink node_modules.',
+  // F-147-T01: idle installs in parallel worktrees filled a disk; each lane frees its own.
+  "Once your work is committed and pushed, delete your worktree's installs and build output (node_modules, dist, .angular/cache and the like); remove the worktree itself once its branch is merged.",
   'Never touch live services or their install folders.',
   'Never print or commit secrets, tokens or personal data.',
   'A bug fix starts with a committed test that fails without the fix; never edit that test to pass.',
@@ -287,7 +465,8 @@ export const BRIEF_RULES = [
 ];
 const LAND =
   'Land only when every check has passed: `node tools/merge-when-green.mjs <PR> --every 300`; then delete the branch and remove the worktree.';
-const READY = 'Stop at ready: push, open the PR with its evidence and do not merge it; the lander merges.';
+const READY =
+  'Stop at ready: push, open the PR with its evidence and do not merge it; the lander merges it and removes your worktree when it is clean, so leave nothing uncommitted there and stop your processes in it. While it waits, do not update it from `main` or rerun its checks (beyond the one rerun of a job cancelled for runner capacity): the lander does both.';
 export function checkBrief(text) {
   return [...BRIEF_RULES, [LAND, READY]]
     .filter((r) => (Array.isArray(r) ? !r.some((x) => text.includes(x)) : !text.includes(r)))
@@ -763,10 +942,14 @@ export function handoff(args, date = today()) {
 
 const USAGE = `node tools/new.mjs <kind> [options]
   record B|F --title T --issue I --reproduce R --check C [--priority P1|P2|P3] [--human No|Procedure|Decision|Both]
-             [--next N] [--step "first step title"] [--hours H] [--category C]   writes the record and its T01 step
-  step <ID> --title T [--goal G] --acceptance A… [--depends STEP…] [--hours H] [--category C]
+             [--next N] [--step "first step title"] [--hours H] [--category C] [--area A]
+             [--marks "K: label"] writes the record and its T01 step
+  step <ID> --title T [--goal G] --acceptance A… [--depends STEP…] [--hours H] [--category C] [--area A]
+             [--marks "K: label"]
              writes the next step of <ID>; C is code, docs, research, evaluation, owner-check, night-run, purchase or
-             hardware, required once workItems.categoryRequired is true
+             hardware, required once workItems.categoryRequired is true; A is one of docs/areas.json's areas, required
+             there unless the record's other steps have one (the step takes the newest); K is rule, format, process,
+             release or tool, the label one line (a trend chart marks the day the step closes)
   pr --ids ID,… --summary S (--test T… | --no-test N…) --agent A [--change C…] [--owner O…] [--verify V…]
              [--review R…]                                         prints the PR description
   brief --repo OWNER/NAME --task T [--land yes|no] [--report R]  prints the standard sub-agent rules
@@ -785,7 +968,14 @@ const USAGE = `node tools/new.mjs <kind> [options]
              prints the handoff note (each list once per item, or "none")
 Then run npm run work:build and the checks (record, step).`;
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+const isMain = () => {
+  try {
+    return realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1] ?? '');
+  } catch {
+    return false;
+  }
+};
+if (isMain()) {
   const [kind, target, ...rest] = process.argv.slice(2);
   try {
     if (kind === 'record') {

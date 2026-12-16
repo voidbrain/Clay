@@ -3,13 +3,15 @@
   "version": "0.0.0",
   "description": "Clay: mocks and boards before building pages, composed from Bricks parts",
   "license": "MIT",
+  "type": "module",
   "repository": {
     "type": "git",
     "url": "https://github.com/voidbrain/Clay"
   },
   "peerDependencies": {
     "@angular/common": "^22.3.0",
-    "@angular/core": "^22.3.0"
+    "@angular/core": "^22.3.0",
+    "@voidbrain/bricks": "^0.34.0"
   },
   "exports": {
     ".": "./src/public-api.ts"

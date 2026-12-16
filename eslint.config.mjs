@@ -7,7 +7,7 @@ import angularEslint from 'angular-eslint';
 import prettierConfig from 'eslint-config-prettier';
 
 // The framework-free folders (conventions.pureDirs in .harness.json): none yet.
-const PURE_GLOBS = [];
+const PURE_GLOBS = ['projects/clay/src/spec/**/*.ts'];
 
 export default tseslint.config(
   {
@@ -22,6 +22,7 @@ export default tseslint.config(
       'coverage/**',
       // Copied harness tools stay byte-identical with the template (.harness.json, copied).
       'tools/archive-recap.mjs',
+      'tools/axe-routes.mjs',
       'tools/backlog-dependencies.mjs',
       'tools/backlog-queue.mjs',
       'tools/behaviour.mjs',
@@ -61,6 +62,7 @@ export default tseslint.config(
       'tools/verification.mjs',
       'tools/work-items.mjs',
       'tools/work-usage.mjs',
+      'tools/worktree-sweep.mjs',
     ],
   },
   eslint.configs.recommended,

@@ -22,4 +22,10 @@ test-results/
 
 # Test coverage output (npm run coverage writes docs/agents/coverage.md from it)
 coverage/
+
+# Screenshots npm run clay:compare takes (F-001-T04); never committed
+.clay/
 out-tsc/
+
+# Built backlog views (F-140): npm run work:build writes it; CI publishes it on backlog-views
+docs/BACKLOG.md

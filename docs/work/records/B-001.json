@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-001",
+  "kind": "bug",
+  "title": "MCP server reads a stdin line of any length",
+  "priority": "P3",
+  "opened": "2026-12-15",
+  "reviewed": "2026-12-15"
+}

@@ -5,3 +5,29 @@ Append-only: each backlog reconciliation adds one entry (newest last); the backl
 ## 2026-12-10 — main `26d8307`
 
 First ledger: harness v12.9.2 applied on `chore/harness-and-plan` with an empty Angular library workspace (F-005), and the owner's plan recorded as F-001 to F-004, all planned, nothing started.
+
+## 2026-12-13 — main `2a0e62d`
+
+Health sweep #14: PRs #1–#9 (7) merged with no failing check; 1 implemented steps closed on green main CI, 1 records archived. Harness reconcile not done here.
+
+[#14](https://github.com/voidbrain/Clay/pull/14), records only, solution health sweep of 2026-12-13 on main `2a0e62d`: the CI of every PR merged since the previous entry was read (none failed).
+
+Closed, each with its PRs and the green main run of its last PR's landing commit on the step: F-005-T01. Archived: F-005.
+
+Kept implemented: F-001-T01 (a design step: judgement).
+
+## 2026-12-14 — main `507ca93`
+
+Reconciliation sweep #20: PRs #10–#19 (10) merged on green CI; 5 implemented steps closed, F-009, F-010 and F-011 archived.
+
+PRs and records: #10: F-001, F-008; #11: F-002; #12: F-005; #13: F-001, F-002; #14: records-only health sweep, no record; #15: F-001, F-002; #16: F-001, F-011; #17: F-005, F-009; #18: F-005, F-010; #19: F-011.
+
+Closed on their merged PR and green CI: F-001-T01 (#5: spec format, validation tests, example spec, MCP location in AGENTS.md), F-005-T02 (#12; F-005 was archived on 2026-12-13, so only the step closes), F-009-T01 (#17), F-010-T01 (#18), F-011-T01 (#19). No step stays planned with merged work: #16 recorded F-001-T07 and #7, #8 recorded F-006-T01; neither is built yet.
+
+## 2026-12-15 — main `75ea5a9`
+
+Closed F-014 (F-014-T01) on its merged PR #24 and green CI: the 14.2.2 reconcile is on main. Closed in #28, the 14.4.0 reconcile, because `check:overlap` read the two reconcile steps as alike.
+
+## 2026-12-15 — main `399dd75`
+
+Closed F-015 (F-015-T01) on its merged PR #28 and green CI: the 14.4.0 reconcile is on main. Closed in the 14.5.0 reconcile (F-016), because `check:overlap` reads the two reconcile steps as alike.

@@ -1,8 +1,8 @@
 // Optional archive index: Monday–Sunday closure cohorts derived from immutable records.
 import assert from 'node:assert/strict';
 import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
-import { join, resolve, sep } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { join, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 export const START = '<!-- archive-recap:start -->',
   END = '<!-- archive-recap:end -->';
 const DAY = 86400000,
@@ -58,6 +58,31 @@ export function closureRecords(text) {
       line: i,
       sectionLine: section && week(section) === week(closed) ? sectionLine : i,
     });
+    i = j - 1;
+  }
+  return out;
+}
+/**
+ * B-160: every archived record block carries one summary table (its header starts "| Signal |") with one row. A union
+ * merge of two appends at the same end interleaves blocks and shares their common lines: one block loses its summary
+ * row and another gets two, and readers refuse the archive.
+ */
+export function blockProblems(text) {
+  const lines = raw(text).split('\n'),
+    out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const id = /^### ([FB]-\d{3,})\s*$/.exec(lines[i]);
+    if (!id) continue;
+    let j = i + 1,
+      tables = 0,
+      rows = 0;
+    for (; j < lines.length && !/^#{2,3} /.test(lines[j]); j++)
+      if (/^\| Signal \|/.test(lines[j])) {
+        tables++;
+        for (let k = j + 2; k < lines.length && lines[k].startsWith('|'); k++) rows++;
+      }
+    if (tables !== 1 || rows !== 1)
+      out.push(`${id[1]}: ${tables} summary table(s) with ${rows} row(s), not one with one`);
     i = j - 1;
   }
   return out;
@@ -127,6 +152,11 @@ export function run(root, args) {
     const path = join(folder, name);
     assert(!lstatSync(path).isSymbolicLink(), 'Archive files must not be symlinks');
     const text = readFileSync(path, 'utf8');
+    const broken = blockProblems(text);
+    assert(
+      !broken.length,
+      `docs/archive/${name}: ${broken.join('; ')}. A union merge of two appends at the same end interleaves record blocks: rebuild that region from each side's own additions (git show <parent>:docs/archive/${name} for both parents of the merge), keeping every line (B-160)`,
+    );
     const next = archiveRecap(text);
     if (text !== next) changes.push({ path, next });
   }
@@ -135,7 +165,14 @@ export function run(root, args) {
   else for (const c of changes) writeFileSync(c.path, c.next);
   return files.length;
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+const isMain = () => {
+  try {
+    return realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1] ?? '');
+  } catch {
+    return false;
+  }
+};
+if (isMain()) {
   try {
     console.log(
       `${run(process.cwd(), process.argv.slice(2))} archive recap(s) ${process.argv.includes('--check') ? 'checked' : 'written'}.`,

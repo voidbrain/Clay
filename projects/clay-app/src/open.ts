@@ -1,0 +1,176 @@
+/*
+ * The mock viewer (F-001-T05). It reads the file `npm run clay:open` serves at /clay/open.json and shows it in the
+ * brief's theme and mode, once per size: each size is a frame of the same app at that width (`/?size=<px>`), which
+ * renders the page spec with clay-spec-renderer or the board with clay-board. A Bricks theme switch (F-001-T06) sets
+ * the theme, mode and accent of the page and of every frame live; the brief's theme stays the default and the file is
+ * never written.
+ */
+import {
+  Component,
+  DOCUMENT,
+  ElementRef,
+  computed,
+  effect,
+  inject,
+  signal,
+  viewChildren,
+} from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
+import { ClayBoard, ClaySpecRenderer } from '@voidbrain/clay';
+import { BxAlert, BxCard, BxThemeSwitch } from '@voidbrain/bricks/components';
+import {
+  THEME_ATTRIBUTE,
+  applyThemeChoice,
+  themeChoice,
+  type ThemeChoice,
+} from '@voidbrain/bricks/themes';
+
+interface Opened {
+  name: string;
+  kind: 'page' | 'board';
+  text: string;
+  theme: string;
+  mode: string;
+  sizes: number[];
+}
+
+@Component({
+  selector: 'clay-open',
+  imports: [BxAlert, BxCard, BxThemeSwitch, ClayBoard, ClaySpecRenderer],
+  styles: `
+    main {
+      display: grid;
+      gap: var(--bx-space-4);
+      padding: var(--bx-space-4);
+    }
+    h1 {
+      margin: 0;
+      font-size: var(--bx-font-size-xl);
+    }
+    p {
+      margin: 0;
+      color: var(--bx-text-muted);
+    }
+    iframe {
+      display: block;
+      block-size: 80vh;
+      border: 1px solid var(--bx-border);
+    }
+  `,
+  template: `
+    @if (failed(); as message) {
+      <main>
+        <bx-alert tone="danger"
+          ><p>{{ message }}</p></bx-alert
+        >
+      </main>
+    }
+    @if (opened(); as o) {
+      @if (size) {
+        <main>
+          @if (o.kind === 'board') {
+            <clay-board [source]="o.text" author="owner" (save)="store($event)" />
+          } @else if (spec(); as s) {
+            @if (s.ok) {
+              <clay-spec-renderer [spec]="s.value" />
+            } @else {
+              <bx-alert tone="danger">
+                <p>{{ o.name }} is not JSON: {{ s.error }}. Fix the file and reload.</p>
+              </bx-alert>
+            }
+          }
+        </main>
+      } @else {
+        <main>
+          <h1>{{ o.name }}</h1>
+          <p>
+            The brief: {{ o.theme }}, {{ o.mode }}. Switch to see it in another theme; the file is
+            not changed. Reload to see the file's latest edit.
+          </p>
+          <bx-theme-switch [(choice)]="choice" [target]="doc.body" idPrefix="clay-theme" />
+          @for (width of o.sizes; track $index) {
+            <bx-card [heading]="width + ' px'">
+              <iframe
+                #view
+                (load)="paint(view)"
+                [src]="addresses()[$index]"
+                [title]="o.name + ' at ' + width + ' px'"
+                [style.inline-size.px]="width"
+              ></iframe>
+            </bx-card>
+          }
+        </main>
+      }
+    }
+  `,
+})
+export class ClayOpen {
+  protected readonly doc = inject(DOCUMENT);
+  private readonly sanitizer = inject(DomSanitizer);
+  /** The width this frame renders at; none on the page that lists the sizes. */
+  protected readonly size = new URLSearchParams(this.doc.location.search).get('size');
+  protected readonly opened = signal<Opened | null>(null);
+  protected readonly failed = signal('');
+  /** The switch's choice: the brief's theme and mode until the owner picks another. */
+  protected readonly choice = signal<Required<ThemeChoice>>(themeChoice({}));
+  private readonly frames = viewChildren<ElementRef<HTMLIFrameElement>>('view');
+  protected readonly spec = computed(() => {
+    const o = this.opened();
+    if (!o) return null;
+    try {
+      return { ok: true as const, value: JSON.parse(o.text) as unknown };
+    } catch (e) {
+      return { ok: false as const, error: (e as Error).message };
+    }
+  });
+
+  constructor() {
+    fetch('/clay/open.json')
+      .then(async (r) => {
+        if (!r.ok) throw new Error(await r.text());
+        const o = (await r.json()) as Opened;
+        // A frame keeps the theme its page already set on it (paint); the page starts from the brief.
+        if (!this.size) this.choice.set(themeChoice({ theme: o.theme, mode: o.mode }));
+        else if (!this.doc.body.hasAttribute(THEME_ATTRIBUTE))
+          applyThemeChoice(this.doc.body, { theme: o.theme, mode: o.mode });
+        this.doc.title = this.size ? `${o.name} at ${this.size} px` : `${o.name} in Clay`;
+        this.opened.set(o);
+      })
+      .catch((e: Error) =>
+        this.failed.set(
+          `Could not open the file: ${e.message}. Check the path and run clay:open again.`,
+        ),
+      );
+    effect(() => {
+      const choice = this.choice();
+      for (const f of this.frames()) this.paint(f.nativeElement, choice);
+    });
+  }
+
+  /** Writes the owner's edit to the open board file (F-002-T05); the server keeps only a valid board. */
+  protected store(text: string) {
+    fetch('/clay/open.json', { method: 'PUT', body: text })
+      .then(async (r) => {
+        if (!r.ok) throw new Error(await r.text());
+      })
+      .catch((e: Error) =>
+        this.failed.set(`The edit was not saved: ${e.message}. Reload to see the file as saved.`),
+      );
+  }
+
+  /** Sets the switch's choice on a frame's page (same origin), when it loads and on every switch. */
+  protected paint(frame: HTMLIFrameElement, choice = this.choice()) {
+    const body = frame.contentDocument?.body;
+    if (body) applyThemeChoice(body, choice);
+  }
+
+  /**
+   * Each frame's address: this app at one width; same origin, built here, never user input. Made once, so a frame's
+   * load (which runs change detection) does not hand it a new address and reload it.
+   */
+  protected readonly addresses = computed(() =>
+    (this.opened()?.sizes ?? []).map((w) =>
+      this.sanitizer.bypassSecurityTrustResourceUrl(`/?size=${w}`),
+    ),
+  );
+}

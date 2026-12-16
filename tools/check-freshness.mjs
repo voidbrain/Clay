@@ -1,7 +1,7 @@
 // Is the backlog behind the default branch, are merged branches left over, does this branch change harness files or files
 // the impact map names, do declared evaluation dependencies have pending cases, is the last audit too old, and is the harness template newer? Prints what to do first (AGENTS: session start). Ordinary reminders are warnings; required maintenance and invalid/enforced audit evidence fail.
 // --github formats reminders for GitHub Actions.
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -18,6 +18,7 @@ const git = (...args) => {
   }
 };
 const notes = [],
+  errors = [],
   infos = [];
 const warn = (text) => notes.push(text);
 let stamp = {};
@@ -61,7 +62,8 @@ const backlog = new URL('../docs/BACKLOG.md', import.meta.url);
 const live = stamp.workItems?.enabled && stamp.workItems.views === 'live';
 // F-096-T04: with workItems.views "built" the header is read from a fresh build, never from an earlier one on disk.
 // Session start never stops on it: a source or git-ignore problem is reported and the other findings still follow.
-if (stamp.workItems?.enabled && stamp.workItems.views === 'built')
+if (stamp.workItems?.enabled && (stamp.workItems.views ?? 'built') === 'built')
+  // F-140-T01: unset means built
   try {
     (await import('./work-items.mjs')).buildView(fileURLToPath(new URL('..', import.meta.url)));
   } catch (e) {
@@ -236,6 +238,27 @@ const merged =
 if (merged.length)
   warn(
     `Merged branches are still on the remote (${merged.join(', ')}): delete them (git push origin --delete <branch>) and their local branches and worktrees.`,
+  );
+// B-163: worktrees (never the primary one) with nothing uncommitted whose branch is merged into the default branch,
+// not on its first-parent line (a fresh worktree from main is), or whose upstream is gone from origin. Removing a
+// worktree keeps its branch, so no commit is lost.
+const mainLine = new Set(git('rev-list', '--first-parent', tip)?.split('\n') ?? []);
+const leftTrees = (git('worktree', 'list', '--porcelain') ?? '')
+  .split('\n\n')
+  .slice(1)
+  .map((entry) => Object.fromEntries(entry.split('\n').map((l) => [l.split(' ')[0], l.slice(l.indexOf(' ') + 1)])))
+  .filter((w) => w.branch && w.HEAD && !('prunable' in w))
+  .filter((w) => {
+    // gone from origin with every commit still on a remote branch: nothing unpushed (a squash-merged branch is not)
+    const gone =
+      git('for-each-ref', '--format=%(upstream:track)', w.branch) === '[gone]' &&
+      git('rev-list', '--max-count=1', w.HEAD, '--not', '--remotes') === '';
+    const merged = !mainLine.has(w.HEAD) && git('merge-base', '--is-ancestor', w.HEAD, tip) !== null;
+    return (gone || merged) && git('-C', w.worktree, 'status', '--porcelain') === '';
+  });
+if (leftTrees.length)
+  warn(
+    `Worktrees of merged or deleted branches, with nothing uncommitted: ${leftTrees.map((w) => `${w.worktree} (${w.branch.replace(/^refs\/heads\//, '')})`).join(', ')}: remove them (git worktree remove <path>, then git branch -d <branch>; ignored files such as node_modules go with the worktree).`,
   );
 
 // 3. what this branch changes, against the default branch (committed or not): harness files and the impact map
@@ -470,10 +493,14 @@ if (existsSync(auditHelper)) {
     last = status.lastFull?.reviewed.slice(0, 10);
     days = last ? Math.floor((Date.now() - Date.parse(last)) / 86400000) : Infinity;
     if (status.due.length) {
-      warn(
-        `Audit areas due (${status.days}-day interval): ${status.due.join(', ')}. Last complete full report: ${status.lastFull?.report ?? 'unknown'}; scoped/blocked reviews refresh no unrelated area.`,
-      );
-      if (stamp.audit?.enforce) process.exitCode = 1;
+      const due = `Audit areas due (${status.days}-day interval): ${status.due.join(', ')}. Last complete full report: ${status.lastFull?.report ?? 'unknown'}; scoped/blocked reviews refresh no unrelated area.`;
+      if (stamp.audit?.enforce) {
+        // B-146: an enforced due audit fails the check, so it names itself as the error.
+        const text = `${due} audit.enforce is on, so this check fails until a full audit covers them: write docs/audits/<date>.md with npm run new -- audit (docs/agents/audit.md), then npm run check:audits.`;
+        console.error(github ? `::error title=Audit due::${text}` : `✗ ${text}`);
+        errors.push(text);
+        process.exitCode = 1;
+      } else warn(due);
     }
   } catch (e) {
     warn(`Audit evidence invalid: ${e.message}`);
@@ -599,16 +626,106 @@ if (stamp.reviews !== undefined) {
   }
 }
 
+// 4d. F-139-T04: hand-built UI goes down at every reconcile. A project with docs/ui-baseline.json (check:conventions)
+// records each reconcile in conventions.uiReconciled { version, total, previous?, reason? }: the stamped version, the
+// baseline's total then and the previous reconcile's (none at the first). It fails until the stamped version is
+// recorded, while the baseline is above the recorded total, and when the total did not go down and is not zero, until
+// the owner accepts a reason (docs/apply/reconcile.md). Lowering the baseline between reconciles keeps it valid.
+if (existsSync(new URL('../docs/ui-baseline.json', import.meta.url))) {
+  let total;
+  try {
+    total = JSON.parse(readFileSync(new URL('../docs/ui-baseline.json', import.meta.url), 'utf8')).total;
+  } catch {
+    // named below
+  }
+  const ui = stamp.conventions?.uiReconciled;
+  const text = !Number.isInteger(total)
+    ? 'docs/ui-baseline.json has no total: run node tools/check-conventions.mjs --baseline.'
+    : ui?.version !== stamp.version ||
+        !Number.isInteger(ui?.total) ||
+        total > ui.total ||
+        (ui.previous !== undefined && !Number.isInteger(ui.previous))
+      ? `record this reconcile's hand-built UI in conventions.uiReconciled in .harness.json: { "version": "${stamp.version}", "total": ${total}, "previous": <the last reconcile's total; none at the first> } (docs/apply/reconcile.md).`
+      : ui.previous !== undefined && ui.total > 0 && ui.total >= ui.previous && !String(ui.reason ?? '').trim()
+        ? `hand-built UI did not go down at the ${stamp.version} reconcile (${ui.total}, previous ${ui.previous}): lower it, or add the reason the owner accepted as conventions.uiReconciled.reason.`
+        : null;
+  if (text) {
+    console.error(github ? `::error title=Hand-built UI::${text}` : `✗ ${text}`);
+    errors.push(text);
+    process.exitCode = 1;
+  }
+}
+
+// 4e. F-146-T01: workflows that run on the default branch after a merge or on a schedule (mainWorkflows in
+// .harness.json, file names). Listed when the last finished run there is red, or when none ran in the last day.
+const mainWorkflows = stamp.mainWorkflows;
+const mainListValid = Array.isArray(mainWorkflows) && mainWorkflows.every((w) => typeof w === 'string' && w.trim());
+if (mainWorkflows !== undefined && !mainListValid)
+  warn('mainWorkflows in .harness.json must be a list of workflow file names; ignored.');
+if (mainListValid) {
+  const now = new Date(process.env.FRESHNESS_TODAY ?? Date.now());
+  for (const workflow of mainWorkflows) {
+    const listed = gh(
+      'run',
+      'list',
+      '--workflow',
+      workflow,
+      '--branch',
+      branch,
+      '--limit',
+      '20',
+      '--json',
+      'status,conclusion,createdAt,url',
+    );
+    if (listed === null) {
+      warn(
+        `${workflow}'s runs on ${branch} could not be read (gh unavailable or no such workflow): check the name in mainWorkflows, then npm run ci:status.`,
+      );
+      continue;
+    }
+    const runs = JSON.parse(listed);
+    const done = runs.find((r) => r.status === 'completed');
+    if (done && !['success', 'skipped', 'neutral'].includes(done.conclusion))
+      warn(
+        `${workflow}'s last run on ${branch} failed (${done.createdAt}): read ${done.url}, then fix it or record why.`,
+      );
+    if (!runs.length || now - new Date(runs[0].createdAt) > 86_400_000)
+      warn(
+        `${workflow} has no run on ${branch} in the last day (last: ${runs[0]?.createdAt ?? 'none'}): check its trigger and its runs (gh run list --workflow ${workflow}).`,
+      );
+  }
+}
+
+// 4f. F-147-T03: the other worktrees that hold installs or build output (tools/worktree-sweep.mjs, when copied): idle
+// lanes filled a disk on 2026-12-15. The primary checkout and the one this runs in are not counted; no du here (it
+// took 11 s on 94 worktrees): the sweep gives the sizes.
+const sweepTool = new URL('./worktree-sweep.mjs', import.meta.url);
+if (existsSync(sweepTool))
+  try {
+    const { list } = await import(sweepTool);
+    const here = realpathSync(git('rev-parse', '--show-toplevel') ?? '.');
+    const held = list('.', { sizes: false }).filter((w) => !w.primary && w.path !== here && w.installs.length);
+    if (held.length)
+      warn(
+        `${held.length} other worktree(s) hold installs or build output: ${held.map((w) => w.path).join(', ')}. Their sizes, and freeing the idle ones: npm run worktree:sweep (a dry run), then npm run worktree:sweep -- --apply.`,
+      );
+  } catch (e) {
+    warn(`Worktree installs could not be listed: ${e.message}`);
+  }
+
 for (const i of infos) console.log(i);
-if (!notes.length && !infos.length)
+if (!notes.length && !infos.length && !errors.length)
   console.log(
     live
       ? `Fresh: every PR merged lately names its step; last audit ${last} (${days} day(s) ago).`
       : `Fresh: backlog reconciled against current ${branch}; last audit ${last} (${days} day(s) ago).`,
   );
 for (const n of notes) console.log(github ? `::warning title=Backlog freshness::${n}` : `! ${n}`);
-if (notes.length && !verbose)
-  console.log(`Freshness: ${notes.length} finding(s) above; act on each (--verbose also prints the maintenance JSON).`);
+// B-146: the enforced audit error counts as a finding, so the summary never says Fresh beside it.
+if ((notes.length || errors.length) && !verbose)
+  console.log(
+    `Freshness: ${notes.length + errors.length} finding(s) above; act on each (--verbose also prints the maintenance JSON).`,
+  );
 
 // 5. the harness template this project was applied from (tools/check-harness.mjs; skipped without a local template)
 const harness = fileURLToPath(new URL('./check-harness.mjs', import.meta.url));

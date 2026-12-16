@@ -1,8 +1,8 @@
 # 🗿 Clay
 
-Mocks and boards before pages are built. A mock is a drawing, also made from a photo of a paper sketch, that becomes 🧱 [Bricks](https://github.com/voidbrain/bricks) parts, or proposes a new Bricks part when none fits; a page is written as a spec of Bricks parts with invented data and rendered for real. Clay is a standalone project, used by 𖣂 NERV (a page) and later by 🏗️ Blueprints. It ships as an Angular package, `@voidbrain/clay` (the editor and pages, built from Bricks parts), and, planned, an MCP server in Node 24 TypeScript so agents read and edit mocks and boards through validated operations. Boards and mocks are saved as files in Git.
+Mocks and boards before pages are built. A mock is a drawing, also made from a photo of a paper sketch, that becomes 🧱 [Bricks](https://github.com/voidbrain/bricks) parts, or proposes a new Bricks part when none fits; a page is written as a spec of Bricks parts with invented data and rendered for real. Clay is a standalone project, used by 𖣂 NERV (a page) and later by 🏗️ Blueprints. It ships as an Angular package, `@voidbrain/clay` (the editor and pages, built from Bricks parts), and an MCP server in Node 24 TypeScript so agents read and edit page specs and boards through validated operations. Boards and mocks are saved as files in Git.
 
-Status: the workspace and checks are in place; the library is empty. The plan is in the [backlog](docs/BACKLOG.md): page spec and mocks (F-001), drawing board (F-002), from drawing to Bricks (F-003), prompts for Misato and Claude (F-004).
+Status: the library holds the page spec format (`validatePageSpec`, version 1), its renderer (`clay-spec-renderer`: a spec as live Bricks parts), the board file format and `clay-board` (a board file on Bricks' board surface), and `boardToSpec` (a board's boxes and groups written as a page spec of the nearest Bricks parts, with a Bricks record proposal for a box no part fits), with invented examples in `examples/`. The MCP server edits page specs and boards, and `npm run clay:open` shows a spec or board in a browser. The plan is in the [backlog](https://github.com/voidbrain/Clay/blob/backlog-views/docs/BACKLOG.md): page spec and mocks (F-001), drawing board (F-002), from drawing to Bricks (F-003), prompts for Misato and Claude (F-004).
 
 ## Run it
 
@@ -10,25 +10,78 @@ Node 24 or newer.
 
 ```bash
 npm ci
-npm test            # unit tests (Vitest through ng test clay)
+npm test            # unit tests (Vitest through ng test clay), then the MCP server's (node --test)
 npm run build       # library package in dist/clay
 npm run check:fast  # format, lint, type check and the backlog and harness checks
+npm run build:app && npm run test:browser   # the browser suite: each example in clay-app, one axe pass per route
 ```
+
+## MCP server
+
+`projects/clay-mcp/` serves one folder of page specs (`<id>.page.json`) and, when given a second folder, the boards in it (`<id>.board.json`) to an agent over stdio (JSON-RPC, MCP's stdio transport). Page spec tools: `list_specs`, `read_spec`, `create_spec`, `set_page`, `add_part`, `update_part`, `move_part`, `remove_part`; each edit is checked with `validatePageSpec` before the file is written. Board tools: `list_boards`, `read_board`, `create_board`, `edit_board`; `create_board` makes every item and link the agent's and refuses a read-only board; `edit_board` applies 🧱 Bricks' board operations (`add`, `connect`, `move`, `group`, `label`) in order, all or nothing, each attributed to the agent (`by: "agent"`), and refuses a read-only board. A refused call returns its reason and leaves the file unchanged. A stdin line over 1 MiB is answered with a JSON-RPC error and dropped. Node runs the TypeScript directly; there is no build step.
+
+```bash
+node projects/clay-mcp/src/server.ts clay/pages clay/boards   # start it on a folder of specs and one of boards
+claude mcp add clay -- node "$PWD/projects/clay-mcp/src/server.ts" "$PWD/examples/pages" "$PWD/examples/boards"   # connect Claude Code
+```
+
+Other MCP clients take the same command and arguments as a stdio server. Without the boards folder the board tools refuse.
+
+### Gauntlet cases
+
+`evals/gauntlet/clay-v1.json` measures how a model uses the server before agents edit mocks through it: one case per tool, page spec and board tools alike, each request in Italian and English with the same expected tool call, and requests that are unclear or impossible on the mock or board, which expect no edit and one question. The mock, the board and the requests are invented. The pack is public, so its holdout cases are contamination-exposed examples of the split, not unseen holdouts. CI validates it (`npm run check:gauntlet`) against `@voidbrain/gauntlet-protocol` 0.11.1, pinned as the release artifact in `vendor/` (not on npm; `vendor/gauntlet-protocol.json` records its source and sha256), and `projects/clay-mcp/test/pack.test.ts` checks each expected call against the server's tools and operations (edit_board's through Bricks' board operations). A runner such as 𖣂 NERV runs it against its own models; results stay outside this repository.
+
+## Open a mock
+
+`npm run clay:open` builds the mock viewer (`projects/clay-app/`) and serves one page spec (`.page.json`) or board (`.board.json`) from any path, another project's repository included, in the theme, mode and sizes the mock's [brief](docs/brief.md) names. The page shows the file once per size, each in a frame of that width; reload it to see the file's latest edit. Its Theme, Mode and Accent switch (🧱 Bricks' `bx-theme-switch`) shows the page and every frame in another Bricks theme live; the brief's theme stays the default and the file is never written. Ctrl-C stops it.
+
+```bash
+npm run clay:open -- examples/pages/relay-status.page.json
+npm run clay:open -- ../NERV/clay/pages/<id>.page.json --theme simple --mode dark --sizes 1440,390
+```
+
+Options: `--theme` (`base`, `plain`, `eva`, `simple`; default `base`), `--mode` (`light` or `dark`; default `light`), `--sizes` (widths in px, default `1440,390`), `--port` (default 4310). A page spec is only shown; a board edited there is saved to its file after each edit, only when it passes the board rules (Bricks' board surface version 2: boxes, notes, groups, text labels, project cards, resizing, and arrows solid, dashed or dotted with ends on a side). Examples use invented data only.
+
+## Ecosystem schema
+
+`npm run clay:seed` writes a new board with one 🧱 Bricks project card per repository in a solution's `.solution.json` (🚦 Coordinator's, read from its `origin/main`, never copied into Clay): the solution first, then its repositories, each with its emoji and label and an empty description, four to a row. It never overwrites a board; open the board with `clay:open` to draw on it.
+
+```bash
+npm run clay:seed -- ../Coordinator ../Coordinator/docs/design/ecosystem/ecosystem.board.json
+npm run clay:open -- ../Coordinator/docs/design/ecosystem/ecosystem.board.json
+```
+
+## Compare with the built page
+
+`npm run clay:compare` takes a screenshot of a page spec's mock and of the built page at the same address, at each of the brief's sizes, and serves a compare view at `http://127.0.0.1:4310/?compare`: per size, the mock with the built page after the build and before it, beside or over the mock with a fade slider (🧱 Bricks' `bx-mock-compare`). Run it once before a build and again after: each run keeps the last screenshot of the built page as "before". Screenshots go to `.clay/compare/<spec name>/` (ignored by Git); a new address starts again with no "before". Ctrl-C stops it.
+
+```bash
+npm run clay:compare -- examples/pages/relay-status.page.json --url http://127.0.0.1:4200/relay --sizes 1440,390
+```
+
+It takes the `clay:open` options; `--url` (an http or https address) is required, and only a `.page.json` compares: a board has no built page.
 
 ## Where things are
 
 ```
-projects/clay/   the @voidbrain/clay library (public API: src/public-api.ts)
-docs/            backlog, rules, style guide, agent procedures, audits, archive
-docs/work/       backlog record and step sources (docs/BACKLOG.md is built from them)
-tools/           harness checks and tools (copied from the project harness)
-.github/         CI and maintenance workflows, Dependabot
+projects/clay/      the @voidbrain/clay library (public API: src/public-api.ts)
+projects/clay-mcp/  the MCP server (Node 24 TypeScript, no build step)
+projects/clay-app/  the mock viewer behind npm run clay:open and clay:compare
+e2e/                the browser suite (Playwright, axe per route)
+examples/pages/     invented example page specs (<id>.page.json)
+examples/boards/    invented example boards (<id>.board.json)
+evals/gauntlet/     the Gauntlet pack for the MCP server (clay-v1.json)
+vendor/             the pinned gauntlet-protocol release artifact and its provenance
+docs/               backlog, rules, style guide, agent procedures, audits, archive
+docs/work/          backlog record and step sources (docs/BACKLOG.md is built from them)
+tools/              harness checks and tools (copied from the project harness)
+.github/            CI and maintenance workflows, Dependabot
 ```
 
 ## Working on it
 
 - [AGENTS.md](AGENTS.md): how to work in this repository (for people and coding agents), with per-area rules in [docs/agents/areas.md](docs/agents/areas.md).
-- [docs/BACKLOG.md](docs/BACKLOG.md): current bugs and features, with their status and next action ([rules](docs/BACKLOG-RULES.md)).
+- [docs/BACKLOG.md](https://github.com/voidbrain/Clay/blob/backlog-views/docs/BACKLOG.md): current bugs and features, with their status and next action ([rules](docs/BACKLOG-RULES.md)); built from `docs/work/` and published on the `backlog-views` branch, `npm run work:build` writes it locally.
 - [docs/STYLE-GUIDE.md](docs/STYLE-GUIDE.md): how the product looks and talks.
 
 ## Licence

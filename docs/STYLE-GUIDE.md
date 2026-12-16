@@ -41,7 +41,29 @@ Bricks' spacing and layout foundations.
 
 ## Components
 
-None yet. Each Clay component composed from Bricks parts gets one short entry here when it ships.
+Each Clay component composed from Bricks parts gets one short entry here when it ships.
+
+- **`clay-spec-renderer`** (`projects/clay/src/render/`): a page spec as live Bricks parts with its invented data. A spec it cannot render shows a `bx-alert` (danger) listing each error by path; a proposed part shows as a `bx-empty-state` titled "Proposed part: <selector>" with its reason. The parts it can render are listed in `render/registry.ts`.
+- **`clay-board`** (`projects/clay/src/board/`): a board file (`<id>.board.json`) on Bricks' `bx-board-card`; each edit is applied to the file through Bricks' board operations and emitted as the new file text. A file that does not load shows a `bx-alert` (danger) listing its errors.
+
+- **`clay-open`** (`projects/clay-app/`, the app behind `npm run clay:open`): an `h1` with the file name, a muted line with the brief's theme and mode, a `bx-theme-switch` (F-001-T06) that sets the page's and every frame's theme, mode and accent live, then one `bx-card` per size, headed "<width> px", holding a frame of the mock at that width (a native `iframe` with a `var(--bx-border)` border). Each frame renders the file with `clay-spec-renderer` or `clay-board`; a file that is not JSON or cannot be read shows a `bx-alert` (danger).
+- **`clay-compare`** (`projects/clay-app/src/compare.ts`, `/?compare`, behind `npm run clay:compare`): an `h1` "<file> and the built page", a muted line with the address, theme and mode, then one `bx-card` per size, headed "<width> px", holding two `h2` sections, "After the build" and "Before the build", each a `bx-mock-compare` with the mock as its one picture and the built page's screenshot (captioned and dated); with no earlier screenshot the slot says how to get one. Nothing to show is a `bx-alert` (danger).
+
+## UI families
+
+<!-- harness: a project with UI. One row per family of drawn things: a step or item, a group of them, a panel, a side panel or dialog, a table, a chart, a status mark. Name the one shared part that draws it (the shared library's part first, else this project's), its sizes or variants, and any project-local exception with its reason (also in the work's record). The audit's code area reads this list; a shared library keeps its own list, which consuming projects point at. A project without UI deletes this section. -->
+
+Clay will draw every family with 🧱 Bricks parts; Bricks keeps the family list in its own style guide. No local exception: each one gets a row here when it ships.
+
+| Family | Drawn by | Notes |
+|---|---|---|
+| Rendered page part | the Bricks part the spec names | `clay-spec-renderer` creates it; no Clay copy |
+| Spec errors | `bx-alert` | tone `danger` |
+| Proposed part | `bx-empty-state` | until its Bricks record ships the part |
+| Board (boxes, notes, groups, arrows) | `bx-board-card` | `clay-board` loads and saves the file |
+| Board file errors | `bx-alert` | tone `danger` |
+| Mock and built page compared | `bx-mock-compare` | one per size, after and before the build, in a `bx-card` |
+| Mock at one width | `bx-card` holding a native `iframe` | an iframe is what makes the page's own width the frame's; no Bricks part frames a page, and none is needed beyond the card |
 
 ## Accessibility
 

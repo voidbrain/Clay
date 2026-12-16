@@ -4,7 +4,7 @@
   "parent": "F-005",
   "title": "Apply harness v12.9.2 and scaffold the empty Angular library workspace",
   "goal": "Every later step runs on the same rules and checks",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner 2026-12-10 approved creating the repository; set up as the Bricks workspace is (Angular 22 library, Vitest, ESLint, Prettier)",
     "check:freshness, check:backlog, check:work, check:queue, check:rules, check:tooling, check:conventions, format, lint, typecheck, test, build pass locally and in CI",
@@ -39,10 +39,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent left: record the first PR's CI and close",
-    "basis": "Estimated 2026-12-10 at the start of the work; not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-10 at the start of the work; not a measurement. Closed 2026-12-13 (health sweep): PRs #1 merged with every check green; #1 landed as 057ec4a02, main CI run(s) 48610910658 green; acceptance automated.",
     "reviewed": "2026-12-10",
-    "agentHours": 0.25,
+    "agentHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2
   },
@@ -54,6 +54,10 @@
     {
       "pr": 1,
       "note": "Harness v12.9.2, workspace and plan"
+    },
+    {
+      "pr": 4,
+      "note": "recorded"
     }
   ]
 }

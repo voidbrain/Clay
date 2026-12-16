@@ -26,6 +26,20 @@ export const TASK_CATEGORIES = Object.freeze([
   'purchase',
   'hardware',
 ]);
+/** F-138-T01: what a step changes that a trend chart marks on the day it closes. */
+export const MARK_KINDS = Object.freeze(['rule', 'format', 'process', 'release', 'tool']);
+/** F-138-T01: a step's marks, { kind, label }: one of MARK_KINDS and a one-line label without "|". */
+export const validMarks = (m) =>
+  m !== null &&
+  typeof m === 'object' &&
+  !Array.isArray(m) &&
+  Object.keys(m).sort().join() === 'kind,label' &&
+  MARK_KINDS.includes(m.kind) &&
+  typeof m.label === 'string' &&
+  m.label.trim() !== '' &&
+  m.label === m.label.trim() &&
+  m.label.length <= 120 &&
+  !/[\r\n\u2028\u2029|]/.test(m.label);
 // F-095-T01: a step of another repository, `<repo>:<STEP-ID>`, where <repo> is a solution manifest ID. This repository
 // never resolves it: it is an external prerequisite that waits until the step records it in `externalMet`.
 export const EXTERNAL_STEP = /^([a-z][a-z0-9-]*):([BF]-\d{3}-T\d{2})$/;
@@ -104,7 +118,8 @@ const repositorySetting = (config) => {
     throw Error('Invalid workItems.externalRepositories ({"<manifest id>": "owner/name"})');
 };
 // F-096-T02: with workItems.views "built" the ledger is a build output, ignored by git and never committed, so parallel
-// PRs that change different sources never conflict on it.
+// PRs that change different sources never conflict on it. F-140-T01 (13.0.0): an unset views means "built"; a project
+// that keeps committing its ledger sets "committed" and says why in workItems.viewsReason.
 const builtViews = (config) => config.views === 'built';
 // F-123-T02: with workItems.views "live" the live index is the status: no header and no published views. The checks
 // still read a fresh build of the sources, git-ignored and never committed, as with built views.
@@ -120,12 +135,15 @@ export function settings(root = process.cwd()) {
   if (config.featurePlans !== undefined && typeof config.featurePlans !== 'boolean')
     throw Error('Invalid featurePlans setting');
   if (config.views !== undefined && !['committed', 'built', 'live'].includes(config.views))
-    throw Error('Invalid workItems.views: use "committed" (the default), "built" or "live"');
+    throw Error('Invalid workItems.views: use "built" (the default), "committed" or "live"');
+  const views = config.views ?? 'built';
+  if (views === 'committed' && !(typeof config.viewsReason === 'string' && config.viewsReason.trim()))
+    throw Error('workItems.views "committed" needs workItems.viewsReason: why this project still commits its ledger');
   if (config.publishHooks !== undefined) {
     if (!Array.isArray(config.publishHooks) || !config.publishHooks.length || config.publishHooks.length > 10)
       throw Error('Invalid workItems.publishHooks: a list of 1 to 10 entries');
     config.publishHooks.forEach(hookArgv);
-    if (config.views !== 'built')
+    if (views !== 'built')
       throw Error('workItems.publishHooks needs workItems.views "built": hooks run only when the views are published');
   }
   repositorySetting(config);
@@ -133,9 +151,9 @@ export function settings(root = process.cwd()) {
   // Queue order reads the roadmap the work queue uses, so the ledger and the queue page agree.
   if (config.order === 'queue' && harness.workQueue?.roadmap !== undefined) {
     local(root, harness.workQueue.roadmap);
-    return { ...config, queueRoadmap: harness.workQueue.roadmap };
+    return { ...config, views, queueRoadmap: harness.workQueue.roadmap };
   }
-  return config;
+  return { ...config, views };
 }
 function readJSON(path) {
   if (lstatSync(path).size > 1024 * 1024) throw Error('Input exceeds 1 MiB');
@@ -1003,9 +1021,11 @@ const RECORD_FIELDS = new Set([
   'hold',
   'components',
   'decisions',
+  'mock',
   'verification',
   'reviewed',
 ]);
+const MOCK_KEYS = ['picture', 'source', 'approved', 'by'];
 const DERIVED_FIELDS = [
   'status',
   'signal',
@@ -1049,6 +1069,44 @@ function jsonRecord(root, config, id, steps) {
   for (const key of ['components', 'decisions'])
     if (data[key] !== undefined && (!Array.isArray(data[key]) || data[key].some((v) => typeof v !== 'string' || !v)))
       bad(`${key} must be a list of paths or links`);
+  const mockPath = (p, image = false) => {
+    if (
+      typeof p !== 'string' ||
+      /[\s\\]/.test(p) ||
+      !/^docs\/design\/[^/]+\/.+$/.test(p) ||
+      p.split('/').some((seg) => !seg || seg === '.' || seg === '..') ||
+      (image && !/\.(?:png|jpe?g|webp|svg|gif|avif)$/i.test(p))
+    )
+      return false;
+    try {
+      const full = local(root, p);
+      return existsSync(full) && statSync(full).isFile();
+    } catch {
+      return false;
+    }
+  };
+  const m = data.mock ?? null;
+  // one picture, or a list of them (one per width), each an image in the source's folder
+  const pictures = Array.isArray(m?.picture) ? m.picture : [m?.picture];
+  if (
+    data.mock !== undefined &&
+    (!m ||
+      typeof m !== 'object' ||
+      Array.isArray(m) ||
+      !MOCK_KEYS.every((k) => k in m) ||
+      Object.keys(m).some((k) => !MOCK_KEYS.includes(k)) ||
+      !pictures.length ||
+      new Set(pictures).size !== pictures.length ||
+      !mockPath(m.source) ||
+      pictures.some((p) => !mockPath(p, true) || p.split('/')[2] !== m.source.split('/')[2]) ||
+      !isDay(m.approved) ||
+      typeof m.by !== 'string' ||
+      !m.by.trim() ||
+      /[\r\n]/.test(m.by))
+  )
+    bad(
+      'mock must be {picture, source, approved: "YYYY-MM-DD", by} with existing files under docs/design/<feature>/ (picture an image or a list of them)',
+    );
   const v = data.verification ?? null;
   if (v !== null && (!isDay(v.date) || ['method', 'result', 'evidence'].some((k) => typeof v[k] !== 'string' || !v[k])))
     bad('verification must be {date, method, result, evidence}');
@@ -1099,7 +1157,11 @@ function jsonRecord(root, config, id, steps) {
     `<details>\n<summary>Next action, estimates and evidence</summary>\n\n` +
     `**Next action / closure evidence:** ${notes.join(' ') || '—'}\n\n**Estimates:** from the steps.\n\n` +
     `| Field | Value |\n|---|---|\n| PR / evidence | — |\n| Components | ${list('components')} |\n` +
-    `| Decisions | ${list('decisions')} |\n| Opened | ${data.opened} |\n` +
+    `| Decisions | ${list('decisions')} |\n` +
+    (m
+      ? `| Mock | ${[pictures.join(', '), m.source, m.approved, m.by.trim()].join(' · ').replace(/\\/g, '\\\\').replace(/\|/g, '\\|')} |\n`
+      : '') +
+    `| Opened | ${data.opened} |\n` +
     `| Verification | ${v ? [v.date, v.method, v.result, v.evidence].join(' · ').replace(/\\/g, '\\\\').replace(/\|/g, '\\|') : 'Pending'} |\n` +
     `| Reviewed | ${data.reviewed} |\n\n</details>\n\n---\n\n`
   );
@@ -1218,6 +1280,16 @@ function markdownToJson(id, source, steps) {
     fields.delete(key);
     if (value && value !== '—') data[key.toLowerCase()] = splitList(value);
   }
+  const mock = fields.get('Mock');
+  fields.delete('Mock');
+  if (mock && mock !== '—') {
+    const [picture, source, approved, ...byRest] = mock.split(' · ');
+    const by = byRest.join(' · ').trim();
+    const list = picture?.split(', ') ?? [];
+    if (picture && source && isDay(approved) && by)
+      data.mock = { picture: list.length > 1 ? list : picture, source, approved, by };
+    else notes.push(`Mock: ${mock}`);
+  }
   const verification = fields.get('Verification') ?? 'Pending';
   fields.delete('Verification');
   const parts = verification.split(' · ');
@@ -1239,7 +1311,7 @@ function markdownToJson(id, source, steps) {
   const kept = wordsOf(JSON.stringify(data) + '\n' + md);
   const labels = wordsOf(
     'Signal Priority Status Effort Field Value Issue Reproduce Check Next action closure evidence ' +
-      'details Opened Reviewed Components Decisions Verification Pending PR',
+      'details Opened Reviewed Components Decisions Mock Verification Pending PR',
   );
   const lost = [...wordsOf(derived)].filter((w) => !kept.has(w) && !labels.has(w));
   if (lost.length) fail(`the conversion would lose: ${lost.slice(0, 10).join(', ')}`);
@@ -1531,6 +1603,7 @@ export function taskCatalog(root, config) {
       'runner',
       'areas',
       'category',
+      'marks',
       'relates',
       'notBefore',
       'proposals', // F-137-T01: <path>.md#<anchor>, validated by check:backlog
@@ -1604,6 +1677,10 @@ export function taskCatalog(root, config) {
       throw Error(`Invalid category (one of ${TASK_CATEGORIES.join(', ')}): ${file}`);
     if (config.categoryRequired && t.category === undefined && !['verified', 'closed'].includes(t.status))
       throw Error(`${t.id}: a step names its category (workItems.categoryRequired): ${file}`);
+    if (t.marks !== undefined && !validMarks(t.marks))
+      throw Error(
+        `Invalid marks ({ kind: one of ${MARK_KINDS.join(', ')}, label: one line, 120 characters at most }): ${file}`,
+      );
     // F-129-T01: how this step relates to another that looks alike (check:overlap): overlaps, supersedes, contradicts or
     // distinct, with why; the other step is one of this repository or <repo>:<STEP-ID>.
     if (
@@ -1723,6 +1800,106 @@ function assertViewUncommitted(root, views = 'built') {
   if (git('check-ignore', '-q', '--', 'docs/BACKLOG.md').status !== 0)
     throw Error(`workItems.views is "${views}" but docs/BACKLOG.md is not ignored by git: add it to .gitignore`);
 }
+// B-162: a record or step this branch adds that the default branch gained since the branch started takes an ID
+// another branch already landed: refused, with the way on. Nothing to compare without git or the remote branch.
+// It assumes branches land as merge commits (the lander merges with --merge): after a squash merge, a branch started
+// from another unlanded branch would find that branch's records on main under new commits and be refused.
+function assertNewIdsFree(root, config) {
+  const git = (...args) => spawnSync('git', ['-C', root, ...args], { encoding: 'utf8' });
+  const stamp = readJSON(join(root, '.harness.json'));
+  const branch =
+    stamp.defaultBranch ??
+    (git('symbolic-ref', '--short', 'refs/remotes/origin/HEAD')
+      .stdout?.trim()
+      .replace(/^origin\//, '') ||
+      'main');
+  const base = `origin/${branch}`;
+  const start = git('merge-base', 'HEAD', base);
+  if (start.status !== 0) return;
+  const dirs = [config.records, config.tasks].filter(Boolean);
+  const added = git('diff', '--name-only', '--diff-filter=A', start.stdout.trim(), 'HEAD', '--', ...dirs)
+    .stdout.split('\n')
+    .filter(Boolean);
+  const taken = added.filter((f) => git('cat-file', '-e', `${base}:${f}`).status === 0);
+  if (taken.length)
+    throw Error(
+      `${[
+        ...new Set(
+          taken.map((f) =>
+            f
+              .split('/')
+              .pop()
+              .replace(/\.(md|json)$/, ''),
+          ),
+        ),
+      ].join(
+        ', ',
+      )}: already on ${base}, added there since this branch started; renumber to the next free ID (node tools/new.mjs takes it)`,
+    );
+  // B-167: another open PR that adds the same record or step file takes the same ID; the PR of the CI event (else the
+  // checked-out branch) is this one. A merge train (train/…) holds its members' records, so a train and its members
+  // are no clash; a PR stacked on another's branch is (it carries that branch's records). gh lists modified files too.
+  // Nothing to compare when gh does not answer (a private repository's CI token without pull-requests: read).
+  if (!added.length) return;
+  let event;
+  try {
+    event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')).pull_request;
+  } catch {
+    /* not a CI pull request run */
+  }
+  const current = event?.head?.ref ?? git('rev-parse', '--abbrev-ref', 'HEAD').stdout.trim();
+  if (current.startsWith('train/')) return;
+  const r = spawnSync('gh', ['pr', 'list', '--state', 'open', '--limit', '200', '--json', 'number,headRefName,files'], {
+    cwd: root,
+    encoding: 'utf8',
+    timeout: 20_000,
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  let prs;
+  try {
+    prs = JSON.parse(r.stdout);
+  } catch {
+    /* no answer */
+  }
+  if (r.status !== 0 || !Array.isArray(prs)) {
+    if (process.env.GITHUB_ACTIONS)
+      process.stderr.write('! work-items check could not list open PRs: their IDs were not compared.\n');
+    return;
+  }
+  const mine = new Set(added.map((f) => f.split('/').pop()));
+  const clashes = prs
+    .filter((pr) => pr.number !== event?.number && pr.headRefName !== current && !pr.headRefName?.startsWith('train/'))
+    .map((pr) => ({
+      pr: pr.number,
+      ids: [
+        ...new Set(
+          (pr.files ?? [])
+            .map((f) =>
+              String(f.path ?? '')
+                .split('/')
+                .pop(),
+            )
+            .filter((name) => mine.has(name))
+            .map((name) => name.replace(/\.(md|json)$/, '')),
+        ),
+      ],
+    }))
+    .filter((c) => c.ids.length);
+  if (clashes.length)
+    throw Error(
+      clashes.map((c) => `${c.ids.join(', ')}: also added by open PR #${c.pr}`).join('; ') +
+        '; renumber to the next free ID (node tools/new.mjs takes it)',
+    );
+}
+// F-140-T01 (review): a coordinator below 13, or one reading a stamp below 13, takes an unset views as "committed" and
+// fails on a ledger the repository no longer commits; until the stamp names 13 the setting is written out.
+function assertViewsNamed(root) {
+  const stamp = readJSON(join(root, '.harness.json'));
+  if (stamp.workItems.views === undefined && Number(String(stamp.version).split('.')[0]) < 13)
+    throw Error(
+      `workItems.views is unset but .harness.json names ${stamp.version}: coordinators read that as committed views and fail on the ledger git ignores; set "views": "built" in workItems, or "views": "committed" with a viewsReason to keep committing the ledger, or reconcile, moving .harness.json's version to 13 or later, where unset means built`,
+    );
+}
 // F-096-T04: the readers of docs/BACKLOG.md (check-backlog, check-freshness, the dependency, queue and maintenance
 // checks, reconcile-draft) call these first. With built views the ledger is a build output: they read a fresh build,
 // never what an earlier build left on disk. Committed views: nothing changes (null, false).
@@ -1740,16 +1917,28 @@ export function buildView(root = process.cwd()) {
 export function checkWorkItems(root = process.cwd()) {
   const config = settings(root);
   if (!config) return { enabled: false };
+  // B-164: once any record is JSON and prose, a Markdown record with no JSON file (from a branch cut before the
+  // migration) is refused: its status and effort would come from table rows the migration removed.
+  const sourceDir = local(root, config.records);
+  const sources = existsSync(sourceDir) ? readdirSync(sourceDir) : [];
+  if (sources.some((f) => /^[BF]-\d{3}\.json$/.test(f)))
+    for (const f of sources.filter((x) => /^[BF]-\d{3}\.md$/.test(x)))
+      if (!sources.includes(f.slice(0, -3) + '.json'))
+        throw Error(
+          `${f} has no ${f.slice(0, -3)}.json: the records are kept as JSON and prose; run work-items migrate (node tools/work-items.mjs migrate)`,
+        );
   const expected = renderLedger(root, config);
   let actual = expected;
   if (localViews(config)) {
     // Checks run on the sources and a fresh build: what is on disk is replaced, never read.
+    assertViewsNamed(root);
     assertViewUncommitted(root, config.views);
     writeFileSync(join(root, 'docs/BACKLOG.md'), expected);
   } else if (
     normalizeLedger(expected) !== normalizeLedger((actual = readFileSync(join(root, 'docs/BACKLOG.md'), 'utf8')))
   )
     throw Error('Backlog differs from record sources; run work-items build');
+  assertNewIdsFree(root, config);
   const catalog = taskCatalog(root, config);
   // B-043: a verified or closed step has no remaining work; hours left on it keep counting in the totals.
   const doneWithHours = catalog.tasks
@@ -1951,10 +2140,10 @@ export async function closeRecord(
   if (config.featurePlans && !existsSync(tasksDir))
     throw Error(`${id}: featurePlans is on but ${config.tasks} is missing`);
   // Git keeps no empty folder: a project without task files (featurePlans off) has no tasks folder on a fresh clone.
-  const steps = (existsSync(tasksDir) ? readdirSync(tasksDir) : [])
+  const allSteps = (existsSync(tasksDir) ? readdirSync(tasksDir) : [])
     .filter((f) => f.endsWith('.json'))
-    .map((f) => ({ file: join(tasksDir, f), task: readJSON(join(tasksDir, f)) }))
-    .filter(({ task }) => task.parent === id);
+    .map((f) => ({ file: join(tasksDir, f), task: readJSON(join(tasksDir, f)) }));
+  const steps = allSteps.filter(({ task }) => task.parent === id);
   const open = steps.filter(({ task }) => !CLOSE_READY.has(task.status)).map(({ task }) => task.id);
   if (open.length) throw Error(`${id} has steps that are not done: ${open.join(', ')}`);
 
@@ -1990,24 +2179,85 @@ export async function closeRecord(
   if (archive.includes('<!-- archive-recap:start -->') && existsSync(fileURLToPath(recapTool)))
     archive = (await import(recapTool.href)).archiveRecap(archive);
 
-  for (const { file, task } of steps) {
-    if (task.status === 'closed') continue;
+  // B-173: a maintenance outcome this record owned is now implemented; its target becomes the archive that holds it.
+  // Read and rewritten in memory before anything is written, so a bad receipt refuses the close and changes nothing.
+  const receiptFile = local(root, 'docs/agents/maintenance-review.json');
+  let receipt = existsSync(receiptFile) ? readJSON(receiptFile) : undefined;
+  const owned = (row) => row.disposition === 'backlog' && row.target === id;
+  if (Array.isArray(receipt?.outcomes) && receipt.outcomes.some(owned)) {
+    const done = `${id} ${closure.replace(/^Closed/, 'closed')}`;
+    receipt.outcomes = receipt.outcomes.map((row) =>
+      owned(row)
+        ? { ...row, disposition: 'implemented', target: archiveRel, evidence: `${String(row.evidence).trim()} ${done}` }
+        : row,
+    );
+  } else receipt = undefined;
+
+  // B-165: a step's ownerLink to the record page follows the record into the archive, closed steps included;
+  // B-171: so does a step of another record that links to it
+  const recordRel = `${config.records}/${id}.md`;
+  const ownerLink = (link) =>
+    typeof link === 'string' && link.split('#')[0] === recordRel ? `${archiveRel}#${id.toLowerCase()}` : link;
+  for (const { file, task } of allSteps) {
+    if (task.parent !== id || task.status === 'closed') {
+      if (ownerLink(task.ownerLink) !== task.ownerLink)
+        writeFileSync(file, JSON.stringify({ ...task, ownerLink: ownerLink(task.ownerLink) }, null, 2) + '\n');
+      continue;
+    }
     const e = { ...task.effort };
     for (const key of ['agentHours', 'ownerHours', 'days']) if (key in e) e[key] = 0;
     e.estimate = '0 remaining';
     e.basis = `${e.basis.trim()} Closed ${day}.`.slice(0, 2000);
-    writeFileSync(file, JSON.stringify({ ...task, status: 'closed', effort: e }, null, 2) + '\n');
+    const link = ownerLink(task.ownerLink); // undefined stays out of the JSON
+    writeFileSync(file, JSON.stringify({ ...task, ownerLink: link, status: 'closed', effort: e }, null, 2) + '\n');
   }
   // Steps first (a rerun skips closed ones), then the archive, then the active record; the ledger is derived.
   writeFileSync(archiveFile, archive);
   unlinkSync(recordFile);
   if (asJson) unlinkSync(jsonFile);
+  if (receipt) writeFileSync(receiptFile, JSON.stringify(receipt, null, 2) + '\n');
   try {
     writeFileSync(join(root, 'docs/BACKLOG.md'), renderLedger(root, config));
   } catch (e) {
     throw Error(`${id} is archived, but the ledger did not rebuild: fix it and run npm run work:build (${e.message})`);
   }
   return { id, archive: archiveRel, steps: steps.map(({ task }) => task.id), day };
+}
+// F-127-T02: the one-time migration's proposal (nerv docs/decisions/workshop-v2.md §1, "Migration, once"): a category
+// for every step without one, open and closed alike (owner 2026-12-09), from what is there. A step two rules fit, or
+// none, is not guessed: its row says why, for an agent to propose and the owner to confirm. Never writes a step.
+const DOC_PATH = /(^|\/)docs?\/|\.md$/i;
+export function proposeCategories(tasks) {
+  return tasks
+    .filter((t) => t.category === undefined)
+    .map((t) => {
+      const fits = [];
+      if (t.runner === 'owner') fits.push(['owner-check', 'runner owner']);
+      else if (t.effort?.ownerKind) fits.push(['owner-check', `owner step (${t.effort.ownerKind})`]);
+      if (t.runner === 'night') fits.push(['night-run', 'runner night']);
+      const evaluation =
+        (t.capabilities ?? []).find((c) => /evaluat/i.test(c)) ??
+        /\b(evaluate|evaluation|campaign)\b/i.exec(t.title)?.[0];
+      if (evaluation) fits.push(['evaluation', `evaluation: ${evaluation}`]);
+      if (!fits.length) {
+        // AGENTS.md, new.mjs's placeholder resource, says nothing about the work
+        const res = (t.resources ?? []).filter((r) => r !== 'AGENTS.md');
+        const links = res.filter((r) => /^https?:\/\//.test(r)),
+          docs = res.filter((r) => !links.includes(r) && DOC_PATH.test(r)),
+          code = res.filter((r) => !links.includes(r) && !DOC_PATH.test(r));
+        // the decision's docs rule is for a docs-only list; any source path makes it code (review of #498)
+        if (code.length) fits.push(['code', `source paths: ${code.join(', ')}`]);
+        else if (docs.length) fits.push(['docs', `documentation paths only: ${docs.join(', ')}`]);
+        else if (links.length) fits.push(['research', `links only: ${links.join(', ')}`]);
+      }
+      const reason =
+        fits.length === 1
+          ? fits[0][1]
+          : fits.length
+            ? `${fits.map((f) => f[0]).join(' and ')} both fit: propose one`
+            : 'nothing to go on (no runner, owner work, evaluation or resources): propose one';
+      return { id: t.id, status: t.status, category: fits.length === 1 ? fits[0][0] : null, reason };
+    });
 }
 // F-094: name the PR in its records before it exists, so opening a PR needs no follow-up commit. GitHub numbers
 // issues, pull requests and discussions from one sequence, so the next PR is usually the newest of the three plus one
@@ -2017,15 +2267,49 @@ const PR_PLACEHOLDER = /(?<!["“`'])\bthis PR\b(?!["”`'])/gi;
 const REPOSITORY = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 const prLinkText = (repository, number) => `[#${number}](https://github.com/${repository}/pull/${number})`;
 // `stale`: numbers an earlier run on this branch wrote but never opened; their links become the new one.
-export function nameRecordPr(root, config, ids, number, repository, stale = []) {
+// B-175: a record ID of a JSON record names every open step, so it needs `allSteps`; a step ID (F-164-T11) names that step.
+export function nameRecordPr(root, config, ids, number, repository, stale = [], { allSteps = false } = {}) {
   if (!Number.isSafeInteger(number) || number < 1) throw Error('A PR number is a positive integer');
   if (!repository || !REPOSITORY.test(repository)) throw Error('Repository is owner/name');
   const link = prLinkText(repository, number);
   const changed = [];
+  const pending = [];
+  const nameSteps = (steps) => {
+    for (const step of steps) {
+      const prs = (step.prs ?? []).filter((p) => p.pr === number || !stale.includes(p.pr));
+      if (!prs.some((p) => p.pr === number)) prs.push({ pr: number, note: 'recorded' });
+      if (JSON.stringify(prs) === JSON.stringify(step.prs ?? [])) continue;
+      const path = `${config.tasks}/${step.id}.json`;
+      const task = readJSON(local(root, path));
+      pending.push({ path, text: JSON.stringify({ ...task, prs }, null, 2) + '\n' });
+    }
+  };
   for (const id of ids) {
-    if (!/^[BF]-\d{3}$/.test(id)) throw Error(`Name records as B-049 or F-091, not ${id}`);
-    const file = local(root, `${config.records}/${id}.md`);
-    if (!existsSync(file)) throw Error(`No active record ${id} in ${config.records}`);
+    const named = /^([BF]-\d{3})(-T\d{2,})?$/.exec(id);
+    if (!named) throw Error(`Name records as B-049 or F-091, or a step as F-091-T01, not ${id}`);
+    const [, recordId, stepSuffix] = named;
+    const file = local(root, `${config.records}/${recordId}.md`);
+    if (!existsSync(file)) throw Error(`No active record ${recordId} in ${config.records}`);
+    const isJson = existsSync(local(root, `${config.records}/${recordId}.json`));
+    if (stepSuffix) {
+      if (!isJson) throw Error(`${recordId} keeps no steps: name the record, not ${id}`);
+      const step = taskCatalog(root, config).tasks.find((t) => t.id === id);
+      if (!step) throw Error(`No step ${id} in ${config.tasks}`);
+      if (step.status === 'closed') throw Error(`${id} is closed: name an open step`);
+      nameSteps([step]);
+      continue;
+    }
+    // B-159: a record kept as JSON and prose has no PR / evidence row; its open steps name the PR in their prs
+    if (isJson) {
+      const steps = taskCatalog(root, config).tasks.filter((t) => t.parent === id && t.status !== 'closed');
+      if (!steps.length) throw Error(`${id}: no open step to name the PR in`);
+      if (!allSteps)
+        throw Error(
+          `${id} is kept as steps: name the step this PR implements (for example ${steps[0].id}), or pass --all-steps to name all ${steps.length} open step${steps.length === 1 ? '' : 's'} of ${id}`,
+        );
+      nameSteps(steps);
+      continue;
+    }
     const before = readFileSync(file, 'utf8');
     let text = before.replace(PR_PLACEHOLDER, () => link);
     for (const old of stale) if (old !== number) text = text.split(prLinkText(repository, old)).join(link);
@@ -2037,10 +2321,12 @@ export function nameRecordPr(root, config, ids, number, repository, stale = []) 
     value = parts.filter((part, i) => part !== link || parts.indexOf(link) === i).join('; ');
     if (!new RegExp(`#${number}\\b`).test(value)) value = value === '—' || value === '' ? link : `${value}; ${link}`;
     text = text.replace(row[0], () => `| PR / evidence | ${value} |`);
-    if (text !== before) {
-      writeFileSync(file, text);
-      changed.push(`${config.records}/${id}.md`);
-    }
+    if (text !== before) pending.push({ path: `${config.records}/${id}.md`, text });
+  }
+  // B-175: nothing is written until every ID passed, so a refused call leaves the tree as it was.
+  for (const { path, text } of pending) {
+    writeFileSync(local(root, path), text);
+    if (!changed.includes(path)) changed.push(path);
   }
   return { link, changed };
 }
@@ -2175,6 +2461,7 @@ export async function openPr(
     git = (args) => run(root, 'git', args),
     env = process.env,
     trailers: given = [],
+    allSteps = false,
   } = {},
 ) {
   // B-053: the commits this makes end with the project's attribution lines: --trailer, else HARNESS_COMMIT_TRAILER
@@ -2185,7 +2472,9 @@ export async function openPr(
   const bad = explicit.find((line) => !/^[A-Za-z][A-Za-z0-9-]*: \S.*$/.test(line));
   if (bad !== undefined) throw Error(`Not a commit trailer ("Key: value"): ${bad}`);
   if (!ids.length)
-    throw Error('Name the records this PR touches: work-items.mjs pr F-091[,B-049] -- <gh pr create options>');
+    throw Error(
+      'Name the records this PR touches: work-items.mjs pr F-091[,B-049] or F-091-T01 -- <gh pr create options>',
+    );
   const foreign = ghArgs.find((a) => FOREIGN_PR_OPTION.test(a));
   if (foreign)
     throw Error(`The PR opens from the current branch and repository, with its URL printed: drop ${foreign}`);
@@ -2222,7 +2511,7 @@ export async function openPr(
     return true;
   };
   const predicted = nextNumber(root, repository, gh);
-  const { changed } = nameRecordPr(root, config, ids, predicted, repository, stale);
+  const { changed } = nameRecordPr(root, config, ids, predicted, repository, stale, { allSteps });
   commit(changed, `docs(${label}): name PR #${predicted}`);
   git(['push', '-u', 'origin', branch]);
   const url = gh(['pr', 'create', '--head', branch, ...ghArgs])
@@ -2233,11 +2522,18 @@ export async function openPr(
   if (!actual) throw Error(`The PR may have opened, but its number is not in gh's output (${url}): check the records`);
   if (actual === predicted) return { number: actual, url, predicted, followUp: false, trailers: trailers.length };
   // Something took the predicted number: rename it in the records and push once more.
-  const renamed = nameRecordPr(root, config, ids, actual, repository, [predicted]).changed;
+  const renamed = nameRecordPr(root, config, ids, actual, repository, [predicted], { allSteps }).changed;
   if (commit(renamed, `docs(${label}): the PR is #${actual}, not #${predicted}`)) git(['push']);
   return { number: actual, url, predicted, followUp: true, trailers: trailers.length };
 }
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+const isMain = () => {
+  try {
+    return realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1] ?? '');
+  } catch {
+    return false;
+  }
+};
+if (isMain()) {
   try {
     const [command, ...extra] = process.argv.slice(2);
     if (command === 'pr') {
@@ -2248,11 +2544,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       const before = dash < 0 ? extra : extra.slice(0, dash);
       if (before.includes('--trailer')) throw Error('Write --trailer="Key: value", with "=" (review of B-053)');
       const trailers = before.filter((a) => a.startsWith('--trailer=')).map((a) => a.slice('--trailer='.length));
+      const allSteps = before.includes('--all-steps');
       const ids = before
-        .filter((a) => !a.startsWith('--trailer='))
+        .filter((a) => !a.startsWith('--trailer=') && a !== '--all-steps')
         .flatMap((a) => a.split(','))
         .filter(Boolean);
-      const done = await openPr(root, config, ids, dash < 0 ? [] : extra.slice(dash + 1), { trailers });
+      const done = await openPr(root, config, ids, dash < 0 ? [] : extra.slice(dash + 1), { trailers, allSteps });
       console.log(
         done.followUp
           ? `Opened ${done.url}. #${done.predicted} was taken meanwhile: the records now name #${done.number} in a follow-up commit.`
@@ -2291,6 +2588,20 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
               : `The views of ${done.source} are already on ${VIEWS_BRANCH}: nothing to publish.`,
         );
       }
+    } else if (command === 'categories') {
+      const root = process.cwd(),
+        config = settings(root);
+      if (!config) throw Error('Work items not adopted');
+      const out = /^--out=(.+)$/.exec(extra[0] ?? '--out=category-proposal.md')?.[1];
+      if (!out || extra.length > 1) throw Error('Use work-items.mjs categories [--out=<file>]');
+      const rows = proposeCategories(taskCatalog(root, config).tasks);
+      writeFileSync(
+        local(root, out),
+        `# Category proposal\n\nGenerated ${localDate(Date.now())} by \`work-items.mjs categories\` (F-127-T02). The steps are not changed: set each step's \`category\` from this list in the migration PR; a row without one needs an agent's proposal and the owner's confirmation.\n\n| Step | Status | Proposed | Reason |\n|---|---|---|---|\n${rows.map((r) => `| ${r.id} | ${r.status} | ${r.category ?? '—'} | ${r.reason.replace(/\\/g, '\\\\').replace(/\|/g, '\\|')} |`).join('\n')}\n`,
+      );
+      console.log(
+        `Wrote ${out}: ${rows.length} step(s) without a category, ${rows.filter((r) => !r.category).length} to decide.`,
+      );
     } else if (command === 'close') {
       const root = process.cwd(),
         config = settings(root);
@@ -2314,7 +2625,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
         !['migrate', 'build', 'check', 'tasks', 'calibrate', 'next'].includes(command)
       )
         throw Error(
-          'Use work-items.mjs migrate|build|check|tasks|calibrate|next [--limit=N] | close <ID> --evidence=… [--release=vX.Y.Z] | pr <ID>[,<ID>] [--trailer="Key: value"] -- <gh pr create options> | publish [--prepare | --ledger=<file>]',
+          'Use work-items.mjs migrate|build|check|tasks|calibrate|next [--limit=N] | categories [--out=<file>] | close <ID> --evidence=… [--release=vX.Y.Z] | pr <ID>[,<ID>] [--all-steps] [--trailer="Key: value"] -- <gh pr create options> | publish [--prepare | --ledger=<file>]',
         );
       const root = process.cwd(),
         config = settings(root);

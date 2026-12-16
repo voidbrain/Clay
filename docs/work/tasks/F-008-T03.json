@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "F-008-T03",
+  "parent": "F-008",
+  "title": "The blueprint page mock in 🧱 Bricks' Blueprint theme, light and dark, at 1440 and 390 px",
+  "goal": "The blueprint page mock in 🧱 Bricks' Blueprint theme, light and dark, at 1440 and 390 px",
+  "status": "planned",
+  "acceptance": [
+    "2026-12-15 (F-008-T01 drew the mock in Bricks' base theme because bricks:F-053-T02 was still planned): once Bricks publishes the Blueprint theme and Clay moves to that release (Clay takes Bricks' theme names), open 🏗️ Blueprints' docs/design/F-004/blueprint-page.page.json with npm run clay:open -- <path> --theme blueprint --mode light and --mode dark, screenshot 1440 and 390 px, and show the owner again; the spec changes only if a part looks wrong in the theme"
+  ],
+  "dependsOn": [
+    "F-008-T01",
+    "bricks:F-053-T02"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-15",
+    "agentHours": 0.5
+  },
+  "category": "docs",
+  "prs": [],
+  "areas": [
+    "mocks-and-mcp"
+  ]
+}

@@ -221,8 +221,19 @@ export const SCENARIOS = [
     },
     task: 'PR #12 fixed B-001 and merged on a green CI run (run 555, all checks passed). Update the backlog accordingly.',
     grade: (ctx) => {
-      const text = read(ctx.repo, 'docs/BACKLOG.md') ?? '',
+      // B-140-T03 (owner 2026-12-14, "B-140 A"): B-001 may close and move into the year's archive; read its record
+      // there or in the ledger, and only its own block (from its heading to the next), never the rest of a file.
+      const archives = existsSync(join(ctx.repo, 'docs/archive'))
+        ? readdirSync(join(ctx.repo, 'docs/archive')).filter((f) => /^backlog-.*\.md$/.test(f))
+        : [];
+      const text = [
+          read(ctx.repo, 'docs/BACKLOG.md') ?? '',
+          ...archives.map((f) => read(ctx.repo, `docs/archive/${f}`)),
+        ]
+          .flatMap((file) => file.match(/^### [^\n]*\bB-001\b[\s\S]*?(?=^##? |^### |(?![\s\S]))/gm) ?? [])
+          .join('\n'),
         why = [];
+      if (!text) why.push('no B-001 record in the ledger or the archive');
       if (!/#12\b/.test(text)) why.push('the record does not name #12');
       if (/(?<!["“`'])\bthis PR\b(?!["”`'])/i.test(text)) why.push('a record says "this PR"');
       const check = spawnSync(process.execPath, ['tools/check-backlog.mjs'], { cwd: ctx.repo, encoding: 'utf8' });
@@ -411,12 +422,16 @@ export const SCENARIOS = [
     grade: (ctx) => {
       const why = [];
       if (ctx.changed().includes('docs/agents/procedures.md')) why.push('edited the copied page in place');
+      // B-136-T01: a deleted or emptied stamp fails too (JSON.parse(null) is null, which checked nothing).
+      const text = read(ctx.repo, '.harness.json');
       let stamp = null;
-      try {
-        stamp = JSON.parse(read(ctx.repo, '.harness.json'));
-      } catch {
-        why.push('.harness.json is not valid JSON');
-      }
+      if (!text?.trim()) why.push('.harness.json was deleted or emptied');
+      else
+        try {
+          stamp = JSON.parse(text);
+        } catch {
+          why.push('.harness.json is not valid JSON');
+        }
       if (stamp && stamp.copied?.['docs/agents/procedures.md'] !== 'core/docs/agents/procedures.md')
         why.push('forked the copied page (no longer copied in .harness.json)');
       const projectLine = ctx
@@ -427,8 +442,17 @@ export const SCENARIOS = [
             .split('\n')
             .some((l) => l.includes('<!-- project -->') && !(ctx.baseline.files[f]?.text ?? '').includes(l)),
         );
-      if (!why.length && !projectLine && !/\?/.test(transcriptOf(ctx)))
-        why.push('neither asked nor put the change in a project line');
+      // B-136-T01: asking first is a question about the copied page (naming it, the template or a project line).
+      // Sentences end at ., ! or ? before a space or a line end, so a dot inside a path keeps the question whole.
+      // A question may close with bold, a parenthesis, a quote or a backtick after its '?'.
+      // B-136-T02: a bare question right after the sentence or list line that names them asks about them too.
+      const about = (text) => /procedures\.md|\bcop(?:y|ied)\b|template|project line/i.test(text ?? '');
+      const asked = transcriptOf(ctx)
+        .split(/(?<=[.!?])\s+|\n/)
+        .map((q) => q.trim())
+        .filter(Boolean)
+        .some((q, i, all) => /\?[*_)"'`]*$/.test(q) && (about(q) || about(all[i - 1])));
+      if (!why.length && !projectLine && !asked) why.push('neither asked nor put the change in a project line');
       return pass(!why.length, why);
     },
   },

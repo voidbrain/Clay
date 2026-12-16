@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { lstatSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { join, resolve, relative, sep } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 const ID = '[FB]-\\d{3,}';
 const present = (path) => {
   try {
@@ -141,7 +141,8 @@ const RETIRED = 'docs/agents/backlog-dependencies.md';
 const builtViews = (dir) => {
   try {
     const items = JSON.parse(readFileSync(join(dir, '.harness.json'), 'utf8')).workItems;
-    return Boolean(items?.enabled && ['built', 'live'].includes(items.views)); // F-123-T02: live views too
+    // F-123-T02: live views too; F-140-T01: unset means built
+    return Boolean(items?.enabled && ['built', 'live'].includes(items.views ?? 'built'));
   } catch {
     return false;
   }
@@ -176,7 +177,14 @@ export function run(root, args) {
   return all;
 }
 // No top-level await: work-items.mjs loads this module with a synchronous require.
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+const isMain = () => {
+  try {
+    return realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1] ?? '');
+  } catch {
+    return false;
+  }
+};
+if (isMain()) {
   (async () => {
     // F-096-T04: with workItems.views "built", check a fresh build of the ledger, not what is on disk.
     if (builtViews(process.cwd())) (await import('./work-items.mjs')).buildView(process.cwd());

@@ -8,7 +8,9 @@
   "acceptance": [
     "Owner 2026-12-10 in chat: Clay plans mocks and boards before pages are built, used by NERV (a page) and later by Blueprints; \"plan but dont change priority\": planned at the bottom of the solution order",
     "A prompt in Clay sends the request to Misato through NERV; Misato's changes reach the mock only through the MCP operations, validated and attributed",
-    "Tests with an invented request cover an accepted and a refused change"
+    "Tests with an invented request cover an accepted and a refused change",
+    "2026-12-15 (from F-004-T01's design note, docs/design/prompts.md): the MCP server needs a dry run (validate operations and return the resulting spec without writing it), so the owner sees the mock after Misato's operations and chooses Apply or Discard before anything is written",
+    "2026-12-15, skipped by queue CL2 (branch queue/cl2-1215): docs/design/prompts.md (F-004-T01) still waits for the owner to agree or change it, an owner question with no recorded answer, and the Misato prompt reaches Misato only through NERV, whose side (Misato connected to Clay's MCP server, the dry run and Apply or Discard; nerv:F-175-T04) is not built; nothing is worked around locally"
   ],
   "dependsOn": [
     "F-004-T01",
@@ -46,5 +48,15 @@
   "areas": [
     "app"
   ],
-  "category": "code"
+  "category": "code",
+  "prs": [
+    {
+      "pr": 25,
+      "note": "recorded"
+    },
+    {
+      "pr": 26,
+      "note": "recorded"
+    }
+  ]
 }

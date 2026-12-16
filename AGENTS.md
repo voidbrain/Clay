@@ -1,13 +1,15 @@
 ## Project conventions (Clay)
 
-The project is **Clay** 🗿: mocks and boards before pages are built. A mock is a drawing (also from a photo of a paper sketch) that becomes 🧱 Bricks parts, or proposes a new Bricks part when none fits; a page is written as a spec of Bricks parts with invented data and rendered for real. It is used by 𖣂 NERV (a page) and later by 🏗️ Blueprints. The repository is `https://github.com/voidbrain/Clay` (public); the default branch is `main`. It is an Angular 22 workspace (standalone components, signals, OnPush, strict TypeScript and templates), set up as Bricks' is, with one library `clay` (`projects/clay/`), packaged as `@voidbrain/clay`; an MCP server in Node 24 TypeScript is planned (F-001-T03). Nothing is deployed or published yet.
+The project is **Clay** 🗿: mocks and boards before pages are built. A mock is a drawing (also from a photo of a paper sketch) that becomes 🧱 Bricks parts, or proposes a new Bricks part when none fits; a page is written as a spec of Bricks parts with invented data and rendered for real. It is used by 𖣂 NERV (a page) and later by 🏗️ Blueprints. The repository is `https://github.com/voidbrain/Clay` (public); the default branch is `main`. It is an Angular 22 workspace (standalone components, signals, OnPush, strict TypeScript and templates), set up as Bricks' is, with one library `clay` (`projects/clay/`), packaged as `@voidbrain/clay`; an MCP server in Node 24 TypeScript lives in `projects/clay-mcp/`, a package beside the library run by Node's native TypeScript (no build step, tests with `node --test`), reading and writing page specs and board files through the framework-free spec module. Nothing is deployed or published yet.
 
 ### Architecture
 
 - `projects/clay/` is the library: the editor and pages, built from Bricks parts. Its public API is `projects/clay/src/public-api.ts`, empty until F-001.
 - **Bricks first**: a generic UI part (board surface, handles, snapping, any control) starts in 🧱 Bricks (`voidbrain/bricks`) as a Bricks record; Clay composes Bricks parts and never keeps its own copy of one. A missing part is a Bricks step first, named in the Clay step that needs it.
-- Boards and mocks are files in Git; agents change them only through validated operations (the MCP server, F-001-T03), never by free edits.
-- Framework-free folders: none yet. One listed in `conventions.pureDirs` (`.harness.json`) and in `PURE_GLOBS` (`eslint.config.mjs`) stays plain TypeScript, enforced by ESLint `no-restricted-imports` and `npm run check:conventions`.
+- A page spec is JSON (`validatePageSpec`, version 1): Bricks parts by selector with invented inputs, text and children, and a `proposed` reason for a part Bricks lacks. Specs live in the repository of the page they describe, as `clay/pages/<id>.page.json`, boards as `clay/boards/<id>.board.json` (board format: F-002); Clay's own examples are in `examples/pages/`.
+- Boards and mocks are files in Git; agents change them only through validated operations (the MCP server: page spec operations, and for boards Bricks' board operations through `edit_board`, attributed to the agent; the owner edits boards in `clay-board`), never by free edits.
+- **A mock starts from a brief** ([docs/brief.md](docs/brief.md)), saved beside the mock in the target project's repository (or the owner's private folder for an external project), never in Clay's. Fill every field you can from the record, the target's style guide, its `docs/design/` and the existing page first; then ask the owner, in one message, only for the required fields still empty.
+- Framework-free folders: `projects/clay/src/spec/` (the page spec and board file formats and their validation, read by the library and the MCP server). One listed in `conventions.pureDirs` (`.harness.json`) and in `PURE_GLOBS` (`eslint.config.mjs`) stays plain TypeScript, enforced by ESLint `no-restricted-imports` and `npm run check:conventions`.
 
 ### Style guide
 
@@ -17,6 +19,7 @@ The project is **Clay** 🗿: mocks and boards before pages are built. A mock is
 
 - **A Clay component or page**: its file and spec first, exported from `projects/clay/src/public-api.ts`, built only from Bricks parts and tokens; a line in the style guide when it is shared.
 - **A Bricks part Clay lacks**: a record in 🧱 Bricks first (Bricks first); the Clay step names it in `dependsOn` as `bricks:<STEP-ID>`.
+- **A UI component or view**: first search the solution's shared UI library, 🧱 Bricks, and this project's own parts (the style guide's Components and UI families). Reuse or extend what exists, in the library first; a project-local copy needs its reason recorded: in the work's record, and in the UI families table.
 
 ### Checks before you finish
 
@@ -29,7 +32,7 @@ Before you open, update or merge a PR, read [pull requests](docs/agents/pull-req
 - Asks first: material changes to an adopted upfront feature plan (BACKLOG-RULES, "Optional upfront feature plans"); a decision or check a record marks 🧑; repository settings (branch protection, required checks, secrets) and dismissing a code-scanning alert; rewriting published history or force-pushing; deleting what it did not create; a harness change it cannot place as project or template ("Changing a harness file").
 - Before it ends a session or removes a worktree, it stops every process it started there (tests, watchers, servers, landers such as `merge-when-green`): a process left running holds the folder, the ports and the machine for the next session.
 - Never: merge with a failing or pending check, or bypass the branch protection. A project narrows this list with a project line.
-- Optional push guard: `node tools/guard.mjs install` makes git refuse a push to `main`, a force-push and an archive rewrite, citing these rules (APPLY.md, "Push guard"; a Claude Code adapter does the same before the command runs). A refused operation the owner approves runs once with `HARNESS_GUARD_ALLOW=<rule>`; never set it without that approval.
+- Optional push guard: `node tools/guard.mjs install` makes git refuse a push to `main`, a force-push and an archive rewrite, citing these rules (APPLY.md, "Push guard"; a Claude Code adapter does the same before the command runs, and also refuses an agent briefed without `npm run new -- brief`, a PR updated from `main` and a merge outside the lander). A refused operation the owner approves runs once with `HARNESS_GUARD_ALLOW=<rule>`; never set it without that approval.
 - Never remove a safeguard (an ownership, evidence, privacy or safety rule) because it is old or rarely triggered, and never rewrite governing rules unattended: consolidating rules keeps every requirement ([rule review](docs/agents/rule-review.md), "Periodic rule consolidation").
 <!-- safety:end -->
 

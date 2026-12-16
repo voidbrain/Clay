@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "F-011-T01",
+  "parent": "F-011",
+  "title": "Run the token, architecture and skills reviews and write the dated reports",
+  "goal": "Run the token, architecture and skills reviews and write the dated reports",
+  "status": "closed",
+  "acceptance": [
+    "docs/reviews/token, docs/reviews/architecture and docs/reviews/skills each hold a dated report; check:freshness no longer lists them",
+    "2026-12-14, implemented on main 8ce41cb: docs/reviews/token/2026-12-14.md (no usage data; 3,532 tokens always loaded; no rule change), docs/reviews/architecture/2026-12-14.md (retain the spec tree of Bricks selectors, Bricks first and the renderer registry as the catalog; adapt: hand that catalog to agents in F-001-T02/F-001-T03; watch: flat spec map, design-tool MCP; reject: a trained sketch detector), docs/reviews/skills/2026-12-14.md. Skill candidate outcomes, all Not a skill: harness reconcile (the shared apply-harness skill covers it), records-only PRs (tools/new.mjs), page spec authoring (revisit after F-004), Angular work on Bricks parts (shared Angular skill). No new backlog record beyond this one.",
+    "Closed 2026-12-14 (reconciliation sweep): merged in #19 on green CI; the three dated reports are in docs/reviews/ and check:freshness no longer lists them."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 0
+  },
+  "category": "docs",
+  "prs": [
+    {
+      "pr": 19,
+      "note": "first periodic reviews"
+    }
+  ],
+  "areas": [
+    "maintenance"
+  ]
+}

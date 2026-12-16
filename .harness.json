@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "12.9.2",
+  "version": "14.5.2",
   "stacks": [
     "core",
     "angular"
@@ -13,6 +13,7 @@
     "tools/check-conflict-markers.mjs": "core/tools/check-conflict-markers.mjs",
     "tools/check-pr-record.mjs": "core/tools/check-pr-record.mjs",
     "tools/install-deps.mjs": "core/tools/install-deps.mjs",
+    "tools/worktree-sweep.mjs": "core/tools/worktree-sweep.mjs",
     "tools/check-source-sizes.mjs": "core/tools/check-source-sizes.mjs",
     "tools/test-timing-reporter.mjs": "core/tools/test-timing-reporter.mjs",
     "tools/check-freshness.mjs": "core/tools/check-freshness.mjs",
@@ -78,7 +79,12 @@
     "docs/agents/work-usage-effectiveness.md": "core/docs/agents/work-usage-effectiveness.md",
     "docs/agents/work-usage-launch.md": "core/docs/agents/work-usage-launch.md",
     "tools/check-conventions.mjs": "angular/tools/check-conventions.mjs",
-    ".github/dependabot.yml": "core/.github/dependabot.yml"
+    ".github/dependabot.yml": "core/.github/dependabot.yml",
+    ".github/workflows/backlog-views.yml": "core/.github/workflows/backlog-views.yml",
+    "docs/agents/parallel-work-landing.md": "core/docs/agents/parallel-work-landing.md",
+    "docs/agents/parallel-work-queues.md": "core/docs/agents/parallel-work-queues.md",
+    "docs/agents/audit-outputs.md": "core/docs/agents/audit-outputs.md",
+    "tools/axe-routes.mjs": "angular/tools/axe-routes.mjs"
   },
   "forked": {},
   "freshness": {
@@ -155,7 +161,8 @@
     ".gitattributes": "core/gitattributes.txt",
     ".prettierignore": "core/prettierignore.txt",
     ".prettierrc": "angular/.prettierrc",
-    ".vscode/extensions.json": "angular/.vscode/extensions.json"
+    ".vscode/extensions.json": "angular/.vscode/extensions.json",
+    "docs/backlog/step-fields.md": "core/docs/backlog/step-fields.md"
   },
   "ciStatus": {
     "workflow": "CI",
@@ -180,6 +187,7 @@
       "docs/backlog/review.md",
       "docs/backlog/ledger-header.md",
       "docs/backlog/steps.md",
+      "docs/backlog/step-fields.md",
       "docs/backlog/feature-plans.md",
       "docs/backlog/outcomes.md",
       "docs/agents/areas.md",
@@ -193,7 +201,10 @@
       "docs/agents/skills.md",
       "docs/agents/skills-discovery.md",
       "docs/agents/audit.md",
+      "docs/agents/audit-outputs.md",
       "docs/agents/parallel-work.md",
+      "docs/agents/parallel-work-queues.md",
+      "docs/agents/parallel-work-landing.md",
       "docs/agents/parallel-work-plans.md",
       "docs/agents/architecture-review.md",
       "docs/agents/procedures.md",
@@ -209,7 +220,18 @@
   },
   "audit": {
     "days": 7,
-    "enforce": false
+    "enforce": true
+  },
+  "reviews": {
+    "token": {
+      "days": 30
+    },
+    "architecture": {
+      "days": 30
+    },
+    "skills": {
+      "days": 30
+    }
   },
   "rules": {
     "agents": "AGENTS.md",
@@ -250,7 +272,12 @@
     "pauseGapMinutes": 15
   },
   "conventions": {
-    "pureDirs": [],
+    "pureDirs": [
+      [
+        "projects/clay/src/spec/",
+        []
+      ]
+    ],
     "sourceDirs": [
       "projects"
     ]

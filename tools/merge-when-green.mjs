@@ -12,7 +12,7 @@
 // B-152: trains are the default (parallel-work.md, Landing queue). The paragraphs up to --train N describe the path of
 // one PR: --one, and the watch of each train and each train of one. Exit codes there:
 // 0: every PR merged (before or during the run). 1: GitHub did not answer ten times in a row. 2: one conflicts with
-// the default branch. 3: a check failed. 4: a PR left the merge queue without merging. 5: GitHub refused to update a
+// the default branch (still, when read three times: B-180). 3: a check failed. 4: a PR left the merge queue without merging. 5: GitHub refused to update a
 // PR that is behind its base (a fork that does not allow edits by maintainers, say). 6: a PR was closed without
 // merging (F-120-T01).
 // With a merge queue on the base branch (8.7.0) a green PR is queued, without a merge strategy, and counts as merged
@@ -49,7 +49,8 @@
 // twice on the same head. It merges
 // each into a worktree made from the base branch with its own merge commit (a PR that conflicts with the train is left
 // out and goes back to its owner; a conflict only on the committed ledger is settled by rebuilding it), rebuilds the
-// views once (`node tools/work-items.mjs build`, when `workItems` is enabled with committed views), names the train in
+// views once (`node tools/work-items.mjs build`, when `workItems` is enabled with committed views) and the archive
+// recap (`node tools/archive-recap.mjs`, when the project has it; B-177), names the train in
 // docs/archive/reconciliation-<year>.md under the PR number GitHub will give it (predicted as work:pr does), pushes
 // `train/<numbers>` once (one CI run; a second only when someone took that number meanwhile and a follow-up commit
 // names the real one), opens one PR naming the members, and watches it as above. Just before the train merges, each
@@ -65,9 +66,35 @@
 // 8: a PR was left out for a conflict with the train (the others landed; 3 when another also went back); 9: a train
 // branch of another run shares a member (nothing of it deleted); 1, 4 and 5 as above. Once the rest has landed, a
 // listed PR that failed a check, conflicts with its base or was closed makes the exit 3, 2 or 6 (B-152).
-import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+//
+//   node tools/merge-when-green.mjs 12 13 --expect 12=<sha> [--expect 13=<sha>]
+//
+// F-141-T01: one landing queue per repository. Every lander takes one lock per repository for the user
+// (merge-when-green/<owner>@<repo>.lock under $XDG_CACHE_HOME, or ~/.cache; review of #471: and first the older name
+// <owner>-<repo>.lock, which landers of older releases take, until the next major release), whatever clone, worktree
+// or folder it runs in; a lander started while another runs for the same repository (under either name) lands nothing:
+// it names the running lander's PID, PRs and lock file and exits 10 (give it the PRs once it ends, or start one lander
+// with all of them). The lock is linked into place whole; one that cannot be read is never taken over. One whose PID
+// ended or no longer runs merge-when-green is moved away, and only the lander that moved it takes over. A lander
+// removes the lock at exit only while it is its own. The watches a lander starts are its own; SIGINT or SIGTERM goes
+// to the running watch, and the lander exits (130, 143) once it ends. --expect <pr>=<sha> (a full SHA, the PR in the
+// list): that PR merges only on that head, or on GitHub's update-branch merge of it that this run asked for (committer
+// web-flow, first parent that head, second the base head this run compared with); any other head stops it with exit 6
+// (--one), or leaves it out of the train and makes the exit 6.
+//
+// F-141-T02: a train of one lands alone only when no other PR of the repository is ready or running its checks: before
+// it lands, the lander lists the open PRs, and each ready or running one (not a draft, a train, conflicting, failing,
+// on another base or with no checks) joins the run, named, pinned to the head it joined with. Review of #471: a joined
+// PR is left to its owner once pending for ten rounds, or once the listed PRs are settled (then the lander exits); one
+// whose own watch ends with exit 4, 5 or 6 (F-141-T04, F-141-T05), one closed, made a draft or given a new head while
+// its train runs in a checkout (the train is then built again without it, F-141-T05), or one
+// that fails, conflicts, gets a new head or breaks a train is named, never the exit. F-141-T03: --expect is checked
+// before any wait for checks; only a watch whose MERGE_WHEN_GREEN_PARENT names its parent process, which holds the
+// lock, skips the lock; when ps fails the lock is held; a lock folder that cannot be made, or a filesystem without hard
+// links, is said plainly (exit 10).
+import { execFileSync, spawn } from 'node:child_process';
+import { existsSync, linkSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -78,8 +105,17 @@ const one = args.includes('--one'),
   trainAt = args.indexOf('--train'),
   trainSize = one ? 0 : trainAt >= 0 ? Number(args[trainAt + 1]) : 5;
 let prs = args.filter((a, i) => /^\d+$/.test(a) && !['--every', '--train'].includes(args[i - 1]));
-if (!prs.length || (trainAt >= 0 && (one || !(Number.isInteger(trainSize) && trainSize > 0)))) {
-  console.error('usage: node tools/merge-when-green.mjs [--train N | --one] <PR number>... [--every seconds]');
+// F-141-T01: --expect <pr>=<sha>, the head each named PR may merge on
+const expectArgs = args.flatMap((a, i) => (a === '--expect' ? [args[i + 1] ?? ''] : []));
+const expected = new Map(expectArgs.map((e) => e.split('=')));
+if (
+  !prs.length ||
+  (trainAt >= 0 && (one || !(Number.isInteger(trainSize) && trainSize > 0))) ||
+  expectArgs.some((e) => !/^\d+=[0-9a-f]{40}$/.test(e) || !prs.includes(e.split('=')[0]))
+) {
+  console.error(
+    'usage: node tools/merge-when-green.mjs [--train N | --one] <PR number>... [--expect <PR>=<sha>]... [--every seconds]',
+  );
   process.exit(64);
 }
 const parseRepo = (raw) => {
@@ -136,11 +172,145 @@ const inCheckout = (() => {
   return Boolean(repoSlug) && nwo.toLowerCase() === repoSlug.toLowerCase();
 })();
 const [repoOwner, repoName] = repoSlug ? repoSlug.split('/') : ['{owner}', '{repo}'];
+// F-141-T01: one landing queue per repository (header); one lock per repository for the user, whatever clone,
+// worktree or folder the lander runs in (review of #468). F-141-T03: '@' cannot appear in an owner or a repository
+// name, so no two repositories share a lock. Review of #471: a lander of an older release takes <owner>-<repo>.lock,
+// so every lander takes that name first, then this one (kept for one major release, CHANGELOG 13.1.0).
+const lockDir = join(process.env.XDG_CACHE_HOME || join(homedir(), '.cache'), 'merge-when-green');
+const lockName = (sep) =>
+  join(
+    lockDir,
+    `${String(repoSlug ?? 'unknown')
+      .toLowerCase()
+      .replace('/', sep)}.lock`,
+  );
+const lock = lockName('@'),
+  locks = [...new Set([lockName('-'), lock])]; // one name when the repository is unknown
+const readLock = (file) => {
+  try {
+    return JSON.parse(readFileSync(file, 'utf8'));
+  } catch {
+    return null;
+  }
+};
+// F-141-T03: only a watch its lander started skips the lock: the variable names this process's parent, and that
+// parent holds the lock; any other run with it set (a variable left in a shell, a copied environment) takes the lock
+const parent = Number(process.env.MERGE_WHEN_GREEN_PARENT);
+if (!(parent === process.ppid && readLock(lock)?.pid === parent)) {
+  // removed only while it is still this lander's: both names, also when the second one is refused
+  process.on('exit', () => {
+    for (const file of locks) if (readLock(file)?.pid === process.pid) rmSync(file, { force: true });
+  });
+  const refuse = (why) => {
+    console.log(`${why}: one landing queue per repository, so this run lands nothing`);
+    process.exit(10);
+  };
+  // F-141-T03: a folder that cannot be made, or a filesystem without hard links, is said plainly
+  const cannot = (e) => refuse(`the landing queue's lock cannot be made in ${lockDir} (${e.code ?? e.message})`);
+  try {
+    mkdirSync(lockDir, { recursive: true });
+  } catch (e) {
+    cannot(e);
+  }
+  // written whole beside the lock, then linked into place: the lock never exists empty (review of #468)
+  const take = (file) => {
+    const tmp = `${file}.${process.pid}.tmp`;
+    try {
+      writeFileSync(tmp, JSON.stringify({ pid: process.pid, prs }));
+      linkSync(tmp, file);
+      return true;
+    } catch (e) {
+      if (e.code !== 'EEXIST') cannot(e);
+      return false;
+    } finally {
+      rmSync(tmp, { force: true });
+    }
+  };
+  const read = readLock;
+  // a lander runs under that PID: a PID that ended, belongs to another user or now runs something else is stale;
+  // F-141-T03: when ps itself fails (a host without it), the lock is held
+  const alive = (pid) => {
+    try {
+      process.kill(pid, 0);
+    } catch {
+      return false;
+    }
+    try {
+      return /merge-when-green/.test(
+        execFileSync('ps', ['-o', 'command=', '-p', String(pid)], {
+          encoding: 'utf8',
+          stdio: ['ignore', 'pipe', 'ignore'],
+        }),
+      );
+    } catch {
+      return true;
+    }
+  };
+  for (const file of locks) {
+    if (take(file)) continue;
+    const held = read(file);
+    if (!Number.isInteger(held?.pid))
+      refuse(`the landing queue's lock ${file} cannot be read (a lander may be writing it; remove it if none runs)`);
+    if (alive(held.pid))
+      refuse(
+        `another lander (PID ${held.pid}) is landing ${(held.prs ?? []).map((n) => `#${n}`).join(', ')} for ${repoSlug ?? 'this repository'} (lock ${file}); give it these PRs once it ends, or start one lander with all of them`,
+      );
+    // a stale lock is moved away under a unique name: only the lander whose move succeeded takes over
+    const away = `${file}.stale-${process.pid}-${Date.now()}`;
+    try {
+      renameSync(file, away);
+    } catch {
+      refuse('another lander took the landing queue just now');
+    }
+    if (read(away)?.pid !== held.pid) {
+      // a newer lander's lock replaced the stale one meanwhile: put it back
+      try {
+        linkSync(away, file);
+      } catch {
+        /* yet another lock is there: that one holds the queue */
+      }
+      rmSync(away, { force: true });
+      refuse('another lander took the landing queue just now');
+    }
+    rmSync(away, { force: true });
+    if (!take(file)) refuse('another lander took the landing queue just now');
+  }
+}
+/** F-141-T01: the PR's head is the one --expect named, or this lander's own update-branch merge of it. */
+const expectedHead = (pr, head) => {
+  const want = expected.get(String(pr));
+  if (!want || head === want) return true;
+  try {
+    const c = JSON.parse(gh('api', `repos/${repoOwner}/${repoName}/commits/${head}`)),
+      parents = c.parents.map((x) => x.sha),
+      own = ownUpdates.get(String(pr));
+    // GitHub's own merge commit (committer web-flow) of the expected head and the base head it was merged from
+    if (
+      own?.from !== want ||
+      c.committer?.login !== 'web-flow' ||
+      parents.length !== 2 ||
+      parents[0] !== want ||
+      !own.base ||
+      parents[1] !== own.base
+    )
+      return false;
+  } catch {
+    return false;
+  }
+  expected.set(String(pr), head); // a later update of this branch is a merge of this head
+  return true;
+};
 // Run gh outside any local checkout so `gh pr merge` never fast-forwards a local branch
 const ghCwd = tmpdir();
 const gh = (...a) => {
   const args = repoSlug && a[0] === 'pr' ? [...a, '--repo', repoSlug] : a;
-  return execFileSync('gh', args, { cwd: ghCwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  // B-158: compare answers carry every file's patch, far over the 1 MiB default
+  return execFileSync('gh', args, {
+    cwd: ghCwd,
+    encoding: 'utf8',
+    maxBuffer: 256 * 1024 * 1024,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
 };
 
 /** One check's outcome: 'pass', 'fail' or 'wait', from a check run (status, conclusion) or a commit status (state). */
@@ -187,6 +357,7 @@ const unstartedRun = (c) => {
 const rerun = new Map(); // `${pr}\0${check name}` rerun once already → the cancelled job's details URL
 const failedAt = new Map(),
   updatedFrom = new Map(),
+  ownUpdates = new Map(), // F-141-T01: PR → the head and base head this run last updated the branch from
   waitedOn = new Map();
 const heldBack = new Set(); // PRs told once that they wait for a CI slot (B-148)
 const queued = new Set(),
@@ -214,11 +385,12 @@ const queueOf = (pr) => {
   if (typeof q?.isMergeQueueEnabled !== 'boolean') throw Error('no merge queue answer');
   return q;
 };
-/** How many commits of the base branch the inspected head lacks; throws when GitHub does not answer. */
+/** How many commits of the base branch the inspected head lacks, and the base branch's head it compared with; throws
+ *  when GitHub does not answer. */
 const behindBy = (base, head) => {
-  const n = JSON.parse(gh('api', `repos/${repoOwner}/${repoName}/compare/${base}...${head}`))?.behind_by;
-  if (!Number.isInteger(n)) throw Error('no compare answer');
-  return n;
+  const r = JSON.parse(gh('api', `repos/${repoOwner}/${repoName}/compare/${base}...${head}`));
+  if (!Number.isInteger(r?.behind_by)) throw Error('no compare answer');
+  return { behind: r.behind_by, baseHead: r.base_commit?.sha };
 };
 /** A failed `gh` call: waits for the next round; the tenth of a kind in a row gives up (exit 1). */
 const ghFailed = (pr, e, kind) => {
@@ -228,14 +400,78 @@ const ghFailed = (pr, e, kind) => {
 };
 // F-136-T02: --train N. The watch of one PR is this tool run on that PR alone, so a train lands exactly as a PR does;
 // the watch of a train is given its members' heads, checked again just before it merges (review of #453).
+// A signal to the lander goes to the watch it started: the lander waits for it to end, then exits and releases the
+// lock (review of #468).
+let watching = null,
+  stopping = null;
+for (const sig of ['SIGINT', 'SIGTERM'])
+  process.on(sig, () => {
+    stopping = sig;
+    if (watching) watching.kill(sig);
+    else process.exit(sig === 'SIGINT' ? 130 : 143);
+  });
 const watch = (pr, heads) =>
-  spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--one', String(pr), '--every', String(every)], {
-    stdio: 'inherit',
-    env: heads ? { ...process.env, MERGE_WHEN_GREEN_TRAIN: JSON.stringify(heads) } : process.env,
-  }).status;
+  new Promise((resolve) => {
+    watching = spawn(
+      process.execPath,
+      [
+        fileURLToPath(import.meta.url),
+        '--one',
+        String(pr),
+        '--every',
+        String(every),
+        ...(expected.has(String(pr)) ? ['--expect', `${pr}=${expected.get(String(pr))}`] : []),
+      ],
+      {
+        stdio: 'inherit',
+        env: {
+          ...process.env,
+          MERGE_WHEN_GREEN_PARENT: String(process.pid),
+          ...(heads ? { MERGE_WHEN_GREEN_TRAIN: JSON.stringify(heads) } : {}),
+        },
+      },
+    );
+    watching.on('exit', (code) => {
+      watching = null;
+      if (stopping) process.exit(stopping === 'SIGINT' ? 130 : 143);
+      resolve(code ?? 1);
+    });
+  });
 const run = (cwd, cmd, ...a) =>
   execFileSync(cmd, a, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+/** B-163: in a checkout, removes the worktree (never the primary one, nor the one it runs in) and the local branch
+ *  whose head is the head that merged, when it has nothing uncommitted; one with uncommitted work is kept and named. */
+const tidy = (pr, head) => {
+  if (!inCheckout || !head) return;
+  try {
+    const here = run('.', 'git', 'rev-parse', '--show-toplevel');
+    const trees = run('.', 'git', 'worktree', 'list', '--porcelain')
+      .split('\n\n')
+      .slice(1)
+      .map((e) => Object.fromEntries(e.split('\n').map((l) => [l.split(' ')[0], l.slice(l.indexOf(' ') + 1)])));
+    for (const w of trees.filter((x) => x.HEAD === head && x.branch && x.worktree !== here)) {
+      if (run(w.worktree, 'git', 'status', '--porcelain')) {
+        console.log(`#${pr}: its worktree ${w.worktree} has uncommitted changes: kept`);
+        continue;
+      }
+      run('.', 'git', 'worktree', 'remove', w.worktree);
+      run('.', 'git', 'branch', '-q', '-D', w.branch.replace(/^refs\/heads\//, ''));
+      console.log(`#${pr}: removed its worktree ${w.worktree} and its local branch`);
+    }
+  } catch (e) {
+    console.log(`#${pr}: its worktree was not removed: ${String(e.stderr || e.message).trim()}`);
+  }
+};
 const sleep = () => new Promise((r) => setTimeout(r, every * 1000));
+/** B-180: just after a push GitHub can still report the previous head's conflict for a short while, so a CONFLICTING
+ *  answer is read again, twice at most and up to 20 s apart, before it counts. `view` reads the PR again. */
+const settleConflict = async (p, view) => {
+  for (let k = 0; k < 2 && p.state === 'OPEN' && p.mergeable === 'CONFLICTING'; k++) {
+    await new Promise((r) => setTimeout(r, Math.min(every, 20) * 1000));
+    p = JSON.parse(await view());
+  }
+  return p;
+};
 /** A train's call to GitHub or the remote, as patient as the single-PR path: a failure waits a round, the tenth in a
  *  row gives up (exit 1; the train is closed). */
 const patient = async (what, call) => {
@@ -294,8 +530,11 @@ const dropTrain = async ({ branch, train }) => {
 };
 const committedViews = () => {
   try {
-    const w = JSON.parse(readFileSync('.harness.json', 'utf8')).workItems;
-    return Boolean(w?.enabled) && (w.views ?? 'committed') === 'committed';
+    const stamp = JSON.parse(readFileSync('.harness.json', 'utf8')),
+      w = stamp.workItems;
+    // F-140-T02: as solution.mjs reads it: unset means built from a 13 stamp, committed below it
+    const views = w?.views ?? (Number(String(stamp.version).split('.')[0]) >= 13 ? 'built' : 'committed');
+    return Boolean(w?.enabled) && views === 'committed';
   } catch {
     return false; // no settings: no views to rebuild
   }
@@ -332,6 +571,7 @@ const buildTrain = async (members, t) => {
       } else {
         git('merge', '--abort');
         t.leftOut.push(m);
+        wentBack.set(m.n, 8);
         console.log(`#${m.n}: conflicts with the train (${conflicted.join(', ')}); left out, back to its owner`);
       }
     }
@@ -341,6 +581,20 @@ const buildTrain = async (members, t) => {
       if (git('status', '--porcelain')) {
         git('add', '-A');
         git('commit', '-q', '-m', 'Regenerate the views (merge train)');
+      }
+    }
+    // B-177: the archive recap is derived from the archive files members append to (merge=union); merged together it
+    // is stale (Bricks train #384), so the train rebuilds it with the project's own tool. A tool that refuses (an
+    // interleaved archive, B-160) writes nothing: the train's CI names it.
+    if (existsSync(join(dir, 'tools/archive-recap.mjs'))) {
+      try {
+        run(dir, process.execPath, 'tools/archive-recap.mjs');
+      } catch (e) {
+        console.log(`archive recap not rebuilt: ${String(e.stderr || e.message).trim()}`);
+      }
+      if (git('status', '--porcelain')) {
+        git('add', '-A');
+        git('commit', '-q', '-m', 'Regenerate the archive recap (merge train)');
       }
     }
     const branch = `train/${t.members.map((m) => m.n).join('-')}`,
@@ -390,12 +644,15 @@ const buildTrain = async (members, t) => {
     run('.', 'git', 'worktree', 'remove', '--force', dir);
   }
 };
+// review of #471: the PRs a train sent back to their owners, with the exit each gives (3 broke it, 8 conflicted)
+const wentBack = new Map();
 /** Lands the members as one train, splitting a failing one in halves; returns the exit code. */
 const landTrain = async (members) => {
   if (members.length === 1) {
-    const code = watch(members[0].n);
+    const code = await watch(members[0].n);
     if (code !== 2 && code !== 3) return code;
     console.log(`#${members[0].n}: broke the train; back to its owner`);
+    wentBack.set(members[0].n, 3);
     return 3;
   }
   const t = { members: [], leftOut: [] };
@@ -409,13 +666,14 @@ const landTrain = async (members) => {
       return 1;
     }
     if (!t.train) return t.members.length ? landTrain(t.members) : 0;
-    const code = watch(t.train, Object.fromEntries(t.members.map((m) => [m.n, m.headRefOid])));
+    const code = await watch(t.train, Object.fromEntries(t.members.map((m) => [m.n, m.headRefOid])));
     if (code === 0) {
       for (const m of t.members)
         for (let round = 1; ; round++) {
           const view = () => JSON.parse(gh('pr', 'view', String(m.n), '--json', 'state')).state;
           if ((await patient(`#${m.n}: gh pr view`, view)) === 'MERGED') {
             console.log(`#${m.n}: merged (train #${t.train})`);
+            tidy(m.n, m.headRefOid);
             break;
           }
           if (round >= 10) {
@@ -453,6 +711,11 @@ if (trainSize) {
     const said = new Set(); // B-152: a line said once per run, not once per round
     const say = (line) => said.has(line) || (said.add(line), console.log(line));
     let code = 0;
+    // review of #471: PRs of the repository that joined this run (F-141-T02), and those left to their owners since
+    const joined = new Set(),
+      dropped = new Set();
+    // B-184: rounds the ready PRs have waited for running checks, whatever heads those PRs get meanwhile
+    let held = 0;
     /** Keeps the exit of the first PR that went back; a 3 beats an 8, as in landTrain (review of #455). */
     const back = (c) => {
       if (!code || (code === 8 && c === 3)) code = c;
@@ -461,15 +724,16 @@ if (trainSize) {
       const ready = [],
         later = [],
         running = [];
-      let overdue = false; // a PR pending for PENDING_ROUNDS on one head: the ready ones land without it
+      let overdue = false; // a PR pending for PENDING_ROUNDS on one head, or ready PRs held as long (B-184): they land
       for (const n of prs) {
-        const p = JSON.parse(
-          await patient(`#${n}: gh pr view`, () =>
+        const view = () =>
+          patient(`#${n}: gh pr view`, () =>
             gh('pr', 'view', n, '--json', 'state,isDraft,mergeable,headRefOid,baseRefName,title,statusCheckRollup'),
-          ),
-        );
+          );
+        const p = await settleConflict(JSON.parse(await view()), view);
         if (p.state === 'MERGED') {
           say(`#${n}: merged`);
+          tidy(n, p.headRefOid);
           continue;
         }
         const checks = p.statusCheckRollup ?? [];
@@ -485,6 +749,8 @@ if (trainSize) {
               : p.mergeable === 'CONFLICTING'
                 ? 'conflicts with its base'
                 : '';
+        // F-141-T03: a head --expect did not name stops at once, before any wait for its checks
+        if (!why && !expectedHead(n, p.headRefOid)) why = 'its head is not the one --expect named';
         if (!why && failing.length && !replaced) {
           // a failure counts when seen twice on the same head, as on the path of one PR (review of #455)
           if (failedAt.get(n) !== p.headRefOid) {
@@ -524,6 +790,12 @@ if (trainSize) {
           const last = pendingRounds.get(n);
           const rounds = (last?.head === p.headRefOid ? last.rounds : 0) + 1;
           pendingRounds.set(n, { head: p.headRefOid, rounds });
+          if (joined.has(n) && rounds >= PENDING_ROUNDS) {
+            // review of #471: a joined PR never holds the lander: left to its owner once overdue
+            say(`#${n}: joined this run; its checks pending for ${PENDING_ROUNDS} rounds, so it is left to its owner`);
+            dropped.add(n);
+            continue;
+          }
           say(`#${n}: checks running; waiting`);
           if (rounds >= PENDING_ROUNDS) {
             overdue = true;
@@ -536,7 +808,9 @@ if (trainSize) {
           why = `based on ${p.baseRefName}, not ${ready[0].baseRefName}`;
         if (why) {
           say(`#${n}: not ready (${why})`);
-          if (why === 'closed') back(6);
+          // review of #471: a joined PR is only named, and never taken again; the exit is the listed PRs'
+          if (joined.has(n)) dropped.add(n);
+          else if (why === 'closed' || why.startsWith('its head is not')) back(6);
           else if (why === 'conflicts with its base') back(2);
           else if (why.startsWith('a check failed')) back(3);
         } else if (ready.length >= trainSize) {
@@ -544,7 +818,62 @@ if (trainSize) {
           later.push(n);
         } else ready.push({ ...p, n });
       }
+      // review of #471: once the listed PRs are settled (landed or back to their owners), joined ones are dropped
+      const left = [...ready.map((p) => p.n), ...running, ...later];
+      if (left.length && left.every((n) => joined.has(n))) {
+        for (const n of left) say(`#${n}: joined this run; the listed PRs are settled, so it is left to its owner`);
+        process.exit(code);
+      }
+      // F-141-T02: a train of one lands alone only when no other PR of the repository is ready or running its checks:
+      // those join this run (drafts, conflicting or failing PRs, trains and other bases stay their owners')
+      if (ready.length === 1 && !running.length && !later.length) {
+        const open = JSON.parse(
+          await patient('gh pr list', () =>
+            gh(
+              'pr',
+              'list',
+              '--state',
+              'open',
+              '--limit',
+              '100',
+              '--json',
+              'number,isDraft,mergeable,headRefName,headRefOid,baseRefName,statusCheckRollup',
+            ),
+          ),
+        );
+        const joining = open.filter(
+          (p) =>
+            !prs.includes(String(p.number)) &&
+            !dropped.has(String(p.number)) &&
+            !p.isDraft &&
+            (p.statusCheckRollup ?? []).length && // review of #471: a PR with no checks would be waited for forever
+            p.mergeable !== 'CONFLICTING' &&
+            !p.headRefName.startsWith('train/') &&
+            p.baseRefName === ready[0].baseRefName &&
+            !(p.statusCheckRollup ?? []).some((c) => outcome(c) === 'fail'),
+        );
+        for (const p of joining) {
+          const checks = p.statusCheckRollup ?? [];
+          say(
+            checks.length && checks.every((c) => outcome(c) === 'pass')
+              ? `#${p.number}: another ready PR of this repository; it joins the train`
+              : `#${p.number}: another PR of this repository runs its checks; waiting for it`,
+          );
+          prs.push(String(p.number));
+          joined.add(String(p.number));
+          expected.set(String(p.number), p.headRefOid); // review of #471: it lands only on the head it joined with
+        }
+        if (joining.length) {
+          held = 0; // review of #559: a joined PR gets the full wait, not what the ready ones already waited
+          continue;
+        }
+      }
       const rest = prs.filter((n) => running.includes(n) || later.includes(n));
+      held = running.length && ready.length ? held + 1 : 0;
+      if (held >= PENDING_ROUNDS && !overdue) {
+        overdue = true;
+        say(`#${ready[0].n}: ready for ${PENDING_ROUNDS} rounds; the train lands without the PRs still running`);
+      }
       if (running.length && !(overdue && ready.length)) {
         prs = [...rest, ...ready.map((p) => p.n)].sort((a, b) => prs.indexOf(a) - prs.indexOf(b));
         await sleep();
@@ -565,22 +894,57 @@ if (trainSize) {
         const stale = inCheckout ? await leftovers(members.map((p) => p.n)) : [];
         for (const b of stale) console.log(leftoverSaid(b));
         if (stale.length) process.exit(9);
-        const landed = await landTrain(members);
+        let landed = await landTrain(members);
+        // F-141-T05: in a checkout, a train closed unmerged (exit 6) because joined PRs were closed, made drafts or got
+        // new heads: they are named and left to their owners, and the train is built again from the others still open
+        let left = members;
+        while (landed === 6 && left.length > 1) {
+          const now = new Map();
+          for (const m of left)
+            now.set(
+              m.n,
+              await patient(`#${m.n}: gh pr view`, () =>
+                JSON.parse(gh('pr', 'view', String(m.n), '--json', 'state,isDraft,headRefOid')),
+              ),
+            );
+          const changed = left.filter((m) => {
+            const v = now.get(m.n);
+            return v.state !== 'MERGED' && (v.state !== 'OPEN' || v.isDraft || v.headRefOid !== m.headRefOid);
+          });
+          if (!changed.length || changed.some((m) => !joined.has(m.n))) break;
+          for (const m of changed) {
+            say(`#${m.n}: joined this run; it changed during the train, so it is left to its owner`);
+            dropped.add(m.n);
+          }
+          left = left.filter((m) => !changed.includes(m) && now.get(m.n).state === 'OPEN');
+          landed = left.length ? await landTrain(left) : 0;
+        }
+        // F-141-T04: a joined PR landing alone that was closed or got a new head in its own watch (exit 6) is named and
+        // left to its owner, never the exit nor taken again (a train of one never exits 7); F-141-T05: so is one whose
+        // watch left the merge queue (4) or whose branch GitHub refused to update (5): each is that PR's alone
+        // review of #479: a train rebuilt down to one joined PR counts as that PR landing alone
+        if ([4, 5, 6].includes(landed) && left.length === 1 && joined.has(left[0].n)) {
+          say(`#${left[0].n}: joined this run; its watch ended with exit ${landed}, so it is left to its owner`);
+          dropped.add(left[0].n);
+          continue;
+        }
         if (![0, 3, 8].includes(landed)) {
-          const left = [
+          const unseen = [
             ...trains
               .slice(k + 1)
               .flat()
               .map((p) => p.n),
             ...rest,
           ];
-          if (left.length) console.log(`not looked at: ${left.map((n) => `#${n}`).join(', ')}`);
+          if (unseen.length) console.log(`not looked at: ${unseen.map((n) => `#${n}`).join(', ')}`);
           process.exit(landed);
         }
-        if (landed) back(landed);
+        // review of #471: a joined PR that went back is named (above), never the exit
+        for (const p of members) if (wentBack.has(p.n) && !joined.has(p.n)) back(wentBack.get(p.n));
       }
       if (!rest.length) process.exit(code);
       prs = rest;
+      held = 0;
     }
   } catch (e) {
     console.log(e.message); // a call that kept failing, or a train that could not be dropped: a message, not a stack
@@ -598,9 +962,9 @@ for (;;) {
   for (const pr of prs) {
     let p, q;
     try {
-      p = JSON.parse(
-        gh('pr', 'view', pr, '--json', 'state,mergeable,isDraft,headRefOid,baseRefName,statusCheckRollup'),
-      );
+      const view = () =>
+        gh('pr', 'view', pr, '--json', 'state,mergeable,isDraft,headRefOid,baseRefName,statusCheckRollup');
+      p = await settleConflict(JSON.parse(view()), view);
       if (p.state === 'OPEN') q = queueOf(pr);
       failures.view = 0;
     } catch (e) {
@@ -610,6 +974,7 @@ for (;;) {
     }
     if (p.state === 'MERGED') {
       console.log(`#${pr}: merged`);
+      tidy(pr, p.headRefOid);
       continue;
     }
     if (p.state !== 'OPEN') {
@@ -618,6 +983,11 @@ for (;;) {
       console.log(
         `#${pr}: closed without merging${rest.length ? `; not looked at: ${rest.map((n) => `#${n}`).join(', ')}` : ''}`,
       );
+      process.exit(6);
+    }
+    // F-141-T01: only on the head --expect named, or on this run's own update-branch merge of it
+    if (!expectedHead(pr, p.headRefOid)) {
+      console.log(`#${pr}: its head ${p.headRefOid.slice(0, 7)} is not the one --expect named; not merging it`);
       process.exit(6);
     }
     // a PR already in the queue (queued by an earlier run or a person) is only watched, never queued again
@@ -711,9 +1081,9 @@ for (;;) {
         }
         updatedFrom.delete(pr);
         waitedOn.delete(pr);
-        let behind;
+        let behind, baseHead;
         try {
-          behind = behindBy(p.baseRefName, p.headRefOid);
+          ({ behind, baseHead } = behindBy(p.baseRefName, p.headRefOid));
           failures.compare = 0;
         } catch (e) {
           ghFailed(pr, e, 'compare');
@@ -740,6 +1110,7 @@ for (;;) {
               `expected_head_sha=${p.headRefOid}`,
             );
             updatedFrom.set(pr, p.headRefOid);
+            ownUpdates.set(String(pr), { from: p.headRefOid, base: baseHead });
             heldBack.delete(pr);
             failures.update = 0;
             console.log(
@@ -790,6 +1161,7 @@ for (;;) {
         }
         gh('pr', 'merge', pr, '--merge', '--delete-branch', '--match-head-commit', p.headRefOid);
         console.log(`#${pr}: merged`);
+        tidy(pr, p.headRefOid);
         continue;
       } catch {
         /* not yet: retry */

@@ -34,6 +34,37 @@
           }
         }
       }
+    },
+    "clay-app": {
+      "projectType": "application",
+      "root": "projects/clay-app",
+      "sourceRoot": "projects/clay-app/src",
+      "prefix": "clay",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/clay-app",
+            "browser": "projects/clay-app/src/main.ts",
+            "index": "projects/clay-app/src/index.html",
+            "tsConfig": "projects/clay-app/tsconfig.app.json",
+            "styles": [
+              "node_modules/@voidbrain/bricks/styles/bricks.css",
+              "projects/clay-app/src/styles.css"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
     }
   }
 }

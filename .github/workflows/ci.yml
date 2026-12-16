@@ -1,7 +1,7 @@
 name: CI
 
-# Every pull request and push to main: the harness checks, lint, unit tests, type check, build.
-# No browser tests yet: the step that renders the first page (F-001-T02) adds the e2e job from the template.
+# Every pull request and push to main: the harness checks, lint, unit tests, type check, build, and the browser suite
+# (clay-app opening Clay's examples, one axe pass per route; F-001-T05).
 # tools/ci-status.mjs reads this workflow by its name (CI); keep it.
 on:
   pull_request:
@@ -20,7 +20,7 @@ jobs:
         with:
           fetch-depth: 0 # check:freshness compares the backlog's commit with main and lists merged branches
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -46,7 +46,11 @@ jobs:
         run: npm run check:integrations
 
       - name: Optional source-owned records and explicit tasks
-        # Before every step that reads docs/BACKLOG.md: with workItems.views "built" it writes the fresh ledger (F-096).
+        # B-167: gh lists the open PRs, so a record or step ID another open PR adds is refused (public repositories; a
+        # private one needs pull-requests: read, else the comparison is skipped)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Before every step that reads docs/BACKLOG.md: with built views (unset or "built") it writes the fresh ledger (F-096, F-140).
         run: |
           if test -f tools/work-items.mjs; then
             node tools/work-items.mjs check
@@ -54,7 +58,7 @@ jobs:
 
       - name: Which backlog views
         id: views
-        run: echo "built=$(node -p "const w = require('./.harness.json').workItems; Boolean(w?.enabled && w.views === 'built')")" >> "$GITHUB_OUTPUT"
+        run: echo "built=$(node -p "const w = require('./.harness.json').workItems; Boolean(w?.enabled && (w.views ?? 'built') === 'built')")" >> "$GITHUB_OUTPUT"
 
       - name: Built backlog views, attached to the run (F-096)
         if: steps.views.outputs.built == 'true'
@@ -88,6 +92,9 @@ jobs:
       - name: No merge conflict markers in tracked files
         run: npm run check:conflict-markers
 
+      - name: Archive blocks and closure index (F-135, B-160)
+        run: npm run check:archive-recap
+
       - name: Harness template, for the release check below
         # check-harness compares this project with the template's release tags; the template is public, so no token.
         run: |
@@ -118,6 +125,12 @@ jobs:
         # every source file is included, so a file no test runs shows at 0 % instead of being left out
         run: npx ng test clay --watch=false --coverage --coverage-reporters=json-summary --coverage-include='projects/clay/**/*.ts' --coverage-exclude='**/*.spec.ts'
 
+      - name: MCP server tests (projects/clay-mcp, Node's own runner)
+        run: npm run test:mcp
+
+      - name: Gauntlet pack validates against the pinned gauntlet-protocol (F-001-T07)
+        run: npm run check:gauntlet
+
       - name: Code coverage table (optional enforcement)
         run: node tools/coverage-table.mjs --check --github
 
@@ -126,6 +139,30 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Mock app tests (projects/clay-app, Node's own runner)
+        run: npm run test:app
+
+      - name: Build the mock app
+        run: npm run build:app
+
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+
+      # The axe pass per route (docs/agents/angular.md, "Accessibility Requirements"): tests tagged @axe. An axe failure
+      # skips the other browser tests, so the uploaded report is the failing step's.
+      - name: Accessibility (axe per route)
+        run: npx playwright test --grep @axe --pass-with-no-tests --workers=1
+
+      - name: Browser tests
+        run: npx playwright test --grep-invert @axe --pass-with-no-tests --workers=1
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
 
       - name: Optional backlog dependency validation
         run: |

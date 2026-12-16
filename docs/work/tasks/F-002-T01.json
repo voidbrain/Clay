@@ -4,12 +4,13 @@
   "parent": "F-002",
   "title": "Board on Bricks' board surface: boxes, notes, arrows, groups and images, saved as files",
   "goal": "Draw a mock as a board kept in Git",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner 2026-12-10 in chat: Clay plans mocks and boards before pages are built, used by NERV (a page) and later by Blueprints; \"plan but dont change priority\": planned at the bottom of the solution order",
     "A board built on Bricks' board surface with boxes, notes, arrows, groups and images, saved and loaded as files in the layout F-001-T01 defines",
     "Edits go through Bricks' validated board operations; tests cover save, load and invalid files; axe clean",
-    "2026-12-15, implemented on branch queue/cly-1215 (queue CLY): the board file format (projects/clay/src/spec/board.ts, framework-free: version 1, kind board, id, then Bricks' board props checked by boardProps; parseBoardFile, serializeBoardFile, applyBoardFileOps through Bricks' applyBoardOps, all or nothing) and clay-board (projects/clay/src/board/), which loads a file onto bx-board-card and emits the new file text after each edit; an invented example in examples/boards/. Scope: images split to F-002-T07, because Bricks' board surface has no image item yet (Bricks first); the axe pass joins F-001-T05's browser suite (Clay has none yet). Evidence: 7 unit tests in spec/board.spec.ts (load, save and load back, not JSON, wrong version/kind/id, a board Bricks refuses, operations applied without changing the input, an invalid operation all or nothing) and 3 in board/clay-board.spec.ts (loads onto the surface, two keyboard moves on the surface each save the file, a broken file shows its errors); npm test 29 passed, build and check:fast green locally"
+    "2026-12-15, implemented on branch queue/cly-1215 (queue CLY): the board file format (projects/clay/src/spec/board.ts, framework-free: version 1, kind board, id, then Bricks' board props checked by boardProps; parseBoardFile, serializeBoardFile, applyBoardFileOps through Bricks' applyBoardOps, all or nothing) and clay-board (projects/clay/src/board/), which loads a file onto bx-board-card and emits the new file text after each edit; an invented example in examples/boards/. Scope: images split to F-002-T07, because Bricks' board surface has no image item yet (Bricks first); the axe pass joins F-001-T05's browser suite (Clay has none yet). Evidence: 7 unit tests in spec/board.spec.ts (load, save and load back, not JSON, wrong version/kind/id, a board Bricks refuses, operations applied without changing the input, an invalid operation all or nothing) and 3 in board/clay-board.spec.ts (loads onto the surface, two keyboard moves on the surface each save the file, a broken file shows its errors); npm test 29 passed, build and check:fast green locally",
+    "Closed 2026-12-16 (closing sweep, lane SW-Clay): merged on green CI, main CI green on ea16ee5 (#40); evidence: #25; spec/board.spec.ts (7 tests) and board/clay-board.spec.ts (3 tests); the board's axe pass runs in F-001-T05's e2e suite. No live service behaviour is claimed; no flaky run recorded for these PRs (ci:status 29-41: 12 green, 0 to look at)."
   ],
   "dependsOn": [
     "F-001-T01"
@@ -36,10 +37,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "4 h agent",
-    "basis": "Estimated 2026-12-10 from the owner's chat; not a measurement.",
-    "reviewed": "2026-12-10",
-    "agentHours": 4,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-10 from the owner's chat; not a measurement. Closed 2026-12-16. No actual: not measured (queue lanes did not record elapsed time).",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "baselineAgentHours": 4,
     "estimateAgentHours": 4
   },

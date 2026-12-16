@@ -4,14 +4,15 @@
   "parent": "F-003",
   "title": "A drawn box or group becomes the nearest Bricks part, or a Bricks record proposal when none fits",
   "goal": "Turn a drawing into real parts without inventing parts in Clay",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner 2026-12-10 in chat: Clay plans mocks and boards before pages are built, used by NERV (a page) and later by Blueprints; \"plan but dont change priority\": planned at the bottom of the solution order",
     "A box or group on the board is matched to the nearest Bricks part by its shape, size and content, and written into the spec",
     "When no part fits, Clay writes a Bricks record proposal (title, issue, check) for the owner to open in 🧱 Bricks; Clay never adds the part itself",
     "Tests cover matching and the proposal with invented boards",
     "2026-12-15, implemented on branch queue/cl2-1215 (queue CL2): boardToSpec (projects/clay/src/spec/from-board.ts, framework-free, exported) writes a board file's boxes and groups as a page spec in reading order: a group becomes a bx-card holding its boxes; a box becomes the nearest of the parts Clay renders (bx-data-table, bx-status-row, bx-empty-state, bx-badge, bx-card), scored by label words in English and Italian (2) and drawn size and shape (1; a badge's small size 2), at least 2 to match, with invented inputs from the label; sticky notes stay out (remarks, not parts). A box no part fits becomes a proposed part and a Bricks record proposal { item, title, issue, check } for the owner to open in 🧱 Bricks; Clay adds no part. Assumption, cheap to undo: the candidates are the parts Clay's renderer registry holds; Bricks' role map (bricks:F-062-T01, not released) can widen them later. Tests: from-board.spec.ts (invented boards: label, shape, group, proposal, ids, the example board) and a render test across both in spec-renderer.spec.ts. Evidence: the two touched suites (17 tests) and check:fast green locally; the full suite is CI's",
-    "Review: design-reviewer in a fresh context on PR #26 (2026-12-15), no blockers; fixed: \"Empty state\" / \"Stato vuoto\" now match bx-empty-state (the tie went to bx-status-row), one Bricks proposal per missing part drawn twice, pack.test.ts asserts each mock edit's resulting shape and compares the Italian and English calls in full, the holdout marking reworded; kept as documented: an unlabelled small box becomes a badge, a label with no Latin letters proposes a selector from the item id"
+    "Review: design-reviewer in a fresh context on PR #26 (2026-12-15), no blockers; fixed: \"Empty state\" / \"Stato vuoto\" now match bx-empty-state (the tie went to bx-status-row), one Bricks proposal per missing part drawn twice, pack.test.ts asserts each mock edit's resulting shape and compares the Italian and English calls in full, the holdout marking reworded; kept as documented: an unlabelled small box becomes a badge, a label with no Latin letters proposes a selector from the item id",
+    "Closed 2026-12-16 (closing sweep, lane SW-Clay): merged on green CI, main CI green on ea16ee5 (#40); evidence: #26; spec/from-board tests with invented boards (matching, proposals, no part added by Clay). No live service behaviour is claimed; no flaky run recorded for these PRs (ci:status 29-41: 12 green, 0 to look at)."
   ],
   "dependsOn": [
     "F-002-T01",
@@ -38,10 +39,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "4 h agent",
-    "basis": "Estimated 2026-12-10 from the owner's chat; not a measurement.",
-    "reviewed": "2026-12-10",
-    "agentHours": 4,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-10 from the owner's chat; not a measurement. Closed 2026-12-16. No actual: not measured (queue lanes did not record elapsed time).",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "baselineAgentHours": 4,
     "estimateAgentHours": 4
   },

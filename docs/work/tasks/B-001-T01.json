@@ -4,10 +4,11 @@
   "parent": "B-001",
   "title": "Bound the stdin line length in the MCP server",
   "goal": "Bound the stdin line length in the MCP server",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A line over a set limit is answered with a JSON-RPC error and dropped, with a test across the stdio process",
-    "2026-12-15, implemented on branch queue/cl-1215 (queue CL): projects/clay-mcp/src/server.ts reads stdin through its own byte line splitter instead of readline; a line over MAX_LINE_BYTES (1 MiB, newline not counted) is answered once, as soon as it passes the limit, with {id: null, error: {code: -32600, message: \"line over 1048576 bytes: dropped\"}}, and its bytes are discarded up to its newline, so it is never held whole; a line at the limit is served; a last line without a newline is still answered at end of input, as readline did. README (MCP server) names the limit. Evidence: the failing test committed first (6ac7a16), then the fix; server.test.ts spawns the server and sends a ping of 1 MiB + 1 byte in 64 KiB pieces (error, dropped), a ping of exactly 1 MiB (answered) and a plain ping (answered); npm run test:mcp 38 passed locally"
+    "2026-12-15, implemented on branch queue/cl-1215 (queue CL): projects/clay-mcp/src/server.ts reads stdin through its own byte line splitter instead of readline; a line over MAX_LINE_BYTES (1 MiB, newline not counted) is answered once, as soon as it passes the limit, with {id: null, error: {code: -32600, message: \"line over 1048576 bytes: dropped\"}}, and its bytes are discarded up to its newline, so it is never held whole; a line at the limit is served; a last line without a newline is still answered at end of input, as readline did. README (MCP server) names the limit. Evidence: the failing test committed first (6ac7a16), then the fix; server.test.ts spawns the server and sends a ping of 1 MiB + 1 byte in 64 KiB pieces (error, dropped), a ping of exactly 1 MiB (answered) and a plain ping (answered); npm run test:mcp 38 passed locally",
+    "Closed 2026-12-16 (closing sweep, lane SW-Clay): merged on green CI, main CI green on ea16ee5 (#40); evidence: #31, #33; server.test.ts across the stdio process (1 MiB + 1 byte answered -32600 and dropped; exactly 1 MiB answered). No live service behaviour is claimed; no flaky run recorded for these PRs (ci:status 29-41: 12 green, 0 to look at)."
   ],
   "dependsOn": [],
   "resources": [
@@ -27,10 +28,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
-    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-15",
-    "agentHours": 1
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement. Closed 2026-12-16. No actual: not measured (queue lanes did not record elapsed time).",
+    "reviewed": "2026-12-16",
+    "agentHours": 0
   },
   "category": "code",
   "prs": [

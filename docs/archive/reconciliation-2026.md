@@ -35,3 +35,11 @@ Closed F-015 (F-015-T01) on its merged PR #28 and green CI: the 14.4.0 reconcile
 ## 2026-12-16 — merge train #40
 
 Merge train #40: #38, #4, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-16 — main `a8b3a79`
+
+Closing sweep (lane SW-Clay, #42): PRs #29–#37, #39–#41 merged on green CI (ci:status: 12 green, none retried); #38 and #4 landed in train #40. #40 is a merge train and no record names it.
+
+Closed on their merged PRs, green main CI (ea16ee5 for #40, a8b3a79 for #41) and the tests each step names: B-001-T01; F-001-T02 to T09 (the axe passes run in F-001-T05's CI suite); F-002-T01, F-002-T05 (the seeded board is merged in Coordinator#425); F-003-T01; F-019-T01. Archived: B-001, F-001, F-013, F-016, F-017, F-018, F-019.
+
+Kept implemented, for the owner: F-004-T01 (the prompts design note waits for the owner to agree it), F-007-T01 (the brief format is the owner's to accept; its asking rule has not been exercised), F-008-T01 (its acceptance names Bricks' Blueprint theme; the mock is in the base theme and F-008-T03 carries the Blueprint view).

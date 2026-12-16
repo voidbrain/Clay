@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 5 | 0 |
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 11 | 1 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
 <!-- archive-recap:end -->
 
@@ -232,6 +232,260 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-12-15 |
 | Verification | Pending |
 | Reviewed | 2026-12-15 |
+
+</details>
+
+---
+
+## Closed 2026-12-16
+
+### B-001
+
+**MCP server reads a stdin line of any length**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: PR #31 and #33 merged, main CI green on ea16ee5; server.test.ts across the stdio process.
+
+| | |
+|---|---|
+| **Issue** | projects/clay-mcp/src/server.ts reads JSON-RPC lines through readline with no length limit, so one huge line from a client is held in memory whole before JSON.parse (seen in the review of PR #31; pre-existing since F-001-T03) |
+| **Reproduce** | Write one line of several hundred MB to the server's stdin: memory grows with the line |
+| **Check** | A line over a set limit is answered with a JSON-RPC error and dropped, with a test across the stdio process |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: PR #31 and #33 merged, main CI green on ea16ee5; server.test.ts across the stdio process. 2026-12-15: opened; first step B-001-T01. 2026-12-15: B-001-T01 implemented on branch queue/cl-1215 (queue CL, PR #33): stdin lines over 1 MiB are answered with -32600 and dropped without being held.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-15 |
+| Verification | Pending |
+| Reviewed | 2026-12-15 |
+
+</details>
+
+---
+
+### F-001
+
+**Page spec and mocks: a page written as Bricks parts with invented data, rendered, edited by agents and compared with the built page**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: PRs #6 #10 #13 #15 #16 #25 #26 #27 #31 #33 #35 #37 merged, main CI green on ea16ee5; every step closed with tests and axe in CI.
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-10 in chat: before a page is built there is no mock to agree on. Clay describes a page as Bricks parts with invented data, renders it as a real interactive page, lets agents read and edit it through validated operations, and compares the built page with its mock. |
+| **Reproduce** | There is no spec format, renderer, MCP server or compare view in this repository yet (only the empty `@voidbrain/clay` library). |
+| **Check** | A documented spec format and file layout saved in Git; a spec renders as an interactive Bricks page with invented data; an MCP server (Node 24 TypeScript) reads and edits specs and boards only through validated operations; a live page screenshot shows beside or over its mock with a fade slider, before and after a build. Tests committed with each step; axe clean on rendered pages. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: PRs #6 #10 #13 #15 #16 #25 #26 #27 #31 #33 #35 #37 merged, main CI green on ea16ee5; every step closed with tests and axe in CI. 2026-12-10: planned from the owner's chat ("Clay, capital, 🗿, public"); nothing started. Bricks first: any generic part (board surface, handles, snapping) starts in 🧱 Bricks; Clay composes them. 2026-12-13, usable path (owner ~21:45: "how long to clay usable since practically not yet started?"). "Usable" = an agent drafts a mock from a brief and the owner sees it rendered with real 🧱 Bricks parts and compares it with the built page. Steps in order, agent hours (estimated at agent speed, not a measurement): 1. F-007-T01 brief format, Clay asks only for what is missing: 3 h 2. F-001-T01 confirm CI and close (implemented): 0.25 h 3. F-001-T02 renderer: spec to live Bricks parts, the @voidbrain/bricks dependency, unit tests: 4 h 4. F-001-T05 open a mock from a path, in its theme and sizes; Playwright with axe in CI: 3 h 5. F-001-T03 MCP server, page specs only (the agent drafts through it): 4 h 6. 🧱 Bricks:F-052-T01 bx-mock-compare beside, F-052-T02 overlay with the fade slider, and their Bricks release: 4 h 7. F-001-T04 compare: capture the live page, feed the mock and the capture to bx-mock-compare: 3 h Total 21.25 agent hours. Calendar, one agent queue on this path alone, about 6 agent hours a day, weekends counted, from 2026-12-14: usable on **2026-12-17**. Every day the queue spends elsewhere moves it by a day; if 🧱 Bricks:F-052-T01 lands first through 𖣂 NERV:F-181-T34, subtract 2 h. Next after it for 🏗️ Blueprints: 🧱 Bricks:F-053 Blueprint theme (7 h) and F-008 (the blueprint page mock, 2.25 h): a mock to approve about 2026-12-19. 2026-12-13 ~22:00, the owner's first real use joins the usable path (owner: "when Clay is working, I want to create a schema of the NERV ecosystem"): after step 7, 8. 🧱 Bricks:F-054-T01 resize and text labels (3 h), F-054-T02 project card (2 h), F-054-T03 arrow styles and side snapping (3 h), F-054-T04 spread arrow ends and the Bricks release (2 h): 10 h 9. F-002-T01 board on Bricks' board surface, saved as files: 4 h 10. F-002-T05 ecosystem schema board, project cards from the solution list: 2 h Total with the schema 37.25 agent hours. Same queue and pace: the ecosystem schema board ready for the owner on **2026-12-20**; then 🧱 Bricks:F-053 Blueprint theme (7 h) and F-008 (2.25 h): the blueprint page mock about 2026-12-21. 2026-12-13 ~22:30, editor parts (owner via the coordinator: tool palette, floating panel, Bricks parts panel, style switcher). Where each goes, same queue and pace (cumulative agent hours from 2026-12-14): - Usable core, steps 1 to 7: 21.25 h, **2026-12-17** (unchanged: an agent drafts through the MCP server, so no editing chrome is needed to reach it). - Ecosystem schema, steps 8 to 10: 37.25 h, **2026-12-20** (the board's own add, connect and label controls draw it; the tool palette is comfort, not a need). - Style switcher next, 🧱 Bricks:F-056-T03 bx-theme-switch (1.5 h; Bricks has only the catalogue's own selects) and F-001-T06 (1.5 h): 40.25 h, **2026-12-20**. Before the Blueprint mock, because reviewing one mock in Simple, dark and Blueprint is what it is for. - Blueprint theme and mock, 🧱 Bricks:F-053 (7 h) and F-008 (2.25 h): 49.5 h, **2026-12-22**. - Drawing by hand, later: 🧱 Bricks:F-056-T01 bx-floating-panel (2.5 h), F-002-T02 parts panel in it (5 h, the existing palette extended, not a second one), 🧱 Bricks:F-056-T02 bx-tool-palette (2.5 h), 🧱 Bricks:F-054-T05 ellipse, line and lasso (3 h), F-002-T06 tools wired to the board (2.5 h): 65 h, **2026-12-24**. 🗺️ OpenBando:F-059-T01 (2 h, its own queue) replaces its app-panel once bx-floating-panel is released.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-10 |
+| Verification | Pending |
+| Reviewed | 2026-12-10 |
+
+</details>
+
+---
+
+### F-013
+
+**Reconcile Harness 14.1.0 -> 14.2.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: PR merged earlier, step closed, main CI green.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.2.0 (2026-12-14) is a minor: the copied docs/agents/skills.md gains "Adopted external skills" (modern-web-guidance pinned to 1.0.4, telemetry off) and tools/behaviour.mjs a grader fix. This repository is on 14.1.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.2.0; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: PR merged earlier, step closed, main CI green. 2026-12-14: opened; first step F-013-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### F-016
+
+**Reconcile Harness 14.4.0 -> 14.5.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: PR #29 merged, step closed, main CI green.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.5.0 (2026-12-15) is a minor released at agent speed: agent lanes free their installs (parallel-work.md "Free the lane's disk", the brief rule in tools/new.mjs), a new tools/worktree-sweep.mjs (npm run worktree:sweep; --check-disk is the free-disk guard), tools/install-deps.mjs refuses below disk.minFreeGB of free disk, and tools/check-freshness.mjs lists other worktrees holding installs (F-147). This repository is on 14.4.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.5.0; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: PR #29 merged, step closed, main CI green. 2026-12-15: opened; first step F-016-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-15 |
+| Verification | Pending |
+| Reviewed | 2026-12-15 |
+
+</details>
+
+---
+
+### F-017
+
+**Reconcile Harness 14.5.0 -> 14.5.1**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: PR #30 merged, step closed, main CI green.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.5.1 (2026-12-15) is a patch released at agent speed: the lander (tools/merge-when-green.mjs) lands ready PRs within ten rounds even while other listed PRs keep getting new heads, and docs/agents/parallel-work-landing.md says so (B-184). This repository is on 14.5.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.5.1; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: PR #30 merged, step closed, main CI green. 2026-12-15: opened; first step F-017-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-15 |
+| Verification | Pending |
+| Reviewed | 2026-12-15 |
+
+</details>
+
+---
+
+### F-018
+
+**Reconcile Harness 14.5.1 -> 14.5.2**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: PR #32 merged, step closed, main CI green.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.5.2 (2026-12-15) is a patch released at agent speed: 15 copied tools (archive-recap, backlog-dependencies, backlog-queue, check-audits, code-map, friction, maintenance, new, overlap, reconcile-preview, task-claims, usage-launch, verification, work-items, work-usage) compared import.meta.url with argv[1] without realpath, so started through a symlinked path they printed nothing and exited 0; they now compare real paths (B-186). This repository is on 14.5.1 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.5.2; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: PR #32 merged, step closed, main CI green. 2026-12-15: opened; first step F-018-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-15 |
+| Verification | Pending |
+| Reviewed | 2026-12-15 |
+
+</details>
+
+---
+
+### F-019
+
+**Reconcile Harness 14.5.2 -> 14.8.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: PR #41 merged, main CI green on a8b3a79; check-harness --strict matches v14.8.0.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.8.0 (2026-12-16) is out; this repository is on 14.5.2. Between them: 14.5.3/14.5.4 (git and gh reads over 1 MiB, B-188), 14.6.0 (record notes and style guide entries one file each, B-189), 14.6.1 (lander gate rerun, B-191), 14.7.0 (a newer PR push cancels its older CI run, F-149-T02) and 14.8.0 (records-json.md split, live-index record numbers, F-150-T01) |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update and the adapted files to reconcile |
+| **Check** | check-harness --strict matches v14.8.0; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: PR #41 merged, main CI green on a8b3a79; check-harness --strict matches v14.8.0. 2026-12-16: opened; first step F-019-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-16 |
+| Verification | Pending |
+| Reviewed | 2026-12-16 |
 
 </details>
 

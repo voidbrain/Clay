@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "14.5.2",
+  "version": "14.8.0",
   "stacks": [
     "core",
     "angular"
@@ -84,7 +84,8 @@
     "docs/agents/parallel-work-landing.md": "core/docs/agents/parallel-work-landing.md",
     "docs/agents/parallel-work-queues.md": "core/docs/agents/parallel-work-queues.md",
     "docs/agents/audit-outputs.md": "core/docs/agents/audit-outputs.md",
-    "tools/axe-routes.mjs": "angular/tools/axe-routes.mjs"
+    "tools/axe-routes.mjs": "angular/tools/axe-routes.mjs",
+    "docs/backlog/records-json.md": "core/docs/backlog/records-json.md"
   },
   "forked": {},
   "freshness": {
@@ -183,6 +184,7 @@
       "docs/backlog/ordering.md",
       "docs/backlog/ownership.md",
       "docs/backlog/records.md",
+      "docs/backlog/records-json.md",
       "docs/backlog/human-action.md",
       "docs/backlog/review.md",
       "docs/backlog/ledger-header.md",

@@ -1,56 +1,15 @@
 # <a id="top"></a>🗿 Clay backlog
 
-Current work ledger, reviewed 16 December 2026 against main `a8b3a79`. Closing sweep (lane SW-Clay, #42): PRs #29–#37, #39–#41 merged on green CI (ci:status: 12 green, none retried); #38 and #4 landed in train #40. #40 is a merge train and no record names it.
+Current work ledger, reviewed 16 December 2026 against main `2e82e6c`. Closing sweep #44, records only: F-007-T01 closed on #25 (green CI) and F-007 archived. F-004-T01 and F-008-T01 stay implemented: both wait on the owner's approval.
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 35.5 h across 14 open steps of 7 features. Generated from the task files.
+**Remaining effort:** 32.5 h across 13 open steps of 6 features. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
 
 Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = remaining agent time (🟢 up to 1 h · 🟡 4 h · 🔴 8 h · 🟣 more); `h` = agent hours, owner time apart; a step status is not the record's acceptance.
-
-### <a id="f-007"></a>[✨ F-007](#top)
-
-**A mock starts from a brief: what exists, what it must hold, where it is saved**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔺 P1 | 🟡 Medium | 3 h | — | [F-008-T01](#f-008-t01) | 🤖 | — | — |
-
-💻 **→** Next: F-007-T01 — The brief format and Clay asking only for what is missing (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Owner 2026-12-13 in chat, after 𖣂 NERV's River was built for three days without matching its approved mock: 'clay needs context of already existing' and 'ok clay context. but for nerv ecosystem and external. page to mock can already exist, can not. inspiration folders and links? notes, element to be included, text description? yes? what else'. Today a Clay mock has no defined inputs, so it can drift from what can be built and from what the owner asked. |
-| **Reproduce** | Ask Clay for a mock of a page: nothing tells it whether the page exists, which design system and theme apply, what must be on it, which mocks were already approved, or where the result is saved |
-| **Check** | Every mock starts from a brief, saved beside the mock, with: the target (a 𖣂 NERV-ecosystem project or an external one; an existing page, with its URL or a screenshot taken at the start, or a new page); the design system (🧱 Bricks parts and the project's style guide, tokens and theme, or for an external project its brand or style guide, or none); mocks already approved for nearby screens; inspiration folders and links (kept as links or files by hash, never copied into Clay's public repository); notes and a text description (goal, who uses it, the main task); elements and data that must be included (with a sample data shape, invented data only) and what must be avoided; sizes (for example 1440 px and 390 px), themes, languages and states (empty, loading, error, many items); accessibility needs; and how the owner will judge it (the zones to compare). Clay asks only for what is missing. The mock and its brief are saved in the target project's repository (docs/design/<feature>/, named by the feature record's mock field, 🦺 Harness:F-145), or for an external project in a private folder the owner names, never in Clay's repository |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
-|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-007-t01"></a>F-007-T01 — The brief format and Clay asking only for what is missing | 3 h | 0 h | 3 h | Implemented; verification pending | — | [F-008-T01](#f-008-t01) | [PR #9](https://github.com/voidbrain/Clay/pull/9) recorded; [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded |
-| 🟡 Medium | **Total** | 3 h | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-007.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-007-T01: [PR #9](https://github.com/voidbrain/Clay/pull/9) recorded; [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-13 |
-| Verification | Pending |
-| Reviewed | 2026-12-13 |
-
-</details>
-
----
 
 ### <a id="f-012"></a>[✨ F-012](#top)
 
@@ -197,7 +156,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2.5 h | [F-007-T01](#f-007-t01), `bricks:F-053-T02` | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 2.5 h | `bricks:F-053-T02` | — | 🤖 | — | — |
 
 💻 **→** Next: F-008-T01 — Brief, page spec and mock of the blueprint page, saved in 🏗️ Blueprints' docs/design/F-004/ (Implemented; verification pending).
 
@@ -211,7 +170,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-008-t01"></a>F-008-T01 — Brief, page spec and mock of the blueprint page, saved in 🏗️ Blueprints' docs/design/F-004/ | 2 h | 0 h | 2 h | Implemented; verification pending | [F-007-T01](#f-007-t01), `bricks:F-053-T02` | [F-008-T03](#f-008-t03) | — | [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded; [PR #39](https://github.com/voidbrain/Clay/pull/39) implemented |
+| 🟡 Medium | <a id="f-008-t01"></a>F-008-T01 — Brief, page spec and mock of the blueprint page, saved in 🏗️ Blueprints' docs/design/F-004/ | 2 h | 0 h | 2 h | Implemented; verification pending | `bricks:F-053-T02` | [F-008-T03](#f-008-t03) | — | [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded; [PR #39](https://github.com/voidbrain/Clay/pull/39) implemented |
 | 🟢 Small | <a id="f-008-t03"></a>F-008-T03 — The blueprint page mock in 🧱 Bricks' Blueprint theme, light and dark, at 1440 and 390 px | — | 0 h | 0.5 h | Planned | [F-008-T01](#f-008-t01), `bricks:F-053-T02` | — | mocks-and-mcp | — |
 | 🟡 Medium | **Total** | 2.25 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 2.5 h | 1 of 3 completed | | | | |
 

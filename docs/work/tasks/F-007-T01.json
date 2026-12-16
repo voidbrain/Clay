@@ -4,10 +4,11 @@
   "parent": "F-007",
   "title": "The brief format and Clay asking only for what is missing",
   "goal": "The brief format and Clay asking only for what is missing",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Every mock starts from a brief, saved beside the mock, with: the target (a 𖣂 NERV-ecosystem project or an external one; an existing page, with its URL or a screenshot taken at the start, or a new page); the design system (🧱 Bricks parts and the project's style guide, tokens and theme, or for an external project its brand or style guide, or none); mocks already approved for nearby screens; inspiration folders and links (kept as links or files by hash, never copied into Clay's public repository); notes and a text description (goal, who uses it, the main task); elements and data that must be included (with a sample data shape, invented data only) and what must be avoided; sizes (for example 1440 px and 390 px), themes, languages and states (empty, loading, error, many items); accessibility needs; and how the owner will judge it (the zones to compare). Clay asks only for what is missing. The mock and its brief are saved in the target project's repository (docs/design/<feature>/, named by the feature record's mock field, 🦺 Harness:F-145), or for an external project in a private folder the owner names, never in Clay's repository",
-    "2026-12-15, implemented on branch queue/cly-1215 (queue CLY): docs/brief.md defines the brief: where it is saved (the target project's docs/design/<feature>/brief.md, named by the record's mock field; an external project's private folder; never Clay's repository), its ten fields as fixed headings with which are required (target with URL or start screenshot, design system, approved mocks nearby, inspiration as links or files by hash, description, must include with an invented data shape, must avoid, sizes/themes/languages/states, accessibility, how it is judged), and the asking rule: fill each field from the record, the target's style guide, its docs/design/ and the existing page first, then ask the owner in one message only for the required fields still empty. AGENTS.md links it (project line, a rule change; maintenance review recorded). Evidence: check:fast green locally (rules, backlog, maintenance). Not run: the before-and-after behaviour run for the AGENTS.md rule change (it needs real model sessions; outside this queue)"
+    "2026-12-15, implemented on branch queue/cly-1215 (queue CLY): docs/brief.md defines the brief: where it is saved (the target project's docs/design/<feature>/brief.md, named by the record's mock field; an external project's private folder; never Clay's repository), its ten fields as fixed headings with which are required (target with URL or start screenshot, design system, approved mocks nearby, inspiration as links or files by hash, description, must include with an invented data shape, must avoid, sizes/themes/languages/states, accessibility, how it is judged), and the asking rule: fill each field from the record, the target's style guide, its docs/design/ and the existing page first, then ask the owner in one message only for the required fields still empty. AGENTS.md links it (project line, a rule change; maintenance review recorded). Evidence: check:fast green locally (rules, backlog, maintenance). Not run: the before-and-after behaviour run for the AGENTS.md rule change (it needs real model sessions; outside this queue)",
+    "2026-12-16, closed (closing sweep): #25 merged 2026-12-15 on green CI (first attempt); docs/brief.md on main defines the brief: where it is saved, its fixed headings and which are required, and asks only for what is missing. Validation is the AGENTS.md checks and CI"
   ],
   "dependsOn": [],
   "resources": [
@@ -26,9 +27,9 @@
   "effort": {
     "size": "medium",
     "estimate": "3 h agent",
-    "basis": "Estimated 2026-12-13 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-13",
-    "agentHours": 3,
+    "basis": "Estimated 2026-12-13 at agent speed. Not a measurement. No actual: closed by the 2026-12-16 sweep, which cannot tell when the step started.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "estimateAgentHours": 3,
     "baselineAgentHours": 3
   },
@@ -41,6 +42,10 @@
     {
       "pr": 25,
       "note": "recorded"
+    },
+    {
+      "pr": 44,
+      "note": "closing sweep 2026-12-16"
     }
   ]
 }

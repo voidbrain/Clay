@@ -47,3 +47,7 @@ Kept implemented, for the owner: F-004-T01 (the prompts design note waits for th
 ## 2026-12-16 - Harness 14.8.1
 
 Patch reconcile 14.8.0 -> 14.8.1 (lane HP, B-195, #43): tools/work-items.mjs copied from the v14.8.1 tag; docs/backlog/records-json.md moved from copied to adapted in .harness.json; docs/agents/parallel-work-tasks.md added as copied. Maintenance review recorded; check-harness --strict matches v14.8.1.
+
+## 2026-12-16 — main `2e82e6c`
+
+Closing sweep #44, records only: F-007-T01 closed on #25 (green CI) and F-007 archived. F-004-T01 and F-008-T01 stay implemented: both wait on the owner's approval.

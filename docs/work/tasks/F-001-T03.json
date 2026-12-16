@@ -4,7 +4,7 @@
   "parent": "F-001",
   "title": "MCP server: agents read and edit specs and boards by validated operations",
   "goal": "Agents change mocks only through checked operations, never by free edits",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner 2026-12-10 in chat: Clay plans mocks and boards before pages are built, used by NERV (a page) and later by Blueprints; \"plan but dont change priority\": planned at the bottom of the solution order",
     "An MCP server in Node 24 TypeScript lists, reads and edits specs and boards through named operations, each validated against the schema before the file is written",
@@ -13,7 +13,8 @@
     "2026-12-11, not started (Queue A batch 21, agent context). Notes for whoever builds it: the board format is F-002 (planned), so this step can cover page specs only and leave boards to a step after F-002-T01, or wait for it (a scope choice to record when starting); validatePageSpec in projects/clay/src/spec/ is framework-free, so the server can import it; 🚦 Coordinator's src/mcp.mjs is a small hand-written MCP server over HTTP without the SDK, a model to follow or to compare with the SDK; the place is projects/clay-mcp/ (AGENTS.md, Queue A batch 19's assumption still to confirm).",
     "2026-12-13 (usable path, F-001 notes): page specs only in this step (the assumption to undo if the owner wants boards first); board operations follow F-002-T01 as a later step. Estimate kept at 4 h",
     "2026-12-15, implemented on branch queue/cly-1215 (queue CLY), page specs only (the 2026-12-13 assumption; board operations follow F-002-T01 as a later step): projects/clay-mcp/, a hand-written MCP server over stdio (JSON-RPC, one message per line; no SDK, no network port), run by Node's native TypeScript and importing validatePageSpec from projects/clay/src/spec/. Tools list_specs, read_spec, create_spec, set_page, add_part, update_part, move_part, remove_part; each edit runs on a copy, is validated, and only then written (temporary file and rename); a refusal is a tool error with its reason and the file unchanged; ids are kebab-case, so no path leaves the folder. README, \"MCP server\", says how to start it and connect an agent. projects/clay/package.json gained type module so Node reads the spec module without a warning. Evidence: 8 tests in projects/clay-mcp/test/server.test.ts (node --test: list and read, every edit written, invalid operations refused with the file byte-identical, create refused when taken or invalid, and one across the real stdio process: initialize, tools/list, tools/call writes the file, unknown tool -32602, bad JSON -32700); npm run test:mcp added to npm test and to CI; typecheck covers the server",
-    "2026-12-15, fresh-context review of queue/cly-1215 (design-reviewer): a JSON primitive line (null, 5) crashed the server; the stdio test was committed failing first (b4ce4e5), then the server answers -32600 and keeps serving; move_part says its index counts after the part is taken out. Board operations, promised after F-002-T01, are F-001-T08"
+    "2026-12-15, fresh-context review of queue/cly-1215 (design-reviewer): a JSON primitive line (null, 5) crashed the server; the stdio test was committed failing first (b4ce4e5), then the server answers -32600 and keeps serving; move_part says its index counts after the part is taken out. Board operations, promised after F-002-T01, are F-001-T08",
+    "Closed 2026-12-16 (closing sweep, lane SW-Clay): merged on green CI, main CI green on ea16ee5 (#40); evidence: #6, #25; projects/clay-mcp/test/server.test.ts (valid and refused operations, file unchanged); README names how to start it. No live service behaviour is claimed; no flaky run recorded for these PRs (ci:status 29-41: 12 green, 0 to look at)."
   ],
   "dependsOn": [
     "F-001-T01"
@@ -41,10 +42,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "4 h agent",
-    "basis": "Estimated 2026-12-10 from the owner's chat; not a measurement.",
-    "reviewed": "2026-12-13",
-    "agentHours": 4,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-10 from the owner's chat; not a measurement. Closed 2026-12-16. No actual: not measured (queue lanes did not record elapsed time).",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "baselineAgentHours": 4,
     "estimateAgentHours": 4
   },

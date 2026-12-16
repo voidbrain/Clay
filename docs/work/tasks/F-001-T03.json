@@ -49,8 +49,7 @@
     "estimateAgentHours": 4
   },
   "areas": [
-    "specs",
-    "mcp"
+    "mocks-and-mcp"
   ],
   "category": "code",
   "prs": [

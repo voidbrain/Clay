@@ -46,8 +46,7 @@
     "estimateAgentHours": 4
   },
   "areas": [
-    "prompts",
-    "mcp"
+    "app"
   ],
   "category": "code",
   "prs": [

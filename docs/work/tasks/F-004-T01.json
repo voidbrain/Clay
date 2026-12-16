@@ -40,7 +40,7 @@
     "estimateAgentHours": 2
   },
   "areas": [
-    "prompts"
+    "app"
   ],
   "category": "docs",
   "prs": [

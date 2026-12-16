@@ -43,7 +43,7 @@
     "estimateAgentHours": 3
   },
   "areas": [
-    "board"
+    "app"
   ],
   "category": "code",
   "prs": [

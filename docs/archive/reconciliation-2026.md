@@ -46,4 +46,4 @@ Kept implemented, for the owner: F-004-T01 (the prompts design note waits for th
 
 ## 2026-12-16 - Harness 14.8.1
 
-Patch reconcile 14.8.0 -> 14.8.1 (lane HP, B-195): tools/work-items.mjs copied from the v14.8.1 tag; docs/backlog/records-json.md moved from copied to adapted in .harness.json; docs/agents/parallel-work-tasks.md added as copied. Maintenance review recorded; check-harness --strict matches v14.8.1.
+Patch reconcile 14.8.0 -> 14.8.1 (lane HP, B-195, #43): tools/work-items.mjs copied from the v14.8.1 tag; docs/backlog/records-json.md moved from copied to adapted in .harness.json; docs/agents/parallel-work-tasks.md added as copied. Maintenance review recorded; check-harness --strict matches v14.8.1.

@@ -43,3 +43,7 @@ Closing sweep (lane SW-Clay, #42): PRs #29–#37, #39–#41 merged on green CI (
 Closed on their merged PRs, green main CI (ea16ee5 for #40, a8b3a79 for #41) and the tests each step names: B-001-T01; F-001-T02 to T09 (the axe passes run in F-001-T05's CI suite); F-002-T01, F-002-T05 (the seeded board is merged in Coordinator#425); F-003-T01; F-019-T01. Archived: B-001, F-001, F-013, F-016, F-017, F-018, F-019.
 
 Kept implemented, for the owner: F-004-T01 (the prompts design note waits for the owner to agree it), F-007-T01 (the brief format is the owner's to accept; its asking rule has not been exercised), F-008-T01 (its acceptance names Bricks' Blueprint theme; the mock is in the base theme and F-008-T03 carries the Blueprint view).
+
+## 2026-12-16 - Harness 14.8.1
+
+Patch reconcile 14.8.0 -> 14.8.1 (lane HP, B-195): tools/work-items.mjs copied from the v14.8.1 tag; docs/backlog/records-json.md moved from copied to adapted in .harness.json; docs/agents/parallel-work-tasks.md added as copied. Maintenance review recorded; check-harness --strict matches v14.8.1.

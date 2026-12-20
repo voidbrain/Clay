@@ -4,7 +4,7 @@ Current work ledger, reviewed 16 December 2026 against main `2e82e6c`. Closing s
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 36.5 h across 17 open steps of 6 features and 3 other records. Generated from the task files.
+**Remaining effort:** 37.5 h across 18 open steps of 7 features and 3 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -55,6 +55,47 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### <a id="f-020"></a>[✨ F-020](#top)
+
+**Harness 14.9.0 reconcile**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-020-T01 — Copy the changed files from v14.9.0, reconcile the adapted ones and move the stamp (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Harness v14.9.0 (2026-12-20) is a minor: check:conventions names a shared import the entity registry misses (nothing runs without docs/entities.json), the lander lands records-only PRs in their own trains, fork PRs never join a train, and the backlog pages state the F-154-T01 closing rule; it also carries 14.8.2 (check:conventions token-source list, rule-load, the worktree-sweep exception to the ask-first deletion rule, later-checks area). This repository is on 14.8.1 |
+| **Reproduce** | node tools/reconcile-preview.mjs --template=<template clone> lists 13 copied files to update and 12 adapted pages to reconcile |
+| **Check** | check-harness --strict matches v14.9.0; checks and CI green |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-020-t01"></a>F-020-T01 — Copy the changed files from v14.9.0, reconcile the adapted ones and move the stamp | — | 0 h | 1 h | Implemented; verification pending | maintenance | [PR #45](https://github.com/voidbrain/Clay/pull/45) Harness v14.9.0 reconcile |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-020.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-020-T01: [PR #45](https://github.com/voidbrain/Clay/pull/45) Harness v14.9.0 reconcile. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-20 |
+| Verification | Pending |
+| Reviewed | 2026-12-20 |
 
 </details>
 

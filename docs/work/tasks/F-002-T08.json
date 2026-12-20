@@ -31,7 +31,12 @@
     "agentHours": 1
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 47,
+      "note": "recorded (full audit 2026-12-20)"
+    }
+  ],
   "areas": [
     "bricks-adoption"
   ]

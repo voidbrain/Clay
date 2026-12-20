@@ -51,3 +51,7 @@ Patch reconcile 14.8.0 -> 14.8.1 (lane HP, B-195, #43): tools/work-items.mjs cop
 ## 2026-12-16 — main `2e82e6c`
 
 Closing sweep #44, records only: F-007-T01 closed on #25 (green CI) and F-007 archived. F-004-T01 and F-008-T01 stay implemented: both wait on the owner's approval.
+
+## 2026-12-20 - Harness 14.9.0
+
+Minor reconcile 14.8.1 -> 14.9.0, also carrying 14.8.2 (F-020-T01, #45), on the owner's order of 2026-12-20 ("full sweep, all repos, distributed") although the template backlog is not empty: 13 copied files from the v14.9.0 tag, 12 adapted pages reconciled from the template diff. Skipped: conventions.uiRoles (F-012-T02, no ui-roles.json in @voidbrain/bricks 0.38.0). Maintenance review recorded; check-harness --strict matches v14.9.0.

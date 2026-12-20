@@ -54,7 +54,7 @@ Closing sweep #44, records only: F-007-T01 closed on #25 (green CI) and F-007 ar
 
 ## 2026-12-20 — main `40ab19e`
 
-Reconciliation sweep #NN, records only: #44 merged on green CI; nothing to close, two steps wait on the owner, four on 🧱 Bricks.
+Reconciliation sweep #46, records only: #44 merged on green CI; nothing to close, two steps wait on the owner, four on 🧱 Bricks.
 
 #44 (records-only closing sweep: F-007-T01 closed, F-007 archived): CI run 49744593461, check pass. No other PR merged since the previous entry, and no step is implemented with a merged PR and green CI whose acceptance does not hold it for the owner.
 

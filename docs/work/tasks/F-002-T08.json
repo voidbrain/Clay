@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "F-002-T08",
+  "parent": "F-002",
+  "title": "Move Clay to @voidbrain/bricks 0.38.0",
+  "goal": "Take the released Bricks parts F-002-T02 and F-002-T06 wait for",
+  "status": "planned",
+  "acceptance": [
+    "Found by the 2026-12-20 full audit (docs/audits/2026-12-20-full.md, finding A5): Clay pins @voidbrain/bricks 0.34.0 while 0.38.0 is on npm; 0.35.0 carries bricks:F-054-T05 (ellipse, line, lasso) and 0.37.0 carries bricks:F-056-T01 (bx-floating-panel) and bricks:F-056-T02 (bx-tool-palette), both implemented in Bricks",
+    "package.json and projects/clay/package.json take ^0.38.0, the lockfile follows; RENDERABLE_PARTS, the board surface and the theme names still match Bricks; every test, the browser suite and the axe pass stay green"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-20 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-20",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "bricks-adoption"
+  ]
+}

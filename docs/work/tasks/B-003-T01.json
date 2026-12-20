@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "B-003-T01",
+  "parent": "B-003",
+  "title": "Rotate the screenshots only after a successful capture, starting with a failing test",
+  "goal": "Rotate the screenshots only after a successful capture, starting with a failing test",
+  "status": "planned",
+  "acceptance": [
+    "A failed run leaves the compare folder as it was (or a later run recovers); a test for a run that fails after the rotation and a following run that succeeds"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-20 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-20",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "mocks-and-mcp"
+  ]
+}

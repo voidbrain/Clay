@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-004",
+  "kind": "bug",
+  "title": "css-what moderate advisories in the Angular build chain",
+  "priority": "P3",
+  "opened": "2026-12-20",
+  "reviewed": "2026-12-20"
+}

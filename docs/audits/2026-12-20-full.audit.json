@@ -22,7 +22,7 @@
     },
     "documentation": {
       "result": "checked",
-      "evidence": "docs/audits/2026-12-20-full.md: README checked against code and scripts; npm test and edit_board op list fixed; areas.md browser-suite line fixed; no MCP/app area sections (AUD-P4)",
+      "evidence": "docs/audits/2026-12-20-full.md: README checked against code and scripts; npm test and edit_board op list fixed; areas.md lacks MCP/app sections and its verify line is stale (AUD-P4)",
       "limits": "Not checked against Bricks catalogue; no media"
     },
     "harness": {
@@ -89,7 +89,7 @@
     },
     {
       "id": "A9",
-      "text": "README and area-notes drift fixed in this PR; no MCP or app area sections (proposal AUD-P4)",
+      "text": "README drift fixed in this PR; area notes lack MCP and app sections and name the browser suite as future (proposal AUD-P4)",
       "evidence": "docs/agents/areas.md"
     },
     {

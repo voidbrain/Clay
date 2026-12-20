@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-002",
+  "kind": "bug",
+  "title": "boardToSpec turns text labels and project cards into proposed Bricks parts",
+  "priority": "P2",
+  "opened": "2026-12-20",
+  "reviewed": "2026-12-20"
+}

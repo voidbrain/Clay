@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "B-002-T01",
+  "parent": "B-002",
+  "title": "Treat version 2 board item kinds in boardToSpec, starting with a failing test",
+  "goal": "Treat version 2 board item kinds in boardToSpec, starting with a failing test",
+  "status": "planned",
+  "acceptance": [
+    "boardToSpec writes no proposed part and no Bricks proposal for a text label or a project card (each kind gets a stated treatment: left out, or mapped to a named Bricks part); a test with invented version 2 boards covers each item kind"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-20 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-20",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 47,
+      "note": "recorded (full audit 2026-12-20)"
+    }
+  ],
+  "areas": [
+    "mocks-and-mcp"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-20T23:31:11.000Z",
+  "baseline": "23232090ba3f4569d3b43fd7638422e3424e5914",
+  "report": "docs/audits/2026-12-20-full.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-20-full.md: Every product source read in full (projects/clay, clay-mcp, clay-app); MCP stores validate then write atomically; kebab ids stop traversal; check:conventions passes; confirmed defects A1 (B-002) and A2 (B-003) reproduced by probes",
+      "limits": "No runtime profiling; Bricks internals taken as Bricks own"
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-20-full.md: End-to-end paths traced: spec->MCP edit->file, board->Bricks ops->save, board->boardToSpec->renderable spec, clay:open GET/PUT, clay:compare rotate/capture/manifest; A1, A2 reproduced; A3 multi-frame save loss (AUD-P1)",
+      "limits": "No browser pointer run of board editing; A3 shown from code and F-002-T05 note"
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-20-full.md: Vitest 40/40, test:mcp 52/52, test:app 18/18, Playwright 10/10 with axe, Gauntlet pack valid (36 cases); projects/clay coverage lines 98.3 %, branches 92.1 %; stale coverage table regenerated (A8)",
+      "limits": "clay-mcp and clay-app not in coverage (AUD-P3); no device or visual-regression check"
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-20-full.md: README checked against code and scripts; npm test and edit_board op list fixed; areas.md lacks MCP/app sections and its verify line is stale (AUD-P4)",
+      "limits": "Not checked against Bricks catalogue; no media"
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-20-full.md: check-harness --strict matches v14.9.0 at the baseline (#45); check:rules, check:maintenance, check:tooling pass; check:rule-load 14 template triggers over budget (A10); uiRoles waits on F-012-T02",
+      "limits": "Push guard not installed in the throwaway clone; behaviour checks not run (no runner)"
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-20-full.md: MCP stdio and clay:open trust boundaries reviewed; secret-pattern scan clean; deps:audit prod clean; vendored gauntlet sha256 matches; actions SHA-pinned with explicit permissions; css-what moderate (A6, B-004); no Host check (A7, AUD-P2); Dependabot alerts disabled, no code scanning (A12, owner)",
+      "limits": "No penetration or live DNS-rebinding test; secret-scanning alerts unreadable with this token"
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-20-full.md: CI green on main through 40ab19e; Maintenance freshness failing since 2026-12-18 and PR CI failing at audit evidence (#45, #46) until this report (A4); local build, build:app, typecheck pass; nothing published; main protection requires check, admins included",
+      "limits": "Local Node 26 vs CI Node 24; this PR CI is the remote proof"
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-20-full.md: 15 open/implemented steps reviewed with cross-repo dependencies read on Bricks and NERV main; F-004-T01, F-008-T01 owner approvals pending since 2026-12-15 (A11); Bricks pin blocks F-002-T02/T06 (A5, F-002-T08); check:backlog, work, queue, dependencies, overlap pass",
+      "limits": "Estimates not re-measured; cross-repository steps read, not audited"
+    }
+  },
+  "findings": [
+    {
+      "id": "A1",
+      "text": "boardToSpec turns v2 text labels and project cards into proposed Bricks parts and Bricks proposals (B-002)",
+      "evidence": "projects/clay/src/spec/from-board.ts"
+    },
+    {
+      "id": "A2",
+      "text": "clay:compare renames the live screenshot before capturing; a failed run leaves compare.json naming a missing file and later runs fail with ENOENT (B-003)",
+      "evidence": "projects/clay-app/cli/capture.ts"
+    },
+    {
+      "id": "A3",
+      "text": "clay:open saves the whole board from each size frame, so an edit in one frame drops an earlier edit from another (F-002, proposal AUD-P1)",
+      "evidence": "projects/clay-app/src/open.ts"
+    },
+    {
+      "id": "A4",
+      "text": "Maintenance freshness and PR CI fail on stale audit areas since 2026-12-18 until this report lands",
+      "evidence": ".github/workflows/maintenance.yml"
+    },
+    {
+      "id": "A5",
+      "text": "Clay pins @voidbrain/bricks 0.34.0; 0.35.0 and 0.37.0 carry the parts F-002-T02 and F-002-T06 wait for (F-002-T08)",
+      "evidence": "package.json"
+    },
+    {
+      "id": "A6",
+      "text": "css-what 8.0.0 moderate advisories in the Angular build chain (B-004)",
+      "evidence": "package-lock.json"
+    },
+    {
+      "id": "A7",
+      "text": "clay:open checks no Host header; DNS rebinding could read the open file (proposal AUD-P2)",
+      "evidence": "projects/clay-app/cli/server.ts"
+    },
+    {
+      "id": "A8",
+      "text": "Committed coverage table was the 2026-12-10 baseline; regenerated in this PR",
+      "evidence": "docs/agents/coverage.md"
+    },
+    {
+      "id": "A9",
+      "text": "README drift fixed in this PR; area notes lack MCP and app sections and name the browser suite as future (proposal AUD-P4)",
+      "evidence": "docs/agents/areas.md"
+    },
+    {
+      "id": "A10",
+      "text": "check:rule-load: 14 template-owned triggers over budget (report-only)",
+      "evidence": null
+    },
+    {
+      "id": "A11",
+      "text": "F-004-T01 and F-008-T01 wait on owner approval since 2026-12-15",
+      "evidence": "docs/work/tasks/F-008-T01.json"
+    },
+    {
+      "id": "A12",
+      "text": "Dependabot alerts disabled and no code-scanning analysis: owner settings (ask first)",
+      "evidence": ".github/dependabot.yml"
+    },
+    {
+      "id": "A13",
+      "text": "edit_board description sentence lists 5 of 8 ops (report-only)",
+      "evidence": "projects/clay-mcp/src/board-tools.ts"
+    },
+    {
+      "id": "A14",
+      "text": "clay:open PUT accepts a valid board over a read-only board file without an Origin header (report-only)",
+      "evidence": "projects/clay-app/cli/server.ts"
+    }
+  ]
+}

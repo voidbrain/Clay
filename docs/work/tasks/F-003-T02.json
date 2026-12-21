@@ -10,7 +10,8 @@
     "A vision model is evaluated first on invented sketches (method, cases and results recorded) before the conversion is wired",
     "A sketch photo becomes a board or a spec that validates; the first real test is the owner's sketch of NERV's river",
     "The owner's photo stays private: it is read from outside the repository and never committed; committed tests use invented sketches only",
-    "2026-12-15, skipped by queue CL2 (branch queue/cl2-1215): its first acceptance is a vision-model evaluation on invented sketches, a real model run this queue may not make; the conversion is wired only after that evaluation. F-003-T01's boardToSpec (implemented on the same branch) is where a sketch read as a board will turn into a spec"
+    "2026-12-15, skipped by queue CL2 (branch queue/cl2-1215): its first acceptance is a vision-model evaluation on invented sketches, a real model run this queue may not make; the conversion is wired only after that evaluation. F-003-T01's boardToSpec (implemented on the same branch) is where a sketch read as a board will turn into a spec",
+    "Owner 2026-12-21 in chat (via the coordinator): \"clay f003t02 ok\": the vision-model evaluation may run, on invented sketches only; the owner's private photo comes later, read from outside the repository and never committed. Proposed model (local first): gemma4:12b through the local Ollama (vision capability, already installed), with gemma4:26b as the larger local comparison; a hosted model only if both fail the invented cases. Not run in the 2026-12-21 triage pass"
   ],
   "dependsOn": [
     "F-002-T01",
@@ -53,6 +54,10 @@
     {
       "pr": 26,
       "note": "recorded"
+    },
+    {
+      "pr": 50,
+      "note": "owner approval recorded 2026-12-21"
     }
   ]
 }

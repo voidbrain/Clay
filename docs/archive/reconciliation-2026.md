@@ -65,7 +65,7 @@ Minor reconcile 14.8.1 -> 14.9.0, also carrying 14.8.2 (F-020-T01, #45), on the 
 
 ## 2026-12-21 — main `ac5e959`
 
-Closing sweep #PRNUM, records only: #45 and #47 merged on green CI; F-020 closed, F-004-T01 closed, F-008-T01 kept; scheduled Maintenance runs read.
+Closing sweep #48, records only: #45 and #47 merged on green CI; F-020 closed, F-004-T01 closed, F-008-T01 kept; scheduled Maintenance runs read.
 
 #45 (Harness 14.9.0, F-020-T01) and #47 (full audit 2026-12-20, B-002, B-003, B-004, F-002-T08) merged on green CI. Main CI green on every completed run since 2026-12-16 (8 of 8), so no flake history blocks a closure.
 

@@ -1,6 +1,6 @@
 # <a id="top"></a>🗿 Clay backlog
 
-Current work ledger, reviewed 16 December 2026 against main `2e82e6c`. Closing sweep #44, records only: F-007-T01 closed on #25 (green CI) and F-007 archived. F-004-T01 and F-008-T01 stay implemented: both wait on the owner's approval.
+Current work ledger, reviewed 20 December 2026 against main `40ab19e`. Reconciliation sweep #46, records only: #44 merged on green CI; nothing to close, two steps wait on the owner, four on 🧱 Bricks.
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->

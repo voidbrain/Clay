@@ -52,6 +52,13 @@ Patch reconcile 14.8.0 -> 14.8.1 (lane HP, B-195, #43): tools/work-items.mjs cop
 
 Closing sweep #44, records only: F-007-T01 closed on #25 (green CI) and F-007 archived. F-004-T01 and F-008-T01 stay implemented: both wait on the owner's approval.
 
+## 2026-12-20 — main `40ab19e`
+
+Reconciliation sweep #46, records only: #44 merged on green CI; nothing to close, two steps wait on the owner, four on 🧱 Bricks.
+
+#44 (records-only closing sweep: F-007-T01 closed, F-007 archived): CI run 49744593461, check pass. No other PR merged since the previous entry, and no step is implemented with a merged PR and green CI whose acceptance does not hold it for the owner.
+
+Kept implemented: F-004-T01 (design note docs/design/prompts.md, #25) and F-008-T01 (Blueprints page mock, #39, voidbrain/Blueprints#63): both wait on the owner's approval, which their acceptance names. Kept planned, dependencies re-read on 🧱 Bricks main 2026-12-20: F-002-T07 (bricks:F-080-T01 planned), F-002-T03 (bricks:F-082-T01 planned), F-008-T03 (bricks:F-053-T02 planned), F-012-T02 (bricks:F-062-T01 planned; @voidbrain/bricks 0.38.0 on npm ships no ui-roles.json). The daily Maintenance freshness run on main fails since 2026-12-18 because every audit area is stale (last full report 2026-12-10); the 2026-12-20 full audit refreshes them. Harness reconcile to 14.9.0 is F-020-T01 (#45), not this entry.
 ## 2026-12-20 - Harness 14.9.0
 
 Minor reconcile 14.8.1 -> 14.9.0, also carrying 14.8.2 (F-020-T01, #45), on the owner's order of 2026-12-20 ("full sweep, all repos, distributed") although the template backlog is not empty: 13 copied files from the v14.9.0 tag, 12 adapted pages reconciled from the template diff. Skipped: conventions.uiRoles (F-012-T02, no ui-roles.json in @voidbrain/bricks 0.38.0). Maintenance review recorded; check-harness --strict matches v14.9.0.

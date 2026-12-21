@@ -2,7 +2,7 @@
 
 Mocks and boards before pages are built. A mock is a drawing, also made from a photo of a paper sketch, that becomes 🧱 [Bricks](https://github.com/voidbrain/bricks) parts, or proposes a new Bricks part when none fits; a page is written as a spec of Bricks parts with invented data and rendered for real. Clay is a standalone project, used by 𖣂 NERV (a page) and later by 🏗️ Blueprints. It ships as an Angular package, `@voidbrain/clay` (the editor and pages, built from Bricks parts), and an MCP server in Node 24 TypeScript so agents read and edit page specs and boards through validated operations. Boards and mocks are saved as files in Git.
 
-Status: the library holds the page spec format (`validatePageSpec`, version 1), its renderer (`clay-spec-renderer`: a spec as live Bricks parts), the board file format and `clay-board` (a board file on Bricks' board surface), and `boardToSpec` (a board's boxes and groups written as a page spec of the nearest Bricks parts, with a Bricks record proposal for a box no part fits), with invented examples in `examples/`. The MCP server edits page specs and boards, and `npm run clay:open` shows a spec or board in a browser. The plan is in the [backlog](https://github.com/voidbrain/Clay/blob/backlog-views/docs/BACKLOG.md): page spec and mocks (F-001), drawing board (F-002), from drawing to Bricks (F-003), prompts for Misato and Claude (F-004).
+Status: the library holds the page spec format (`validatePageSpec`, version 1), its renderer (`clay-spec-renderer`: a spec as live Bricks parts), the board file format and `clay-board` (a board file on Bricks' board surface), and `boardToSpec` (a board's boxes and groups written as a page spec of the nearest Bricks parts, with a Bricks record proposal for a box no part fits), with invented examples in `examples/`. The MCP server edits page specs and boards, and `npm run clay:open` shows a spec or board in a browser; `npm run clay:sketch` turns a photo of a paper sketch into a board. The plan is in the [backlog](https://github.com/voidbrain/Clay/blob/backlog-views/docs/BACKLOG.md): page spec and mocks (F-001), drawing board (F-002), from drawing to Bricks (F-003), prompts for Misato and Claude (F-004).
 
 ## Run it
 
@@ -51,6 +51,15 @@ npm run clay:seed -- ../Coordinator ../Coordinator/docs/design/ecosystem/ecosyst
 npm run clay:open -- ../Coordinator/docs/design/ecosystem/ecosystem.board.json
 ```
 
+## From a paper sketch
+
+`npm run clay:sketch` reads a photo of a paper sketch (PNG or JPEG) with a local vision model through Ollama (`gemma4:26b`, chosen by the [sketch evaluation](docs/design/sketch-evaluation.md); `--model` picks another) and writes a new board: boxes, ellipses, groups, notes and text labels, 1440 px wide in the photo's proportions. Keep the photo outside the repository: it is only read, never copied. It never overwrites a board; open the board with `clay:open` to check and fix it; the library's `boardToSpec` turns a board into Bricks parts. `npm run clay:sketch-eval` runs the evaluation again on its invented sketches.
+
+```bash
+npm run clay:sketch -- ~/Pictures/river-sketch.jpg ../NERV/docs/design/river/river.board.json
+npm run clay:open -- ../NERV/docs/design/river/river.board.json
+```
+
 ## Compare with the built page
 
 `npm run clay:compare` takes a screenshot of a page spec's mock and of the built page at the same address, at each of the brief's sizes, and serves a compare view at `http://127.0.0.1:4310/?compare`: per size, the mock with the built page after the build and before it, beside or over the mock with a fade slider (🧱 Bricks' `bx-mock-compare`). Run it once before a build and again after: each run keeps the last screenshot of the built page as "before". Screenshots go to `.clay/compare/<spec name>/` (ignored by Git); a new address starts again with no "before". Ctrl-C stops it.
@@ -66,7 +75,7 @@ It takes the `clay:open` options; `--url` (an http or https address) is required
 ```
 projects/clay/      the @voidbrain/clay library (public API: src/public-api.ts)
 projects/clay-mcp/  the MCP server (Node 24 TypeScript, no build step)
-projects/clay-app/  the mock viewer behind npm run clay:open and clay:compare
+projects/clay-app/  the mock viewer behind npm run clay:open and clay:compare, and clay:sketch
 e2e/                the browser suite (Playwright, axe per route)
 examples/pages/     invented example page specs (<id>.page.json)
 examples/boards/    invented example boards (<id>.board.json)

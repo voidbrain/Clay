@@ -130,6 +130,22 @@ describe('from a board to Bricks parts (F-003-T01)', () => {
     expect(empty).toEqual({ ok: false, errors: ['parts: must hold 1 to 200 parts'] });
   });
 
+  it('converts the board clay:sketch wrote from an invented sketch photo (F-003-T02)', () => {
+    const file = parseBoardFile(readFileSync('examples/boards/fleet-sketch.board.json', 'utf8'));
+    if (!file.ok) throw new Error(file.errors.join('; '));
+    const r = boardToSpec(file.file);
+    if (!r.ok) throw new Error(r.errors.join('; '));
+    // The heading and the note stay out; the round button has no Bricks part yet, so it is proposed. The signal card,
+    // drawn right of the battery card with its top a little higher, comes first in reading order (F-003-T03).
+    expect(r.spec.parts.map((p) => [p.id, p.part, 'proposed' in p])).toEqual([
+      ['sync', 'bx-sync', true],
+      ['signal-card', 'bx-card', false],
+      ['battery-card', 'bx-card', false],
+      ['flights-table', 'bx-data-table', false],
+    ]);
+    expect(r.proposals.map((p) => p.item)).toEqual(['sync']);
+  });
+
   it('leaves text labels and project cards out of a version 2 board, with no proposal (B-002)', () => {
     const r = convert([
       { id: 'heading', kind: 'text', x: 0, y: 0, w: 200, h: 40, label: 'Settings' },
@@ -180,5 +196,42 @@ describe('from a board to Bricks parts (F-003-T01)', () => {
     ]);
     expect(r.matches.map((m) => m.item)).toEqual(['avatar', 'up', 'orders']);
     expect(r.proposals.map((p) => p.item)).toEqual(['avatar']);
+  });
+
+  it('scores an ellipse inside a group like a box inside it, and leaves a line in it out (B-002-T05)', () => {
+    const r = convert([
+      { id: 'profile', kind: 'group', x: 0, y: 0, w: 400, h: 200, label: 'Profile panel' },
+      {
+        id: 'photo',
+        kind: 'ellipse',
+        x: 10,
+        y: 20,
+        w: 48,
+        h: 48,
+        label: 'Photo',
+        group: 'profile',
+      },
+      {
+        id: 'on',
+        kind: 'ellipse',
+        x: 70,
+        y: 20,
+        w: 80,
+        h: 30,
+        label: 'Online badge',
+        group: 'profile',
+      },
+      { id: 'cut', kind: 'line', x: 10, y: 80, w: 380, h: 0, label: '', group: 'profile' },
+      box('bio', 'Bio card', 200, 80, { x: 10, y: 100, group: 'profile' }),
+    ]);
+    expect(r.spec.parts).toHaveLength(1);
+    expect(r.spec.parts[0]).toMatchObject({ id: 'profile', part: 'bx-card' });
+    expect(r.spec.parts[0]!.children!.map((p) => [p.id, p.part, 'proposed' in p])).toEqual([
+      ['photo', 'bx-photo', true],
+      ['on', 'bx-badge', false],
+      ['bio', 'bx-card', false],
+    ]);
+    expect(r.matches.map((m) => m.item)).toEqual(['profile', 'photo', 'on', 'bio']);
+    expect(r.proposals.map((p) => p.item)).toEqual(['photo']);
   });
 });

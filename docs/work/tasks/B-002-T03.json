@@ -4,12 +4,13 @@
   "parent": "B-002",
   "title": "Test ellipse and line items in boardToSpec as the owner decided, test first",
   "goal": "Test ellipse and line items in boardToSpec as the owner decided, test first",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "Fresh-context review of Clay #51-#54 (2026-12-21, via the coordinator), should-fix: the ellipse and line kinds have no test (Clay now on Bricks 0.38.0, #51)",
     "Records the owner's answer to B-002-T02 in this step and in B-002's notes",
     "A test with invented version 2 boards covers ellipse and line with the treatment B-002-T02 records; when that changes the code, the test is committed first and fails without the change",
-    "2026-12-21: ready on the owner's answer to B-002-T02 (option b, trial): a failing test first for an ellipse becoming a part (or a proposal), and a test that a line does not"
+    "2026-12-21: ready on the owner's answer to B-002-T02 (option b, trial): a failing test first for an ellipse becoming a part (or a proposal), and a test that a line does not",
+    "2026-12-21, implemented on branch fix/b002-t03-ellipse (clay-lane): owner answer recorded in B-002-T02 (#59, \"dunno try b\", trial cheap to undo); failing test committed first (an ellipse labelled Avatar becomes the proposed bx-avatar, one labelled Up badge the bx-badge, a line no part); boardToSpec now takes ellipse items like boxes. npm test (42 passed) and check:fast green locally. Undo: drop ellipse from PART_KINDS and the test"
   ],
   "dependsOn": [
     "B-002-T02"
@@ -29,10 +30,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
+    "estimate": "0 h left: implemented 2026-12-21",
     "basis": "Estimated 2026-12-21 at agent speed. Not a measurement.",
     "reviewed": "2026-12-21",
-    "agentHours": 0.5
+    "agentHours": 0
   },
   "category": "code",
   "areas": [

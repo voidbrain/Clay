@@ -165,4 +165,20 @@ describe('from a board to Bricks parts (F-003-T01)', () => {
     expect(r.matches.map((m) => m.item)).toEqual(['orders', 'panel']);
     expect(r.proposals).toEqual([]);
   });
+
+  it("scores a drawn ellipse like a box and leaves a line out (B-002-T03, the owner's trial b)", () => {
+    const r = convert([
+      { id: 'avatar', kind: 'ellipse', x: 0, y: 0, w: 48, h: 48, label: 'Avatar' },
+      { id: 'up', kind: 'ellipse', x: 0, y: 60, w: 80, h: 30, label: 'Up badge' },
+      { id: 'rule', kind: 'line', x: 0, y: 100, w: 400, h: 0, label: '' },
+      box('orders', 'Orders table', 640, 300, { y: 120 }),
+    ]);
+    expect(r.spec.parts.map((p) => [p.id, p.part, 'proposed' in p])).toEqual([
+      ['avatar', 'bx-avatar', true],
+      ['up', 'bx-badge', false],
+      ['orders', 'bx-data-table', false],
+    ]);
+    expect(r.matches.map((m) => m.item)).toEqual(['avatar', 'up', 'orders']);
+    expect(r.proposals.map((p) => p.item)).toEqual(['avatar']);
+  });
 });

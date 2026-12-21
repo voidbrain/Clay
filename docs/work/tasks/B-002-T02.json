@@ -4,10 +4,11 @@
   "parent": "B-002",
   "title": "🧑 Owner: are a drawn ellipse and a line parts, or left out of the spec?",
   "goal": "🧑 Owner: are a drawn ellipse and a line parts, or left out of the spec?",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "Fresh-context review of Clay #51-#54 (2026-12-21, via the coordinator), should-fix: B-002-T01 (#53) leaves Bricks 0.35.0 ellipse and line items out of boardToSpec (assumption, cheap to undo); a drawn ellipse often means an avatar or a round button, and leaving it out writes no part and no proposal",
-    "The owner picks one option in docs/work/records/B-002.md, Notes, 2026-12-21 (a: both left out, as now; b: an ellipse is scored like a box, so it becomes a part or a proposal, and a line stays out; c: another treatment the owner names); B-002-T03 records the answer"
+    "The owner picks one option in docs/work/records/B-002.md, Notes, 2026-12-21 (a: both left out, as now; b: an ellipse is scored like a box, so it becomes a part or a proposal, and a line stays out; c: another treatment the owner names); B-002-T03 records the answer",
+    "Closed 2026-12-21: owner in chat (via the coordinator), \"dunno try b\": option b, as a trial cheap to undo: an ellipse is scored like a box (the nearest part or a proposal); a line stays out of the spec. B-002-T03 builds it"
   ],
   "dependsOn": [],
   "resources": [
@@ -25,11 +26,11 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h owner",
+    "estimate": "0 h left: closed 2026-12-21 on the owner's answer",
     "basis": "Estimated 2026-12-21 at agent speed. Not a measurement.",
     "reviewed": "2026-12-21",
     "agentHours": 0,
-    "ownerHours": 0.25,
+    "ownerHours": 0,
     "ownerKind": "decision"
   },
   "category": "owner-check",
@@ -41,6 +42,10 @@
     {
       "pr": 56,
       "note": "recorded (review follow-up)"
+    },
+    {
+      "pr": 59,
+      "note": "closed: owner answer recorded"
     }
   ]
 }

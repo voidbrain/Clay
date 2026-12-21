@@ -130,6 +130,22 @@ describe('from a board to Bricks parts (F-003-T01)', () => {
     expect(empty).toEqual({ ok: false, errors: ['parts: must hold 1 to 200 parts'] });
   });
 
+  it('converts the board clay:sketch wrote from an invented sketch photo (F-003-T02)', () => {
+    const file = parseBoardFile(readFileSync('examples/boards/fleet-sketch.board.json', 'utf8'));
+    if (!file.ok) throw new Error(file.errors.join('; '));
+    const r = boardToSpec(file.file);
+    if (!r.ok) throw new Error(r.errors.join('; '));
+    // The heading and the note stay out; the round button has no Bricks part yet, so it is proposed. The signal card,
+    // drawn right of the battery card with its top a little higher, comes first in reading order (F-003-T03).
+    expect(r.spec.parts.map((p) => [p.id, p.part, 'proposed' in p])).toEqual([
+      ['sync', 'bx-sync', true],
+      ['signal-card', 'bx-card', false],
+      ['battery-card', 'bx-card', false],
+      ['flights-table', 'bx-data-table', false],
+    ]);
+    expect(r.proposals.map((p) => p.item)).toEqual(['sync']);
+  });
+
   it('leaves text labels and project cards out of a version 2 board, with no proposal (B-002)', () => {
     const r = convert([
       { id: 'heading', kind: 'text', x: 0, y: 0, w: 200, h: 40, label: 'Settings' },

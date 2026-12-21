@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "kind": "board",
+  "id": "fleet-sketch",
+  "title": "Fleet sketch",
+  "readOnly": false,
+  "items": [
+    {
+      "id": "fleet",
+      "kind": "text",
+      "x": 194,
+      "y": 88,
+      "w": 79,
+      "h": 32,
+      "label": "Fleet"
+    },
+    {
+      "id": "sync",
+      "kind": "ellipse",
+      "x": 1149,
+      "y": 45,
+      "w": 166,
+      "h": 149,
+      "label": "Sync"
+    },
+    {
+      "id": "battery-card",
+      "kind": "box",
+      "x": 98,
+      "y": 248,
+      "w": 566,
+      "h": 292,
+      "label": "Battery card"
+    },
+    {
+      "id": "signal-card",
+      "kind": "box",
+      "x": 736,
+      "y": 235,
+      "w": 598,
+      "h": 292,
+      "label": "Signal card"
+    },
+    {
+      "id": "flights-table",
+      "kind": "box",
+      "x": 102,
+      "y": 594,
+      "w": 1230,
+      "h": 416,
+      "label": "Flights table"
+    },
+    {
+      "id": "later-map",
+      "kind": "note",
+      "x": 1004,
+      "y": 1043,
+      "w": 327,
+      "h": 205,
+      "label": "later: map?"
+    }
+  ],
+  "links": []
+}

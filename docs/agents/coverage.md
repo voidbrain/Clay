@@ -6,9 +6,9 @@ How much of the code the unit tests run, per folder. It says what ran, not that 
 
 | Folder | Files | Lines | Statements | Branches | Functions |
 |---|---|---|---|---|---|
-| `projects/clay/` | 1 | 100.0 % | 100.0 % | – | – |
-| **all** | 1 | 100.0 % | 100.0 % | – | – |
+| `projects/clay/` | 7 | 98.3 % | 96.1 % | 92.1 % | 96.6 % |
+| **all** | 7 | 98.3 % | 96.1 % | 92.1 % | 96.6 % |
 
 ## Files no unit test runs
 
-(none)
+- `projects/clay/`: `src/public-api.ts`

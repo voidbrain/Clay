@@ -4,6 +4,7 @@
  * the live page as "before", and writes the folder's manifest (compare.json) for the compare view.
  */
 import {
+  copyFileSync,
   existsSync,
   mkdirSync,
   readFileSync,
@@ -100,14 +101,15 @@ export async function captureCompare(root: string, o: OpenOptions, url: string, 
     o.sizes,
     new Date().toISOString(),
   );
-  // B-003: the new screenshots go to `new-` files; only once every one is taken do the last "after" become "before"
-  // and the new files take their names, so a failed capture leaves the folder and its manifest as they were. Any
-  // failure, while renaming too (B-003-T02), undoes the renames done, removes the new- files and closes the server.
+  // B-003: the new screenshots and manifest go to `new-` files; only once every screenshot is taken do the last
+  // "after" become "before" and the new files take their names, compare.json last, so a failed capture leaves the
+  // folder and its manifest as they were. Any failure while renaming (B-003-T02) undoes the renames done, file by
+  // file, then removes the new- files and closes the server.
   const fresh = (file: string) => join(dir, `new-${file}`);
   const moved: [string, string][] = [];
   const aside = (file: string) => join(dir, `old-${basename(file)}`);
-  // A rename that would replace a screenshot first moves it aside, so an undo can bring it back; anything else at
-  // that name is not Clay's to move, and the rename fails on it.
+  // A rename that would replace a screenshot or the manifest first moves it aside, so an undo can bring it back;
+  // anything else at that name is not Clay's to move, and the rename fails on it.
   const move = (from: string, to: string) => {
     if (existsSync(to) && statSync(to).isFile()) {
       renameSync(to, aside(to));
@@ -133,23 +135,46 @@ export async function captureCompare(root: string, o: OpenOptions, url: string, 
       await browser.close();
     }
     for (const s of manifest.sizes) {
-      if (s.before) move(join(dir, s.after.file), join(dir, s.before.file));
+      // An after file the folder lacks has nothing to become "before": the run goes on without one.
+      if (s.before && existsSync(join(dir, s.after.file)))
+        move(join(dir, s.after.file), join(dir, s.before.file));
+      else s.before = null;
       move(fresh(s.mock.file), join(dir, s.mock.file));
       move(fresh(s.after.file), join(dir, s.after.file));
     }
-    writeFileSync(join(dir, 'compare.json'), JSON.stringify(manifest, null, 2) + '\n');
-    for (const [from, to] of moved) if (to === aside(from)) rmSync(to);
+    writeFileSync(fresh('compare.json'), JSON.stringify(manifest, null, 2) + '\n');
+    move(fresh('compare.json'), join(dir, 'compare.json'));
   } catch (e) {
-    try {
-      // Undo the renames already done, last first, so the folder still matches its manifest (B-003-T02).
-      for (const [from, to] of moved.reverse()) renameSync(to, from);
-    } finally {
-      server.closeAllConnections();
-      server.close();
-      for (const s of manifest.sizes)
-        for (const file of [s.mock.file, s.after.file]) rmSync(fresh(file), { force: true });
+    // Undo file by file, last first; a rename that fails leaves a copy, so every file compare.json names is there.
+    const stuck: string[] = [];
+    for (const [from, to] of moved.reverse()) {
+      try {
+        renameSync(to, from);
+      } catch (u) {
+        try {
+          copyFileSync(to, from);
+        } catch {
+          stuck.push(`${basename(to)} -> ${basename(from)}: ${(u as Error).message}`);
+        }
+      }
     }
+    if (stuck.length) console.error(`clay:compare could not undo ${stuck.join('; ')}`);
+    server.closeAllConnections();
+    server.close();
+    for (const file of [
+      ...manifest.sizes.flatMap((s) => [s.mock.file, s.after.file]),
+      'compare.json',
+    ])
+      rmSync(fresh(file), { force: true });
     throw e;
   }
+  // The run is done: a leftover old- file is only clutter, never a reason to undo it.
+  for (const [from, to] of moved)
+    if (to === aside(from))
+      try {
+        rmSync(to);
+      } catch (e) {
+        console.error(`clay:compare could not remove ${basename(to)}: ${(e as Error).message}`);
+      }
   return server;
 }

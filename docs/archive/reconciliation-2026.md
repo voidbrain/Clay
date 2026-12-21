@@ -62,3 +62,13 @@ Kept implemented: F-004-T01 (design note docs/design/prompts.md, #25) and F-008-
 ## 2026-12-20 - Harness 14.9.0
 
 Minor reconcile 14.8.1 -> 14.9.0, also carrying 14.8.2 (F-020-T01, #45), on the owner's order of 2026-12-20 ("full sweep, all repos, distributed") although the template backlog is not empty: 13 copied files from the v14.9.0 tag, 12 adapted pages reconciled from the template diff. Skipped: conventions.uiRoles (F-012-T02, no ui-roles.json in @voidbrain/bricks 0.38.0). Maintenance review recorded; check-harness --strict matches v14.9.0.
+
+## 2026-12-21 — main `ac5e959`
+
+Closing sweep #PRNUM, records only: #45 and #47 merged on green CI; F-020 closed, F-004-T01 closed, F-008-T01 kept; scheduled Maintenance runs read.
+
+#45 (Harness 14.9.0, F-020-T01) and #47 (full audit 2026-12-20, B-002, B-003, B-004, F-002-T08) merged on green CI. Main CI green on every completed run since 2026-12-16 (8 of 8), so no flake history blocks a closure.
+
+Closed F-020 (F-020-T01) on #45: check-harness --strict matches v14.9.0 on main. Closed F-004-T01 on #25 (docs/design/prompts.md) with the owner's agreement of 2026-12-15 recorded in #27 (the 2026-12-20 sweep kept it for an approval already given); F-004 stays open for F-004-T02 and F-004-T03. Kept implemented: F-008-T01 (the Blueprint theme render is F-008-T03, after bricks:F-053-T02; the built-page comparison waits on Blueprints:F-004-T01).
+
+Scheduled workflows: Maintenance freshness failed on 2026-12-18, 12-19 and 12-20 (runs 50328338881, 50501295075, 50641122910), each on check-audits: every area stale against the 2026-12-10 baseline. #47 landed the full audit after the last of them; a dispatched run on main, 50784212131 (2026-12-21), is green. No other scheduled workflow. No audit due (all eight areas fresh from 2026-12-20).

@@ -181,4 +181,41 @@ describe('from a board to Bricks parts (F-003-T01)', () => {
     expect(r.matches.map((m) => m.item)).toEqual(['avatar', 'up', 'orders']);
     expect(r.proposals.map((p) => p.item)).toEqual(['avatar']);
   });
+
+  it('scores an ellipse inside a group like a box inside it, and leaves a line in it out (B-002-T05)', () => {
+    const r = convert([
+      { id: 'profile', kind: 'group', x: 0, y: 0, w: 400, h: 200, label: 'Profile panel' },
+      {
+        id: 'photo',
+        kind: 'ellipse',
+        x: 10,
+        y: 20,
+        w: 48,
+        h: 48,
+        label: 'Photo',
+        group: 'profile',
+      },
+      {
+        id: 'on',
+        kind: 'ellipse',
+        x: 70,
+        y: 20,
+        w: 80,
+        h: 30,
+        label: 'Online badge',
+        group: 'profile',
+      },
+      { id: 'cut', kind: 'line', x: 10, y: 80, w: 380, h: 0, label: '', group: 'profile' },
+      box('bio', 'Bio card', 200, 80, { x: 10, y: 100, group: 'profile' }),
+    ]);
+    expect(r.spec.parts).toHaveLength(1);
+    expect(r.spec.parts[0]).toMatchObject({ id: 'profile', part: 'bx-card' });
+    expect(r.spec.parts[0]!.children!.map((p) => [p.id, p.part, 'proposed' in p])).toEqual([
+      ['photo', 'bx-photo', true],
+      ['on', 'bx-badge', false],
+      ['bio', 'bx-card', false],
+    ]);
+    expect(r.matches.map((m) => m.item)).toEqual(['profile', 'photo', 'on', 'bio']);
+    expect(r.proposals.map((p) => p.item)).toEqual(['photo']);
+  });
 });

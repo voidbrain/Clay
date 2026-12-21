@@ -4,9 +4,10 @@
   "parent": "B-002",
   "title": "Treat version 2 board item kinds in boardToSpec, starting with a failing test",
   "goal": "Treat version 2 board item kinds in boardToSpec, starting with a failing test",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
-    "boardToSpec writes no proposed part and no Bricks proposal for a text label or a project card (each kind gets a stated treatment: left out, or mapped to a named Bricks part); a test with invented version 2 boards covers each item kind"
+    "boardToSpec writes no proposed part and no Bricks proposal for a text label or a project card (each kind gets a stated treatment: left out, or mapped to a named Bricks part); a test with invented version 2 boards covers each item kind",
+    "2026-12-21 (repo lane triage, owner \"open steps can be done?\"): every prerequisite met; set ready for an agent claim"
   ],
   "dependsOn": [],
   "resources": [
@@ -34,6 +35,10 @@
     {
       "pr": 47,
       "note": "recorded (full audit 2026-12-20)"
+    },
+    {
+      "pr": 49,
+      "note": "ready (repo lane triage 2026-12-21)"
     }
   ],
   "areas": [

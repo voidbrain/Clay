@@ -11,12 +11,16 @@
     "A part Bricks lacks (handles, snapping) gets a Bricks step first, named here before this step continues",
     "Tests cover drop, move and resize; axe clean",
     "2026-12-13 ~22:30 (owner via the coordinator: \"a Bricks parts panel in Clay: a floating panel listing Bricks elements to drag onto the board\"): this step is that panel, not a second one: the palette lives in a 🧱 Bricks:F-056-T01 bx-floating-panel (drag, minimise, position kept). Re-estimated 4 h → 5 h",
-    "2026-12-20 (full audit, finding A5): the Bricks parts this step waits for are released (0.35.0, 0.37.0); Clay still pins 0.34.0, so it now waits on F-002-T08"
+    "2026-12-20 (full audit, finding A5): the Bricks parts this step waits for are released (0.35.0, 0.37.0); Clay still pins 0.34.0, so it now waits on F-002-T08",
+    "2026-12-21 (repo lane triage): bricks:F-056-T01 recorded as met: implemented in Bricks (voidbrain/bricks#459) and released on npm in 0.37.0; this step still waits on F-002-T08"
   ],
   "dependsOn": [
     "F-002-T01",
     "bricks:F-056-T01",
     "F-002-T08"
+  ],
+  "externalMet": [
+    "bricks:F-056-T01"
   ],
   "resources": [
     "projects/clay/**"
@@ -58,6 +62,10 @@
     {
       "pr": 15,
       "note": "Bricks ref F-055 to F-056"
+    },
+    {
+      "pr": 49,
+      "note": "externalMet (repo lane triage 2026-12-21)"
     }
   ]
 }

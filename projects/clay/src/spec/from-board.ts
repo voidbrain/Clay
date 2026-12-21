@@ -2,9 +2,10 @@
  * From a drawing to Bricks parts (F-003-T01): each box or group on a board file becomes the nearest 🧱 Bricks part,
  * judged by its shape, size and label, and the page spec is written from them in reading order (top to bottom, then
  * left to right; a group's boxes inside its part). A box no part fits becomes a proposed part, and Clay writes a
- * Bricks record proposal for the owner to open in Bricks: Clay never adds the part itself (Bricks first). Only boxes
- * and groups become parts (B-002): sticky notes and free text labels are remarks on the drawing, project cards point
- * at another project, and any other kind is a drawing aid, so they all stay out of the spec and get no proposal.
+ * Bricks record proposal for the owner to open in Bricks: Clay never adds the part itself (Bricks first). Only boxes,
+ * ellipses (scored like a box: an avatar or a round button; the owner's trial, B-002-T03) and groups become parts
+ * (B-002): sticky notes and free text labels are remarks on the drawing, project cards point at another project, and
+ * lines and any other kind are drawing aids, so they all stay out of the spec and get no proposal.
  * Framework-free: no Angular imports here.
  */
 import type { BoardItem } from '@voidbrain/bricks/contract';
@@ -109,7 +110,7 @@ const kebab = (s: string) =>
     .replace(/^-+|-+$/g, '');
 
 /** The item kinds that become parts; every other kind stays out of the spec (B-002). */
-const PART_KINDS: ReadonlySet<BoardItem['kind']> = new Set(['box', 'group']);
+const PART_KINDS: ReadonlySet<BoardItem['kind']> = new Set(['box', 'ellipse', 'group']);
 
 const readingOrder = (a: BoardItem, b: BoardItem) => a.y - b.y || a.x - b.x;
 

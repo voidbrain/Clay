@@ -2,8 +2,10 @@
  * From a drawing to Bricks parts (F-003-T01): each box or group on a board file becomes the nearest 🧱 Bricks part,
  * judged by its shape, size and label, and the page spec is written from them in reading order (top to bottom, then
  * left to right; a group's boxes inside its part). A box no part fits becomes a proposed part, and Clay writes a
- * Bricks record proposal for the owner to open in Bricks: Clay never adds the part itself (Bricks first). Sticky
- * notes are remarks on the drawing, not parts, and stay out of the spec. Framework-free: no Angular imports here.
+ * Bricks record proposal for the owner to open in Bricks: Clay never adds the part itself (Bricks first). Only boxes
+ * and groups become parts (B-002): sticky notes and free text labels are remarks on the drawing, project cards point
+ * at another project, and any other kind is a drawing aid, so they all stay out of the spec and get no proposal.
+ * Framework-free: no Angular imports here.
  */
 import type { BoardItem } from '@voidbrain/bricks/contract';
 import type { BoardFile } from './board';
@@ -106,6 +108,9 @@ const kebab = (s: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 
+/** The item kinds that become parts; every other kind stays out of the spec (B-002). */
+const PART_KINDS: ReadonlySet<BoardItem['kind']> = new Set(['box', 'group']);
+
 const readingOrder = (a: BoardItem, b: BoardItem) => a.y - b.y || a.x - b.x;
 
 /** Writes a page spec from a board's boxes and groups: the nearest Bricks parts, proposals where none fits. */
@@ -141,7 +146,7 @@ export function boardToSpec(board: BoardFile): BoardToSpecResult {
     return { id, part: `bx-${name}`, proposed };
   };
 
-  const drawn = board.items.filter((i) => i.kind !== 'note').sort(readingOrder);
+  const drawn = board.items.filter((i) => PART_KINDS.has(i.kind)).sort(readingOrder);
   const parts = drawn
     .filter((i) => !i.group)
     .map((item): SpecPart => {

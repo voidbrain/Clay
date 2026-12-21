@@ -43,7 +43,7 @@
     },
     {
       "pr": 52,
-      "note": "implemented"
+      "note": "implemented; No test: lockfile-only fix, no code to test; check: npm audit clean after #52, CI deps:audit (ci.yml:37)"
     }
   ],
   "areas": [

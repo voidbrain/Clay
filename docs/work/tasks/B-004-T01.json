@@ -4,10 +4,11 @@
   "parent": "B-004",
   "title": "Update the lockfile so css-what is fixed and run the build and tests",
   "goal": "Update the lockfile so css-what is fixed and run the build and tests",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "npm audit reports no css-what advisory; npm ci, build, build:app and the tests pass on the updated lockfile",
-    "2026-12-21 (repo lane triage, owner \"open steps can be done?\"): every prerequisite met; set ready for an agent claim (npm audit on main still reports css-what 8.0.0)"
+    "2026-12-21 (repo lane triage, owner \"open steps can be done?\"): every prerequisite met; set ready for an agent claim (npm audit on main still reports css-what 8.0.0)",
+    "2026-12-21, implemented on branch fix/b004-css-what (clay-lane): npm audit fix moves css-what 8.0.0 to 8.1.0 in the lockfile only (via @angular/build > beasties); before: npm audit reported GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff; after: found 0 vulnerabilities; npm ci, npm test, build, build:app (beasties runs here) and check:fast pass. No unit test: the failing check is npm audit itself"
   ],
   "dependsOn": [],
   "resources": [
@@ -28,7 +29,7 @@
     "estimate": "0.5 h agent",
     "basis": "Estimated 2026-12-20 at agent speed. Not a measurement.",
     "reviewed": "2026-12-20",
-    "agentHours": 0.5
+    "agentHours": 0
   },
   "category": "code",
   "prs": [

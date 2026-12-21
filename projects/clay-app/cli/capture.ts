@@ -3,7 +3,7 @@
  * screenshot of the rendered mock and of the live page at each of the brief's sizes, keeps the previous screenshot of
  * the live page as "before", and writes the folder's manifest (compare.json) for the compare view.
  */
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { chromium } from '@playwright/test';
 import { parseOpenArgs, serveMock, type OpenOptions } from './server.ts';
@@ -92,22 +92,36 @@ export async function captureCompare(root: string, o: OpenOptions, url: string, 
     o.sizes,
     new Date().toISOString(),
   );
-  for (const s of manifest.sizes)
-    if (s.before) renameSync(join(dir, `after-${s.width}.png`), join(dir, s.before.file));
+  // B-003: the new screenshots go to `new-` files; only once every one is taken do the last "after" become "before"
+  // and the new files take their names, so a failed run leaves the folder and its manifest as they were.
+  const fresh = (file: string) => join(dir, `new-${file}`);
   const server = await serveMock(root, { ...o, compare: dir });
-  const browser = await chromium.launch();
   try {
-    const page = await browser.newPage();
-    for (const s of manifest.sizes) {
-      await page.setViewportSize({ width: s.width, height: 900 });
-      await page.goto(`http://127.0.0.1:${o.port}/?size=${s.width}`);
-      await page.locator('clay-spec-renderer').waitFor();
-      await page.screenshot({ path: join(dir, s.mock.file), fullPage: true });
-      await page.goto(url, { waitUntil: 'networkidle' });
-      await page.screenshot({ path: join(dir, s.after.file), fullPage: true });
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage();
+      for (const s of manifest.sizes) {
+        await page.setViewportSize({ width: s.width, height: 900 });
+        await page.goto(`http://127.0.0.1:${o.port}/?size=${s.width}`);
+        await page.locator('clay-spec-renderer').waitFor();
+        await page.screenshot({ path: fresh(s.mock.file), fullPage: true });
+        await page.goto(url, { waitUntil: 'networkidle' });
+        await page.screenshot({ path: fresh(s.after.file), fullPage: true });
+      }
+    } finally {
+      await browser.close();
     }
-  } finally {
-    await browser.close();
+  } catch (e) {
+    server.closeAllConnections();
+    server.close();
+    for (const s of manifest.sizes)
+      for (const file of [s.mock.file, s.after.file]) rmSync(fresh(file), { force: true });
+    throw e;
+  }
+  for (const s of manifest.sizes) {
+    if (s.before) renameSync(join(dir, s.after.file), join(dir, s.before.file));
+    renameSync(fresh(s.mock.file), join(dir, s.mock.file));
+    renameSync(fresh(s.after.file), join(dir, s.after.file));
   }
   writeFileSync(join(dir, 'compare.json'), JSON.stringify(manifest, null, 2) + '\n');
   return server;

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import type { Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -18,6 +18,14 @@ const SIZES = [1440, 390];
 test.describe('compare with the built page', () => {
   const dir = mkdtempSync(join(tmpdir(), 'clay-compare-'));
   let server: Server;
+  // B-003: a run that fails (here the port is still taken by the first run) leaves the folder as it was.
+  let failed: {
+    error: string;
+    before: string;
+    after: string;
+    files: string[];
+    filesAfter: string[];
+  };
   test.beforeAll(async () => {
     const r = parseOpenArgs([
       join(import.meta.dirname, '..', 'examples/pages/relay-status.page.json'),
@@ -29,6 +37,14 @@ test.describe('compare with the built page', () => {
     if (!r.ok) throw new Error(r.error);
     const url = `${BASE}/?size=390`;
     const first = await captureCompare(ROOT, r.options, url, dir);
+    const manifest = () => readFileSync(join(dir, 'compare.json'), 'utf8');
+    const before = manifest();
+    const files = readdirSync(dir).sort();
+    const error = await captureCompare(ROOT, r.options, url, dir).then(
+      () => 'no error',
+      (e: Error) => e.message,
+    );
+    failed = { error, before, after: manifest(), files, filesAfter: readdirSync(dir).sort() };
     await new Promise<void>((done) => (first.closeAllConnections(), first.close(() => done())));
     server = await captureCompare(ROOT, r.options, url, dir);
   });
@@ -36,6 +52,13 @@ test.describe('compare with the built page', () => {
     server.closeAllConnections();
     await new Promise<void>((done) => server.close(() => done()));
     rmSync(dir, { recursive: true });
+  });
+
+  test('leaves the folder as it was when a run fails, and the next run succeeds (B-003)', () => {
+    expect(failed.error).toMatch(/EADDRINUSE/);
+    expect(failed.after).toBe(failed.before);
+    expect(failed.filesAfter).toEqual(failed.files);
+    expect(failed.files).toContain('after-1440.png');
   });
 
   test('keeps the first screenshot as before the build', () => {

@@ -4,11 +4,12 @@
   "parent": "B-002",
   "title": "Test an ellipse inside a group in boardToSpec, test first",
   "goal": "Test an ellipse inside a group in boardToSpec, test first",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "2026-12-21, from the coordinator's triage: B-002-T03 (#61) tests a top-level ellipse only; no step covers an ellipse inside a group",
     "A test with an invented version 2 board puts an ellipse inside a group and checks it counts like a box, the trial B-002-T02 records (owner 2026-12-21, \"dunno try b\"); the test is committed first, and when it fails the fix follows without editing it",
-    "2026-12-21: ready (triage via the coordinator): B-002-T02 closed, about 0.5 h agent work, no wait on a person or another repository"
+    "2026-12-21: ready (triage via the coordinator): B-002-T02 closed, about 0.5 h agent work, no wait on a person or another repository",
+    "2026-12-21, implemented on branch fix/b002-t05-group-ellipse (claude-clay-1221): test committed (a group holding an ellipse labelled Photo, one labelled Online badge, a line and a box: the photo becomes the proposed bx-photo, the badge bx-badge, the line no part). It passes on main with no code change, since boardToSpec takes group children through the same PART_KINDS filter; probe: with ellipse dropped from PART_KINDS it fails, with the B-002-T03 test. No fix needed. Undo: drop the test"
   ],
   "dependsOn": [
     "B-002-T02"
@@ -28,10 +29,11 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
+    "estimate": "0 h left: implemented 2026-12-21",
     "basis": "Estimated 2026-12-21 at agent speed. Not a measurement.",
     "reviewed": "2026-12-21",
-    "agentHours": 0.5
+    "agentHours": 0,
+    "estimateAgentHours": 0.5
   },
   "category": "code",
   "areas": [
@@ -41,6 +43,10 @@
     {
       "pr": 62,
       "note": "recorded and ready"
+    },
+    {
+      "pr": 63,
+      "note": "implemented"
     }
   ]
 }

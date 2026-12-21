@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "F-003-T03",
+  "parent": "F-003",
+  "title": "Read a hand-drawn row as one row in boardToSpec, test first",
+  "goal": "Keep a sketch's side-by-side boxes in left-to-right order",
+  "status": "planned",
+  "acceptance": [
+    "2026-12-21, found by F-003-T02's evaluation: boardToSpec orders parts top to bottom, then left to right, so in a hand-drawn row whose right box starts a little higher the right box comes first (examples/boards/fleet-sketch.board.json: signal-card before battery-card)",
+    "A test with an invented board, committed first and failing without the change: boxes whose tops differ by less than a stated tolerance (for example half the shorter box's height) are one row, ordered left to right",
+    "The from-board.spec.ts test for fleet-sketch then expects battery-card before signal-card; that expectation changes because the requirement changes, as this step records"
+  ],
+  "dependsOn": [
+    "F-003-T02"
+  ],
+  "resources": [
+    "projects/clay/src/spec/**"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-21 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-21",
+    "agentHours": 0.5
+  },
+  "category": "code",
+  "areas": [
+    "mocks-and-mcp"
+  ],
+  "prs": [
+    {
+      "pr": 64,
+      "note": "recorded (follow-up)"
+    }
+  ]
+}

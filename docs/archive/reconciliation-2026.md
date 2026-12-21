@@ -80,3 +80,7 @@ Merge train #55: #53, #52, #51, merged together from main and tested by one CI r
 ## 2026-12-21 — merge train #60
 
 Merge train #60: #59, #57, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-21 — merge train #65
+
+Merge train #65: #63, #64, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.

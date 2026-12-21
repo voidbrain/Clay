@@ -1,5 +1,13 @@
 import { expect, test } from '@playwright/test';
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -157,5 +165,22 @@ test.describe('compare cleans up after a failed run', () => {
     expect(await portFree()).toBe(true);
     rmSync(join(dir, 'mock-1440.png'), { recursive: true });
     await closed(await captureCompare(ROOT, options, url, dir));
+  });
+
+  test('replaces compare.json by a rename, never rewriting it in place', async () => {
+    const inode = statSync(join(dir, 'compare.json')).ino;
+    await closed(await captureCompare(ROOT, options, url, dir));
+    expect(statSync(join(dir, 'compare.json')).ino).not.toBe(inode);
+    expect(readdirSync(dir).filter((f) => /^(new|old)-/.test(f))).toEqual([]);
+  });
+
+  test('a manifest naming an after file the folder lacks: the run succeeds without a before', async () => {
+    rmSync(join(dir, 'after-1440.png'));
+    await closed(await captureCompare(ROOT, options, url, dir));
+    const m = JSON.parse(readFileSync(join(dir, 'compare.json'), 'utf8')) as CompareManifest;
+    expect(m.sizes[0]!.before).toBeNull();
+    for (const s of m.sizes)
+      for (const shot of [s.mock, s.after, s.before])
+        if (shot) expect(statSync(join(dir, shot.file)).isFile()).toBe(true);
   });
 });

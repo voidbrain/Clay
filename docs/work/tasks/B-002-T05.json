@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "B-002-T05",
+  "parent": "B-002",
+  "title": "Test an ellipse inside a group in boardToSpec, test first",
+  "goal": "Test an ellipse inside a group in boardToSpec, test first",
+  "status": "ready",
+  "acceptance": [
+    "2026-12-21, from the coordinator's triage: B-002-T03 (#61) tests a top-level ellipse only; no step covers an ellipse inside a group",
+    "A test with an invented version 2 board puts an ellipse inside a group and checks it counts like a box, the trial B-002-T02 records (owner 2026-12-21, \"dunno try b\"); the test is committed first, and when it fails the fix follows without editing it",
+    "2026-12-21: ready (triage via the coordinator): B-002-T02 closed, about 0.5 h agent work, no wait on a person or another repository"
+  ],
+  "dependsOn": [
+    "B-002-T02"
+  ],
+  "resources": [
+    "projects/clay/src/spec/**"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-21 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-21",
+    "agentHours": 0.5
+  },
+  "category": "code",
+  "areas": [
+    "mocks-and-mcp"
+  ],
+  "prs": [
+    {
+      "pr": 62,
+      "note": "recorded and ready"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "B-002-T04",
+  "parent": "B-002",
+  "title": "Test the image item kind in boardToSpec once Bricks has it",
+  "goal": "Test the image item kind in boardToSpec once Bricks has it",
+  "status": "planned",
+  "acceptance": [
+    "Fresh-context review of Clay #51-#54 (2026-12-21, via the coordinator), should-fix: from-board.spec.ts (the B-002 test, lines 133-167) covers every kind but image; Bricks 0.38.0 has no image kind yet (bricks:F-080-T01, also F-002-T07)",
+    "A test with an invented image item states its treatment (left out, or mapped to a named Bricks part) and passes"
+  ],
+  "dependsOn": [
+    "bricks:F-080-T01"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-21 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-21",
+    "agentHours": 0.5
+  },
+  "category": "code",
+  "areas": [
+    "mocks-and-mcp"
+  ],
+  "prs": [
+    {
+      "pr": 56,
+      "note": "recorded (review follow-up)"
+    }
+  ]
+}

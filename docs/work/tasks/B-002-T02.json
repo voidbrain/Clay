@@ -36,5 +36,11 @@
   "areas": [
     "mocks-and-mcp"
   ],
-  "ownerLink": "docs/work/records/B-002.md#notes"
+  "ownerLink": "docs/work/records/B-002.md#notes",
+  "prs": [
+    {
+      "pr": 56,
+      "note": "recorded (review follow-up)"
+    }
+  ]
 }

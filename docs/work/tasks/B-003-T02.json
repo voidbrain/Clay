@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "B-003-T02",
+  "parent": "B-003",
+  "title": "Clean up when the compare capture fails mid-run or while renaming, failing test first",
+  "goal": "Clean up when the compare capture fails mid-run or while renaming, failing test first",
+  "status": "ready",
+  "acceptance": [
+    "Fresh-context review of Clay #51-#54 (2026-12-21, via the coordinator), should-fix: the B-003 test (#54) fails before the browser starts (EADDRINUSE), so the cleanup at projects/clay-app/cli/capture.ts:115-119 never runs; a failure while renaming (capture.ts:121-125) leaves new- files behind and the server running",
+    "Tests, committed first and failing without the fix: a run that fails mid-capture (for example an unreachable --url) leaves no new- files, no running server and the folder as it was; a failure while renaming leaves no new- files and no running server"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-21 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-21",
+    "agentHours": 1
+  },
+  "category": "code",
+  "areas": [
+    "mocks-and-mcp"
+  ]
+}

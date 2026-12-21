@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "B-004-T02",
+  "parent": "B-004",
+  "title": "Write the no-test reason for the css-what lockfile fix in the record",
+  "goal": "Write the no-test reason for the css-what lockfile fix in the record",
+  "status": "ready",
+  "acceptance": [
+    "Fresh-context review of Clay #51-#54 (2026-12-21, via the coordinator), should-fix: B-004-T01 (#52) has no committed test and its record does not use the rule's form (docs/backlog/records.md, \"A bug fix starts with a failing test\")",
+    "B-004's record gives `No test: <reason and manual check>`: a lockfile-only advisory fix has no code to test; the check is npm audit (0 vulnerabilities after #52), and CI runs npm run deps:audit (.github/workflows/ci.yml:37) for production dependencies"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-21 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-21",
+    "agentHours": 0.25
+  },
+  "category": "docs",
+  "areas": [
+    "maintenance"
+  ]
+}

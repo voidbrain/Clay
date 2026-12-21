@@ -43,7 +43,7 @@
     },
     {
       "pr": 52,
-      "note": "implemented"
+      "note": "implemented; No test: a lockfile-only advisory fix (css-what 8.0.0 to 8.1.0, a transitive build dependency) has no code to test; manual check: npm audit reported the css-what advisory before #52 and 0 vulnerabilities after; CI runs npm run deps:audit (.github/workflows/ci.yml:37) for production dependencies"
     }
   ],
   "areas": [

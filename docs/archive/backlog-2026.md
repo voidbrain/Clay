@@ -9,6 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 1 | 0 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 12 | 1 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
 <!-- archive-recap:end -->
@@ -522,6 +523,45 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-12-13 |
 | Verification | Pending |
 | Reviewed | 2026-12-13 |
+
+</details>
+
+---
+
+<a id="archive-week-2026-12-21"></a>
+## Closed 2026-12-21
+
+### F-020
+
+**Harness 14.9.0 reconcile**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-21: Closed 2026-12-21 (closing sweep): PR #45 merged 2026-12-20 on green CI; check-harness --strict matches v14.9.0 on main 2026-12-21; main CI 8 of 8 green since 2026-12-16.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.9.0 (2026-12-20) is a minor: check:conventions names a shared import the entity registry misses (nothing runs without docs/entities.json), the lander lands records-only PRs in their own trains, fork PRs never join a train, and the backlog pages state the F-154-T01 closing rule; it also carries 14.8.2 (check:conventions token-source list, rule-load, the worktree-sweep exception to the ask-first deletion rule, later-checks area). This repository is on 14.8.1 |
+| **Reproduce** | node tools/reconcile-preview.mjs --template=<template clone> lists 13 copied files to update and 12 adapted pages to reconcile |
+| **Check** | check-harness --strict matches v14.9.0; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-21: Closed 2026-12-21 (closing sweep): PR #45 merged 2026-12-20 on green CI; check-harness --strict matches v14.9.0 on main 2026-12-21; main CI 8 of 8 green since 2026-12-16. 2026-12-20: opened; first step F-020-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-20 |
+| Verification | Pending |
+| Reviewed | 2026-12-20 |
 
 </details>
 

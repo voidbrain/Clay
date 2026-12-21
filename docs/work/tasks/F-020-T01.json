@@ -4,7 +4,7 @@
   "parent": "F-020",
   "title": "Copy the changed files from v14.9.0, reconcile the adapted ones and move the stamp",
   "goal": "Copy the changed files from v14.9.0, reconcile the adapted ones and move the stamp",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "check-harness --strict matches v14.9.0; checks and CI green",
     "2026-12-20, implemented: 14.8.1 -> 14.9.0 (also carries 14.8.2); check-harness --strict matches v14.9.0. The template backlog is not empty; reconciled anyway on the owner's explicit order of 2026-12-20 (\"full sweep, all repos, distributed\"). Copied byte for byte from the tag: tools/merge-when-green.mjs, work-items.mjs, rule-load.mjs, check-conventions.mjs; docs/agents/audit.md, audit-findings.md, audit-outputs.md, architecture-review.md, parallel-work.md, parallel-work-landing.md, parallel-work-queues.md, parallel-work-tasks.md, session-start.md. Reconciled by hand (three-way merge of the template diff, no conflicts, every <!-- project --> line kept): AGENTS.md (ask-first deletion line: the worktree sweep exception), docs/BACKLOG-RULES.md, docs/archive/README.md, docs/agents/angular.md, docs/backlog/closure.md, ledger-header.md, ordering.md, records.md, records-json.md, review.md, step-fields.md, steps.md. Skipped: conventions.uiRoles (F-012-T02: @voidbrain/bricks 0.38.0 still ships no ui-roles.json); entity registry allow list (Clay has no docs/entities.json, so the 14.9.0 check runs nothing); CI records-only paths (Clay CI does not skip tests for records-only PRs). Maintenance review recorded"
@@ -25,16 +25,20 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
-    "basis": "Estimated 2026-12-20 at agent speed. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-20 at agent speed. Not a measurement. Closed 2026-12-21.",
     "reviewed": "2026-12-20",
-    "agentHours": 1
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
     {
       "pr": 45,
       "note": "Harness v14.9.0 reconcile"
+    },
+    {
+      "pr": 48,
+      "note": "closing sweep 2026-12-21"
     }
   ],
   "areas": [

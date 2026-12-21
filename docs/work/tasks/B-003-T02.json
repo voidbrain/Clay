@@ -39,6 +39,10 @@
     {
       "pr": 56,
       "note": "recorded (review follow-up)"
+    },
+    {
+      "pr": 58,
+      "note": "implemented"
     }
   ]
 }

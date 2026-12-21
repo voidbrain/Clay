@@ -129,4 +129,40 @@ describe('from a board to Bricks parts (F-003-T01)', () => {
     );
     expect(empty).toEqual({ ok: false, errors: ['parts: must hold 1 to 200 parts'] });
   });
+
+  it('leaves text labels and project cards out of a version 2 board, with no proposal (B-002)', () => {
+    const r = convert([
+      { id: 'heading', kind: 'text', x: 0, y: 0, w: 200, h: 40, label: 'Settings' },
+      box('orders', 'Orders table', 640, 300, { y: 60 }),
+      {
+        id: 'relay',
+        kind: 'project',
+        x: 0,
+        y: 400,
+        w: 240,
+        h: 120,
+        label: 'Relay',
+        icon: '📡',
+        description: 'Mesh',
+      },
+      { id: 'panel', kind: 'group', x: 0, y: 560, w: 400, h: 300, label: 'Detail panel' },
+      {
+        id: 'caption',
+        kind: 'text',
+        x: 10,
+        y: 580,
+        w: 120,
+        h: 30,
+        label: 'Caption',
+        group: 'panel',
+      },
+      { id: 'todo', kind: 'note', x: 0, y: 900, w: 200, h: 100, label: 'Ask about the queue' },
+    ]);
+    expect(r.spec.parts).toEqual([
+      expect.objectContaining({ id: 'orders', part: 'bx-data-table' }),
+      { id: 'panel', part: 'bx-card', inputs: { label: 'Detail panel' } },
+    ]);
+    expect(r.matches.map((m) => m.item)).toEqual(['orders', 'panel']);
+    expect(r.proposals).toEqual([]);
+  });
 });

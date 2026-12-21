@@ -3,7 +3,15 @@
  * screenshot of the rendered mock and of the live page at each of the brief's sizes, keeps the previous screenshot of
  * the live page as "before", and writes the folder's manifest (compare.json) for the compare view.
  */
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import { basename, join } from 'node:path';
 import { chromium } from '@playwright/test';
 import { parseOpenArgs, serveMock, type OpenOptions } from './server.ts';
@@ -94,8 +102,20 @@ export async function captureCompare(root: string, o: OpenOptions, url: string, 
   );
   // B-003: the new screenshots go to `new-` files; only once every one is taken do the last "after" become "before"
   // and the new files take their names, so a failed capture leaves the folder and its manifest as they were. Any
-  // failure, while renaming too (B-003-T02), removes the new- files and closes the server.
+  // failure, while renaming too (B-003-T02), undoes the renames done, removes the new- files and closes the server.
   const fresh = (file: string) => join(dir, `new-${file}`);
+  const moved: [string, string][] = [];
+  const aside = (file: string) => join(dir, `old-${basename(file)}`);
+  // A rename that would replace a screenshot first moves it aside, so an undo can bring it back; anything else at
+  // that name is not Clay's to move, and the rename fails on it.
+  const move = (from: string, to: string) => {
+    if (existsSync(to) && statSync(to).isFile()) {
+      renameSync(to, aside(to));
+      moved.push([to, aside(to)]);
+    }
+    renameSync(from, to);
+    moved.push([from, to]);
+  };
   const server = await serveMock(root, { ...o, compare: dir });
   try {
     const browser = await chromium.launch();
@@ -113,16 +133,22 @@ export async function captureCompare(root: string, o: OpenOptions, url: string, 
       await browser.close();
     }
     for (const s of manifest.sizes) {
-      if (s.before) renameSync(join(dir, s.after.file), join(dir, s.before.file));
-      renameSync(fresh(s.mock.file), join(dir, s.mock.file));
-      renameSync(fresh(s.after.file), join(dir, s.after.file));
+      if (s.before) move(join(dir, s.after.file), join(dir, s.before.file));
+      move(fresh(s.mock.file), join(dir, s.mock.file));
+      move(fresh(s.after.file), join(dir, s.after.file));
     }
     writeFileSync(join(dir, 'compare.json'), JSON.stringify(manifest, null, 2) + '\n');
+    for (const [from, to] of moved) if (to === aside(from)) rmSync(to);
   } catch (e) {
-    server.closeAllConnections();
-    server.close();
-    for (const s of manifest.sizes)
-      for (const file of [s.mock.file, s.after.file]) rmSync(fresh(file), { force: true });
+    try {
+      // Undo the renames already done, last first, so the folder still matches its manifest (B-003-T02).
+      for (const [from, to] of moved.reverse()) renameSync(to, from);
+    } finally {
+      server.closeAllConnections();
+      server.close();
+      for (const s of manifest.sizes)
+        for (const file of [s.mock.file, s.after.file]) rmSync(fresh(file), { force: true });
+    }
     throw e;
   }
   return server;

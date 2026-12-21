@@ -4,11 +4,12 @@
   "parent": "B-002",
   "title": "Test ellipse and line items in boardToSpec as the owner decided, test first",
   "goal": "Test ellipse and line items in boardToSpec as the owner decided, test first",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
     "Fresh-context review of Clay #51-#54 (2026-12-21, via the coordinator), should-fix: the ellipse and line kinds have no test (Clay now on Bricks 0.38.0, #51)",
     "Records the owner's answer to B-002-T02 in this step and in B-002's notes",
-    "A test with invented version 2 boards covers ellipse and line with the treatment B-002-T02 records; when that changes the code, the test is committed first and fails without the change"
+    "A test with invented version 2 boards covers ellipse and line with the treatment B-002-T02 records; when that changes the code, the test is committed first and fails without the change",
+    "2026-12-21: ready on the owner's answer to B-002-T02 (option b, trial): a failing test first for an ellipse becoming a part (or a proposal), and a test that a line does not"
   ],
   "dependsOn": [
     "B-002-T02"

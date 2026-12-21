@@ -4,10 +4,11 @@
   "parent": "B-003",
   "title": "Clean up when the compare capture fails mid-run or while renaming, failing test first",
   "goal": "Clean up when the compare capture fails mid-run or while renaming, failing test first",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "Fresh-context review of Clay #51-#54 (2026-12-21, via the coordinator), should-fix: the B-003 test (#54) fails before the browser starts (EADDRINUSE), so the cleanup at projects/clay-app/cli/capture.ts:115-119 never runs; a failure while renaming (capture.ts:121-125) leaves new- files behind and the server running",
-    "Tests, committed first and failing without the fix: a run that fails mid-capture (for example an unreachable --url) leaves no new- files, no running server and the folder as it was; a failure while renaming leaves no new- files and no running server"
+    "Tests, committed first and failing without the fix: a run that fails mid-capture (for example an unreachable --url) leaves no new- files, no running server and the folder as it was; a failure while renaming leaves no new- files and no running server",
+    "2026-12-21, implemented on branch fix/b003-t02-capture-cleanup (clay-lane): tests committed first in e2e/compare.spec.mts: an unreachable --url (mid-capture; passed already, covers the cleanup) and a before-1440.png that cannot be replaced (failed: new- files left and the server kept its port); the renames and the manifest write moved inside the try, so any failure removes the new- files and closes the server. Playwright 13 passed, npm test and check:fast green locally"
   ],
   "dependsOn": [],
   "resources": [
@@ -28,7 +29,7 @@
     "estimate": "1 h agent",
     "basis": "Estimated 2026-12-21 at agent speed. Not a measurement.",
     "reviewed": "2026-12-21",
-    "agentHours": 1
+    "agentHours": 0
   },
   "category": "code",
   "areas": [

@@ -93,7 +93,8 @@ export async function captureCompare(root: string, o: OpenOptions, url: string, 
     new Date().toISOString(),
   );
   // B-003: the new screenshots go to `new-` files; only once every one is taken do the last "after" become "before"
-  // and the new files take their names, so a failed run leaves the folder and its manifest as they were.
+  // and the new files take their names, so a failed capture leaves the folder and its manifest as they were. Any
+  // failure, while renaming too (B-003-T02), removes the new- files and closes the server.
   const fresh = (file: string) => join(dir, `new-${file}`);
   const server = await serveMock(root, { ...o, compare: dir });
   try {
@@ -111,6 +112,12 @@ export async function captureCompare(root: string, o: OpenOptions, url: string, 
     } finally {
       await browser.close();
     }
+    for (const s of manifest.sizes) {
+      if (s.before) renameSync(join(dir, s.after.file), join(dir, s.before.file));
+      renameSync(fresh(s.mock.file), join(dir, s.mock.file));
+      renameSync(fresh(s.after.file), join(dir, s.after.file));
+    }
+    writeFileSync(join(dir, 'compare.json'), JSON.stringify(manifest, null, 2) + '\n');
   } catch (e) {
     server.closeAllConnections();
     server.close();
@@ -118,11 +125,5 @@ export async function captureCompare(root: string, o: OpenOptions, url: string, 
       for (const file of [s.mock.file, s.after.file]) rmSync(fresh(file), { force: true });
     throw e;
   }
-  for (const s of manifest.sizes) {
-    if (s.before) renameSync(join(dir, s.after.file), join(dir, s.before.file));
-    renameSync(fresh(s.mock.file), join(dir, s.mock.file));
-    renameSync(fresh(s.after.file), join(dir, s.after.file));
-  }
-  writeFileSync(join(dir, 'compare.json'), JSON.stringify(manifest, null, 2) + '\n');
   return server;
 }

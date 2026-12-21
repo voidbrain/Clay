@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -145,6 +145,7 @@ test.describe('compare cleans up after a failed run', () => {
 
   test('partway through renaming: the renames already done are undone, and the next run succeeds', async () => {
     rmSync(join(dir, 'before-1440.png'), { recursive: true });
+    writeFileSync(join(dir, 'before-1440.png'), 'the screenshot before');
     rmSync(join(dir, 'mock-1440.png'));
     mkdirSync(join(dir, 'mock-1440.png', 'blocked'), { recursive: true });
     const files = readdirSync(dir).sort();
@@ -152,6 +153,7 @@ test.describe('compare cleans up after a failed run', () => {
     await expect(captureCompare(ROOT, options, url, dir)).rejects.toThrow();
     expect(readdirSync(dir).sort()).toEqual(files);
     expect(readFileSync(join(dir, 'compare.json'), 'utf8')).toBe(manifest);
+    expect(readFileSync(join(dir, 'before-1440.png'), 'utf8')).toBe('the screenshot before');
     expect(await portFree()).toBe(true);
     rmSync(join(dir, 'mock-1440.png'), { recursive: true });
     await closed(await captureCompare(ROOT, options, url, dir));

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "B-002-T03",
+  "parent": "B-002",
+  "title": "Test ellipse and line items in boardToSpec as the owner decided, test first",
+  "goal": "Test ellipse and line items in boardToSpec as the owner decided, test first",
+  "status": "planned",
+  "acceptance": [
+    "Fresh-context review of Clay #51-#54 (2026-12-21, via the coordinator), should-fix: the ellipse and line kinds have no test (Clay now on Bricks 0.38.0, #51)",
+    "Records the owner's answer to B-002-T02 in this step and in B-002's notes",
+    "A test with invented version 2 boards covers ellipse and line with the treatment B-002-T02 records; when that changes the code, the test is committed first and fails without the change"
+  ],
+  "dependsOn": [
+    "B-002-T02"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-21 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-21",
+    "agentHours": 0.5
+  },
+  "category": "code",
+  "areas": [
+    "mocks-and-mcp"
+  ],
+  "prs": [
+    {
+      "pr": 56,
+      "note": "recorded (review follow-up)"
+    }
+  ]
+}

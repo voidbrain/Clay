@@ -4,7 +4,7 @@ Current work ledger, reviewed 21 December 2026 against main `ac5e959`. Closing s
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 32 h across 20 open steps of 6 features and 3 other records. Generated from the task files.
+**Remaining effort:** 31.25 h across 20 open steps of 6 features and 3 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -158,7 +158,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: B-003-T01 — Rotate the screenshots only after a successful capture, starting with a failing test (Implemented; verification pending).
 
@@ -173,8 +173,8 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="b-003-t01"></a>B-003-T01 — Rotate the screenshots only after a successful capture, starting with a failing test | — | 0 h | 0 h | Implemented; verification pending | mocks-and-mcp | [PR #47](https://github.com/voidbrain/Clay/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/voidbrain/Clay/pull/49) ready (repo lane triage 2026-12-21); [PR #54](https://github.com/voidbrain/Clay/pull/54) implemented |
-| 🟢 Small | <a id="b-003-t02"></a>B-003-T02 — Clean up when the compare capture fails mid-run or while renaming, failing test first | — | 0 h | 1 h | Ready | mocks-and-mcp | [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up) |
-| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 1 h | 0 of 2 completed | | |
+| 🟢 Small | <a id="b-003-t02"></a>B-003-T02 — Clean up when the compare capture fails mid-run or while renaming, failing test first | 1.5 h | 0 h | 0.25 h | Implemented; verification pending | mocks-and-mcp | [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #58](https://github.com/voidbrain/Clay/pull/58) implemented |
+| 🟢 Small | **Total** | 1.5 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.25 h | 0 of 2 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -183,7 +183,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-003-T01: [PR #47](https://github.com/voidbrain/Clay/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/voidbrain/Clay/pull/49) ready (repo lane triage 2026-12-21); [PR #54](https://github.com/voidbrain/Clay/pull/54) implemented · B-003-T02: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up). — |
+| PR / evidence | Steps: B-003-T01: [PR #47](https://github.com/voidbrain/Clay/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/voidbrain/Clay/pull/49) ready (repo lane triage 2026-12-21); [PR #54](https://github.com/voidbrain/Clay/pull/54) implemented · B-003-T02: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #58](https://github.com/voidbrain/Clay/pull/58) implemented. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-20 |

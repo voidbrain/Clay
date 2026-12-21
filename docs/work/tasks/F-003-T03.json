@@ -36,5 +36,11 @@
   "category": "code",
   "areas": [
     "mocks-and-mcp"
+  ],
+  "prs": [
+    {
+      "pr": 64,
+      "note": "recorded (follow-up)"
+    }
   ]
 }

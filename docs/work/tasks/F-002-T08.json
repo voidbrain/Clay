@@ -4,10 +4,11 @@
   "parent": "F-002",
   "title": "Move Clay to @voidbrain/bricks 0.38.0",
   "goal": "Take the released Bricks parts F-002-T02 and F-002-T06 wait for",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
     "Found by the 2026-12-20 full audit (docs/audits/2026-12-20-full.md, finding A5): Clay pins @voidbrain/bricks 0.34.0 while 0.38.0 is on npm; 0.35.0 carries bricks:F-054-T05 (ellipse, line, lasso) and 0.37.0 carries bricks:F-056-T01 (bx-floating-panel) and bricks:F-056-T02 (bx-tool-palette), both implemented in Bricks",
-    "package.json and projects/clay/package.json take ^0.38.0, the lockfile follows; RENDERABLE_PARTS, the board surface and the theme names still match Bricks; every test, the browser suite and the axe pass stay green"
+    "package.json and projects/clay/package.json take ^0.38.0, the lockfile follows; RENDERABLE_PARTS, the board surface and the theme names still match Bricks; every test, the browser suite and the axe pass stay green",
+    "2026-12-21 (repo lane triage, owner \"open steps can be done?\"): every prerequisite met; set ready for an agent claim (@voidbrain/bricks 0.38.0 is on npm)"
   ],
   "dependsOn": [],
   "resources": [
@@ -35,6 +36,10 @@
     {
       "pr": 47,
       "note": "recorded (full audit 2026-12-20)"
+    },
+    {
+      "pr": 49,
+      "note": "ready (repo lane triage 2026-12-21)"
     }
   ],
   "areas": [

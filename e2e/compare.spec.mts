@@ -142,4 +142,18 @@ test.describe('compare cleans up after a failed run', () => {
     expect(fresh()).toEqual([]);
     expect(await portFree()).toBe(true);
   });
+
+  test('partway through renaming: the renames already done are undone, and the next run succeeds', async () => {
+    rmSync(join(dir, 'before-1440.png'), { recursive: true });
+    rmSync(join(dir, 'mock-1440.png'));
+    mkdirSync(join(dir, 'mock-1440.png', 'blocked'), { recursive: true });
+    const files = readdirSync(dir).sort();
+    const manifest = readFileSync(join(dir, 'compare.json'), 'utf8');
+    await expect(captureCompare(ROOT, options, url, dir)).rejects.toThrow();
+    expect(readdirSync(dir).sort()).toEqual(files);
+    expect(readFileSync(join(dir, 'compare.json'), 'utf8')).toBe(manifest);
+    expect(await portFree()).toBe(true);
+    rmSync(join(dir, 'mock-1440.png'), { recursive: true });
+    await closed(await captureCompare(ROOT, options, url, dir));
+  });
 });

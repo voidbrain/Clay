@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
-import type { Server } from 'node:http';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { captureCompare, type CompareManifest } from '../projects/clay-app/cli/capture.ts';
-import { parseOpenArgs } from '../projects/clay-app/cli/server.ts';
+import { parseOpenArgs, type OpenOptions } from '../projects/clay-app/cli/server.ts';
 // @ts-expect-error: a plain .mjs harness helper without types
 import { axeReport, axeRoutes } from '../tools/axe-routes.mjs';
 
@@ -96,5 +96,50 @@ test.describe('compare with the built page', () => {
     });
     const { failed, text } = axeReport(results);
     expect(failed, text).toBe(false);
+  });
+});
+
+// B-003-T02: a run that fails during the capture or while renaming leaves no new- files and no server on its port.
+test.describe('compare cleans up after a failed run', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'clay-compare-fail-'));
+  const port = 4314;
+  const url = `http://127.0.0.1:${port}/?size=390`;
+  const closed = (s: Server) =>
+    new Promise<void>((done) => (s.closeAllConnections(), s.close(() => done())));
+  const portFree = () =>
+    new Promise<boolean>((done) => {
+      const probe = createServer();
+      probe.once('error', () => done(false));
+      probe.listen(port, '127.0.0.1', () => probe.close(() => done(true)));
+    });
+  const fresh = () => readdirSync(dir).filter((f) => f.startsWith('new-'));
+  let options: OpenOptions;
+  test.beforeAll(async () => {
+    const r = parseOpenArgs([
+      join(import.meta.dirname, '..', 'examples/pages/relay-status.page.json'),
+      '--port',
+      String(port),
+      '--sizes',
+      '1440',
+    ]);
+    if (!r.ok) throw new Error(r.error);
+    options = r.options;
+    await closed(await captureCompare(ROOT, options, url, dir));
+  });
+  test.afterAll(() => rmSync(dir, { recursive: true }));
+
+  test('mid-capture: the built page cannot be reached', async () => {
+    const files = readdirSync(dir).sort();
+    await expect(captureCompare(ROOT, options, 'http://127.0.0.1:9/', dir)).rejects.toThrow();
+    expect(fresh()).toEqual([]);
+    expect(readdirSync(dir).sort()).toEqual(files);
+    expect(await portFree()).toBe(true);
+  });
+
+  test('while renaming: the last after cannot become before', async () => {
+    mkdirSync(join(dir, 'before-1440.png', 'blocked'), { recursive: true });
+    await expect(captureCompare(ROOT, options, url, dir)).rejects.toThrow();
+    expect(fresh()).toEqual([]);
+    expect(await portFree()).toBe(true);
   });
 });

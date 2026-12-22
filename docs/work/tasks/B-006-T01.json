@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "B-006-T01",
+  "parent": "B-006",
+  "title": "Failing tests first: invisible and direction-changing characters show as codes in the agent's change",
+  "goal": "Failing tests first: invisible and direction-changing characters show as codes in the agent's change",
+  "status": "implemented",
+  "acceptance": [
+    "The diff and the shown mock write such characters as codes, [U+202E]; Italian accents and emoji stay as they are.",
+    "2026-12-22, implemented, tests failing first: hidden and direction-changing characters are codes in the diff, the agent's summary, the error lines and the mock shown before and after; the approved text stays as the agent wrote it. The diff also shows a return character, special spaces and an accent kept apart from its letter. After the review of #70 at 3966159: a hidden mark right after a letter, the blank braille sign, and signs Unicode holds twice (Kelvin K, Ångström) are codes in the diff too. Not covered: an emoji with and without its colour mark (❤), letters of another alphabet that look like Latin ones, and right-to-left letters (Hebrew, Arabic), which turn the text around them without a mark"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "projects/clay/src/spec/visible.ts",
+    "projects/clay/src/spec/visible.spec.ts",
+    "projects/clay/src/spec/diff.ts",
+    "projects/clay/src/spec/diff.spec.ts",
+    "projects/clay/src/prompt/**"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 70,
+      "note": "implemented"
+    }
+  ],
+  "areas": [
+    "app"
+  ]
+}

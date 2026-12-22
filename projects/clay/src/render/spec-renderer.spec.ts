@@ -19,6 +19,19 @@ const errors = (value: unknown) => {
 };
 
 describe('ClaySpecRenderer (F-001-T02)', () => {
+  it('says so when a part does not load with its inputs, at the top or inside a card', async () => {
+    const table = { id: 't', part: 'bx-data-table', inputs: { label: 'T', columns: [], rows: 5 } };
+    for (const parts of [[table], [{ id: 'c', part: 'bx-card', children: [table] }]]) {
+      const { fixture, el } = await render(page(parts));
+      expect(el.querySelector('bx-alert')!.textContent).toContain('"bx-data-table" does not load');
+      expect(el.querySelector('bx-data-table')).toBeNull();
+      fixture.componentRef.setInput('spec', example());
+      await fixture.whenStable();
+      expect(el.querySelector('bx-alert')).toBeNull();
+      expect(el.querySelectorAll('tbody tr')).toHaveLength(3);
+    }
+  });
+
   it('renders the example spec as live Bricks parts with its invented data', async () => {
     const { el } = await render(example());
     expect(el.querySelector('bx-alert')).toBeNull();

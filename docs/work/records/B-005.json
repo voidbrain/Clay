@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-005",
+  "kind": "bug",
+  "title": "Two edits of an open board at once: the last save drops the other one",
+  "priority": "P2",
+  "opened": "2026-12-22",
+  "reviewed": "2026-12-22"
+}

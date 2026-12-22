@@ -16,7 +16,9 @@ import {
   effect,
   inject,
   input,
+  output,
   reflectComponentType,
+  signal,
   untracked,
   viewChild,
 } from '@angular/core';
@@ -88,12 +90,12 @@ export class ClaySpecRenderer {
   /** A page spec, parsed from its JSON file. */
   readonly spec = input.required<unknown>();
 
+  /** The errors of the spec shown now, after every load; none when it renders. */
+  readonly loaded = output<string[]>();
+
   private readonly outlet = viewChild.required('outlet', { read: ViewContainerRef });
   private readonly checked = computed(() => checkRenderable(this.spec()));
-  protected readonly errors = computed(() => {
-    const c = this.checked();
-    return c.ok ? [] : c.errors;
-  });
+  protected readonly errors = signal<string[]>([]);
 
   private readonly env = inject(EnvironmentInjector);
   private readonly app = inject(ApplicationRef);
@@ -107,18 +109,29 @@ export class ClaySpecRenderer {
       // Only the spec and the outlet are tracked; creating the parts reads nothing this effect should follow.
       untracked(() => {
         this.clear(outlet);
-        if (!checked.ok) return;
-        for (const p of checked.spec.parts) {
-          const { component, content, part } = this.prepare(p);
-          const ref = outlet.createComponent(component, {
-            environmentInjector: this.env,
-            projectableNodes: content,
-          });
-          this.setInputs(ref, part);
-        }
+        this.errors.set(checked.ok ? this.render(checked.spec, outlet) : checked.errors);
+        this.loaded.emit(this.errors());
       });
     });
     inject(DestroyRef).onDestroy(() => this.clear(this.outlet()));
+  }
+
+  /** Creates the parts; one that throws on its data (a wrong type) takes them all away and is named. */
+  private render(spec: PageSpec, outlet: ViewContainerRef): string[] {
+    try {
+      for (const p of spec.parts) {
+        const { component, content, part } = this.prepare(p);
+        const ref = outlet.createComponent(component, {
+          environmentInjector: this.env,
+          projectableNodes: content,
+        });
+        this.fill(ref, part);
+      }
+      return [];
+    } catch (e) {
+      this.clear(outlet);
+      return [(e as Error).message];
+    }
   }
 
   private clear(outlet: ViewContainerRef) {
@@ -145,13 +158,22 @@ export class ClaySpecRenderer {
       environmentInjector: this.env,
       projectableNodes: content,
     });
-    this.setInputs(ref, part);
-    this.app.attachView(ref.hostView);
     this.inner.push(ref);
+    this.fill(ref, part);
+    this.app.attachView(ref.hostView);
     return ref.location.nativeElement;
   }
 
-  private setInputs(ref: ComponentRef<unknown>, p: SpecPart) {
-    for (const [name, value] of Object.entries(p.inputs ?? {})) ref.setInput(name, value);
+  /** Sets the part's inputs and renders it at once, so that data it cannot take fails here and not in the page. */
+  private fill(ref: ComponentRef<unknown>, p: SpecPart) {
+    try {
+      for (const [name, value] of Object.entries(p.inputs ?? {})) ref.setInput(name, value);
+      ref.changeDetectorRef.detectChanges();
+    } catch (e) {
+      const why = (e as Error).message;
+      throw new Error(`${p.id}: "${p.part}" does not load with these inputs (${why})`, {
+        cause: e,
+      });
+    }
   }
 }

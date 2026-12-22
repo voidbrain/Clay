@@ -44,7 +44,7 @@ Options: `--theme` (`base`, `plain`, `eva`, `simple`; default `base`), `--mode` 
 
 ## Ask a coding agent
 
-`clay-agent-prompt` (in the library) takes a task for a coding agent and shows its change to the open mock: the diff, and the mock before and after. The owner approves it, rejects it, or asks for another version; a change that does not load, or whose file changed in the meantime, cannot be approved. The host starts the run and saves the approved text: 𖣂 NERV's page will, Clay itself starts no agent. To look at it with an invented change, open the example and go to `/?agent`:
+`clay-agent-prompt` (in the library) takes a task for a coding agent and shows its change to the open mock: the diff, and the mock before and after. The owner approves it, rejects it, or asks for another version; a change that does not load, or whose file changed in the meantime, cannot be approved. Until the host sets `connected`, the prompt says that no agent is connected and takes no task. The host starts the run and saves the approved text: 𖣂 NERV's page will, Clay itself starts no agent. To look at it with an invented change, open the example and go to `/?agent`:
 
 ```bash
 npm run clay:open -- examples/pages/relay-status.page.json --port 4320   # then http://127.0.0.1:4320/?agent

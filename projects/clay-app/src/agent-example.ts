@@ -44,6 +44,7 @@ import { applyThemeChoice } from '@voidbrain/bricks/themes';
         <clay-agent-prompt
           [name]="name()"
           [source]="text()"
+          [connected]="true"
           [change]="change()"
           (task)="invent()"
           (approve)="text.set($event); change.set(null)"

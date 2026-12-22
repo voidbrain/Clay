@@ -9,7 +9,8 @@
     "Owner 2026-12-10 in chat: Clay plans mocks and boards before pages are built, used by NERV (a page) and later by Blueprints; \"plan but dont change priority\": planned at the bottom of the solution order",
     "A prompt in Clay starts a coding agent run on the mock spec; its change is shown as a diff the owner approves or rejects before it is saved",
     "Tests cover approve and reject with an invented change",
-    "2026-12-22, implemented: clay-agent-prompt in @voidbrain/clay takes the task and hands it to its host, shows the change as a diff (bx-proposal-card) and the mock before and after, and gives the new text only when the owner approves; a stale or invalid change cannot be approved. Unit tests cover approve and reject with an invented change; the example at /?agent passes a keyboard run and axe at 1440 and 390 px. Clay starts no agent itself (docs/design/prompts.md, agreed): the run, and saving or merging what was approved, is NERV's side, not built yet, so no real run was tried. The owner has not looked at it"
+    "2026-12-22, implemented: clay-agent-prompt in @voidbrain/clay takes the task and hands it to its host, shows the change as a diff (bx-proposal-card) and the mock before and after, and gives the new text only when the owner approves; a stale or invalid change cannot be approved. Unit tests cover approve and reject with an invented change; the example at /?agent passes a keyboard run and axe at 1440 and 390 px. Clay starts no agent itself (docs/design/prompts.md, agreed): the run, and saving or merging what was approved, is NERV's side, not built yet, so no real run was tried. The owner has not looked at it",
+    "2026-12-22, after the review of #69 at 9659227, tests failing first: a line over 500 characters shows in pieces, so no change on it stays unseen, and a final line break counts; data of a wrong type is caught while rendering and named, and Reject stays usable; Approve is disabled with its reason on a stale or invalid change; one answer per change; links and forms in the shown mock do not leave the page; no task is taken until the host says an agent is connected"
   ],
   "dependsOn": [
     "F-004-T01",
@@ -24,7 +25,9 @@
     "projects/clay-app/src/**",
     "e2e/agent-prompt.spec.mts",
     "docs/STYLE-GUIDE.md",
-    "README.md"
+    "README.md",
+    "projects/clay/src/render/spec-renderer.ts",
+    "projects/clay/src/render/spec-renderer.spec.ts"
   ],
   "capabilities": [
     "typescript",

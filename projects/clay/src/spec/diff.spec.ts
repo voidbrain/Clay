@@ -59,6 +59,7 @@ describe('changedLines (F-004-T03)', () => {
     expect(added.join('')).toContain('"link":"https://example.com"');
     expect(hidden).toBe(0);
     expect(split).toBe(true);
+    expect(changedLines('', line).lines.at(-1)!.text).not.toBe('');
     expect(lines.every((l) => l.text.length <= 500)).toBe(true);
     expect(changedLines('a\n', 'b\n').split).toBe(false);
   });
@@ -77,6 +78,22 @@ describe('changedLines (F-004-T03)', () => {
       kind: 'remove',
       text: 'Line break at the end',
     });
+  });
+
+  it('shows characters nobody can see, also on a very long line (B-006-T01)', () => {
+    expect(changedLines('relay\n', 're\u200Blay\n').lines).toEqual([
+      { kind: 'remove', text: 'relay' },
+      { kind: 'add', text: 're[U+200B]lay' },
+    ]);
+    expect(changedLines('relay\n', `relay${String.fromCodePoint(0xe0140)}\n`).lines).toEqual([
+      { kind: 'remove', text: 'relay' },
+      { kind: 'add', text: 'relay[U+E0140]' },
+    ]);
+    const long = JSON.stringify(Array.from({ length: 200 }, (_, i) => `item ${i}`));
+    const { lines } = changedLines(long, long.replace('item 9"', '\u202Eitem 9"'));
+    expect(lines.filter((l) => l.kind === 'add').map((l) => l.text)).toEqual([
+      '"[U+202E]item 9",…',
+    ]);
   });
 
   it('stays fast on two large files that share nothing', () => {

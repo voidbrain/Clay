@@ -4,7 +4,7 @@ Current work ledger, reviewed 22 December 2026 against main `a6dc3cc`. Closing s
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 24.5 h across 15 open steps of 7 features and 1 other record. Generated from the task files.
+**Remaining effort:** 24.5 h across 16 open steps of 7 features and 2 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -58,6 +58,47 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Opened | 2026-12-20 |
 | Verification | Pending |
 | Reviewed | 2026-12-20 |
+
+</details>
+
+---
+
+### <a id="b-006"></a>[🐞 B-006](#top)
+
+**The agent's change can hide characters the owner cannot see**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-006-T01 — Failing tests first: invisible and direction-changing characters show as codes in the agent's change (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Found in the review of #69. In the diff a zero-width character shows as two equal lines, and a direction mark can make moc.live read as evil.com, so the owner approves what the page does not show. |
+| **Reproduce** | Give clay-agent-prompt a change that adds U+200B to a label, or puts U+202E before moc.live. |
+| **Check** | The diff and the shown mock write such characters as codes, [U+202E]; Italian accents and emoji stay as they are. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-006-t01"></a>B-006-T01 — Failing tests first: invisible and direction-changing characters show as codes in the agent's change | 1 h | 0 h | 0 h | Implemented; verification pending | app | [PR #70](https://github.com/voidbrain/Clay/pull/70) implemented |
+| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-006.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-006-T01: [PR #70](https://github.com/voidbrain/Clay/pull/70) implemented. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
 
 </details>
 

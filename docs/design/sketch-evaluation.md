@@ -37,7 +37,7 @@ Every label was read, the Italian ones included.
 
 ## Limits
 
-- The sketches are rendered drawings, not photos: they have no shadows, perspective, crumpled paper or uneven light. The owner's photo of NERV's river is the first real test.
+- The sketches are rendered drawings, not photos: they have no shadows, perspective, crumpled paper or uneven light. No photo of paper has been tried: the owner has no paper sketch (corrected 2026-12-22).
 - Six cases with temperature 0 are a small sample. The numbers compare the two models; they do not measure a rate.
 - The prompt was changed once after the first run and scored on the same cases.
 - Reading order: boardToSpec orders parts top to bottom, then left to right. In a hand-drawn row whose right box starts a little higher, the right box comes first (the fleet example, `examples/boards/fleet-sketch.board.json`).

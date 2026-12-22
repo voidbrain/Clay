@@ -1,0 +1,1 @@
+Correction, owner 2026-12-22 (via the coordinator): there is no paper sketch of NERV's River by the owner; the River drawings were made on screen by the coordinator session. F-003-T02 no longer waits for a photo; its last test is one run of clay:sketch on that on-screen drawing.

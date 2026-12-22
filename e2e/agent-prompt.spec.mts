@@ -40,6 +40,8 @@ test.describe('the Claude prompt', () => {
     await expect(mock(page)).toContainText('3 relays up');
     await page.getByLabel('Reject').focus();
     await page.keyboard.press('Space');
+    // a disabled button takes no key press, and the card enables it a moment after the choice
+    await expect(page.getByRole('button', { name: 'Send answer' })).toBeEnabled();
     await page.getByRole('button', { name: 'Send answer' }).press('Enter');
     await expect(page.locator('bx-proposal-card')).toHaveCount(0);
     await expect(mock(page)).toContainText('3 relays up');

@@ -35,7 +35,7 @@ describe('changedLines (F-004-T03)', () => {
   });
 
   it('gives nothing for the same text', () => {
-    expect(changedLines('a\n', 'a\n')).toEqual({ lines: [], hidden: 0 });
+    expect(changedLines('a\n', 'a\n')).toEqual({ lines: [], hidden: 0, split: false });
   });
 
   it('counts the changed lines it leaves out, and shortens a long line', () => {
@@ -45,6 +45,38 @@ describe('changedLines (F-004-T03)', () => {
     const long = changedLines('', 'x'.repeat(900)).lines[0]!;
     expect(long.text).toHaveLength(500);
     expect(long.text.endsWith('…')).toBe(true);
+  });
+
+  it('shows every change on a very long line, in pieces', () => {
+    const items = Array.from({ length: 300 }, (_, i) => `{"id":"item-${i}","tone":"ok"}`);
+    const line = `[${items.join(',')}]`;
+    const after = line
+      .replace('"item-20","tone":"ok"', '"item-20","tone":"bad"')
+      .replace('"item-280"', '"item-280","link":"https://example.com"');
+    const { lines, hidden, split } = changedLines(line, after);
+    const added = lines.filter((l) => l.kind === 'add').map((l) => l.text);
+    expect(added.join('')).toContain('"tone":"bad"');
+    expect(added.join('')).toContain('"link":"https://example.com"');
+    expect(hidden).toBe(0);
+    expect(split).toBe(true);
+    expect(lines.every((l) => l.text.length <= 500)).toBe(true);
+    expect(changedLines('a\n', 'b\n').split).toBe(false);
+  });
+
+  it('tells a line break put into a long line from the line going on', () => {
+    const [a, b] = [`${'a'.repeat(300)},`, `${'b'.repeat(300)},`];
+    expect(changedLines(a + b, `${a}\n${b}`).lines.some((l) => l.kind === 'add')).toBe(true);
+  });
+
+  it('counts a final line break put in or taken out as a change', () => {
+    expect(changedLines('a', 'a\n', 'Line break at the end').lines).toEqual([
+      { kind: 'same', text: 'a' },
+      { kind: 'add', text: 'Line break at the end' },
+    ]);
+    expect(changedLines('a\n', 'a', 'Line break at the end').lines.at(-1)).toEqual({
+      kind: 'remove',
+      text: 'Line break at the end',
+    });
   });
 
   it('stays fast on two large files that share nothing', () => {

@@ -9,7 +9,7 @@ const changed = page.replace('3 relays up', '2 relays up');
 
 async function open(inputs: Record<string, unknown>) {
   const fixture = TestBed.createComponent(ClayAgentPrompt);
-  const all = { name: 'relay-status.page.json', source: page, ...inputs };
+  const all = { name: 'relay-status.page.json', source: page, connected: true, ...inputs };
   for (const [name, value] of Object.entries(all)) fixture.componentRef.setInput(name, value);
   const said = { task: [] as string[], approve: [] as string[], answered: [] as unknown[] };
   fixture.componentInstance.task.subscribe((t) => said.task.push(t));
@@ -17,16 +17,19 @@ async function open(inputs: Record<string, unknown>) {
   fixture.componentInstance.answered.subscribe((a) => said.answered.push(a));
   await fixture.whenStable();
   const el = fixture.nativeElement as HTMLElement;
-  const decide = async (label: string) => {
+  const radio = (label: string) => {
     const at = [...el.querySelectorAll('label')].find((l) => l.textContent!.trim() === label)!;
-    el.querySelector<HTMLInputElement>(`#${at.htmlFor}`)!.click();
+    return el.querySelector<HTMLInputElement>(`#${at.htmlFor}`)!;
+  };
+  const send = () =>
+    [...el.querySelectorAll('button')].find((b) => b.textContent!.trim() === 'Send answer')!;
+  const decide = async (label: string) => {
+    radio(label).click();
     await fixture.whenStable();
-    [...el.querySelectorAll('button')]
-      .find((b) => b.textContent!.trim() === 'Send answer')!
-      .click();
+    send().click();
     await fixture.whenStable();
   };
-  return { fixture, el, said, decide };
+  return { fixture, el, said, decide, radio, send };
 }
 const change = (over: Partial<AgentChange> = {}): AgentChange => ({
   before: page,
@@ -93,6 +96,82 @@ describe('ClayAgentPrompt (F-004-T03)', () => {
 
     const text = await open({ change: change({ after: '{' }) });
     expect(text.el.querySelector('bx-alert')!.textContent).toContain('not valid JSON');
+  });
+
+  it('disables Approve with its reason, also when the file changes after Approve was picked', async () => {
+    const { fixture, el, radio, send } = await open({ change: change() });
+    radio('Approve').click();
+    await fixture.whenStable();
+    expect(send().disabled).toBe(false);
+    fixture.componentRef.setInput('source', page.replace('Mesh', 'Net'));
+    await fixture.whenStable();
+    expect(radio('Approve').disabled).toBe(true);
+    expect(radio('Approve').checked).toBe(false);
+    expect(send().disabled).toBe(true);
+    const why = el.querySelector(`#${radio('Approve').getAttribute('aria-describedby')}`)!;
+    expect(why.textContent).toContain('The file changed');
+    expect(radio('Reject').disabled).toBe(false);
+    fixture.componentRef.setInput('source', page);
+    await fixture.whenStable();
+    expect(radio('Approve').disabled).toBe(false);
+    expect(radio('Approve').hasAttribute('aria-describedby')).toBe(false);
+  });
+
+  it('says that a change with wrongly typed data does not load, and still takes a Reject', async () => {
+    const spec = JSON.parse(page) as { parts: { part: string; inputs: Record<string, unknown> }[] };
+    spec.parts.find((p) => p.part === 'bx-data-table')!.inputs['rows'] = 5;
+    const { el, said, decide, radio } = await open({
+      change: change({ after: JSON.stringify(spec) }),
+    });
+    expect(el.querySelector('bx-alert')!.textContent).toContain('does not load');
+    expect(radio('Approve').disabled).toBe(true);
+    await decide('Reject');
+    expect(said.answered).toHaveLength(1);
+    expect(said.approve).toEqual([]);
+  });
+
+  it('answers once for a change, however often Send is clicked', async () => {
+    const { fixture, el, said, decide, send } = await open({ change: change() });
+    await decide('Approve');
+    send().click();
+    await decide('Reject');
+    expect(said).toEqual({ task: [], approve: [changed], answered: [] });
+    expect(el.querySelector('[role=status]')!.textContent).toContain('Your answer was sent');
+    // the host could not save it and asks again with a new object
+    fixture.componentRef.setInput('change', change());
+    await fixture.whenStable();
+    await decide('Reject');
+    expect(said.answered).toHaveLength(1);
+  });
+
+  it('keeps the page when a link in the mock is clicked', async () => {
+    const { el } = await open({ change: change() });
+    const link = document.createElement('a');
+    link.href = 'https://example.com/';
+    link.append(document.createElement('span'));
+    el.querySelector('clay-spec-renderer')!.append(link);
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+    link.firstElementChild!.dispatchEvent(click);
+    expect(click.defaultPrevented).toBe(true);
+  });
+
+  it('takes no task until the host says an agent is connected', async () => {
+    const { fixture, el } = await open({ connected: undefined });
+    const field = el.querySelector<HTMLInputElement>('bx-composer input, bx-composer textarea')!;
+    expect(field.disabled).toBe(true);
+    expect(el.querySelector('[role=status]')!.textContent).toContain('No agent is connected');
+    fixture.componentRef.setInput('connected', true);
+    await fixture.whenStable();
+    expect(field.disabled).toBe(false);
+  });
+
+  it('says that a long line is shown in pieces', async () => {
+    const line = JSON.stringify(JSON.parse(page));
+    const after = line.replace('3 relays up', '2 relays up');
+    const { el } = await open({ source: line, change: { before: line, after, summary: 'x' } });
+    const card = el.querySelector('bx-proposal-card')!.textContent!;
+    expect(card).toContain('2 relays up');
+    expect(card).toContain('A line that ends in … goes on in the next one');
   });
 
   it('shows a board before and after, both to look at only', async () => {

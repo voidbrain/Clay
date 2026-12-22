@@ -4,12 +4,13 @@
   "parent": "B-002",
   "title": "Test an ellipse inside a group in boardToSpec, test first",
   "goal": "Test an ellipse inside a group in boardToSpec, test first",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "2026-12-21, from the coordinator's triage: B-002-T03 (#61) tests a top-level ellipse only; no step covers an ellipse inside a group",
     "A test with an invented version 2 board puts an ellipse inside a group and checks it counts like a box, the trial B-002-T02 records (owner 2026-12-21, \"dunno try b\"); the test is committed first, and when it fails the fix follows without editing it",
     "2026-12-21: ready (triage via the coordinator): B-002-T02 closed, about 0.5 h agent work, no wait on a person or another repository",
-    "2026-12-21, implemented on branch fix/b002-t05-group-ellipse (claude-clay-1221): test committed (a group holding an ellipse labelled Photo, one labelled Online badge, a line and a box: the photo becomes the proposed bx-photo, the badge bx-badge, the line no part). It passes on main with no code change, since boardToSpec takes group children through the same PART_KINDS filter; probe: with ellipse dropped from PART_KINDS it fails, with the B-002-T03 test. No fix needed. Undo: drop the test"
+    "2026-12-21, implemented on branch fix/b002-t05-group-ellipse (claude-clay-1221): test committed (a group holding an ellipse labelled Photo, one labelled Online badge, a line and a box: the photo becomes the proposed bx-photo, the badge bx-badge, the line no part). It passes on main with no code change, since boardToSpec takes group children through the same PART_KINDS filter; probe: with ellipse dropped from PART_KINDS it fails, with the B-002-T03 test. No fix needed. Undo: drop the test",
+    "Closed 2026-12-22: the test from #63 (merged in train #65, CI green) is on main and passes with no code change, so it never failed first (the probe above shows it guards the PART_KINDS filter). Further probes, not added as tests: a nested group, a rotation key and a zero-size ellipse are each refused by parseBoardFile (\"a group in none\", unknown key 'rotation', w from 20 to 4000), so none reaches boardToSpec from a board file"
   ],
   "dependsOn": [
     "B-002-T02"
@@ -29,9 +30,9 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0 h left: implemented 2026-12-21",
+    "estimate": "0 h left: closed 2026-12-22",
     "basis": "Estimated 2026-12-21 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-21",
+    "reviewed": "2026-12-22",
     "agentHours": 0,
     "estimateAgentHours": 0.5
   },
@@ -47,6 +48,10 @@
     {
       "pr": 63,
       "note": "implemented"
+    },
+    {
+      "pr": 66,
+      "note": "closed"
     }
   ]
 }

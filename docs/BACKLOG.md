@@ -4,7 +4,7 @@ Current work ledger, reviewed 21 December 2026 against main `ac5e959`. Closing s
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 27.75 h across 22 open steps of 6 features and 3 other records. Generated from the task files.
+**Remaining effort:** 27.75 h across 21 open steps of 6 features and 3 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -33,15 +33,15 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 |---|---|---|---|---|---|---|---|---|:---:|---|
 | 🟢 Small | <a id="b-002-t01"></a>B-002-T01 — Treat version 2 board item kinds in boardToSpec, starting with a failing test | — | 0 h | 0 h | Implemented; verification pending | — | — | mocks-and-mcp | 🤖 | [PR #47](https://github.com/voidbrain/Clay/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/voidbrain/Clay/pull/49) ready (repo lane triage 2026-12-21); [PR #53](https://github.com/voidbrain/Clay/pull/53) implemented |
 | 🟢 Small | <a id="b-002-t03"></a>B-002-T03 — Test ellipse and line items in boardToSpec as the owner decided, test first | — | 0 h | 0 h | Implemented; verification pending | — | — | mocks-and-mcp | 🤖 | [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #59](https://github.com/voidbrain/Clay/pull/59) ready; [PR #61](https://github.com/voidbrain/Clay/pull/61) implemented |
-| 🟢 Small | <a id="b-002-t05"></a>B-002-T05 — Test an ellipse inside a group in boardToSpec, test first | 0.5 h | 0 h | 0 h | Implemented; verification pending | — | — | mocks-and-mcp | 🤖 | [PR #62](https://github.com/voidbrain/Clay/pull/62) recorded and ready; [PR #63](https://github.com/voidbrain/Clay/pull/63) implemented |
 | 🟢 Small | <a id="b-002-t04"></a>B-002-T04 — Test the image item kind in boardToSpec once Bricks has it | — | 0 h | 0.5 h | Planned | `bricks:F-080-T01` | — | mocks-and-mcp | ⏳ 🤖 | [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up) |
-| 🟢 Small | **Total** | 0.5 h (1 of 5 steps) | 0 h (0 of 5 steps recorded) | 0.5 h | 1 of 5 completed | | | | | |
+| 🟢 Small | **Total** | 0.5 h (1 of 5 steps) | 0 h (0 of 5 steps recorded) | 0.5 h | 2 of 5 completed | | | | | |
 
-<details><summary>Done steps (1)</summary>
+<details><summary>Done steps (2)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="b-002-t02"></a>B-002-T02 — 🧑 Owner: are a drawn ellipse and a line parts, or left out of the spec? | — | 0 h | Completed | [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #59](https://github.com/voidbrain/Clay/pull/59) closed: owner answer recorded |
+| — | <a id="b-002-t05"></a>B-002-T05 — Test an ellipse inside a group in boardToSpec, test first | 0.5 h | 0 h | Completed | [PR #62](https://github.com/voidbrain/Clay/pull/62) recorded and ready; [PR #63](https://github.com/voidbrain/Clay/pull/63) implemented; [PR #66](https://github.com/voidbrain/Clay/pull/66) closed |
 
 </details>
 
@@ -52,7 +52,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-002-T01: [PR #47](https://github.com/voidbrain/Clay/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/voidbrain/Clay/pull/49) ready (repo lane triage 2026-12-21); [PR #53](https://github.com/voidbrain/Clay/pull/53) implemented · B-002-T02: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #59](https://github.com/voidbrain/Clay/pull/59) closed: owner answer recorded · B-002-T03: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #59](https://github.com/voidbrain/Clay/pull/59) ready; [PR #61](https://github.com/voidbrain/Clay/pull/61) implemented · B-002-T04: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up) · B-002-T05: [PR #62](https://github.com/voidbrain/Clay/pull/62) recorded and ready; [PR #63](https://github.com/voidbrain/Clay/pull/63) implemented. — |
+| PR / evidence | Steps: B-002-T01: [PR #47](https://github.com/voidbrain/Clay/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/voidbrain/Clay/pull/49) ready (repo lane triage 2026-12-21); [PR #53](https://github.com/voidbrain/Clay/pull/53) implemented · B-002-T02: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #59](https://github.com/voidbrain/Clay/pull/59) closed: owner answer recorded · B-002-T03: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #59](https://github.com/voidbrain/Clay/pull/59) ready; [PR #61](https://github.com/voidbrain/Clay/pull/61) implemented · B-002-T04: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up) · B-002-T05: [PR #62](https://github.com/voidbrain/Clay/pull/62) recorded and ready; [PR #63](https://github.com/voidbrain/Clay/pull/63) implemented; [PR #66](https://github.com/voidbrain/Clay/pull/66) closed. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-20 |

@@ -4,7 +4,7 @@ Current work ledger, reviewed 22 December 2026 against main `a6dc3cc`. Closing s
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 27.25 h across 18 open steps of 8 features and 2 other records. Generated from the task files.
+**Remaining effort:** 27.75 h across 19 open steps of 9 features and 2 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -236,6 +236,47 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 ---
 
+### <a id="f-023"></a>[✨ F-023](#top)
+
+**Reconcile 🦺 Harness 14.9.0 to 14.13.0**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | [F-021-T01](#f-021-t01) | 🤖 | — | — |
+
+💻 **→** Next: F-023-T01 — Copy the changed files from v14.13.0, reconcile the adapted ones and move the stamp (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | 🦺 Harness 14.13.0 is out: a safer lander and sweep, claims recovered before they expire, records-only PRs that skip the heavy CI steps. Clay is on 14.9.0. |
+| **Reproduce** | npm run check:freshness lists the template files changed since v14.9.0. |
+| **Check** | check-harness --strict matches v14.13.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-023-t01"></a>F-023-T01 — Copy the changed files from v14.13.0, reconcile the adapted ones and move the stamp | — | 0 h | 0.5 h | Implemented; verification pending | — | [F-021-T01](#f-021-t01) | maintenance | [PR #73](https://github.com/voidbrain/Clay/pull/73) recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-023.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-023-T01: [PR #73](https://github.com/voidbrain/Clay/pull/73) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
 ### <a id="f-003"></a>[✨ F-003](#top)
 
 **From drawing to Bricks: drawn boxes become the nearest Bricks parts, and a photo of a paper sketch becomes a board or a spec**
@@ -292,9 +333,9 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | `project-harness:F-164-T01` | — | ⏳ | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | [F-023-T01](#f-023-t01), `project-harness:F-164-T01` | — | 🤖 | — | — |
 
-💻 **→** Next: F-021-T01 — A PR that changes only records skips the heavy CI steps (Planned).
+💻 **→** Next: F-021-T01 — A PR that changes only records skips the heavy CI steps (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -306,7 +347,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-021-t01"></a>F-021-T01 — A PR that changes only records skips the heavy CI steps | — | 0 h | 1 h | Planned | `project-harness:F-164-T01` | — | maintenance | [PR #67](https://github.com/voidbrain/Clay/pull/67) recorded |
+| 🟢 Small | <a id="f-021-t01"></a>F-021-T01 — A PR that changes only records skips the heavy CI steps | — | 0 h | 1 h | Implemented; verification pending | `project-harness:F-164-T01`, [F-023-T01](#f-023-t01) | — | maintenance | [PR #67](https://github.com/voidbrain/Clay/pull/67) recorded; [PR #73](https://github.com/voidbrain/Clay/pull/73) recorded |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | | | |
 
 <details>
@@ -316,7 +357,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-021-T01: [PR #67](https://github.com/voidbrain/Clay/pull/67) recorded. — |
+| PR / evidence | Steps: F-021-T01: [PR #67](https://github.com/voidbrain/Clay/pull/67) recorded; [PR #73](https://github.com/voidbrain/Clay/pull/73) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |

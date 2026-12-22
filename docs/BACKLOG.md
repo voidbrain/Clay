@@ -1,10 +1,10 @@
 # <a id="top"></a>🗿 Clay backlog
 
-Current work ledger, reviewed 21 December 2026 against main `ac5e959`. Closing sweep #48, records only: #45 and #47 merged on green CI; F-020 closed, F-004-T01 closed, F-008-T01 kept; scheduled Maintenance runs read.
+Current work ledger, reviewed 22 December 2026 against main `a6dc3cc`. Closing sweep #68, records only: #48 to #66 merged on green CI (trains #55, #60 and #65 included); B-003 and B-004 closed, with B-002-T01, B-002-T03 and F-002-T08.
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 27.75 h across 21 open steps of 6 features and 3 other records. Generated from the task files.
+**Remaining effort:** 27.5 h across 14 open steps of 6 features and 1 other record. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -17,9 +17,9 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0.5 h | `bricks:F-080-T01` | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟢 Small | 0.5 h | `bricks:F-080-T01` | — | ⏳ | — | — |
 
-💻 **→** Next: B-002-T01 — Treat version 2 board item kinds in boardToSpec, starting with a failing test (Implemented; verification pending).
+💻 **→** Next: B-002-T04 — Test the image item kind in boardToSpec once Bricks has it (Planned).
 
 | | |
 |---|---|
@@ -31,16 +31,16 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="b-002-t01"></a>B-002-T01 — Treat version 2 board item kinds in boardToSpec, starting with a failing test | — | 0 h | 0 h | Implemented; verification pending | — | — | mocks-and-mcp | 🤖 | [PR #47](https://github.com/voidbrain/Clay/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/voidbrain/Clay/pull/49) ready (repo lane triage 2026-12-21); [PR #53](https://github.com/voidbrain/Clay/pull/53) implemented |
-| 🟢 Small | <a id="b-002-t03"></a>B-002-T03 — Test ellipse and line items in boardToSpec as the owner decided, test first | — | 0 h | 0 h | Implemented; verification pending | — | — | mocks-and-mcp | 🤖 | [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #59](https://github.com/voidbrain/Clay/pull/59) ready; [PR #61](https://github.com/voidbrain/Clay/pull/61) implemented |
 | 🟢 Small | <a id="b-002-t04"></a>B-002-T04 — Test the image item kind in boardToSpec once Bricks has it | — | 0 h | 0.5 h | Planned | `bricks:F-080-T01` | — | mocks-and-mcp | ⏳ 🤖 | [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up) |
-| 🟢 Small | **Total** | 0.5 h (1 of 5 steps) | 0 h (0 of 5 steps recorded) | 0.5 h | 2 of 5 completed | | | | | |
+| 🟢 Small | **Total** | 0.5 h (1 of 5 steps) | 0 h (0 of 5 steps recorded) | 0.5 h | 4 of 5 completed | | | | | |
 
-<details><summary>Done steps (2)</summary>
+<details><summary>Done steps (4)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
+| — | <a id="b-002-t01"></a>B-002-T01 — Treat version 2 board item kinds in boardToSpec, starting with a failing test | — | 0 h | Completed | [PR #47](https://github.com/voidbrain/Clay/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/voidbrain/Clay/pull/49) ready (repo lane triage 2026-12-21); [PR #53](https://github.com/voidbrain/Clay/pull/53) implemented; [PR #68](https://github.com/voidbrain/Clay/pull/68) closing sweep 2026-12-22 |
 | — | <a id="b-002-t02"></a>B-002-T02 — 🧑 Owner: are a drawn ellipse and a line parts, or left out of the spec? | — | 0 h | Completed | [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #59](https://github.com/voidbrain/Clay/pull/59) closed: owner answer recorded |
+| — | <a id="b-002-t03"></a>B-002-T03 — Test ellipse and line items in boardToSpec as the owner decided, test first | — | 0 h | Completed | [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #59](https://github.com/voidbrain/Clay/pull/59) ready; [PR #61](https://github.com/voidbrain/Clay/pull/61) implemented; [PR #68](https://github.com/voidbrain/Clay/pull/68) closing sweep 2026-12-22 |
 | — | <a id="b-002-t05"></a>B-002-T05 — Test an ellipse inside a group in boardToSpec, test first | 0.5 h | 0 h | Completed | [PR #62](https://github.com/voidbrain/Clay/pull/62) recorded and ready; [PR #63](https://github.com/voidbrain/Clay/pull/63) implemented; [PR #66](https://github.com/voidbrain/Clay/pull/66) closed |
 
 </details>
@@ -52,7 +52,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-002-T01: [PR #47](https://github.com/voidbrain/Clay/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/voidbrain/Clay/pull/49) ready (repo lane triage 2026-12-21); [PR #53](https://github.com/voidbrain/Clay/pull/53) implemented · B-002-T02: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #59](https://github.com/voidbrain/Clay/pull/59) closed: owner answer recorded · B-002-T03: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #59](https://github.com/voidbrain/Clay/pull/59) ready; [PR #61](https://github.com/voidbrain/Clay/pull/61) implemented · B-002-T04: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up) · B-002-T05: [PR #62](https://github.com/voidbrain/Clay/pull/62) recorded and ready; [PR #63](https://github.com/voidbrain/Clay/pull/63) implemented; [PR #66](https://github.com/voidbrain/Clay/pull/66) closed. — |
+| PR / evidence | Steps: B-002-T01: [PR #47](https://github.com/voidbrain/Clay/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/voidbrain/Clay/pull/49) ready (repo lane triage 2026-12-21); [PR #53](https://github.com/voidbrain/Clay/pull/53) implemented; [PR #68](https://github.com/voidbrain/Clay/pull/68) closing sweep 2026-12-22 · B-002-T02: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #59](https://github.com/voidbrain/Clay/pull/59) closed: owner answer recorded · B-002-T03: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #59](https://github.com/voidbrain/Clay/pull/59) ready; [PR #61](https://github.com/voidbrain/Clay/pull/61) implemented; [PR #68](https://github.com/voidbrain/Clay/pull/68) closing sweep 2026-12-22 · B-002-T04: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up) · B-002-T05: [PR #62](https://github.com/voidbrain/Clay/pull/62) recorded and ready; [PR #63](https://github.com/voidbrain/Clay/pull/63) implemented; [PR #66](https://github.com/voidbrain/Clay/pull/66) closed. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-20 |
@@ -153,90 +153,6 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 ---
 
-### <a id="b-003"></a>[🐞 B-003](#top)
-
-**clay:compare loses the live screenshot and then always fails after one failed run**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-003-T01 — Rotate the screenshots only after a successful capture, starting with a failing test (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Found by the 2026-12-20 full audit (docs/audits/2026-12-20-full.md, finding A2). captureCompare (projects/clay-app/cli/capture.ts) renames each after-<width>.png to before-<width>.png before it starts the server and the browser, and writes compare.json only at the end. When a run fails in between (port in use, browser launch, the built page unreachable), the last live screenshot is already renamed and compare.json still names after-<width>.png, so every later run with the same --url throws ENOENT on that rename until the folder is cleared by hand |
-| **Reproduce** | Folder with compare.json for url U and after-1440.png; captureCompare with U while port 4399 is taken: EADDRINUSE, after-1440.png gone, compare.json still names it; captureCompare again on a free port: ENOENT rename after-1440.png -> before-1440.png (probe run on 23232090) |
-| **Check** | A failed run leaves the compare folder as it was (or a later run recovers); a test for a run that fails after the rotation and a following run that succeeds |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-003-t01"></a>B-003-T01 — Rotate the screenshots only after a successful capture, starting with a failing test | — | 0 h | 0 h | Implemented; verification pending | mocks-and-mcp | [PR #47](https://github.com/voidbrain/Clay/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/voidbrain/Clay/pull/49) ready (repo lane triage 2026-12-21); [PR #54](https://github.com/voidbrain/Clay/pull/54) implemented |
-| 🟢 Small | <a id="b-003-t02"></a>B-003-T02 — Clean up when the compare capture fails mid-run or while renaming, failing test first | 1.5 h | 0 h | 0.25 h | Implemented; verification pending | mocks-and-mcp | [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #58](https://github.com/voidbrain/Clay/pull/58) implemented |
-| 🟢 Small | **Total** | 1.5 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.25 h | 0 of 2 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-003.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-003-T01: [PR #47](https://github.com/voidbrain/Clay/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/voidbrain/Clay/pull/49) ready (repo lane triage 2026-12-21); [PR #54](https://github.com/voidbrain/Clay/pull/54) implemented · B-003-T02: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #58](https://github.com/voidbrain/Clay/pull/58) implemented. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-20 |
-| Verification | Pending |
-| Reviewed | 2026-12-20 |
-
-</details>
-
----
-
-### <a id="b-004"></a>[🐞 B-004](#top)
-
-**css-what moderate advisories in the Angular build chain**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-004-T01 — Update the lockfile so css-what is fixed and run the build and tests (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Found by the 2026-12-20 full audit (docs/audits/2026-12-20-full.md, finding A6). npm audit reports css-what 8.0.0 (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff, moderate), pulled in by @angular/build 22.3.0 through beasties; dev and build only, nothing in production dependencies (npm run deps:audit passes), and a fix is available through npm audit fix. Dependabot here updates GitHub Actions only, so npm advisories are not raised as PRs |
-| **Reproduce** | npm audit on 23232090: 1 moderate severity vulnerability (css-what) |
-| **Check** | npm audit reports no css-what advisory; npm ci, build, build:app and the tests pass on the updated lockfile |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-004-t01"></a>B-004-T01 — Update the lockfile so css-what is fixed and run the build and tests | — | 0 h | 0 h | Implemented; verification pending | maintenance | [PR #47](https://github.com/voidbrain/Clay/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/voidbrain/Clay/pull/49) ready (repo lane triage 2026-12-21); [PR #52](https://github.com/voidbrain/Clay/pull/52) implemented; No test: lockfile-only fix, no code to test; check: npm audit clean after #52, CI deps:audit (ci.yml:37) |
-| 🟢 Small | <a id="b-004-t02"></a>B-004-T02 — Write the no-test reason for the css-what lockfile fix in the record | — | 0 h | 0 h | Implemented; verification pending | maintenance | [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #57](https://github.com/voidbrain/Clay/pull/57) implemented |
-| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0 h | 0 of 2 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-004.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-004-T01: [PR #47](https://github.com/voidbrain/Clay/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/voidbrain/Clay/pull/49) ready (repo lane triage 2026-12-21); [PR #52](https://github.com/voidbrain/Clay/pull/52) implemented; No test: lockfile-only fix, no code to test; check: npm audit clean after #52, CI deps:audit (ci.yml:37) · B-004-T02: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #57](https://github.com/voidbrain/Clay/pull/57) implemented. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-20 |
-| Verification | Pending |
-| Reviewed | 2026-12-20 |
-
-</details>
-
----
-
 ### <a id="f-003"></a>[✨ F-003](#top)
 
 **From drawing to Bricks: drawn boxes become the nearest Bricks parts, and a photo of a paper sketch becomes a board or a spec**
@@ -257,7 +173,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-003-t02"></a>F-003-T02 — A photo of a paper sketch becomes a board or a spec through a vision model, evaluated first | 4 h | 0 h | 0 h | Implemented; verification pending | — | [F-003-T03](#f-003-t03) | bricks-adoption | [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded; [PR #50](https://github.com/voidbrain/Clay/pull/50) owner approval recorded 2026-12-21; [PR #62](https://github.com/voidbrain/Clay/pull/62) set ready after triage; [PR #64](https://github.com/voidbrain/Clay/pull/64) implemented |
+| 🟢 Small | <a id="f-003-t02"></a>F-003-T02 — A photo of a paper sketch becomes a board or a spec through a vision model, evaluated first | 4 h | 0 h | 0 h | Implemented; verification pending | — | [F-003-T03](#f-003-t03) | bricks-adoption | [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded; [PR #50](https://github.com/voidbrain/Clay/pull/50) owner approval recorded 2026-12-21; [PR #62](https://github.com/voidbrain/Clay/pull/62) set ready after triage; [PR #64](https://github.com/voidbrain/Clay/pull/64) implemented; [PR #68](https://github.com/voidbrain/Clay/pull/68) closing sweep 2026-12-22 |
 | 🟢 Small | <a id="f-003-t03"></a>F-003-T03 — Read a hand-drawn row as one row in boardToSpec, test first | — | 0 h | 0.5 h | Planned | [F-003-T02](#f-003-t02) | — | mocks-and-mcp | [PR #64](https://github.com/voidbrain/Clay/pull/64) recorded (follow-up) |
 | 🟢 Small | **Total** | 8 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 0.5 h | 1 of 3 completed | | | | |
 
@@ -276,7 +192,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-003-T01: [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded · F-003-T02: [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded; [PR #50](https://github.com/voidbrain/Clay/pull/50) owner approval recorded 2026-12-21; [PR #62](https://github.com/voidbrain/Clay/pull/62) set ready after triage; [PR #64](https://github.com/voidbrain/Clay/pull/64) implemented · F-003-T03: [PR #64](https://github.com/voidbrain/Clay/pull/64) recorded (follow-up). — |
+| PR / evidence | Steps: F-003-T01: [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded · F-003-T02: [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded; [PR #50](https://github.com/voidbrain/Clay/pull/50) owner approval recorded 2026-12-21; [PR #62](https://github.com/voidbrain/Clay/pull/62) set ready after triage; [PR #64](https://github.com/voidbrain/Clay/pull/64) implemented; [PR #68](https://github.com/voidbrain/Clay/pull/68) closing sweep 2026-12-22 · F-003-T03: [PR #64](https://github.com/voidbrain/Clay/pull/64) recorded (follow-up). — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |
@@ -307,7 +223,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-008-t01"></a>F-008-T01 — Brief, page spec and mock of the blueprint page, saved in 🏗️ Blueprints' docs/design/F-004/ | 2 h | 0 h | 2 h | Implemented; verification pending | `bricks:F-053-T02` | [F-008-T03](#f-008-t03) | — | [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded; [PR #39](https://github.com/voidbrain/Clay/pull/39) implemented; [PR #48](https://github.com/voidbrain/Clay/pull/48) closing sweep 2026-12-21 |
+| 🟡 Medium | <a id="f-008-t01"></a>F-008-T01 — Brief, page spec and mock of the blueprint page, saved in 🏗️ Blueprints' docs/design/F-004/ | 2 h | 0 h | 2 h | Implemented; verification pending | `bricks:F-053-T02` | [F-008-T03](#f-008-t03) | — | [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded; [PR #39](https://github.com/voidbrain/Clay/pull/39) implemented; [PR #48](https://github.com/voidbrain/Clay/pull/48) closing sweep 2026-12-21; [PR #68](https://github.com/voidbrain/Clay/pull/68) closing sweep 2026-12-22 |
 | 🟢 Small | <a id="f-008-t03"></a>F-008-T03 — The blueprint page mock in 🧱 Bricks' Blueprint theme, light and dark, at 1440 and 390 px | — | 0 h | 0.5 h | Planned | [F-008-T01](#f-008-t01), `bricks:F-053-T02` | — | mocks-and-mcp | — |
 | 🟡 Medium | **Total** | 2.25 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 2.5 h | 1 of 3 completed | | | | |
 
@@ -326,7 +242,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-008-T01: [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded; [PR #39](https://github.com/voidbrain/Clay/pull/39) implemented; [PR #48](https://github.com/voidbrain/Clay/pull/48) closing sweep 2026-12-21 · F-008-T02: [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded; [PR #39](https://github.com/voidbrain/Clay/pull/39) closed: owner approval recorded. — |
+| PR / evidence | Steps: F-008-T01: [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded; [PR #39](https://github.com/voidbrain/Clay/pull/39) implemented; [PR #48](https://github.com/voidbrain/Clay/pull/48) closing sweep 2026-12-21; [PR #68](https://github.com/voidbrain/Clay/pull/68) closing sweep 2026-12-22 · F-008-T02: [PR #10](https://github.com/voidbrain/Clay/pull/10) recorded; [PR #39](https://github.com/voidbrain/Clay/pull/39) closed: owner approval recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-13 |
@@ -395,7 +311,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟣 Very large | 13.5 h | `bricks:F-082-T01`, `bricks:F-080-T01` | — | 🤖 | — | — |
 
-💻 **→** Next: F-002-T08 — Move Clay to @voidbrain/bricks 0.38.0 (Implemented; verification pending).
+💻 **→** Next: F-002-T02 — A palette of Bricks parts: drag onto the board, move and resize (Planned).
 
 | | |
 |---|---|
@@ -407,20 +323,20 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-002-t08"></a>F-002-T08 — Move Clay to @voidbrain/bricks 0.38.0 | — | 0 h | 0 h | Implemented; verification pending | — | [F-002-T02](#f-002-t02), [F-002-T06](#f-002-t06) | bricks-adoption | [PR #47](https://github.com/voidbrain/Clay/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/voidbrain/Clay/pull/49) ready (repo lane triage 2026-12-21); [PR #51](https://github.com/voidbrain/Clay/pull/51) implemented |
-| 🔴 Large | <a id="f-002-t02"></a>F-002-T02 — A palette of Bricks parts: drag onto the board, move and resize | 5 h | 0 h | 5 h | Planned | [F-002-T08](#f-002-t08) | — | app | [PR #13](https://github.com/voidbrain/Clay/pull/13) recorded; [PR #15](https://github.com/voidbrain/Clay/pull/15) Bricks ref F-055 to F-056; [PR #49](https://github.com/voidbrain/Clay/pull/49) externalMet (repo lane triage 2026-12-21) |
+| 🔴 Large | <a id="f-002-t02"></a>F-002-T02 — A palette of Bricks parts: drag onto the board, move and resize | 5 h | 0 h | 5 h | Planned | — | — | app | [PR #13](https://github.com/voidbrain/Clay/pull/13) recorded; [PR #15](https://github.com/voidbrain/Clay/pull/15) Bricks ref F-055 to F-056; [PR #49](https://github.com/voidbrain/Clay/pull/49) externalMet (repo lane triage 2026-12-21) |
+| 🟡 Medium | <a id="f-002-t06"></a>F-002-T06 — Tool palette wired to the board: select, line, arrow, rectangle, ellipse, text, lasso, pan and zoom | 2.5 h | 0 h | 2.5 h | Planned | — | — | app | [PR #13](https://github.com/voidbrain/Clay/pull/13) recorded; [PR #15](https://github.com/voidbrain/Clay/pull/15) Bricks ref F-055 to F-056; [PR #49](https://github.com/voidbrain/Clay/pull/49) externalMet (repo lane triage 2026-12-21) |
 | 🟡 Medium | <a id="f-002-t03"></a>F-002-T03 — Freehand drawing: a rough rectangle snaps to a box | 3 h | 0 h | 3 h | Planned | `bricks:F-082-T01` | — | app | [PR #35](https://github.com/voidbrain/Clay/pull/35) skipped |
-| 🟡 Medium | <a id="f-002-t06"></a>F-002-T06 — Tool palette wired to the board: select, line, arrow, rectangle, ellipse, text, lasso, pan and zoom | 2.5 h | 0 h | 2.5 h | Planned | [F-002-T08](#f-002-t08) | — | app | [PR #13](https://github.com/voidbrain/Clay/pull/13) recorded; [PR #15](https://github.com/voidbrain/Clay/pull/15) Bricks ref F-055 to F-056; [PR #49](https://github.com/voidbrain/Clay/pull/49) externalMet (repo lane triage 2026-12-21) |
 | 🟡 Medium | <a id="f-002-t07"></a>F-002-T07 — Images on the board, once Bricks' board surface has an image item | — | 0 h | 1.5 h | Planned | `bricks:F-080-T01` | [F-002-T04](#f-002-t04) | app | [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded; [PR #34](https://github.com/voidbrain/Clay/pull/34) Queue CL2 skip recorded |
 | 🟡 Medium | <a id="f-002-t04"></a>F-002-T04 — A board attached to a blueprint, saved in the blueprint's private folder | 1.5 h | 0 h | 1.5 h | Planned | [F-002-T07](#f-002-t07) | — | app | [PR #3](https://github.com/voidbrain/Clay/pull/3) planned; [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded |
-| 🟣 Very large | **Total** | 18 h (6 of 8 steps) | 0 h (0 of 8 steps recorded) | 13.5 h | 2 of 8 completed | | | | |
+| 🟣 Very large | **Total** | 18 h (6 of 8 steps) | 0 h (0 of 8 steps recorded) | 13.5 h | 3 of 8 completed | | | | |
 
-<details><summary>Done steps (2)</summary>
+<details><summary>Done steps (3)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="f-002-t01"></a>F-002-T01 — Board on Bricks' board surface: boxes, notes, arrows, groups and images, saved as files | 4 h | 0 h | Completed | [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded |
 | — | <a id="f-002-t05"></a>F-002-T05 — Ecosystem schema board: project cards from the solution list | 2 h | 0 h | Completed | [PR #11](https://github.com/voidbrain/Clay/pull/11) recorded; [PR #37](https://github.com/voidbrain/Clay/pull/37) recorded; [PR #38](https://github.com/voidbrain/Clay/pull/38) recorded |
+| — | <a id="f-002-t08"></a>F-002-T08 — Move Clay to @voidbrain/bricks 0.38.0 | — | 0 h | Completed | [PR #47](https://github.com/voidbrain/Clay/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/voidbrain/Clay/pull/49) ready (repo lane triage 2026-12-21); [PR #51](https://github.com/voidbrain/Clay/pull/51) implemented; [PR #68](https://github.com/voidbrain/Clay/pull/68) closing sweep 2026-12-22 |
 
 </details>
 
@@ -431,7 +347,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-002-T01: [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded · F-002-T02: [PR #13](https://github.com/voidbrain/Clay/pull/13) recorded; [PR #15](https://github.com/voidbrain/Clay/pull/15) Bricks ref F-055 to F-056; [PR #49](https://github.com/voidbrain/Clay/pull/49) externalMet (repo lane triage 2026-12-21) · F-002-T03: [PR #35](https://github.com/voidbrain/Clay/pull/35) skipped · F-002-T04: [PR #3](https://github.com/voidbrain/Clay/pull/3) planned; [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded · F-002-T05: [PR #11](https://github.com/voidbrain/Clay/pull/11) recorded; [PR #37](https://github.com/voidbrain/Clay/pull/37) recorded; [PR #38](https://github.com/voidbrain/Clay/pull/38) recorded · F-002-T06: [PR #13](https://github.com/voidbrain/Clay/pull/13) recorded; [PR #15](https://github.com/voidbrain/Clay/pull/15) Bricks ref F-055 to F-056; [PR #49](https://github.com/voidbrain/Clay/pull/49) externalMet (repo lane triage 2026-12-21) · F-002-T07: [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded; [PR #34](https://github.com/voidbrain/Clay/pull/34) Queue CL2 skip recorded · F-002-T08: [PR #47](https://github.com/voidbrain/Clay/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/voidbrain/Clay/pull/49) ready (repo lane triage 2026-12-21); [PR #51](https://github.com/voidbrain/Clay/pull/51) implemented. — |
+| PR / evidence | Steps: F-002-T01: [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded · F-002-T02: [PR #13](https://github.com/voidbrain/Clay/pull/13) recorded; [PR #15](https://github.com/voidbrain/Clay/pull/15) Bricks ref F-055 to F-056; [PR #49](https://github.com/voidbrain/Clay/pull/49) externalMet (repo lane triage 2026-12-21) · F-002-T03: [PR #35](https://github.com/voidbrain/Clay/pull/35) skipped · F-002-T04: [PR #3](https://github.com/voidbrain/Clay/pull/3) planned; [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded · F-002-T05: [PR #11](https://github.com/voidbrain/Clay/pull/11) recorded; [PR #37](https://github.com/voidbrain/Clay/pull/37) recorded; [PR #38](https://github.com/voidbrain/Clay/pull/38) recorded · F-002-T06: [PR #13](https://github.com/voidbrain/Clay/pull/13) recorded; [PR #15](https://github.com/voidbrain/Clay/pull/15) Bricks ref F-055 to F-056; [PR #49](https://github.com/voidbrain/Clay/pull/49) externalMet (repo lane triage 2026-12-21) · F-002-T07: [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded; [PR #34](https://github.com/voidbrain/Clay/pull/34) Queue CL2 skip recorded · F-002-T08: [PR #47](https://github.com/voidbrain/Clay/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/voidbrain/Clay/pull/49) ready (repo lane triage 2026-12-21); [PR #51](https://github.com/voidbrain/Clay/pull/51) implemented; [PR #68](https://github.com/voidbrain/Clay/pull/68) closing sweep 2026-12-22. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |

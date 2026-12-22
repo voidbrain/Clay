@@ -84,3 +84,9 @@ Merge train #60: #59, #57, merged together from main and tested by one CI run; e
 ## 2026-12-21 — merge train #65
 
 Merge train #65: #63, #64, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-22 — main `a6dc3cc`
+
+Closing sweep #68, records only: #48 to #66 merged on green CI (trains #55, #60 and #65 included); B-003 and B-004 closed, with B-002-T01, B-002-T03 and F-002-T08.
+
+Kept implemented: F-003-T02 (the owner's river sketch has not been run through clay:sketch) and F-008-T01 (bricks:F-053-T02 and Blueprints:F-004-T01 are still planned). #55, #60 and #65 are merge trains: their PRs' steps name them. Main CI green on a6dc3cc with every step run. No audit due; Harness 14.11.0 is out (project on 14.9.0), not reconciled in this records PR.

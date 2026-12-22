@@ -1,6 +1,6 @@
 # 🗿 Clay
 
-Mocks and boards before pages are built. A mock is a drawing, also made from a photo of a paper sketch, that becomes 🧱 [Bricks](https://github.com/voidbrain/bricks) parts, or proposes a new Bricks part when none fits; a page is written as a spec of Bricks parts with invented data and rendered for real. Clay is a standalone project, used by 𖣂 NERV (a page) and later by 🏗️ Blueprints. It ships as an Angular package, `@voidbrain/clay` (the editor and pages, built from Bricks parts), and an MCP server in Node 24 TypeScript so agents read and edit page specs and boards through validated operations. Boards and mocks are saved as files in Git.
+Mocks and boards before pages are built. A mock is a drawing, also made from a photo of a paper sketch, that becomes 🧱 [Bricks](https://github.com/voidbrain/bricks) parts, or proposes a new Bricks part when none fits; a page is written as a spec of Bricks parts with invented data and rendered for real. Clay is a standalone project; showing its boards and mocks inside 𖣂 NERV and 🏗️ Blueprints is planned. It is an Angular package, `@voidbrain/clay` (the editor and pages, built from Bricks parts; not on npm yet), and an MCP server in Node 24 TypeScript so agents read and edit page specs and boards through validated operations. Boards and mocks are saved as files in Git.
 
 Status: the library holds the page spec format (`validatePageSpec`, version 1), its renderer (`clay-spec-renderer`: a spec as live Bricks parts), the board file format and `clay-board` (a board file on Bricks' board surface), and `boardToSpec` (a board's boxes and groups written as a page spec of the nearest Bricks parts, with a Bricks record proposal for a box no part fits), with invented examples in `examples/`. The MCP server edits page specs and boards, and `npm run clay:open` shows a spec or board in a browser; `npm run clay:sketch` turns a photo of a paper sketch into a board. The plan is in the [backlog](https://github.com/voidbrain/Clay/blob/backlog-views/docs/BACKLOG.md): page spec and mocks (F-001), drawing board (F-002), from drawing to Bricks (F-003), prompts for Misato and Claude (F-004).
 
@@ -40,7 +40,7 @@ npm run clay:open -- examples/pages/relay-status.page.json
 npm run clay:open -- ../NERV/clay/pages/<id>.page.json --theme simple --mode dark --sizes 1440,390
 ```
 
-Options: `--theme` (`base`, `plain`, `eva`, `simple`; default `base`), `--mode` (`light` or `dark`; default `light`), `--sizes` (widths in px, default `1440,390`), `--port` (default 4310). A page spec is only shown; a board edited there is saved to its file after each edit, only when it passes the board rules (Bricks' board surface version 2: boxes, notes, groups, text labels, project cards, resizing, and arrows solid, dashed or dotted with ends on a side). Examples use invented data only.
+Options: `--theme` (any Bricks theme; default `base`), `--mode` (`light` or `dark`; default `light`), `--sizes` (widths in px, default `1440,390`), `--port` (default 4310). A page spec is only shown; a board edited there is saved to its file after each edit, only when it passes the board rules (Bricks' board surface version 2: boxes, notes, groups, text labels, project cards, resizing, and arrows solid, dashed or dotted with ends on a side). Examples use invented data only.
 
 ## Ask a coding agent
 

@@ -4,7 +4,7 @@ Current work ledger, reviewed 22 December 2026 against main `a6dc3cc`. Closing s
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 31.75 h across 22 open steps of 9 features and 3 other records. Generated from the task files.
+**Remaining effort:** 32 h across 23 open steps of 9 features and 4 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -308,6 +308,47 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: F-023-T01: [PR #73](https://github.com/voidbrain/Clay/pull/73) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### <a id="b-008"></a>[🐞 B-008](#top)
+
+**README says which uses of Clay are planned and that it is not on npm**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-008-T01 — README says which uses of Clay are planned and that it is not on npm (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | README.md says NERV uses Clay (NERV F-175-T04 is planned) and that Clay ships as @voidbrain/clay (not on npm), and lists four themes for clay:open although it takes every Bricks theme. |
+| **Reproduce** | Read README.md beside the code, npm and the step records on origin/main (2026-12-23); npm view @voidbrain/clay answers 404. |
+| **Check** | The three sentences match npm, NERV's step and projects/clay-app/cli/server.ts. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-008-t01"></a>B-008-T01 — README says which uses of Clay are planned and that it is not on npm | — | 0 h | 0.25 h | Implemented; verification pending | mocks-and-mcp | [PR #76](https://github.com/voidbrain/Clay/pull/76) recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-008.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-008-T01: [PR #76](https://github.com/voidbrain/Clay/pull/76) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |

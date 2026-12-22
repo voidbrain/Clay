@@ -4,11 +4,12 @@
   "parent": "B-003",
   "title": "Rotate the screenshots only after a successful capture, starting with a failing test",
   "goal": "Rotate the screenshots only after a successful capture, starting with a failing test",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A failed run leaves the compare folder as it was (or a later run recovers); a test for a run that fails after the rotation and a following run that succeeds",
     "2026-12-21 (repo lane triage, owner \"open steps can be done?\"): every prerequisite met; set ready for an agent claim",
-    "2026-12-21, implemented on branch fix/b003-rotate-after-capture (clay-lane): failing test committed first in e2e/compare.spec.mts (a run while the port is taken renamed after-1440.png and the next run threw ENOENT, as audit A2 found); captureCompare now takes its screenshots into new- files and renames (last after to before, new files to their names) and writes compare.json only once every capture succeeded; a failed run removes its new- files and closes its server. Playwright suite (11 passed), npm test and check:fast green locally"
+    "2026-12-21, implemented on branch fix/b003-rotate-after-capture (clay-lane): failing test committed first in e2e/compare.spec.mts (a run while the port is taken renamed after-1440.png and the next run threw ENOENT, as audit A2 found); captureCompare now takes its screenshots into new- files and renames (last after to before, new files to their names) and writes compare.json only once every capture succeeded; a failed run removes its new- files and closes its server. Playwright suite (11 passed), npm test and check:fast green locally",
+    "Closed 2026-12-22 (closing sweep): #54 merged, review APPROVE at 9b02ace; capture.ts renames only after every capture; the port-taken test in e2e/compare.spec.mts; main a6dc3cc green, all CI steps run"
   ],
   "dependsOn": [],
   "resources": [
@@ -26,8 +27,8 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
-    "basis": "Estimated 2026-12-20 at agent speed. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-20 at agent speed. Not a measurement. Closed 2026-12-22.",
     "reviewed": "2026-12-20",
     "agentHours": 0
   },
@@ -44,6 +45,10 @@
     {
       "pr": 54,
       "note": "implemented"
+    },
+    {
+      "pr": 68,
+      "note": "closing sweep 2026-12-22"
     }
   ],
   "areas": [

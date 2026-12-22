@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 1 | 0 |
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 1 | 2 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 12 | 1 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
 <!-- archive-recap:end -->
@@ -561,6 +561,80 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Decisions | — |
 | Opened | 2026-12-20 |
 | Verification | Pending |
+| Reviewed | 2026-12-20 |
+
+</details>
+
+---
+
+## Closed 2026-12-22
+
+### B-003
+
+**clay:compare loses the live screenshot and then always fails after one failed run**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-22: #54 and #58 merged, both reviewed APPROVE; main a6dc3cc CI green with the compare failure tests.
+
+| | |
+|---|---|
+| **Issue** | Found by the 2026-12-20 full audit (docs/audits/2026-12-20-full.md, finding A2). captureCompare (projects/clay-app/cli/capture.ts) renames each after-<width>.png to before-<width>.png before it starts the server and the browser, and writes compare.json only at the end. When a run fails in between (port in use, browser launch, the built page unreachable), the last live screenshot is already renamed and compare.json still names after-<width>.png, so every later run with the same --url throws ENOENT on that rename until the folder is cleared by hand |
+| **Reproduce** | Folder with compare.json for url U and after-1440.png; captureCompare with U while port 4399 is taken: EADDRINUSE, after-1440.png gone, compare.json still names it; captureCompare again on a free port: ENOENT rename after-1440.png -> before-1440.png (probe run on 23232090) |
+| **Check** | A failed run leaves the compare folder as it was (or a later run recovers); a test for a run that fails after the rotation and a following run that succeeds |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-22: #54 and #58 merged, both reviewed APPROVE; main a6dc3cc CI green with the compare failure tests. 2026-12-20: opened; first step B-003-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-20 |
+| Verification | 2026-12-22: CI on main a6dc3cc runs e2e/compare.spec.mts (failed run, mid-capture, renaming, manifest) |
+| Reviewed | 2026-12-20 |
+
+</details>
+
+---
+
+### B-004
+
+**css-what moderate advisories in the Angular build chain**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-22: #52 and #57 merged; css-what 8.1.0 on main; npm audit 0 vulnerabilities on 2026-12-22; main a6dc3cc CI green.
+
+| | |
+|---|---|
+| **Issue** | Found by the 2026-12-20 full audit (docs/audits/2026-12-20-full.md, finding A6). npm audit reports css-what 8.0.0 (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff, moderate), pulled in by @angular/build 22.3.0 through beasties; dev and build only, nothing in production dependencies (npm run deps:audit passes), and a fix is available through npm audit fix. Dependabot here updates GitHub Actions only, so npm advisories are not raised as PRs |
+| **Reproduce** | npm audit on 23232090: 1 moderate severity vulnerability (css-what) |
+| **Check** | npm audit reports no css-what advisory; npm ci, build, build:app and the tests pass on the updated lockfile |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-22: #52 and #57 merged; css-what 8.1.0 on main; npm audit 0 vulnerabilities on 2026-12-22; main a6dc3cc CI green. 2026-12-20: opened; first step B-004-T01. 2026-12-21 (B-004-T02): No test: a lockfile-only advisory fix has no code to test; manual check: npm audit before #52 reported css-what 8.0.0 and after it 0 vulnerabilities; CI runs npm run deps:audit (.github/workflows/ci.yml:37) for production dependencies.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-20 |
+| Verification | 2026-12-22: npm audit --package-lock-only on main a6dc3cc: 0 vulnerabilities; CI build, build:app and tests green |
 | Reviewed | 2026-12-20 |
 
 </details>

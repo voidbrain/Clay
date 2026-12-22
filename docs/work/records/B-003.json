@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "id": "B-003",
-  "kind": "bug",
-  "title": "clay:compare loses the live screenshot and then always fails after one failed run",
-  "priority": "P3",
-  "opened": "2026-12-20",
-  "reviewed": "2026-12-20"
-}

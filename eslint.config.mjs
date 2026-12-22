@@ -52,6 +52,7 @@ export default tseslint.config(
       'tools/merge-when-green.mjs',
       'tools/new.mjs',
       'tools/overlap.mjs',
+      'tools/passed-tree.mjs',
       'tools/quiet-reporter.mjs',
       'tools/reconcile-draft.mjs',
       'tools/reconcile-preview.mjs',

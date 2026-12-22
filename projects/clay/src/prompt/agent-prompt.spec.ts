@@ -174,6 +174,35 @@ describe('ClayAgentPrompt (F-004-T03)', () => {
     expect(card).toContain('A line that ends in … goes on in the next one');
   });
 
+  it('writes hidden characters of the change as codes, and approves the text as it is (B-006-T01)', async () => {
+    const after = page.replace('3 relays up', '\u202E3 relays up');
+    const { el, said, decide } = await open({
+      change: change({ after, summary: 'moc\u202E.live' }),
+    });
+    expect(el.querySelector('bx-proposal-card')!.textContent).toContain('"[U+202E]3 relays up"');
+    expect(el.querySelector('bx-proposal-card')!.textContent).toContain('moc[U+202E].live');
+    expect(el.querySelectorAll('clay-spec-renderer')[1]!.textContent).toContain(
+      '[U+202E]3 relays up',
+    );
+    expect(el.textContent).not.toContain('\u202E');
+    await decide('Approve');
+    expect(said.approve).toEqual([after]);
+
+    const name = board.replace('Relay north', 'Relay\u200B north');
+    const shown = await open({
+      name: 'relay-mesh.board.json',
+      source: board,
+      change: { before: board, after: name, summary: 'x' },
+    });
+    expect(shown.el.querySelectorAll('clay-board')[1]!.textContent).toContain(
+      'Relay[U+200B] north',
+    );
+
+    const part = page.replace('"detail"', '"de\u200Btail"');
+    const broken = await open({ change: change({ after: part }) });
+    expect(broken.el.querySelector('bx-alert')!.textContent).toContain('de[U+200B]tail');
+  });
+
   it('shows a board before and after, both to look at only', async () => {
     const after = board.replace('Relay north', 'Relay west');
     const { el, said, decide } = await open({

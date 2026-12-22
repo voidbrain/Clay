@@ -3,6 +3,7 @@
  * Framework-free: no Angular imports here.
  */
 import type { ProposalSurface } from '@voidbrain/bricks/contract';
+import { visible } from './visible';
 
 export type DiffLine = NonNullable<ProposalSurface['props']['diff']>[number];
 
@@ -23,17 +24,26 @@ interface Line {
 const sameLine = (a: Line | undefined, b: Line | undefined) =>
   a?.text === b?.text && a?.goesOn === b?.goesOn;
 
+/** A mark JSON puts between values, but not the start of a code that `visible` wrote. */
+const MARK = String.raw`(?!\[U\+[0-9A-F]+\])[,{}[\]]`;
+const PIECE = new RegExp(String.raw`(?:\[U\+[0-9A-F]+\]|(?!${MARK})[^])*(?:(?:${MARK})+|$)`, 'g');
+
 /** A long line in pieces, cut where JSON has a mark, so that an edit changes only the pieces it touches. */
 function piecesOf(line: string): Line[] {
   if (line.length <= DIFF_TEXT) return [{ text: line, goesOn: false }];
-  const texts = (line.match(/[^,{}[\]]*[,{}[\]]+|[^,{}[\]]+$/g) ?? []).flatMap(
-    (part) => part.match(new RegExp(`.{1,${DIFF_TEXT - 1}}`, 'gs')) ?? [],
-  );
+  const texts = (line.match(PIECE) ?? [])
+    .filter(Boolean)
+    .flatMap((part) => part.match(new RegExp(`.{1,${DIFF_TEXT - 1}}`, 'gs')) ?? []);
   return texts.map((text, i) => ({ text, goesOn: i < texts.length - 1 }));
 }
 
 const linesOf = (text: string) =>
-  text === '' ? [] : text.replace(/\n$/, '').split('\n').flatMap(piecesOf);
+  text === ''
+    ? []
+    : text
+        .replace(/\n$/, '')
+        .split('\n')
+        .flatMap((line) => piecesOf(visible(line, 'all')));
 
 /** Every line of both texts, in order: kept, removed or added (longest common subsequence). */
 function allLines(before: Line[], after: Line[]): DiffLine[] {

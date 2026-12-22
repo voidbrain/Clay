@@ -20,6 +20,7 @@ import { ClayBoard } from '../board/clay-board';
 import { ClaySpecRenderer, checkRenderable } from '../render/spec-renderer';
 import { parseBoardFile, serializeBoardFile } from '../spec/board';
 import { changedLines } from '../spec/diff';
+import { visible } from '../spec/visible';
 
 /** An agent's change to the open file: its text when the run started, its text now, and what the agent says of it. */
 export interface AgentChange {
@@ -114,10 +115,16 @@ function specOf(text: string): unknown {
   }
 }
 
+/** A copy to look at: every text in it with its hidden characters as codes. */
+const shown = <T>(value: T) =>
+  JSON.parse(JSON.stringify(value), (_, v: unknown) =>
+    typeof v === 'string' ? visible(v) : v,
+  ) as T;
+
 /** A board to look at only: its text with `readOnly` set. */
 function lookOnly(text: string): string {
   const r = parseBoardFile(text);
-  return r.ok ? serializeBoardFile({ ...r.file, readOnly: true }) : text;
+  return r.ok ? serializeBoardFile({ ...shown(r.file), readOnly: true }) : text;
 }
 
 let nextPrompt = 0;
@@ -246,7 +253,7 @@ export class ClayAgentPrompt {
     const c = this.change();
     if (!c) return [];
     const errors = errorsOf(this.name(), c.after);
-    return errors.length ? errors : this.broken();
+    return (errors.length ? errors : this.broken()).map((e) => visible(e));
   });
   private readonly blocked = computed(() => this.stale() || this.errors().length > 0);
   private readonly answeredChange = signal<AgentChange | null>(null);
@@ -265,7 +272,7 @@ export class ClayAgentPrompt {
     // A new surface takes the card's choice back: an Approve picked before the change was blocked does not stay.
     this.blocked();
     if (!c || !d || !d.lines.length) return null;
-    const said = c.summary.trim() || w.noSummary;
+    const said = visible(c.summary.trim()) || w.noSummary;
     const cut =
       (d.split ? ` ${w.split}` : '') +
       (d.hidden ? ` ${w.hidden.replace('{n}', String(d.hidden))}` : '');
@@ -290,7 +297,7 @@ export class ClayAgentPrompt {
     ].map(({ label, text, after }) =>
       board
         ? { label, after, board: lookOnly(text) }
-        : { label, after, board: '', spec: specOf(text) },
+        : { label, after, board: '', spec: shown(specOf(text) ?? null) },
     );
   });
   protected readonly reasonId = `clay-agent-reason-${nextPrompt++}`;

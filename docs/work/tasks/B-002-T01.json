@@ -4,11 +4,12 @@
   "parent": "B-002",
   "title": "Treat version 2 board item kinds in boardToSpec, starting with a failing test",
   "goal": "Treat version 2 board item kinds in boardToSpec, starting with a failing test",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "boardToSpec writes no proposed part and no Bricks proposal for a text label or a project card (each kind gets a stated treatment: left out, or mapped to a named Bricks part); a test with invented version 2 boards covers each item kind",
     "2026-12-21 (repo lane triage, owner \"open steps can be done?\"): every prerequisite met; set ready for an agent claim",
-    "2026-12-21, implemented on branch fix/b002-board-v2-kinds (clay-lane): failing test committed first (a version 2 board with text labels, a project card, a group and a note gave bx-settings and bx-relay proposals); boardToSpec now turns only box and group items into parts. Stated treatment: note and text are remarks, a project card points at another project, both left out with no proposal; the same allowlist leaves out Bricks 0.35.0 ellipse and line items (drawing aids), which this branch cannot type while main pins 0.34.0. Assumption, cheap to undo: an ellipse is not a part"
+    "2026-12-21, implemented on branch fix/b002-board-v2-kinds (clay-lane): failing test committed first (a version 2 board with text labels, a project card, a group and a note gave bx-settings and bx-relay proposals); boardToSpec now turns only box and group items into parts. Stated treatment: note and text are remarks, a project card points at another project, both left out with no proposal; the same allowlist leaves out Bricks 0.35.0 ellipse and line items (drawing aids), which this branch cannot type while main pins 0.34.0. Assumption, cheap to undo: an ellipse is not a part",
+    "Closed 2026-12-22 (closing sweep): #53 merged in train #55, review APPROVE at 916dfbd; main a6dc3cc green, all CI steps run; from-board.ts turns only box, ellipse and group into parts (PART_KINDS) and from-board.spec.ts covers text, project, note, ellipse and line. Superseded part: an ellipse is a part since B-002-T03 (owner trial b)"
   ],
   "dependsOn": [],
   "resources": [
@@ -26,9 +27,9 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "1.5 h agent",
+    "estimate": "0 h left: closed 2026-12-22",
     "basis": "Estimated 2026-12-20 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-20",
+    "reviewed": "2026-12-22",
     "agentHours": 0
   },
   "category": "code",
@@ -44,6 +45,10 @@
     {
       "pr": 53,
       "note": "implemented"
+    },
+    {
+      "pr": 68,
+      "note": "closing sweep 2026-12-22"
     }
   ],
   "areas": [

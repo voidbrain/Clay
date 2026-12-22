@@ -13,7 +13,8 @@
     "2026-12-15, skipped by queue CL2 (branch queue/cl2-1215): its first acceptance is a vision-model evaluation on invented sketches, a real model run this queue may not make; the conversion is wired only after that evaluation. F-003-T01's boardToSpec (implemented on the same branch) is where a sketch read as a board will turn into a spec",
     "Owner 2026-12-21 in chat (via the coordinator): \"clay f003t02 ok\": the vision-model evaluation may run, on invented sketches only; the owner's private photo comes later, read from outside the repository and never committed. Proposed model (local first): gemma4:12b through the local Ollama (vision capability, already installed), with gemma4:26b as the larger local comparison; a hosted model only if both fail the invented cases. Not run in the 2026-12-21 triage pass",
     "2026-12-21: ready (triage via the coordinator): dependencies F-002-T01 and F-001-T01 closed, owner OK recorded (\"clay f003t02 ok\"), evaluation local on invented sketches only, no wait on a person or another repository",
-    "2026-12-21, implemented on branch feat/f003-t02-sketch (claude-clay-1221). Evaluation first, on six invented sketches rendered as pencil drawings (method, cases and results in docs/design/sketch-evaluation.md; rerun with npm run clay:sketch-eval). gemma4:26b: 24/24 items found, 23 right kind, 24 right group, 24 placed, 45 s. gemma4:12b: 24/24 found, 23 kind, 22 group, 24 placed, 64 s. No hosted model needed. Assumption, cheap to undo: gemma4:26b is the default (better grouping, faster here; 16 GB) and --model gemma4:12b is the lighter fallback. Wired: npm run clay:sketch -- <photo.png|.jpg> <path>/<id>.board.json writes a board that validates (examples/boards/fleet-sketch.board.json, from a JPEG of an invented sketch); boardToSpec turns it into parts (from-board.spec.ts). The photo is only read, never copied. Tests: projects/clay-app/test/sketch.test.ts and from-board.spec.ts. Still to do: the first real test, the owner's photo of NERV's river, read from outside the repository (the owner names the file; an agent runs clay:sketch on it)"
+    "2026-12-21, implemented on branch feat/f003-t02-sketch (claude-clay-1221). Evaluation first, on six invented sketches rendered as pencil drawings (method, cases and results in docs/design/sketch-evaluation.md; rerun with npm run clay:sketch-eval). gemma4:26b: 24/24 items found, 23 right kind, 24 right group, 24 placed, 45 s. gemma4:12b: 24/24 found, 23 kind, 22 group, 24 placed, 64 s. No hosted model needed. Assumption, cheap to undo: gemma4:26b is the default (better grouping, faster here; 16 GB) and --model gemma4:12b is the lighter fallback. Wired: npm run clay:sketch -- <photo.png|.jpg> <path>/<id>.board.json writes a board that validates (examples/boards/fleet-sketch.board.json, from a JPEG of an invented sketch); boardToSpec turns it into parts (from-board.spec.ts). The photo is only read, never copied. Tests: projects/clay-app/test/sketch.test.ts and from-board.spec.ts. Still to do: the first real test, the owner's photo of NERV's river, read from outside the repository (the owner names the file; an agent runs clay:sketch on it)",
+    "2026-12-22, kept implemented (closing sweep): the evaluation and clay:sketch are on main (#64, APPROVE at 416c1b7, CI green); missing: the first real test on the owner's sketch of NERV's river. Owner: photograph the sketch, keep it outside every repository and give an agent its path; the agent runs clay:sketch on it"
   ],
   "dependsOn": [
     "F-002-T01",
@@ -68,6 +69,10 @@
     {
       "pr": 64,
       "note": "implemented"
+    },
+    {
+      "pr": 68,
+      "note": "closing sweep 2026-12-22"
     }
   ]
 }

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "B-006-T01",
+  "parent": "B-006",
+  "title": "Failing tests first: invisible and direction-changing characters show as codes in the agent's change",
+  "goal": "Failing tests first: invisible and direction-changing characters show as codes in the agent's change",
+  "status": "planned",
+  "acceptance": [
+    "The diff and the shown mock write such characters as codes, [U+202E]; Italian accents and emoji stay as they are."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "app"
+  ]
+}

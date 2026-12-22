@@ -79,6 +79,18 @@ describe('changedLines (F-004-T03)', () => {
     });
   });
 
+  it('shows characters nobody can see, also on a very long line (B-006-T01)', () => {
+    expect(changedLines('relay\n', 're\u200Blay\n').lines).toEqual([
+      { kind: 'remove', text: 'relay' },
+      { kind: 'add', text: 're[U+200B]lay' },
+    ]);
+    const long = JSON.stringify(Array.from({ length: 200 }, (_, i) => `item ${i}`));
+    const { lines } = changedLines(long, long.replace('item 9"', '\u202Eitem 9"'));
+    expect(lines.filter((l) => l.kind === 'add').map((l) => l.text)).toEqual([
+      '"[U+202E]item 9",…',
+    ]);
+  });
+
   it('stays fast on two large files that share nothing', () => {
     const started = Date.now();
     const many = (word: string) => text(Array.from({ length: 20_000 }, (_, i) => word + i));

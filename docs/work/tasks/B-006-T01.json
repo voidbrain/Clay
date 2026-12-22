@@ -4,13 +4,18 @@
   "parent": "B-006",
   "title": "Failing tests first: invisible and direction-changing characters show as codes in the agent's change",
   "goal": "Failing tests first: invisible and direction-changing characters show as codes in the agent's change",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "The diff and the shown mock write such characters as codes, [U+202E]; Italian accents and emoji stay as they are."
+    "The diff and the shown mock write such characters as codes, [U+202E]; Italian accents and emoji stay as they are.",
+    "2026-12-22, implemented, tests failing first: hidden and direction-changing characters are codes in the diff, the agent's summary, the error lines and the mock shown before and after; the approved text stays as the agent wrote it. The diff also shows a return character, special spaces and an accent kept apart from its letter. Not covered: letters of another alphabet that look like Latin ones, and right-to-left letters (Hebrew, Arabic), which turn the text around them without a mark"
   ],
   "dependsOn": [],
   "resources": [
-    "AGENTS.md"
+    "projects/clay/src/spec/visible.ts",
+    "projects/clay/src/spec/visible.spec.ts",
+    "projects/clay/src/spec/diff.ts",
+    "projects/clay/src/spec/diff.spec.ts",
+    "projects/clay/src/prompt/**"
   ],
   "capabilities": [
     "bounded-edit"
@@ -27,10 +32,17 @@
     "estimate": "1 h agent",
     "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
     "reviewed": "2026-12-22",
-    "agentHours": 1
+    "agentHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 70,
+      "note": "implemented"
+    }
+  ],
   "areas": [
     "app"
   ]

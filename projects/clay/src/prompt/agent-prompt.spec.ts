@@ -198,9 +198,9 @@ describe('ClayAgentPrompt (F-004-T03)', () => {
       'Relay[U+200B] north',
     );
 
-    const part = page.replace('"bx-data-table"', '"bx-data\u200B-table"');
+    const part = page.replace('"detail"', '"de\u200Btail"');
     const broken = await open({ change: change({ after: part }) });
-    expect(broken.el.querySelector('bx-alert')!.textContent).toContain('bx-data[U+200B]-table');
+    expect(broken.el.querySelector('bx-alert')!.textContent).toContain('de[U+200B]tail');
   });
 
   it('shows a board before and after, both to look at only', async () => {

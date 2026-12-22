@@ -59,6 +59,7 @@ describe('changedLines (F-004-T03)', () => {
     expect(added.join('')).toContain('"link":"https://example.com"');
     expect(hidden).toBe(0);
     expect(split).toBe(true);
+    expect(changedLines('', line).lines.at(-1)!.text).not.toBe('');
     expect(lines.every((l) => l.text.length <= 500)).toBe(true);
     expect(changedLines('a\n', 'b\n').split).toBe(false);
   });

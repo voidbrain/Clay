@@ -42,6 +42,14 @@ npm run clay:open -- ../NERV/clay/pages/<id>.page.json --theme simple --mode dar
 
 Options: `--theme` (`base`, `plain`, `eva`, `simple`; default `base`), `--mode` (`light` or `dark`; default `light`), `--sizes` (widths in px, default `1440,390`), `--port` (default 4310). A page spec is only shown; a board edited there is saved to its file after each edit, only when it passes the board rules (Bricks' board surface version 2: boxes, notes, groups, text labels, project cards, resizing, and arrows solid, dashed or dotted with ends on a side). Examples use invented data only.
 
+## Ask a coding agent
+
+`clay-agent-prompt` (in the library) takes a task for a coding agent and shows its change to the open mock: the diff, and the mock before and after. The owner approves it, rejects it, or asks for another version; a change that does not load, or whose file changed in the meantime, cannot be approved. Until the host sets `connected`, the prompt says that no agent is connected and takes no task. The host starts the run and saves the approved text: 𖣂 NERV's page will, Clay itself starts no agent. To look at it with an invented change, open the example and go to `/?agent`:
+
+```bash
+npm run clay:open -- examples/pages/relay-status.page.json --port 4320   # then http://127.0.0.1:4320/?agent
+```
+
 ## Ecosystem schema
 
 `npm run clay:seed` writes a new board with one 🧱 Bricks project card per repository in a solution's `.solution.json` (🚦 Coordinator's, read from its `origin/main`, never copied into Clay): the solution first, then its repositories, each with its emoji and label and an empty description, four to a row. It never overwrites a board; open the board with `clay:open` to draw on it.

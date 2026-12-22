@@ -43,5 +43,11 @@
   "areas": [
     "app"
   ],
-  "category": "code"
+  "category": "code",
+  "prs": [
+    {
+      "pr": 74,
+      "note": "recorded"
+    }
+  ]
 }

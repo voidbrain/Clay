@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-022",
+  "kind": "feature",
+  "title": "Clay runs as an installed app on the Mac, and its first page lists the boards",
+  "priority": "P2",
+  "opened": "2026-12-22",
+  "reviewed": "2026-12-22"
+}

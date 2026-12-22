@@ -6,30 +6,37 @@
 // The `v` flag needs a newer language target than Angular's build, so these are not literals.
 /** An emoji, whole: its joiners and variation marks belong to it. */
 const EMOJI = String.raw`\p{RGI_Emoji}`;
-/** Formatting and direction marks, characters drawn as nothing, private ones and halves of a character. */
-const HIDDEN = String.raw`\p{Cf}\p{Default_Ignorable_Code_Point}\p{Co}\p{Cs}`;
+/** Formatting and direction marks, characters drawn as nothing, private ones, halves of a character, a blank sign. */
+const HIDDEN = String.raw`\p{Cf}\p{Default_Ignorable_Code_Point}\p{Co}\p{Cs}\u2800`;
 const IN_TEXT = new RegExp(`(${EMOJI})|[${HIDDEN}]`, 'gv');
-/**
- * For comparing: also control characters, spaces other than the usual one, an accent kept apart from its letter, and
- * the start of a code that is written out in the text, so that two different texts never look the same.
- */
+/** Also control characters and spaces other than the usual one: in a diff they count. */
+const UNSEEN = String.raw`[[${HIDDEN}\p{Cc}\p{Z}]--[ \t]]`;
+const UNSEEN_ONE = new RegExp(UNSEEN, 'v');
+/** What a diff looks at: an emoji, the start of a code written out in the text, a sign with its marks, any other sign. */
 const IN_DIFF = new RegExp(
-  String.raw`(${EMOJI})|\p{L}\p{M}+|\[(?=U\+[0-9A-F]{4,6}\])|[[${HIDDEN}\p{Cc}\p{Z}]--[ \t]]`,
+  String.raw`(${EMOJI})|\[(?=U\+[0-9A-F]{4,6}\])|\P{M}\p{M}+|${UNSEEN}|[^\x00-\x7f]`,
   'gv',
 );
 
-const codes = (text: string) =>
-  [...text]
-    .map((c) => `[U+${c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, '0')}]`)
-    .join('');
+const code = (c: string) => `[U+${c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, '0')}]`;
 
-/** The text with its hidden characters as codes; `all` for a diff, where line breaks and special spaces count too. */
+/** A sign with its marks: unseen ones as codes, and what Unicode also writes another way that looks the same. */
+function sign(found: string): string {
+  if (found === '[') return code(found);
+  const usual = found.normalize('NFC') === found;
+  return [...found]
+    .map((c, i) =>
+      UNSEEN_ONE.test(c) || (!usual && (i > 0 || c.normalize('NFC') !== c)) ? code(c) : c,
+    )
+    .join('');
+}
+
+/**
+ * The text with its hidden characters as codes. `all` is for a diff: line breaks, special spaces and an accent kept
+ * apart from its letter count too, so that two texts which differ in one of these never look the same.
+ */
 export function visible(text: string, which: 'hidden' | 'all' = 'hidden'): string {
-  return text.replace(which === 'all' ? IN_DIFF : IN_TEXT, (found, emoji?: string) => {
-    if (emoji) return found;
-    if (!/^\p{L}\p{M}/u.test(found)) return codes(found);
-    // an accent that Unicode has with its letter looks the same apart; other marks are how the language is written
-    const [letter, ...marks] = found;
-    return found.normalize('NFC') === found ? found : letter + codes(marks.join(''));
-  });
+  return which === 'all'
+    ? text.replace(IN_DIFF, (found, emoji?: string) => (emoji ? found : sign(found)))
+    : text.replace(IN_TEXT, (found, emoji?: string) => (emoji ? found : code(found)));
 }

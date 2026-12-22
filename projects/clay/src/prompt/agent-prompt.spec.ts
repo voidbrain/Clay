@@ -120,6 +120,11 @@ describe('ClayAgentPrompt (F-004-T03)', () => {
     const same = await open({ change: change({ after: page }) });
     expect(same.el.textContent).toContain('The run changed nothing in this file.');
     expect(same.el.querySelector('bx-proposal-card')).toBeNull();
+    // nothing to answer, so the next task can start
+    const field = same.el.querySelector<HTMLInputElement>(
+      'bx-composer input, bx-composer textarea',
+    )!;
+    expect(field.disabled).toBe(false);
   });
 
   it("speaks the host's words", async () => {

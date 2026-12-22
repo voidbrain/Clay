@@ -4,11 +4,12 @@
   "parent": "F-004",
   "title": "The Claude prompt runs a coding agent on the mock spec and shows the diff to approve",
   "goal": "Let a coding agent change a mock with the owner approving the diff",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "Owner 2026-12-10 in chat: Clay plans mocks and boards before pages are built, used by NERV (a page) and later by Blueprints; \"plan but dont change priority\": planned at the bottom of the solution order",
     "A prompt in Clay starts a coding agent run on the mock spec; its change is shown as a diff the owner approves or rejects before it is saved",
-    "Tests cover approve and reject with an invented change"
+    "Tests cover approve and reject with an invented change",
+    "2026-12-22, implemented: clay-agent-prompt in @voidbrain/clay takes the task and hands it to its host, shows the change as a diff (bx-proposal-card) and the mock before and after, and gives the new text only when the owner approves; a stale or invalid change cannot be approved. Unit tests cover approve and reject with an invented change; the example at /?agent passes a keyboard run and axe at 1440 and 390 px. Clay starts no agent itself (docs/design/prompts.md, agreed): the run, and saving or merging what was approved, is NERV's side, not built yet, so no real run was tried. The owner has not looked at it"
   ],
   "dependsOn": [
     "F-004-T01",
@@ -45,12 +46,18 @@
     "estimate": "4 h agent",
     "basis": "Estimated 2026-12-10 from the owner's chat; not a measurement.",
     "reviewed": "2026-12-10",
-    "agentHours": 4,
+    "agentHours": 0,
     "baselineAgentHours": 4,
     "estimateAgentHours": 4
   },
   "areas": [
     "app"
   ],
-  "category": "code"
+  "category": "code",
+  "prs": [
+    {
+      "pr": 69,
+      "note": "implemented"
+    }
+  ]
 }

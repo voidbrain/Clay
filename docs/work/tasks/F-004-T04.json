@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "F-004-T04",
+  "parent": "F-004",
+  "title": "MCP server: a dry run of operations on a mock or a board returns the result without writing it",
+  "goal": "A proposed change can be shown before it is written",
+  "status": "planned",
+  "acceptance": [
+    "Split from F-004-T02 on 2026-12-22 (its acceptance of 2026-12-15, docs/design/prompts.md): 𖣂 NERV needs the dry run before the prompt exists",
+    "The page-spec operations and edit_board take a dry run: validated as a real call, they return the resulting spec or board and the file stays byte-identical; a refused operation gives the same reason as a real call",
+    "Failing tests first for a valid and a refused operation on a page spec and on a board"
+  ],
+  "dependsOn": [
+    "F-001-T03",
+    "F-001-T08"
+  ],
+  "resources": [
+    "projects/clay-mcp/**",
+    "docs/work/records/F-004.md"
+  ],
+  "capabilities": [
+    "typescript",
+    "mcp"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private photos in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "npm run build",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner",
+    "A missing Bricks part is a Bricks record first (Bricks first), never a Clay-only part"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 1
+  },
+  "areas": [
+    "app"
+  ],
+  "category": "code"
+}

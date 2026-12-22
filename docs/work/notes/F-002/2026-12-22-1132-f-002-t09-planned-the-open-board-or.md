@@ -1,0 +1,1 @@
+F-002-T09 planned (the open board or mock shows another's change without a reload), from the owner's question of 2026-12-22 about working on a board together with an agent. Lost edits, AUD-P1 of the 2026-12-20 audit, are B-005.

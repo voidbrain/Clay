@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "F-022-T01",
+  "parent": "F-022",
+  "title": "First page: the boards and mocks of the owner's folders, each opens",
+  "goal": "First page: the boards and mocks of the owner's folders, each opens",
+  "status": "planned",
+  "acceptance": [
+    "Opened without a file, the app shows the boards and mocks of the folders the owner named in a local settings file, by name and last change, and a tap opens one; `npm run clay:open -- <file>` keeps working as today",
+    "Only files of those folders open or are saved: another path, a link out of them or a name with .. is refused, with a test for each; an edit is saved to its own file only when it passes the board rules, as today",
+    "Existing Bricks parts, an empty state without folders, axe clean at 1440 px and 390 px; tests first"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "projects/clay-app"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. The server and the viewer exist; the list and the folder check are new. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 1.5,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "app"
+  ]
+}

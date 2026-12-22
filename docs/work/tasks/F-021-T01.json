@@ -9,10 +9,11 @@
     "After the Harness release that carries project-harness:F-164-T01: verification is on at the records level and CI runs the plan step; these take its condition: the tests, the browser install, the axe pass and the browser tests",
     "Read projects/clay-app/test/open.test.ts, which names docs/. What a test reads is given a fixture, listed in notRecords or run on every PR; a records change that breaks a test turns its own PR red",
     "Shown by one CI run of each: a records-only PR (heavy steps skipped, all check names reported) and a code PR (everything ran); no job is renamed and no repository setting changes",
-    "2026-12-22, implemented with the reconcile to 14.12.0 (F-023-T01): verification is on at the records level; the library, MCP server and mock app tests, the coverage table, the type check, both builds, the browser install, the axe pass and the browser tests take the plan's and the tree's condition. All but the browser steps were run without docs/work, docs/archive, docs/audits and docs/BACKLOG.md and passed; no file of the browser tests names docs/, so notRecords is empty. Open: one CI run of each kind"
+    "2026-12-22, implemented with the reconcile to 14.13.0 (F-023-T01): verification is on at the records level; the library, MCP server and mock app tests, the coverage table, the type check, both builds, the browser install, the axe pass and the browser tests take the plan's and the tree's condition. All but the browser steps were run without docs/work, docs/archive, docs/audits and docs/BACKLOG.md and passed; no file of the browser tests names docs/, so notRecords is empty. Open: one CI run of each kind"
   ],
   "dependsOn": [
-    "project-harness:F-164-T01"
+    "project-harness:F-164-T01",
+    "F-023-T01"
   ],
   "resources": [
     "AGENTS.md"

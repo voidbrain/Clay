@@ -2,19 +2,22 @@
   "version": 1,
   "id": "F-004-T02",
   "parent": "F-004",
-  "title": "The Misato prompt edits the mock through the MCP operations",
-  "goal": "Change a mock by asking NERV's assistant",
+  "title": "The Misato prompt edits the open mock or board through the MCP operations",
+  "goal": "Change a mock or a board by asking NERV's assistant",
   "status": "planned",
   "acceptance": [
     "Owner 2026-12-10 in chat: Clay plans mocks and boards before pages are built, used by NERV (a page) and later by Blueprints; \"plan but dont change priority\": planned at the bottom of the solution order",
     "A prompt in Clay sends the request to Misato through NERV; Misato's changes reach the mock only through the MCP operations, validated and attributed",
     "Tests with an invented request cover an accepted and a refused change",
     "2026-12-15 (from F-004-T01's design note, docs/design/prompts.md): the MCP server needs a dry run (validate operations and return the resulting spec without writing it), so the owner sees the mock after Misato's operations and chooses Apply or Discard before anything is written",
-    "2026-12-15, skipped by queue CL2 (branch queue/cl2-1215): docs/design/prompts.md (F-004-T01) still waits for the owner to agree or change it, an owner question with no recorded answer, and the Misato prompt reaches Misato only through NERV, whose side (Misato connected to Clay's MCP server, the dry run and Apply or Discard; nerv:F-175-T04) is not built; nothing is worked around locally"
+    "2026-12-15, skipped by queue CL2 (branch queue/cl2-1215): docs/design/prompts.md (F-004-T01) still waits for the owner to agree or change it, an owner question with no recorded answer, and the Misato prompt reaches Misato only through NERV, whose side (Misato connected to Clay's MCP server, the dry run and Apply or Discard; nerv:F-175-T04) is not built; nothing is worked around locally",
+    "Owner 2026-12-22 in chat: \"clay board is only for human, in nerv will be too + agent chat to work together?\": the prompt works under an open board as well as under a mock (page spec); on a board Misato's changes are edit_board operations",
+    "2026-12-22: the dry run is now its own step, F-004-T04. This step owns Clay's side only: the component shows the proposed operations and the result, with Apply and Discard, and hands the request and the answer to its host; its tests use a fake host. 𖣂 NERV connects Misato (its own backlog), and this step does not wait for it"
   ],
   "dependsOn": [
     "F-004-T01",
-    "F-001-T03"
+    "F-001-T08",
+    "F-004-T04"
   ],
   "resources": [
     "projects/clay/**",
@@ -38,10 +41,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "4 h agent",
-    "basis": "Estimated 2026-12-10 from the owner's chat; not a measurement.",
-    "reviewed": "2026-12-10",
-    "agentHours": 4,
+    "estimate": "3 h agent",
+    "basis": "Estimated 2026-12-10 from the owner's chat; 1 h moved to F-004-T04 on 2026-12-22. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 3,
     "baselineAgentHours": 4,
     "estimateAgentHours": 4
   },
@@ -56,6 +59,10 @@
     },
     {
       "pr": 26,
+      "note": "recorded"
+    },
+    {
+      "pr": 74,
       "note": "recorded"
     }
   ]

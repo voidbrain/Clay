@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "B-005-T01",
+  "parent": "B-005",
+  "title": "Failing test first: the open board saves its edit as an operation, so two edits at once are both kept",
+  "goal": "No edit on an open board is lost to another one",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-22 in chat: \"clay board is only for human, in nerv will be too + agent chat to work together?\"",
+    "Cause: clay-board applies the owner's operation to the copy it loaded and the page PUTs the whole board (projects/clay/src/board/clay-board.ts, projects/clay-app/src/open.ts), so it overwrites what anybody else saved since. Audit 2026-12-20: A3, proposal AUD-P1",
+    "The page sends the operation (Bricks' BoardOp) and the server applies it to the file as it is now, all or nothing, as the MCP server's edit_board already does; both writers check that the file did not change between their read and their write, and try again when it did",
+    "An operation that no longer applies (its item was deleted) is refused with its reason, and the page then shows the file as saved",
+    "Committed failing first: a browser test edits in two size frames, and another edits in the page while edit_board changes the same file; the file keeps every edit"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "projects/clay/src/board/**",
+    "projects/clay-app/**",
+    "projects/clay-mcp/**",
+    "docs/work/records/B-005.md"
+  ],
+  "capabilities": [
+    "typescript",
+    "angular",
+    "mcp",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private photos in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "npm run build",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner",
+    "A missing Bricks part is a Bricks record first (Bricks first), never a Clay-only part"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 2
+  },
+  "areas": [
+    "app"
+  ],
+  "category": "code",
+  "prs": [
+    {
+      "pr": 74,
+      "note": "recorded"
+    }
+  ]
+}

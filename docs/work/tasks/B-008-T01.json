@@ -34,7 +34,12 @@
     "agentHours": 0.25
   },
   "category": "docs",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 76,
+      "note": "recorded"
+    }
+  ],
   "areas": [
     "mocks-and-mcp"
   ]

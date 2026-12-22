@@ -4,7 +4,7 @@ Current work ledger, reviewed 22 December 2026 against main `a6dc3cc`. Closing s
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 24.5 h across 16 open steps of 7 features and 2 other records. Generated from the task files.
+**Remaining effort:** 27.25 h across 18 open steps of 8 features and 2 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -189,6 +189,48 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Opened | 2026-12-11 |
 | Verification | Pending |
 | Reviewed | 2026-12-11 |
+
+</details>
+
+---
+
+### <a id="f-022"></a>[✨ F-022](#top)
+
+**Clay runs as an installed app on the Mac, and its first page lists the boards**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 2.75 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-022-T01 — First page: the boards and mocks of the owner's folders, each opens (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-22 in chat: "on nerv or standalone a dashboard to open apps? even run if npm not running?", then "launcher ok". NERV plans one Apps page (nerv:F-265) that starts, stops and opens each app without a terminal. Today `npm run clay:open -- <file>` builds in the checkout and serves that one file until Ctrl-C. |
+| **Reproduce** | Without a terminal, open http://127.0.0.1:4310: nothing answers. With one, only the file named at the start opens. |
+| **Check** | One command installs a built copy outside the checkout; it starts and stops without npm, answers with its name, version and last use, and its first page lists the boards and mocks of the folders the owner named; an edit is saved to its own file as today. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-022-t01"></a>F-022-T01 — First page: the boards and mocks of the owner's folders, each opens | 1.5 h | 0 h | 1.5 h | Planned | — | [F-022-T02](#f-022-t02) | app | [PR #72](https://github.com/voidbrain/Clay/pull/72) recorded |
+| 🟡 Medium | <a id="f-022-t02"></a>F-022-T02 — Install, start and stop Clay without npm | 1.25 h | 0 h | 1.25 h | Planned | [F-022-T01](#f-022-t01) | — | app | [PR #72](https://github.com/voidbrain/Clay/pull/72) recorded |
+| 🟡 Medium | **Total** | 2.75 h | 0 h (0 of 2 steps recorded) | 2.75 h | 0 of 2 completed | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-022.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-022-T01: [PR #72](https://github.com/voidbrain/Clay/pull/72) recorded · F-022-T02: [PR #72](https://github.com/voidbrain/Clay/pull/72) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
 
 </details>
 

@@ -4,11 +4,12 @@
   "parent": "B-004",
   "title": "Write the no-test reason for the css-what lockfile fix in the record",
   "goal": "Write the no-test reason for the css-what lockfile fix in the record",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Fresh-context review of Clay #51-#54 (2026-12-21, via the coordinator), should-fix: B-004-T01 (#52) has no committed test and its record does not use the rule's form (docs/backlog/records.md, \"A bug fix starts with a failing test\")",
     "B-004's record gives `No test: <reason and manual check>`: a lockfile-only advisory fix has no code to test; the check is npm audit (0 vulnerabilities after #52), and CI runs npm run deps:audit (.github/workflows/ci.yml:37) for production dependencies",
-    "2026-12-21, implemented on branch records/b004-t02-no-test (clay-lane): B-004-T01's #52 evidence note and B-004's notes carry the No test line"
+    "2026-12-21, implemented on branch records/b004-t02-no-test (clay-lane): B-004-T01's #52 evidence note and B-004's notes carry the No test line",
+    "Closed 2026-12-22 (closing sweep): #57 merged in train #60; the No test line is in B-004 notes and in B-004-T01 #52 note; CI runs deps:audit; main a6dc3cc green, all CI steps run"
   ],
   "dependsOn": [],
   "resources": [
@@ -26,8 +27,8 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent",
-    "basis": "Estimated 2026-12-21 at agent speed. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-21 at agent speed. Not a measurement. Closed 2026-12-22.",
     "reviewed": "2026-12-21",
     "agentHours": 0
   },
@@ -43,6 +44,10 @@
     {
       "pr": 57,
       "note": "implemented"
+    },
+    {
+      "pr": 68,
+      "note": "closing sweep 2026-12-22"
     }
   ]
 }

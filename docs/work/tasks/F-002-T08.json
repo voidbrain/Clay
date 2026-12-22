@@ -4,12 +4,13 @@
   "parent": "F-002",
   "title": "Move Clay to @voidbrain/bricks 0.38.0",
   "goal": "Take the released Bricks parts F-002-T02 and F-002-T06 wait for",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Found by the 2026-12-20 full audit (docs/audits/2026-12-20-full.md, finding A5): Clay pins @voidbrain/bricks 0.34.0 while 0.38.0 is on npm; 0.35.0 carries bricks:F-054-T05 (ellipse, line, lasso) and 0.37.0 carries bricks:F-056-T01 (bx-floating-panel) and bricks:F-056-T02 (bx-tool-palette), both implemented in Bricks",
     "package.json and projects/clay/package.json take ^0.38.0, the lockfile follows; RENDERABLE_PARTS, the board surface and the theme names still match Bricks; every test, the browser suite and the axe pass stay green",
     "2026-12-21 (repo lane triage, owner \"open steps can be done?\"): every prerequisite met; set ready for an agent claim (@voidbrain/bricks 0.38.0 is on npm)",
-    "2026-12-21, implemented on branch deps/f002-t08-bricks-038 (clay-lane): package.json and projects/clay/package.json take ^0.38.0, the lockfile follows (0.38.0 adds only optional peers: @xterm/xterm, @xterm/addon-fit, three); every RENDERABLE_PARTS selector is in the 0.38.0 bundle; npm test, build, build:app, check:fast and the Playwright suite with its axe passes are green locally"
+    "2026-12-21, implemented on branch deps/f002-t08-bricks-038 (clay-lane): package.json and projects/clay/package.json take ^0.38.0, the lockfile follows (0.38.0 adds only optional peers: @xterm/xterm, @xterm/addon-fit, three); every RENDERABLE_PARTS selector is in the 0.38.0 bundle; npm test, build, build:app, check:fast and the Playwright suite with its axe passes are green locally",
+    "Closed 2026-12-22 (closing sweep): #51 merged in train #55, review APPROVE at 4af4e57 (every RENDERABLE_PARTS selector in the 0.38.0 tarball); both package.json files take ^0.38.0 and the lockfile 0.38.0 on main; main a6dc3cc green, all CI steps run (tests, builds, axe and browser suites)"
   ],
   "dependsOn": [],
   "resources": [
@@ -27,9 +28,9 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
+    "estimate": "0 h left: closed 2026-12-22",
     "basis": "Estimated 2026-12-20 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-20",
+    "reviewed": "2026-12-22",
     "agentHours": 0
   },
   "category": "code",
@@ -45,6 +46,10 @@
     {
       "pr": 51,
       "note": "implemented"
+    },
+    {
+      "pr": 68,
+      "note": "closing sweep 2026-12-22"
     }
   ],
   "areas": [

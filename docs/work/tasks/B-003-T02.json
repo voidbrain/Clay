@@ -4,13 +4,14 @@
   "parent": "B-003",
   "title": "Clean up when the compare capture fails mid-run or while renaming, failing test first",
   "goal": "Clean up when the compare capture fails mid-run or while renaming, failing test first",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Fresh-context review of Clay #51-#54 (2026-12-21, via the coordinator), should-fix: the B-003 test (#54) fails before the browser starts (EADDRINUSE), so the cleanup at projects/clay-app/cli/capture.ts:115-119 never runs; a failure while renaming (capture.ts:121-125) leaves new- files behind and the server running",
     "Tests, committed first and failing without the fix: a run that fails mid-capture (for example an unreachable --url) leaves no new- files, no running server and the folder as it was; a failure while renaming leaves no new- files and no running server",
     "2026-12-21, implemented on branch fix/b003-t02-capture-cleanup (clay-lane): tests committed first in e2e/compare.spec.mts: an unreachable --url (mid-capture; passed already, covers the cleanup) and a before-1440.png that cannot be replaced (failed: new- files left and the server kept its port); the renames and the manifest write moved inside the try, so any failure removes the new- files and closes the server. Playwright 13 passed, npm test and check:fast green locally",
     "2026-12-21, review CHANGES on #58 at 45da52a: a rename failing partway (mock-1440.png a non-empty directory) left after-1440.png renamed and compare.json naming it, the original B-003 defect. Failing tests first (the probe, then a previous before kept); fix: each rename that would replace a screenshot first moves it to old-<name>, and any failure undoes the renames done, last first, then closes the server and removes the new- files; a compare.json write failure is undone the same way. Playwright 14 passed, npm test and check:fast green locally",
-    "2026-12-21, second review CHANGES on #58 at 13dbb96: compare.json written in place (a disk-full error leaves it truncated and every later run fails in readManifest); an undo rename that fails could lose after-1440.png; an old- removal failing after the commit undid the run. Failing tests first (compare.json replaced by a rename, never rewritten in place; a manifest naming a missing after file broke the run with ENOENT); fix: compare.json written to new-compare.json and moved over it last, undoable like the screenshots; a missing after file is not rotated (before null); undo is per file, falls back to a copy so every file compare.json names stays, and logs what it could not undo beside the original error; old- files are removed after the commit, best effort, never undoing it. A double rename failure and a failing old- removal cannot be produced in a test here. Playwright 16 passed, npm test and check:fast green locally"
+    "2026-12-21, second review CHANGES on #58 at 13dbb96: compare.json written in place (a disk-full error leaves it truncated and every later run fails in readManifest); an undo rename that fails could lose after-1440.png; an old- removal failing after the commit undid the run. Failing tests first (compare.json replaced by a rename, never rewritten in place; a manifest naming a missing after file broke the run with ENOENT); fix: compare.json written to new-compare.json and moved over it last, undoable like the screenshots; a missing after file is not rotated (before null); undo is per file, falls back to a copy so every file compare.json names stays, and logs what it could not undo beside the original error; old- files are removed after the commit, best effort, never undoing it. A double rename failure and a failing old- removal cannot be produced in a test here. Playwright 16 passed, npm test and check:fast green locally",
+    "Closed 2026-12-22 (closing sweep): #58 merged, review APPROVE at 8de8eac after two CHANGES; every rename is undone on failure and compare.json is replaced last; five failure tests in e2e/compare.spec.mts; main a6dc3cc green, all CI steps run"
   ],
   "dependsOn": [],
   "resources": [
@@ -28,10 +29,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent left: review fixes on #58, then its CI and landing",
-    "basis": "Estimated 2026-12-21 at agent speed; re-estimated 2026-12-21 after the #58 review (CHANGES at 45da52a). Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-21 at agent speed; re-estimated 2026-12-21 after the #58 review (CHANGES at 45da52a). Not a measurement. Closed 2026-12-22.",
     "reviewed": "2026-12-21",
-    "agentHours": 0.25,
+    "agentHours": 0,
     "estimateAgentHours": 1.5,
     "baselineAgentHours": 1
   },
@@ -47,6 +48,10 @@
     {
       "pr": 58,
       "note": "implemented"
+    },
+    {
+      "pr": 68,
+      "note": "closing sweep 2026-12-22"
     }
   ]
 }

@@ -4,7 +4,7 @@
  * cannot render without (Angular does not expose that flag at run time). Add a part here when a spec needs it.
  */
 import type { Type } from '@angular/core';
-import { BxBadge, BxCard, BxFileDrop } from '@voidbrain/bricks/components';
+import { BxBadge, BxCard, BxFileDrop, BxMeter, BxSparkline } from '@voidbrain/bricks/components';
 import { BxDataTable, BxEmptyState, BxStatusRow } from '@voidbrain/bricks/patterns';
 
 export interface RenderablePart {
@@ -17,6 +17,8 @@ export const RENDERABLE_PARTS: Readonly<Record<string, RenderablePart>> = {
   'bx-card': { component: BxCard },
   'bx-data-table': { component: BxDataTable, required: ['label', 'columns', 'rows'] },
   'bx-file-drop': { component: BxFileDrop },
+  'bx-meter': { component: BxMeter, required: ['label'] },
+  'bx-sparkline': { component: BxSparkline, required: ['label'] },
   'bx-empty-state': { component: BxEmptyState, required: ['title'] },
   'bx-status-row': { component: BxStatusRow, required: ['label', 'status'] },
 };

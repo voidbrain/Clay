@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "F-024-T01",
+  "parent": "F-024",
+  "title": "The spec renderer draws a Bricks meter and sparkline",
+  "goal": "The spec renderer draws a Bricks meter and sparkline",
+  "status": "implemented",
+  "acceptance": [
+    "A page spec with bx-meter and bx-sparkline renders both with their invented values; a missing label is named as an error, as for the other parts (render/registry.ts); the test is committed failing first",
+    "README.md names docs/design/<feature>/ as the place of a mock in a consuming project, as docs/brief.md says",
+    "2026-12-23, 2026-12-23, implemented: bx-meter and bx-sparkline in render/registry.ts, the test committed failing first (163dad5: 1 failed, 75 passed; with the change 76 passed). First used by nerv:F-215-T03's mock, drawn in Simple and Eva, dark, at 1440 and 390 px. README's examples name docs/design/<feature>/"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "projects/clay/src/render/**",
+    "README.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 0.25
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "app"
+  ]
+}

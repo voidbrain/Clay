@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "F-024-T06",
+  "parent": "F-024",
+  "title": "A page spec draws every Bricks part and a panel at its real width",
+  "goal": "A mock needs no change to Clay before it can be drawn",
+  "status": "planned",
+  "acceptance": [
+    "Every Bricks component and pattern whose required inputs are JSON data can be drawn, from one list checked against the Bricks version in use; the others are named with the reason",
+    "A spec can name the width its content has on the real page (a panel in a 395 px column of a 1440 px page) and put parts in a named slot such as a card's meta",
+    "A spec without the new fields renders as today; failing tests first"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "projects/clay/src/spec/**",
+    "projects/clay/src/render/**"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "3 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 3
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "app"
+  ]
+}

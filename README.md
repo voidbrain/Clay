@@ -21,7 +21,7 @@ npm run build:app && npm run test:browser   # the browser suite: each example in
 `projects/clay-mcp/` serves one folder of page specs (`<id>.page.json`) and, when given a second folder, the boards in it (`<id>.board.json`) to an agent over stdio (JSON-RPC, MCP's stdio transport). Page spec tools: `list_specs`, `read_spec`, `create_spec`, `set_page`, `add_part`, `update_part`, `move_part`, `remove_part`; each edit is checked with `validatePageSpec` before the file is written. Board tools: `list_boards`, `read_board`, `create_board`, `edit_board`; `create_board` makes every item and link the agent's and refuses a read-only board; `edit_board` applies 🧱 Bricks' board operations (`add`, `connect`, `move`, `group`, `label`, and on version 2 boards `resize`, `describe`, `arrow`) in order, all or nothing, each attributed to the agent (`by: "agent"`), and refuses a read-only board. A refused call returns its reason and leaves the file unchanged. A stdin line over 1 MiB is answered with a JSON-RPC error and dropped. Node runs the TypeScript directly; there is no build step.
 
 ```bash
-node projects/clay-mcp/src/server.ts clay/pages clay/boards   # start it on a folder of specs and one of boards
+node projects/clay-mcp/src/server.ts docs/design/<feature> docs/design/<feature>   # start it on a folder of specs and one of boards
 claude mcp add clay -- node "$PWD/projects/clay-mcp/src/server.ts" "$PWD/examples/pages" "$PWD/examples/boards"   # connect Claude Code
 ```
 
@@ -37,7 +37,7 @@ Other MCP clients take the same command and arguments as a stdio server. Without
 
 ```bash
 npm run clay:open -- examples/pages/relay-status.page.json
-npm run clay:open -- ../NERV/clay/pages/<id>.page.json --theme simple --mode dark --sizes 1440,390
+npm run clay:open -- ../NERV/docs/design/<feature>/<id>.page.json --theme simple --mode dark --sizes 1440,390
 ```
 
 Options: `--theme` (any Bricks theme; default `base`), `--mode` (`light` or `dark`; default `light`), `--sizes` (widths in px, default `1440,390`), `--port` (default 4310). A page spec is only shown; a board edited there is saved to its file after each edit, only when it passes the board rules (Bricks' board surface version 2: boxes, notes, groups, text labels, project cards, resizing, and arrows solid, dashed or dotted with ends on a side). Examples use invented data only.

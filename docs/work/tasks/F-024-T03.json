@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "F-024-T03",
+  "parent": "F-024",
+  "title": "Approve an open mock: who, when and exactly which version",
+  "goal": "An approval survives and names the version it was given for",
+  "status": "planned",
+  "acceptance": [
+    "Approve writes the owner's approval beside the mock with the day and a hash of the file; a later change of the mock shows it as not approved again",
+    "The result fits the mock field the consuming project's record already uses (picture, source, approved, by: feature-plans.md, Approved mocks); 𖣂 NERV's own approval in its page is nerv:F-175-T04, distinct",
+    "Bricks parts only, usable by keyboard, axe clean; failing tests first"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "projects/clay-app/**"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "app"
+  ]
+}

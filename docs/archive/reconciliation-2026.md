@@ -93,4 +93,4 @@ Kept implemented: F-003-T02 (the owner's river sketch has not been run through c
 
 ## 2026-12-23 — main `5a03094`
 
-Closing sweep, records only: B-006-T01, B-008-T01 and F-023-T02 closed. Left implemented: F-003-T02, F-004-T03 (no real run yet), F-008-T01, F-021-T01 (CI runs).
+Closing sweep #78, records only: B-006-T01, B-008-T01 and F-023-T02 closed. Left implemented: F-003-T02, F-004-T03 (no real run yet), F-008-T01, F-021-T01 (CI runs).

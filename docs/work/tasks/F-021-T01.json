@@ -4,12 +4,13 @@
   "parent": "F-021",
   "title": "A PR that changes only records skips the heavy CI steps",
   "goal": "A PR that changes only records skips the heavy CI steps",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "After the Harness release that carries project-harness:F-164-T01: verification is on at the records level and CI runs the plan step; these take its condition: the tests, the browser install, the axe pass and the browser tests",
     "Read projects/clay-app/test/open.test.ts, which names docs/. What a test reads is given a fixture, listed in notRecords or run on every PR; a records change that breaks a test turns its own PR red",
     "Shown by one CI run of each: a records-only PR (heavy steps skipped, all check names reported) and a code PR (everything ran); no job is renamed and no repository setting changes",
-    "2026-12-22, implemented with the reconcile to 14.13.0 (F-023-T01): verification is on at the records level; the library, MCP server and mock app tests, the coverage table, the type check, both builds, the browser install, the axe pass and the browser tests take the plan's and the tree's condition. All but the browser steps were run without docs/work, docs/archive, docs/audits and docs/BACKLOG.md and passed; no file of the browser tests names docs/, so notRecords is empty. Open: one CI run of each kind"
+    "2026-12-22, implemented with the reconcile to 14.13.0 (F-023-T01): verification is on at the records level; the library, MCP server and mock app tests, the coverage table, the type check, both builds, the browser install, the axe pass and the browser tests take the plan's and the tree's condition. All but the browser steps were run without docs/work, docs/archive, docs/audits and docs/BACKLOG.md and passed; no file of the browser tests names docs/, so notRecords is empty. Open: one CI run of each kind",
+    "2026-12-23, closed (closing sweep): one CI run of each kind: records-only run 51295982796 (#78, heavy steps skipped, check reported); code PR #77 ran them all"
   ],
   "dependsOn": [
     "project-harness:F-164-T01",
@@ -30,10 +31,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
     "reviewed": "2026-12-22",
-    "agentHours": 1
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
@@ -44,6 +45,10 @@
     {
       "pr": 73,
       "note": "recorded"
+    },
+    {
+      "pr": 78,
+      "note": "closing sweep 2026-12-23"
     }
   ],
   "areas": [

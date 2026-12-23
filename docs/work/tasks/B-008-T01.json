@@ -4,10 +4,11 @@
   "parent": "B-008",
   "title": "README says which uses of Clay are planned and that it is not on npm",
   "goal": "README says which uses of Clay are planned and that it is not on npm",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "The three sentences match npm, NERV's step and projects/clay-app/cli/server.ts.",
-    "2026-12-23, implemented: npm view @voidbrain/clay answers 404; NERV F-175-T04 and F-004-T04 in Blueprints are planned; clay:open checks the theme with Bricks' isThemeName, which knows blueprint in 0.38.0."
+    "2026-12-23, implemented: npm view @voidbrain/clay answers 404; NERV F-175-T04 and F-004-T04 in Blueprints are planned; clay:open checks the theme with Bricks' isThemeName, which knows blueprint in 0.38.0.",
+    "2026-12-23, closed (closing sweep): #76 merged on green CI"
   ],
   "dependsOn": [],
   "resources": [
@@ -28,10 +29,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-23 at agent speed: review and landing remain. Not a measurement.",
     "reviewed": "2026-12-22",
-    "agentHours": 0.25
+    "agentHours": 0
   },
   "category": "docs",
   "prs": [

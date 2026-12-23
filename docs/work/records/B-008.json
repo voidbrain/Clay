@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "id": "B-008",
-  "kind": "bug",
-  "title": "README says which uses of Clay are planned and that it is not on npm",
-  "priority": "P3",
-  "opened": "2026-12-22",
-  "reviewed": "2026-12-22"
-}

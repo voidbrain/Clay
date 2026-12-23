@@ -2,7 +2,9 @@
  * Opens a mock (F-001-T05): `npm run clay:open -- <path>` serves the built clay-app and the one spec or board file it
  * names, in the theme, mode and sizes given (from the mock's brief, docs/brief.md). The file is read again on every
  * load, so a reload shows an agent's latest edit. Local only: it listens on 127.0.0.1. The owner's edits to a board
- * come back as a PUT of the new board file, written only once it passes the board rules (F-002-T05).
+ * come back as a PUT of the new board file, written only once it passes the board rules (F-002-T05). With a settings
+ * file instead of a file it serves the first page (F-022-T01, library.ts): `/` lists the files of the owner's folders
+ * and `?file=<key>` names the one to open or save; only a listed file has a key.
  */
 import {
   chmodSync,
@@ -17,6 +19,7 @@ import { createServer, type IncomingMessage, type Server } from 'node:http';
 import { basename, extname, join, normalize, resolve } from 'node:path';
 import { isMode, isThemeName, type Mode, type ThemeName } from '@voidbrain/bricks/themes';
 import { parseBoardFile, serializeBoardFile } from '../../clay/src/spec/board.ts';
+import { pathOf, readLibrary } from './library.ts';
 
 export interface OpenOptions {
   file: string;
@@ -28,8 +31,20 @@ export interface OpenOptions {
   compare?: string;
 }
 
+/** What is served: the one file, or with `settings` the first page and the files it lists. */
+export type ServeOptions = Omit<OpenOptions, 'file'> &
+  ({ file: string; settings?: never } | { file?: never; settings: string });
+
+/** How the first page opens a file: in the owner's look; the page's theme switch changes it. */
+export const FIRST_PAGE = {
+  theme: 'simple',
+  mode: 'dark',
+  sizes: [1440, 390],
+  port: 4310,
+} satisfies Omit<OpenOptions, 'file'>;
+
 export const USAGE =
-  'Usage: npm run clay:open -- <path to a .page.json or .board.json> [--theme base|plain|eva|simple] [--mode light|dark] [--sizes 1440,390] [--port 4310]';
+  'Usage: npm run clay:open (the first page), or npm run clay:open -- <path to a .page.json or .board.json> [--theme base|plain|eva|simple] [--mode light|dark] [--sizes 1440,390] [--port 4310]';
 
 const DEFAULTS = { theme: 'base', mode: 'light', sizes: '1440,390', port: '4310' };
 
@@ -110,25 +125,36 @@ function readBody(req: IncomingMessage): Promise<string | null> {
 const ownOrigin = (origin: string, port: number) =>
   origin === `http://127.0.0.1:${port}` || origin === `http://localhost:${port}`;
 
+/** A loopback Host: a page that reaches this server under a name of its own (DNS rebinding) is refused. */
+const LOOPBACK = /^(localhost|127\.0\.0\.1)(:\d+)?$/;
+
+/** Whether the browser says that another site's page asks. */
+const fromElsewhere = (req: IncomingMessage) =>
+  ['cross-site', 'same-site'].includes(String(req.headers['sec-fetch-site']));
+
 /**
  * Writes the owner's edited board over the open file: only a board, only from this server's own page, only a file
  * that passes the board rules; written beside with the file's mode and renamed, so a failed write leaves the file
  * whole and no temp file behind.
  */
-async function saveBoard(req: IncomingMessage, o: OpenOptions): Promise<[number, string]> {
-  if (!o.file.endsWith('.board.json')) return [405, 'Only a board is saved.'];
+async function saveBoard(
+  req: IncomingMessage,
+  file: string,
+  port: number,
+): Promise<[number, string]> {
+  if (!file.endsWith('.board.json')) return [405, 'Only a board is saved.'];
   const origin = req.headers.origin;
-  if (origin !== undefined && !ownOrigin(origin, o.port)) return [403, 'Only the Clay page saves.'];
+  if (origin !== undefined && !ownOrigin(origin, port)) return [403, 'Only the Clay page saves.'];
   const text = await readBody(req);
   // Over the cap, or an upload that broke off (its answer then goes nowhere).
   if (text === null) return [413, 'The board is too large.'];
   const r = parseBoardFile(text);
   if (!r.ok) return [400, r.errors.join('\n')];
-  const temp = `${o.file}.saving`;
+  const temp = `${file}.saving`;
   try {
     writeFileSync(temp, serializeBoardFile(r.file));
-    chmodSync(temp, statSync(o.file).mode & 0o777);
-    renameSync(temp, o.file);
+    chmodSync(temp, statSync(file).mode & 0o777);
+    renameSync(temp, file);
   } catch (e) {
     rmSync(temp, { force: true });
     return [500, `The board was not saved: ${(e as NodeJS.ErrnoException).code ?? String(e)}.`];
@@ -136,15 +162,30 @@ async function saveBoard(req: IncomingMessage, o: OpenOptions): Promise<[number,
   return [204, ''];
 }
 
-/** Serves the built app from `root` and the open file at /clay/open.json. Resolves once it listens. */
-export function serveMock(root: string, o: OpenOptions): Promise<Server> {
+/** Serves the built app from `root`, the open file at /clay/open.json and the list at /clay/list.json. Resolves once it listens. */
+export function serveMock(root: string, o: ServeOptions): Promise<Server> {
   const server = createServer((req, res) => {
-    const path = normalize(new URL(req.url ?? '/', 'http://x').pathname).replace(
-      /^(\.\.[/\\])+/,
-      '',
-    );
+    const url = new URL(req.url ?? '/', 'http://x');
+    const path = normalize(url.pathname).replace(/^(\.\.[/\\])+/, '');
+    const refuse = (status: number, message: string) =>
+      res
+        .writeHead(status, { 'content-type': 'text/plain', connection: 'close' })
+        .end(message, () => !req.complete && req.destroy());
+    if (!LOOPBACK.test(req.headers.host ?? '') || (path.startsWith('/clay/') && fromElsewhere(req)))
+      return void refuse(403, 'Only the Clay page on this Mac may ask.');
+    if (o.settings && path === '/' && !url.search)
+      return void res.writeHead(302, { location: '/?list' }).end();
+    if (o.settings && path === '/clay/list.json')
+      return void res
+        .writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' })
+        .end(JSON.stringify(readLibrary(o.settings)));
+    let open = o.file;
+    if (o.settings && path === '/clay/open.json') {
+      open = pathOf(o.settings, url.searchParams.get('file') ?? '');
+      if (!open) return void refuse(404, 'This file is not in the list of mocks and boards.');
+    }
     if (path === '/clay/open.json' && req.method === 'PUT') {
-      void saveBoard(req, o)
+      void saveBoard(req, open!, o.port)
         .catch((e: unknown): [number, string] => [500, `The board was not saved: ${String(e)}.`])
         .then(([status, message]) => {
           if (res.destroyed) return;
@@ -159,12 +200,12 @@ export function serveMock(root: string, o: OpenOptions): Promise<Server> {
     if (path === '/clay/open.json') {
       let text: string;
       try {
-        text = readFileSync(o.file, 'utf8');
+        text = readFileSync(open!, 'utf8');
       } catch (e) {
         res.writeHead(404, { 'content-type': 'text/plain' }).end(String(e));
         return;
       }
-      const name = basename(o.file);
+      const name = basename(open!);
       const body = {
         name,
         kind: name.endsWith('.board.json') ? 'board' : 'page',

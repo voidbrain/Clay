@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "kind": "page",
+  "id": "first-page-390",
+  "title": "First page at 390 px: every mock and board",
+  "description": "The same list in a narrow window: a card per project, a row per file; the whole row opens it. Invented data.",
+  "parts": [
+    {
+      "id": "group-1",
+      "part": "bx-card",
+      "inputs": {
+        "heading": "🏗️ Blueprints",
+        "quiet": true
+      },
+      "children": [
+        {
+          "id": "parts",
+          "part": "bx-status-row",
+          "inputs": {
+            "label": "Parts list and notes",
+            "detail": "F-004 · 23 Dec 2026",
+            "status": "Mock",
+            "tone": "neutral"
+          }
+        },
+        {
+          "id": "wiring",
+          "part": "bx-status-row",
+          "inputs": {
+            "label": "Wiring beside the top view",
+            "detail": "wiring · 21 Dec 2026",
+            "status": "Mock",
+            "tone": "neutral"
+          }
+        }
+      ]
+    },
+    {
+      "id": "group-2",
+      "part": "bx-card",
+      "inputs": {
+        "heading": "𖣂 NERV",
+        "quiet": true
+      },
+      "children": [
+        {
+          "id": "host",
+          "part": "bx-status-row",
+          "inputs": {
+            "label": "Host usage panel",
+            "detail": "F-215 · 23 Dec 2026",
+            "status": "Mock",
+            "tone": "neutral"
+          }
+        },
+        {
+          "id": "river",
+          "part": "bx-status-row",
+          "inputs": {
+            "label": "River, landing board",
+            "detail": "river-v2 · 19 Dec 2026",
+            "status": "Board",
+            "tone": "neutral"
+          }
+        },
+        {
+          "id": "broken",
+          "part": "bx-status-row",
+          "inputs": {
+            "label": "night-runs.page.json",
+            "detail": "F-181 · 18 Dec 2026 · not valid JSON",
+            "status": "Cannot be shown",
+            "tone": "danger"
+          }
+        }
+      ]
+    },
+    {
+      "id": "group-3",
+      "part": "bx-card",
+      "inputs": {
+        "heading": "📁 Documents/boards",
+        "quiet": true
+      },
+      "children": [
+        {
+          "id": "eco",
+          "part": "bx-status-row",
+          "inputs": {
+            "label": "How the projects fit together",
+            "detail": "22 Dec 2026",
+            "status": "Board",
+            "tone": "neutral"
+          }
+        }
+      ]
+    },
+    {
+      "id": "group-4",
+      "part": "bx-card",
+      "inputs": {
+        "heading": "🗺️ Hobo",
+        "quiet": true
+      },
+      "children": [
+        {
+          "id": "places",
+          "part": "bx-status-row",
+          "inputs": {
+            "label": "Places near the route",
+            "detail": "F-027 · 14 Dec 2026",
+            "status": "Mock",
+            "tone": "neutral"
+          }
+        }
+      ]
+    }
+  ]
+}

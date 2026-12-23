@@ -4,21 +4,27 @@
   "parent": "F-022",
   "title": "Install, start and stop Clay without npm",
   "goal": "Install, start and stop Clay without npm",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "One command installs a built copy outside the checkout with a launchd label; start and stop go through launchd, not at login (NERV starts it on the owner's tap), with no terminal and no npm once installed",
     "It listens on the loopback address only, on a port of its own, and answers only its own page there; no new address on the network",
     "An update that does not answer leaves the version that ran before running; an install or uninstall never changes or deletes the owner's data",
     "NERV's app contract (nerv:F-265-T02) names the file and the health answer. This step does not wait for it: until it is written, the file and the answer hold the app's id, name, version, loopback address, launchd label and last use, an open page counting as use",
     "Tests first, with a fake launchctl and a scratch home; the real launchd once under a scratch label with invented data",
-    "Port 4310 stays Clay's; the version shown is the installed commit"
+    "Port 4310 stays Clay's; the version shown is the installed commit",
+    "2026-12-23, implemented: the installer and its tests follow Blueprints' (blueprints:F-028-T01), with a stand-in launchctl and a scratch home; `npm run app -- install | start | stop | uninstall`",
+    "Choice: the size frames of a mock need `frame-ancestors 'self'`, because Clay frames its own page once per width; the contract asks `'none'` for every page. A frame on another site is refused either way, because every page above the frame must be Clay's. NERV's contract page needs that line (nerv:F-265-T02)",
+    "Choice: an edit made after Clay has stopped stays in the open page, which says so and warns before it is left; the next edit sends the whole board. Overwriting what somebody else saved meanwhile is B-005-T01, as today"
   ],
   "dependsOn": [
     "F-022-T01"
   ],
   "resources": [
-    "projects/clay-app/cli",
-    "README.md"
+    "projects/clay-app/**",
+    "e2e/list.spec.mts",
+    "package.json",
+    "README.md",
+    "docs/work/tasks/F-022-T02.json"
   ],
   "capabilities": [
     "bounded-edit"

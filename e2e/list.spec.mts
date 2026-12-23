@@ -1,5 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import type { Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -123,5 +130,63 @@ test('one axe pass per width @axe', async ({ page }) => {
     });
     const { failed, text } = axeReport(results);
     expect(failed, `${width} px: ${text}`).toBe(false);
+  }
+});
+
+test('an open page is a use, and says when Clay has stopped (F-022-T02)', async ({ page }) => {
+  const port = PORT + 100;
+  const start = () => serveMock(ROOT, { ...FIRST_PAGE, port, settings });
+  const stop = async (s: Server) => {
+    s.closeAllConnections();
+    await new Promise<void>((done) => s.close(() => done()));
+  };
+  const look = () =>
+    page.evaluate(() => void document.dispatchEvent(new Event('visibilitychange')));
+  const stopped = page.getByText('Clay has stopped.', { exact: false });
+  let own = await start();
+  try {
+    const pinged = page.waitForResponse((r) => r.url().endsWith('/app/ping') && r.ok());
+    await page.goto(`http://127.0.0.1:${port}`);
+    await pinged;
+    await page.getByRole('link', { name: 'Relay mesh' }).click();
+    await expect(page.getByRole('heading', { name: 'mesh.board.json' })).toBeVisible();
+    await expect(stopped).toHaveCount(0);
+    await stop(own);
+    await look();
+    await expect(stopped).toBeVisible();
+    own = await start();
+    await look();
+    await expect(stopped).toHaveCount(0);
+  } finally {
+    await stop(own);
+  }
+});
+
+test('an edit made after Clay stopped is saved by the next one (F-022-T02)', async ({ page }) => {
+  const port = PORT + 101;
+  const file = join(folder, 'edit.board.json');
+  copyFileSync('examples/boards/relay-mesh.board.json', file);
+  const before = readFileSync(file, 'utf8');
+  const start = () => serveMock(ROOT, { ...FIRST_PAGE, port, file });
+  const stop = async (s: Server) => {
+    s.closeAllConnections();
+    await new Promise<void>((done) => s.close(() => done()));
+  };
+  let own = await start();
+  try {
+    await page.goto(`http://127.0.0.1:${port}/?size=1440`);
+    const item = page.locator('[data-board-id]').first();
+    await item.focus();
+    await stop(own);
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByText('The edit is not saved: Clay has stopped.')).toBeVisible();
+    expect(readFileSync(file, 'utf8')).toBe(before);
+    own = await start();
+    await item.focus();
+    await page.keyboard.press('ArrowDown');
+    await expect.poll(() => readFileSync(file, 'utf8')).not.toBe(before);
+    await expect(page.getByText('The edit is not saved: Clay has stopped.')).toHaveCount(0);
+  } finally {
+    await stop(own);
   }
 });

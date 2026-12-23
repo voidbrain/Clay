@@ -152,7 +152,11 @@ export function readLibrary(settings: string): Library {
   };
 }
 
+/** The paths of all listed files. */
+export const listedPaths = (settings: string): string[] =>
+  find(settings, []).map(({ path }) => path);
+
 /** The path of a listed file; undefined for any other key. */
 export function pathOf(settings: string, key: string): string | undefined {
-  return find(settings, []).find(({ path }) => keyOf(path) === key)?.path;
+  return listedPaths(settings).find((path) => keyOf(path) === key);
 }

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-23T06:10:36.887Z",
+  "reviewed": "2026-12-23T09:18:13.626Z",
   "policy": "82b0be62eeab59bee12188379898b2972bd423931ee00b2c61858445a27f91d8",
   "inputs": {
-    "AGENTS.md": "09f06aaab50bb99246f4b29b14447ab1c4be77c18ce2334089a1d79b440b73c4",
+    "AGENTS.md": "98d17ab059a781b2865917b4a09d604cfcea4caf0dd01ab0baab1e8fdfb6442b",
     "docs/BACKLOG-RULES.md": "2612fb7b0e6150636c90c5efc940fe3fec0bb0acbe79e21194bf681e66f499df",
     "docs/agents/architecture-review.md": "85b25c304497685212f58599b92df3d85bf0d947ec231736feab00ae63610fb6",
-    "docs/agents/areas.md": "0e9b5970d09ea46d4c83d1167eadf7ea1191671cf1242dbdd51a08a901258d72",
+    "docs/agents/areas.md": "746a8fb3ef98b62ac6a55ac7c892e4d72d582c613da1ba1b054f29dd799fb292",
     "docs/agents/audit-outputs.md": "2d760d4cef06075adf7dfccf05bd25316c367f839deeafa458c1d203e8ed8089",
     "docs/agents/audit.md": "1580298b4adbb8d0a9462b8bf0a2533c8dffea75a167e6fd7677fa9c020e61f5",
     "docs/agents/behaviour-checks.md": "83e85b2aac7707839d4577dcca5394f41091222ccd6e2f36a2d779b74581b2ec",
@@ -101,6 +101,12 @@
     }
   },
   "outcomes": [
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "AGENTS.md",
+      "evidence": "B-009-T01 (2026-12-23): the branch protection line states the setting as it is on GitHub and keeps never push to main; the public API line and two command comments match main; two lines in areas.md that repeat AGENTS.md removed."
+    },
     {
       "kind": "rule",
       "disposition": "implemented",

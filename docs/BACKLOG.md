@@ -1,10 +1,10 @@
 # <a id="top"></a>🗿 Clay backlog
 
-Current work ledger, reviewed 22 December 2026 against main `a6dc3cc`. Closing sweep #68, records only: #48 to #66 merged on green CI (trains #55, #60 and #65 included); B-003 and B-004 closed, with B-002-T01, B-002-T03 and F-002-T08.
+Current work ledger, reviewed 23 December 2026 against main `5a03094`. Closing sweep #78, records only: B-006-T01, B-008-T01 and F-023-T02 closed. Left implemented: F-003-T02, F-004-T03 (no real run yet), F-008-T01. F-021-T01 closed on the CI runs of #78 and #77.
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 32 h across 23 open steps of 9 features and 4 other records. Generated from the task files.
+**Remaining effort:** 30.25 h across 19 open steps of 7 features and 2 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -99,47 +99,6 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Opened | 2026-12-20 |
 | Verification | Pending |
 | Reviewed | 2026-12-20 |
-
-</details>
-
----
-
-### <a id="b-006"></a>[🐞 B-006](#top)
-
-**The agent's change can hide characters the owner cannot see**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-006-T01 — Failing tests first: invisible and direction-changing characters show as codes in the agent's change (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Found in the review of #69. In the diff a zero-width character shows as two equal lines, and a direction mark can make moc.live read as evil.com, so the owner approves what the page does not show. |
-| **Reproduce** | Give clay-agent-prompt a change that adds U+200B to a label, or puts U+202E before moc.live. |
-| **Check** | The diff and the shown mock write such characters as codes, [U+202E]; Italian accents and emoji stay as they are. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-006-t01"></a>B-006-T01 — Failing tests first: invisible and direction-changing characters show as codes in the agent's change | 1 h | 0 h | 0 h | Implemented; verification pending | app | [PR #70](https://github.com/voidbrain/Clay/pull/70) implemented |
-| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-006.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-006-T01: [PR #70](https://github.com/voidbrain/Clay/pull/70) implemented. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
 
 </details>
 
@@ -277,47 +236,6 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 ---
 
-### <a id="b-008"></a>[🐞 B-008](#top)
-
-**README says which uses of Clay are planned and that it is not on npm**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-008-T01 — README says which uses of Clay are planned and that it is not on npm (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | README.md says NERV uses Clay (NERV F-175-T04 is planned) and that Clay ships as @voidbrain/clay (not on npm), and lists four themes for clay:open although it takes every Bricks theme. |
-| **Reproduce** | Read README.md beside the code, npm and the step records on origin/main (2026-12-23); npm view @voidbrain/clay answers 404. |
-| **Check** | The three sentences match npm, NERV's step and projects/clay-app/cli/server.ts. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-008-t01"></a>B-008-T01 — README says which uses of Clay are planned and that it is not on npm | — | 0 h | 0.25 h | Implemented; verification pending | mocks-and-mcp | [PR #76](https://github.com/voidbrain/Clay/pull/76) recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-008.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-008-T01: [PR #76](https://github.com/voidbrain/Clay/pull/76) recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
 ### <a id="f-003"></a>[✨ F-003](#top)
 
 **From drawing to Bricks: drawn boxes become the nearest Bricks parts, and a photo of a paper sketch becomes a board or a spec**
@@ -363,96 +281,6 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Opened | 2026-12-10 |
 | Verification | Pending |
 | Reviewed | 2026-12-10 |
-
-</details>
-
----
-
-### <a id="f-021"></a>[✨ F-021](#top)
-
-**A PR that changes only records skips the heavy CI steps**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | `project-harness:F-164-T01` | — | 🤖 | — | — |
-
-💻 **→** Next: F-021-T01 — A PR that changes only records skips the heavy CI steps (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | CI runs every step on every PR (1.6 min, 1 job, median of eight runs on 2026-12-22), also when only records changed: the verification planner is off here. Owner 2026-12-22 in chat, about running only the tests a change needs: "shouldnt have been already ??", then "on on all". |
-| **Reproduce** | Open a PR that changes only docs/work/**: every test step runs. |
-| **Check** | A records-only PR skips the heavy steps, says so in the job summary and still reports every check under its own name; any other change, a train, a push to main and a failed plan run everything. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-021-t01"></a>F-021-T01 — A PR that changes only records skips the heavy CI steps | — | 0 h | 1 h | Implemented; verification pending | `project-harness:F-164-T01` | — | maintenance | [PR #67](https://github.com/voidbrain/Clay/pull/67) recorded; [PR #73](https://github.com/voidbrain/Clay/pull/73) recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-021.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-021-T01: [PR #67](https://github.com/voidbrain/Clay/pull/67) recorded; [PR #73](https://github.com/voidbrain/Clay/pull/73) recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="f-023"></a>[✨ F-023](#top)
-
-**Reconcile 🦺 Harness 14.9.0 to 14.13.0**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-023-T02 — Harness 14.13.0 to 14.14.0: cleaning up worktrees loses no commit (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | 🦺 Harness 14.13.0 is out: a safer lander and sweep, claims recovered before they expire, records-only PRs that skip the heavy CI steps. Clay is on 14.9.0. |
-| **Reproduce** | npm run check:freshness lists the template files changed since v14.9.0. |
-| **Check** | check-harness --strict matches v14.13.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-023-t02"></a>F-023-T02 — Harness 14.13.0 to 14.14.0: cleaning up worktrees loses no commit | — | 0 h | 0.5 h | Implemented; verification pending | maintenance | [PR #77](https://github.com/voidbrain/Clay/pull/77) recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-023-t01"></a>F-023-T01 — Copy the changed files from v14.13.0, reconcile the adapted ones and move the stamp | — | 0 h | Completed | [PR #73](https://github.com/voidbrain/Clay/pull/73) recorded; [PR #75](https://github.com/voidbrain/Clay/pull/75) derived closing 2026-12-23 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-023.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-023-T01: [PR #73](https://github.com/voidbrain/Clay/pull/73) recorded; [PR #75](https://github.com/voidbrain/Clay/pull/75) derived closing 2026-12-23 · F-023-T02: [PR #77](https://github.com/voidbrain/Clay/pull/77) recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
 
 </details>
 

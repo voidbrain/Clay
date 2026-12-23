@@ -180,6 +180,26 @@ test('start and stop go through launchd; a stopped page does not answer', async 
   );
 });
 
+test('a start with the port taken says so and loads nothing', async (t) => {
+  const { mac, options } = await scratch(t);
+  await install(options);
+  await stop(options);
+  mac.calls.length = 0;
+  const other = createServer();
+  await new Promise<void>((done) => other.listen(options.port, '127.0.0.1', done));
+  t.after(() => other.close());
+  await assert.rejects(
+    start({ ...options, patienceMs: 1000 }),
+    /port \d+ is used by another program/,
+  );
+  assert.deepEqual(
+    mac.calls.filter((call) => !call.startsWith('launchctl print ')),
+    [],
+  );
+  assert.equal(mac.child, undefined);
+  assert.equal(other.listening, true);
+});
+
 test('an update adds a version beside the old one; the one before stays, older ones go', async (t) => {
   const { mac, options, get, base, plist } = await scratch(t);
   await install(options);

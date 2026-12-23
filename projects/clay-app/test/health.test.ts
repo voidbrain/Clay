@@ -70,6 +70,21 @@ describe("NERV's app contract (F-022-T02)", () => {
     while ((await health()).busy) await wait(5);
   });
 
+  it('refuses an address that cannot be read, and goes on', async () => {
+    const statusOf = (path: string) =>
+      new Promise<number | undefined>((done, fail) => {
+        const signal = AbortSignal.timeout(2000);
+        request({ host: '127.0.0.1', port: PORT, path, signal }, (res) => {
+          res.resume();
+          done(res.statusCode);
+        })
+          .on('error', fail)
+          .end();
+      });
+    for (const path of ['//', '///', 'http://[']) assert.equal(await statusOf(path), 400, path);
+    assert.equal((await health()).app, 'clay');
+  });
+
   it('lets only its own page frame a mock, and nobody the page itself', async () => {
     const policy = async (path: string) =>
       (await fetch(base + path)).headers.get('content-security-policy');

@@ -4,7 +4,7 @@ The project is **Clay** 🗿: mocks and boards before pages are built. A mock is
 
 ### Architecture
 
-- `projects/clay/` is the library: the editor and pages, built from Bricks parts. Its public API is `projects/clay/src/public-api.ts`, empty until F-001.
+- `projects/clay/` is the library: the editor and pages, built from Bricks parts. Its public API is `projects/clay/src/public-api.ts`.
 - **Bricks first**: a generic UI part (board surface, handles, snapping, any control) starts in 🧱 Bricks (`voidbrain/bricks`) as a Bricks record; Clay composes Bricks parts and never keeps its own copy of one. A missing part is a Bricks step first, named in the Clay step that needs it.
 - A page spec is JSON (`validatePageSpec`, version 1): Bricks parts by selector with invented inputs, text and children, and a `proposed` reason for a part Bricks lacks. Specs live in the repository of the page they describe, as `clay/pages/<id>.page.json`, boards as `clay/boards/<id>.board.json` (board format: F-002); Clay's own examples are in `examples/pages/`.
 - Boards and mocks are files in Git; agents change them only through validated operations (the MCP server: page spec operations, and for boards Bricks' board operations through `edit_board`, attributed to the agent; the owner edits boards in `clay-board`), never by free edits.
@@ -23,7 +23,7 @@ The project is **Clay** 🗿: mocks and boards before pages are built. A mock is
 
 ### Checks before you finish
 
-No branch protection yet: protecting `main` with the `check` job of the `CI` workflow required is an owner setting (asked first). Until then the rules below still apply: never push to `main`, every change goes through a PR. <!-- project -->
+Branch protection on `main` (owner setting): a PR is required and the `check` job of the `CI` workflow must pass. Never push to `main`: every change goes through a PR. <!-- project -->
 Before you open, update or merge a PR, read [pull requests](docs/agents/pull-requests.md).
 
 <!-- safety:start -->
@@ -39,9 +39,9 @@ Before you open, update or merge a PR, read [pull requests](docs/agents/pull-req
 ```bash
 npm run check:freshness   # first, at session start: backlog behind main, merged branches, audit age
 npm run lint              # ESLint (typescript-eslint, angular-eslint)
-npm test                  # Vitest through ng test clay
+npm test                  # Vitest through ng test clay, then node --test for clay-mcp and clay-app
 npm run build             # ng build clay
-npm run typecheck         # tsc on the library and its specs
+npm run typecheck         # tsc on the library and its specs, clay-mcp and clay-app
 npm run check:work        # record and step sources build the ledger
 npm run check:fast        # pre-push bundle: format, lint, typecheck, backlog, work, queue, rules, tooling, maintenance <!-- project -->
 npm run check:backlog     # active record layout and lifecycle cues

@@ -1,5 +1,5 @@
 /*
- * The board file format, version 1 (F-002-T01): a board kept in Git as `clay/boards/<id>.board.json`, drawn on
+ * The board file format, version 1 (F-002-T01): a board kept in Git as `docs/design/<feature>/<id>.board.json`, drawn on
  * 🧱 Bricks' board surface (boxes, notes, groups and arrows). The board itself is Bricks' board props, checked by
  * Bricks' `boardProps`; every edit goes through Bricks' validated `applyBoardOps`, never a free change. The board is
  * Bricks' surface version 2 (F-054, for F-002-T05): it adds text labels, project cards, resizing and arrow styles and

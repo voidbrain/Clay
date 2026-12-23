@@ -51,6 +51,10 @@ interface Opened {
       margin: 0;
       color: var(--bx-text-muted);
     }
+    a {
+      justify-self: start;
+      color: var(--bx-accent);
+    }
     iframe {
       display: block;
       block-size: 80vh;
@@ -82,6 +86,9 @@ interface Opened {
         </main>
       } @else {
         <main>
+          @if (file) {
+            <a href="/">All mocks and boards</a>
+          }
           <h1>{{ o.name }}</h1>
           <p>
             The brief: {{ o.theme }}, {{ o.mode }}. Switch to see it in another theme; the file is
@@ -109,6 +116,11 @@ export class ClayOpen {
   private readonly sanitizer = inject(DomSanitizer);
   /** The width this frame renders at; none on the page that lists the sizes. */
   protected readonly size = new URLSearchParams(this.doc.location.search).get('size');
+  /** The key of the file the first page opened (F-022-T01); none when the server has one file. */
+  protected readonly file = new URLSearchParams(this.doc.location.search).get('file');
+  private readonly source = this.file
+    ? `/clay/open.json?file=${encodeURIComponent(this.file)}`
+    : '/clay/open.json';
   protected readonly opened = signal<Opened | null>(null);
   protected readonly failed = signal('');
   /** The switch's choice: the brief's theme and mode until the owner picks another. */
@@ -125,7 +137,7 @@ export class ClayOpen {
   });
 
   constructor() {
-    fetch('/clay/open.json')
+    fetch(this.source)
       .then(async (r) => {
         if (!r.ok) throw new Error(await r.text());
         const o = (await r.json()) as Opened;
@@ -138,7 +150,9 @@ export class ClayOpen {
       })
       .catch((e: Error) =>
         this.failed.set(
-          `Could not open the file: ${e.message}. Check the path and run clay:open again.`,
+          this.file
+            ? `Could not open the file: ${e.message} Go back to the list and open it again.`
+            : `Could not open the file: ${e.message}. Check the path and run clay:open again.`,
         ),
       );
     effect(() => {
@@ -149,7 +163,7 @@ export class ClayOpen {
 
   /** Writes the owner's edit to the open board file (F-002-T05); the server keeps only a valid board. */
   protected store(text: string) {
-    fetch('/clay/open.json', { method: 'PUT', body: text })
+    fetch(this.source, { method: 'PUT', body: text })
       .then(async (r) => {
         if (!r.ok) throw new Error(await r.text());
       })
@@ -170,7 +184,9 @@ export class ClayOpen {
    */
   protected readonly addresses = computed(() =>
     (this.opened()?.sizes ?? []).map((w) =>
-      this.sanitizer.bypassSecurityTrustResourceUrl(`/?size=${w}`),
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        this.file ? `/?file=${encodeURIComponent(this.file)}&size=${w}` : `/?size=${w}`,
+      ),
     ),
   );
 }

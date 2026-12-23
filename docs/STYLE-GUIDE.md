@@ -70,6 +70,7 @@ Clay will draw every family with 🧱 Bricks parts; Bricks keeps the family list
 | Board file errors | `bx-alert` | tone `danger` |
 | Task for a coding agent | `bx-composer` | in `clay-agent-prompt` |
 | An agent's change to approve | `bx-proposal-card` | with its diff; the mock before and after beside each other in `bx-card` |
+| List of mocks and boards | `bx-data-table` in a `bx-card` | `clay-list`; a group row per project, none: `bx-empty-state` |
 | Mock and built page compared | `bx-mock-compare` | one per size, after and before the build, in a `bx-card` |
 | Mock at one width | `bx-card` holding a native `iframe` | an iframe is what makes the page's own width the frame's; no Bricks part frames a page, and none is needed beyond the card |
 

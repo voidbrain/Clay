@@ -1,0 +1,76 @@
+import { expect, test } from '@playwright/test';
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import type { Server } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { FIRST_PAGE, serveMock } from '../projects/clay-app/cli/server.ts';
+// @ts-expect-error: a plain .mjs harness helper without types
+import { axeReport, axeRoutes } from '../tools/axe-routes.mjs';
+
+// The first page (F-022-T01) over an invented solution: list, open, edit, back; then with nothing named.
+const ROOT = join(import.meta.dirname, '..', 'dist', 'clay-app', 'browser');
+const PORT = 4316;
+const base = `http://127.0.0.1:${PORT}`;
+let folder: string;
+let settings: string;
+let server: Server;
+
+test.beforeAll(async () => {
+  folder = mkdtempSync(join(tmpdir(), 'clay-list-'));
+  settings = join(folder, 'settings.json');
+  const design = join(folder, 'relay', 'docs', 'design', 'F-001');
+  mkdirSync(design, { recursive: true });
+  copyFileSync('examples/pages/relay-status.page.json', join(design, 'status.page.json'));
+  copyFileSync('examples/boards/relay-mesh.board.json', join(design, 'mesh.board.json'));
+  writeFileSync(join(design, 'half.page.json'), '{');
+  writeFileSync(
+    join(folder, 'relay', '.solution.json'),
+    JSON.stringify({ label: 'Relay', emoji: '📡', repositories: [] }),
+  );
+  server = await serveMock(ROOT, { ...FIRST_PAGE, port: PORT, settings });
+});
+test.beforeEach(() =>
+  writeFileSync(settings, JSON.stringify({ solution: join(folder, 'relay', '.solution.json') })),
+);
+test.afterAll(async () => {
+  server.closeAllConnections();
+  await new Promise<void>((done) => server.close(() => done()));
+  rmSync(folder, { recursive: true, force: true });
+});
+
+test('lists the files by project, opens one and comes back', async ({ page }) => {
+  await page.goto(base);
+  await expect(page.locator('body')).toHaveAttribute('data-bx-theme', 'simple');
+  await expect(page.getByRole('row')).toHaveCount(5); // the head, the project and its three files
+  await expect(page.getByRole('row', { name: '📡 Relay' })).toBeVisible();
+  await expect(page.getByRole('row', { name: /half\.page\.json/ })).toContainText(
+    'Cannot be shown: not valid JSON',
+  );
+  await page.getByRole('link', { name: 'Relay mesh' }).click();
+  await expect(page.getByRole('heading', { name: 'mesh.board.json' })).toBeVisible();
+  await expect(page.frameLocator('iframe').first().locator('clay-board')).toBeVisible();
+  await page.getByRole('link', { name: 'All mocks and boards' }).click();
+  await expect(page.getByRole('link', { name: 'Relay status' })).toBeVisible();
+});
+
+test('says so when no folder is named, or one is missing', async ({ page }) => {
+  writeFileSync(settings, JSON.stringify({ folders: [join(folder, 'gone')] }));
+  await page.goto(base);
+  await expect(page.getByText('No mocks or boards yet')).toBeVisible();
+  await expect(page.getByText(/gone does not exist/)).toBeVisible();
+});
+
+test('one axe pass per width @axe', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const results = await axeRoutes(['/'], {
+      open: async (route: string) => {
+        await page.goto(base + route);
+        await expect(page.getByRole('link', { name: 'Relay mesh' })).toBeVisible();
+      },
+      evaluate: (x: string) => page.evaluate(x),
+    });
+    const { failed, text } = axeReport(results);
+    expect(failed, `${width} px: ${text}`).toBe(false);
+  }
+});

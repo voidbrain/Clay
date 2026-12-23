@@ -24,6 +24,7 @@ import {
   themeChoice,
   type ThemeChoice,
 } from '@voidbrain/bricks/themes';
+import { clayStopped } from './in-use';
 
 interface Opened {
   name: string;
@@ -88,6 +89,13 @@ interface Opened {
         </main>
       } @else {
         <main>
+          @if (stopped()) {
+            <bx-alert tone="warn" announce="polite"
+              ><p>
+                Clay has stopped. Open it again from NERV and go on here; this page notices.
+              </p></bx-alert
+            >
+          }
           @if (file) {
             <a href="/">All mocks and boards</a>
           }
@@ -123,6 +131,10 @@ export class ClayOpen {
   private readonly source = this.file
     ? `/clay/open.json?file=${encodeURIComponent(this.file)}`
     : '/clay/open.json';
+  /** Only the page itself is in use; its frames are part of it. */
+  protected readonly stopped = this.size ? signal(false) : clayStopped();
+  /** An edit that did not reach the server: leaving the page would lose it. */
+  private readonly unsaved = signal(false);
   protected readonly opened = signal<Opened | null>(null);
   protected readonly failed = signal('');
   /** The switch's choice: the brief's theme and mode until the owner picks another. */
@@ -157,21 +169,35 @@ export class ClayOpen {
             : `Could not open the file: ${e.message}. Check the path and run clay:open again.`,
         ),
       );
+    this.doc.defaultView?.addEventListener('beforeunload', (event) => {
+      if (this.unsaved()) event.preventDefault();
+    });
     effect(() => {
       const choice = this.choice();
       for (const f of this.frames()) this.paint(f.nativeElement, choice);
     });
   }
 
-  /** Writes the owner's edit to the open board file (F-002-T05); the server keeps only a valid board. */
+  /**
+   * Writes the owner's edit to the open board file (F-002-T05); the server keeps only a valid board. Each edit sends the
+   * whole board, so after a stop the next one saves what was missed.
+   */
   protected store(text: string) {
     fetch(this.source, { method: 'PUT', body: text })
       .then(async (r) => {
+        this.unsaved.set(false);
         if (!r.ok) throw new Error(await r.text());
+        this.failed.set('');
       })
-      .catch((e: Error) =>
-        this.failed.set(`The edit was not saved: ${e.message}. Reload to see the file as saved.`),
-      );
+      .catch((e: Error) => {
+        // fetch rejects with a TypeError when nothing answers.
+        this.unsaved.set(e instanceof TypeError);
+        this.failed.set(
+          this.unsaved()
+            ? 'The edit is not saved: Clay has stopped. Keep this page open, open Clay again from NERV and change the board once more: that saves all of it.'
+            : `The edit was not saved: ${e.message}. Reload to see the file as saved.`,
+        );
+      });
   }
 
   /** Sets the switch's choice on a frame's page (same origin), when it loads and on every switch. */

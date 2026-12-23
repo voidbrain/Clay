@@ -33,7 +33,10 @@ export interface OpenOptions {
 
 /** What is served: the one file, or with `settings` the first page and the files it lists. */
 export type ServeOptions = Omit<OpenOptions, 'file'> &
-  ({ file: string; settings?: never } | { file?: never; settings: string });
+  ({ file: string; settings?: never } | { file?: never; settings: string }) & {
+    /** The installed copy's version, for the health answer (F-022-T02). */
+    version?: string;
+  };
 
 /** How the first page opens a file: in the owner's look; the page's theme switch changes it. */
 export const FIRST_PAGE = {
@@ -164,30 +167,57 @@ async function saveBoard(
 
 /** Serves the built app from `root`, the open file at /clay/open.json and the list at /clay/list.json. Resolves once it listens. */
 export function serveMock(root: string, o: ServeOptions): Promise<Server> {
+  let lastUse = new Date();
+  /** Saves coming in: what a stop would lose. */
+  let saving = 0;
   const server = createServer((req, res) => {
-    const url = new URL(req.url ?? '/', 'http://x');
-    const path = normalize(url.pathname).replace(/^(\.\.[/\\])+/, '');
     const refuse = (status: number, message: string) =>
       res
         .writeHead(status, { 'content-type': 'text/plain', connection: 'close' })
         .end(message, () => !req.complete && req.destroy());
-    if (!LOOPBACK.test(req.headers.host ?? '') || (path.startsWith('/clay/') && fromElsewhere(req)))
+    // Null for an address such as `//`: an error thrown here would end the program.
+    const url = URL.parse(req.url ?? '/', 'http://x');
+    if (!url) return void refuse(400, 'This address cannot be read.');
+    const path = normalize(url.pathname).replace(/^(\.\.[/\\])+/, '');
+    // Only the size frames of a mock may be framed, and only by this page: in a hidden frame elsewhere the page would
+    // ping as itself and never be stopped as unused.
+    const framed = path === '/' && url.searchParams.has('size');
+    res.setHeader('content-security-policy', `frame-ancestors ${framed ? "'self'" : "'none'"}`);
+    res.setHeader('x-content-type-options', 'nosniff');
+    if (
+      !LOOPBACK.test(req.headers.host ?? '') ||
+      (/^\/(clay|app\/ping)\b/.test(path) && fromElsewhere(req))
+    )
       return void refuse(403, 'Only the Clay page on this Mac may ask.');
+    const json = (value: unknown) =>
+      res
+        .writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' })
+        .end(JSON.stringify(value));
+    if (path === '/app/health') {
+      const { version = '0.0.0' } = o;
+      return void json({ app: 'clay', version, lastUse: lastUse.toISOString(), busy: saving > 0 });
+    }
+    if (path === '/app/ping') {
+      // The only use: the visible page's own ping, which carries this server's Origin.
+      if (req.method !== 'POST' || !ownOrigin(req.headers.origin ?? '', o.port))
+        return void refuse(403, 'Only the Clay page pings.');
+      lastUse = new Date();
+      return void json({});
+    }
     if (o.settings && path === '/' && !url.search)
       return void res.writeHead(302, { location: '/?list' }).end();
-    if (o.settings && path === '/clay/list.json')
-      return void res
-        .writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' })
-        .end(JSON.stringify(readLibrary(o.settings)));
+    if (o.settings && path === '/clay/list.json') return void json(readLibrary(o.settings));
     let open = o.file;
     if (o.settings && path === '/clay/open.json') {
       open = pathOf(o.settings, url.searchParams.get('file') ?? '');
       if (!open) return void refuse(404, 'This file is not in the list of mocks and boards.');
     }
     if (path === '/clay/open.json' && req.method === 'PUT') {
+      saving++;
       void saveBoard(req, open!, o.port)
         .catch((e: unknown): [number, string] => [500, `The board was not saved: ${String(e)}.`])
         .then(([status, message]) => {
+          saving--;
           if (res.destroyed) return;
           // A body left unread (over the cap) is not drained: the connection closes after the answer.
           if (!req.complete) res.setHeader('connection', 'close');
@@ -214,9 +244,7 @@ export function serveMock(root: string, o: ServeOptions): Promise<Server> {
         mode: o.mode,
         sizes: o.sizes,
       };
-      res
-        .writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' })
-        .end(JSON.stringify(body));
+      json(body);
       return;
     }
     if (o.compare && COMPARE_FILE.test(path)) {

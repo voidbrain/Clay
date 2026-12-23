@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "F-024-T10",
+  "parent": "F-024",
+  "title": "Space between the top parts of a page spec",
+  "goal": "Cards in a mock don't touch each other",
+  "status": "planned",
+  "acceptance": [
+    "Seen 2026-12-23 in the mocks of nerv:F-215-T03 and F-022-T01: the renderer draws the top parts without space between them; they get Bricks' space token, checked in the browser suite at 1440 and 390 px, failing first"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "projects/clay/src/render/**",
+    "e2e/**"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 0.25
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "app"
+  ]
+}

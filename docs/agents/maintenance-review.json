@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-23T09:18:13.626Z",
+  "reviewed": "2026-12-23T13:57:00.603Z",
   "policy": "82b0be62eeab59bee12188379898b2972bd423931ee00b2c61858445a27f91d8",
   "inputs": {
-    "AGENTS.md": "98d17ab059a781b2865917b4a09d604cfcea4caf0dd01ab0baab1e8fdfb6442b",
+    "AGENTS.md": "bec072a7de2185bc06fea78447722392044c16e2495a7b0d983f62990e172150",
     "docs/BACKLOG-RULES.md": "2612fb7b0e6150636c90c5efc940fe3fec0bb0acbe79e21194bf681e66f499df",
     "docs/agents/architecture-review.md": "85b25c304497685212f58599b92df3d85bf0d947ec231736feab00ae63610fb6",
     "docs/agents/areas.md": "746a8fb3ef98b62ac6a55ac7c892e4d72d582c613da1ba1b054f29dd799fb292",
@@ -101,6 +101,12 @@
     }
   },
   "outcomes": [
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "AGENTS.md",
+      "evidence": "Wording fix from the review of PR #80 (F-024-T01): the place of a mock in a consuming project, docs/design/<feature>/, now reads as docs/brief.md already says; the old clay/pages and clay/boards were a leftover. No rule is added, dropped or loosened; check:rules passes."
+    },
     {
       "kind": "rule",
       "disposition": "implemented",

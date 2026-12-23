@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "F-024-T09",
+  "parent": "F-024",
+  "title": "A page spec refuses a meter value that isn't a number and an empty label",
+  "goal": "A mistake in a mock's data shows as an error and not as a wrong drawing",
+  "status": "planned",
+  "acceptance": [
+    "From the review of voidbrain/Clay#80: a bx-meter value that isn't a finite number draws as 0 today; the spec is refused instead, naming the part and the input",
+    "An empty label on a part that needs one is refused, so no part is drawn without a name",
+    "Failing tests first, one for each"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "projects/clay/src/render/**"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 0.5
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "app"
+  ]
+}

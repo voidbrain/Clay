@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "F-024-T07",
+  "parent": "F-024",
+  "title": "A page spec names the width its content has on the real page",
+  "goal": "A panel's mock looks as wide as the panel",
+  "status": "planned",
+  "acceptance": [
+    "A spec can name the content width at a page width (a panel in a 395 px column of a 1440 px page); on a narrower frame it takes the frame's width",
+    "A width that isn't a number in the allowed range is refused by validatePageSpec; a spec without it renders as today; failing tests first"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "projects/clay/src/spec/**",
+    "projects/clay/src/render/**"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "app"
+  ]
+}

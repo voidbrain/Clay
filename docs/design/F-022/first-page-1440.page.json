@@ -1,8 +1,8 @@
 {
   "version": 1,
   "kind": "page",
-  "id": "first-page",
-  "title": "First page: every mock and board",
+  "id": "first-page-1440",
+  "title": "First page at 1440 px: every mock and board",
   "description": "Clay opened without a file: the mocks and boards of the owner's folders, by project. Invented data.",
   "parts": [
     {

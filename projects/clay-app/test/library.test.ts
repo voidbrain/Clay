@@ -79,14 +79,11 @@ describe('readLibrary (F-022-T01)', () => {
     writeFileSync(at('loose/half.page.json'), '{"title":');
     writeFileSync(at('loose/wrong.board.json'), '{"title":"Wrong"}');
     const [loose] = readLibrary(settings).groups;
-    assert.deepEqual(
-      loose!.files.map((f) => [f.title, f.problem]).sort(),
-      [
-        ['Relay mesh', undefined],
-        ['Wrong', 'version: must be 1'],
-        ['half.page.json', 'not valid JSON'],
-      ],
-    );
+    assert.deepEqual(loose!.files.map((f) => [f.title, f.problem]).sort(), [
+      ['Relay mesh', undefined],
+      ['Wrong', 'version: must be 1'],
+      ['half.page.json', 'not valid JSON'],
+    ]);
   });
 
   it('is empty without settings, and names settings, a solution or a folder it cannot read', () => {
@@ -98,7 +95,10 @@ describe('readLibrary (F-022-T01)', () => {
     write({ solution: at('nowhere.json'), folders: [at('gone'), at('loose')] });
     const { groups, problems } = readLibrary(settings);
     assert.equal(groups.length, 1);
-    assert.match(problems.join(), /solution file .*nowhere\.json cannot be read.*gone does not exist/);
+    assert.match(
+      problems.join(),
+      /solution file .*nowhere\.json cannot be read.*gone does not exist/,
+    );
   });
 
   it('follows no link out of a listed folder, and lists a file once', () => {
@@ -164,7 +164,10 @@ describe('the first page and its files over HTTP (F-022-T01)', () => {
 
   it('opens a listed file in the owner look and saves a board to that file only', async () => {
     const opened = (await (await open(key)).json()) as Record<string, unknown>;
-    assert.deepEqual([opened['name'], opened['theme'], opened['mode']], ['mine.board.json', 'simple', 'dark']);
+    assert.deepEqual(
+      [opened['name'], opened['theme'], opened['mode']],
+      ['mine.board.json', 'simple', 'dark'],
+    );
     const other = readFileSync(at('relay/docs/design/F-002/old/mesh.board.json'), 'utf8');
     const board = { ...(JSON.parse(opened['text'] as string) as object), title: 'Changed' };
     const saved = await open(key, { method: 'PUT', body: JSON.stringify(board) });
@@ -192,6 +195,9 @@ describe('the first page and its files over HTTP (F-022-T01)', () => {
     assert.equal(await status('/clay/list.json', { host: `evil.test:${PORT}` }), 403);
     assert.equal(await status('/', { host: 'evil.test' }), 403);
     assert.equal(await status('/clay/list.json', { 'sec-fetch-site': 'cross-site' }), 403);
-    assert.equal(await status(`/clay/open.json?file=${key}`, { 'sec-fetch-site': 'same-site' }), 403);
+    assert.equal(
+      await status(`/clay/open.json?file=${key}`, { 'sec-fetch-site': 'same-site' }),
+      403,
+    );
   });
 });

@@ -1,9 +1,10 @@
 /*
  * The first page (F-022-T01): the mocks and boards of the owner's folders, a group per project, the newest change
- * first; a name opens its file in the mock viewer. The server reads the folders again on every load.
+ * first; a name opens its file in the mock viewer. One table, or in a narrow window a card per project, where a table
+ * would hide its last columns. The server reads the folders again on every load.
  */
-import { Component, DOCUMENT, computed, inject, signal } from '@angular/core';
-import { BxAlert, BxCard } from '@voidbrain/bricks/components';
+import { Component, DOCUMENT, DestroyRef, computed, inject, signal } from '@angular/core';
+import { BxAlert, BxBadge, BxCard, BxListRow } from '@voidbrain/bricks/components';
 import {
   BxDataTable,
   BxEmptyState,
@@ -22,16 +23,19 @@ const COLUMNS: readonly TableColumn[] = [
 const day = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium' });
 const moment = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 
+const address = (file: LibraryFile) => `/?file=${file.key}`;
+const kindOf = (file: LibraryFile) => (file.kind === 'board' ? 'Board' : 'Mock');
+
 function fileRow(file: LibraryFile, group: string): TableRow {
   const problem = file.problem && `Cannot be shown: ${file.problem}`;
   return {
     id: file.key,
     group,
     cells: {
-      name: { kind: 'link', label: file.title, href: `/?file=${file.key}` },
+      name: { kind: 'link', label: file.title, href: address(file) },
       kind: {
         kind: 'text',
-        label: file.kind === 'board' ? 'Board' : 'Mock',
+        label: kindOf(file),
         marks: problem ? [{ glyph: '⚠ Cannot be shown', name: problem }] : [],
       },
       changed: {
@@ -46,7 +50,7 @@ function fileRow(file: LibraryFile, group: string): TableRow {
 
 @Component({
   selector: 'clay-list',
-  imports: [BxAlert, BxCard, BxDataTable, BxEmptyState],
+  imports: [BxAlert, BxBadge, BxCard, BxDataTable, BxEmptyState, BxListRow],
   styles: `
     main {
       display: grid;
@@ -62,7 +66,24 @@ function fileRow(file: LibraryFile, group: string): TableRow {
           ><p>{{ problem }}</p></bx-alert
         >
       }
-      @if (rows().length) {
+      @if (rows().length && narrow()) {
+        @for (group of library()!.groups; track group.name) {
+          <bx-card [heading]="group.name" quiet>
+            @for (file of group.files; track file.key) {
+              <bx-list-row
+                [interactive]="true"
+                [label]="file.title"
+                [detail]="detail(file)"
+                (rowSelect)="open(file)"
+              >
+                <bx-badge bx-list-row-trailing [tone]="file.problem ? 'danger' : 'neutral'">{{
+                  file.problem ? 'Cannot be shown' : kindOf(file)
+                }}</bx-badge>
+              </bx-list-row>
+            }
+          </bx-card>
+        }
+      } @else if (rows().length) {
         <bx-card heading="Mocks and boards">
           <bx-data-table label="Mocks and boards" [columns]="columns" [rows]="rows()" />
         </bx-card>
@@ -89,8 +110,24 @@ export class ClayList {
     ]),
   );
 
+  private readonly doc = inject(DOCUMENT);
+  private readonly width = this.doc.defaultView!.matchMedia('(max-width: 760px)');
+  protected readonly narrow = signal(this.width.matches);
+  protected readonly kindOf = kindOf;
+
+  protected detail(file: LibraryFile): string {
+    return [file.feature, day.format(file.changed), file.problem].filter(Boolean).join(' · ');
+  }
+
+  protected open(file: LibraryFile) {
+    this.doc.location.assign(address(file));
+  }
+
   constructor() {
-    const doc = inject(DOCUMENT);
+    const resized = () => this.narrow.set(this.width.matches);
+    this.width.addEventListener('change', resized);
+    inject(DestroyRef).onDestroy(() => this.width.removeEventListener('change', resized));
+    const { doc } = this;
     applyThemeChoice(doc.body, { theme: 'simple', mode: 'dark', accent: 'orange' });
     doc.title = 'Clay';
     fetch('/clay/list.json')

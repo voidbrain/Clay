@@ -10,7 +10,7 @@
     "Only files of those folders open or are saved: another path, a link out of them or a name with .. is refused, with a test for each; an edit is saved to its own file only when it passes the board rules, as today",
     "Existing Bricks parts, an empty state without folders, axe clean at 1440 px and 390 px; tests first",
     "Coordinator 2026-12-23: the projects' rule puts mocks in `docs/design/<feature>/`, not in `clay/pages`; Clay's own examples are listed only when their folder is added to the settings",
-    "2026-12-23, implemented: a file that cannot be read says so in its row and the others stay; only a loopback Host and this server's own page are answered. The mock is docs/design/F-022/first-page.page.json, waiting for the owner's yes. No small preview: Clay keeps no pictures of its files, and drawing each one live is not cheap",
+    "2026-12-23, implemented: a file that cannot be read says so in its row and the others stay; only a loopback Host and this server's own page are answered. The mock is docs/design/F-022/ (one file per width), waiting for the owner's yes. No small preview: Clay keeps no pictures of its files, and drawing each one live is not cheap",
     "Choice: the list shows what is on the disk, so a project whose checkout is behind its main shows the mocks of that older day"
   ],
   "dependsOn": [],

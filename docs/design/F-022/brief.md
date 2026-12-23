@@ -30,7 +30,7 @@ Paths typed or sent by the page; private folder names in the mock.
 
 ## Sizes, themes, languages, states
 
-1440 px and 390 px; Simple dark; English (Clay has no Italian yet). States: a list with one file that cannot be shown (drawn); no folders yet, a folder that cannot be read (built with `bx-empty-state` and `bx-alert`, not drawn).
+1440 px (one table, `first-page-1440.page.json`) and 390 px (a card per project, `first-page-390.page.json`: a table would hide its last columns); Simple dark; English (Clay has no Italian yet). States: a list with one file that cannot be shown (drawn); no folders yet, a folder that cannot be read (built with `bx-empty-state` and `bx-alert`, not drawn).
 
 ## Accessibility
 
@@ -38,4 +38,4 @@ None beyond the style guide.
 
 ## How it is judged
 
-The card and its heading, the project rows, the columns and their order, and the mark on the file that cannot be shown.
+At 1440 px the card and its heading, the project rows, the columns and their order; at 390 px the cards, the rows and their badges; at both the file that cannot be shown.

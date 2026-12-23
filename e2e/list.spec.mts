@@ -53,6 +53,57 @@ test('lists the files by project, opens one and comes back', async ({ page }) =>
   await expect(page.getByRole('link', { name: 'Relay status' })).toBeVisible();
 });
 
+test('shows every file and its day in a narrow window, without scrolling sideways', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto(base);
+  await expect(page.getByRole('region', { name: '📡 Relay' })).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: /half\.page\.json.*not valid JSON/ }),
+  ).toBeVisible();
+  await expect(page.getByText('Cannot be shown')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await page.getByRole('button', { name: /Relay mesh/ }).click();
+  await expect(page.getByRole('heading', { name: 'mesh.board.json' })).toBeVisible();
+});
+
+test('a mock with a wide table stays as wide as its frame', async ({ page }) => {
+  const wide = join(folder, 'relay', 'docs', 'design', 'F-001', 'wide.page.json');
+  const cells = Object.fromEntries([...'abcdefgh'].map((id) => [id, 'a long cell of words']));
+  writeFileSync(
+    wide,
+    JSON.stringify({
+      version: 1,
+      kind: 'page',
+      id: 'wide',
+      title: 'Wide',
+      parts: [
+        {
+          id: 'table',
+          part: 'bx-data-table',
+          inputs: {
+            label: 'Wide',
+            columns: Object.keys(cells).map((id) => ({ id, label: id })),
+            rows: [{ id: 'row', cells }],
+          },
+        },
+      ],
+    }),
+  );
+  try {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto(base);
+    await page.getByRole('button', { name: /^Wide/ }).click();
+    const file = new URL(page.url()).searchParams.get('file');
+    await page.goto(`${base}/?file=${file}&size=390`);
+    await expect(page.locator('table')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  } finally {
+    rmSync(wide);
+  }
+});
+
 test('says so when no folder is named, or one is missing', async ({ page }) => {
   writeFileSync(settings, JSON.stringify({ folders: [join(folder, 'gone')] }));
   await page.goto(base);
@@ -66,7 +117,7 @@ test('one axe pass per width @axe', async ({ page }) => {
     const results = await axeRoutes(['/'], {
       open: async (route: string) => {
         await page.goto(base + route);
-        await expect(page.getByRole('link', { name: 'Relay mesh' })).toBeVisible();
+        await expect(page.getByText('Relay mesh')).toBeVisible();
       },
       evaluate: (x: string) => page.evaluate(x),
     });

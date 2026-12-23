@@ -38,8 +38,10 @@ interface Opened {
   selector: 'clay-open',
   imports: [BxAlert, BxCard, BxThemeSwitch, ClayBoard, ClaySpecRenderer],
   styles: `
+    /* No wider than the frame: a wide table scrolls in its own box, as on a built page. */
     main {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--bx-space-4);
       padding: var(--bx-space-4);
     }

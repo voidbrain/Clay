@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "F-024-T04",
+  "parent": "F-024",
+  "title": "Two or three versions of a mock side by side",
+  "goal": "The owner chooses between proposals on one page",
+  "status": "planned",
+  "acceptance": [
+    "clay:open takes two or three files, or one file at an earlier commit, and shows them beside each other at the same size, theme and mode, each with its name",
+    "Axe clean at 1440 and 390 px; failing tests first"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "projects/clay-app/**"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "app"
+  ]
+}

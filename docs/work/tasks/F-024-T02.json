@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "F-024-T02",
+  "parent": "F-024",
+  "title": "The owner writes a remark on a part of an open mock, kept beside the mock's file",
+  "goal": "A remark reaches the agent that changes the mock",
+  "status": "planned",
+  "acceptance": [
+    "On an open mock the owner picks a part and writes a remark; it is saved in a file beside the mock, with the part's id, the mock's version, its author and its day, never in the page spec itself",
+    "The mock's version is the one F-024-T03 defines",
+    "An agent lists the remarks and marks one answered through the MCP server; a remark on a part that is gone stays readable",
+    "A remark is refused with its reason and the file on disk stays as it was, with a test for each: a request from another origin, a body over a stated size, invalid data, a path outside the open mock's own files, a part the mock doesn't have when the remark is written",
+    "Bricks parts only, usable by keyboard, axe clean at 1440 and 390 px; failing tests first"
+  ],
+  "dependsOn": [
+    "F-024-T03"
+  ],
+  "resources": [
+    "projects/clay-app/**",
+    "projects/clay-mcp/**"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "3 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 3
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "app"
+  ]
+}

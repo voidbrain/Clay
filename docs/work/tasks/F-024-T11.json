@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "F-024-T11",
+  "parent": "F-024",
+  "title": "A page spec places parts side by side, also per width",
+  "goal": "One mock file covers a wide and a narrow page",
+  "status": "planned",
+  "acceptance": [
+    "Seen 2026-12-23 in F-022-T01's mock, which needed one file per width: a spec can put parts in columns and say from which page width they stand side by side; narrower, they stand one below the other in reading order",
+    "validatePageSpec refuses unknown or impossible values; a spec without columns renders as today; failing tests first, axe clean at 1440 and 390 px"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "projects/clay/src/spec/**",
+    "projects/clay/src/render/**",
+    "e2e/**"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "app"
+  ]
+}

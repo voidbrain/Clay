@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "F-024-T08",
+  "parent": "F-024",
+  "title": "A page spec puts parts in a Bricks part's named slot",
+  "goal": "A mock shows a card's meta or a row's buttons where they belong",
+  "status": "planned",
+  "acceptance": [
+    "A child can name the slot it goes into, such as a card's meta; a slot the part doesn't have is named as an error",
+    "A spec without slots renders as today; failing tests first"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "projects/clay/src/spec/**",
+    "projects/clay/src/render/**"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "app"
+  ]
+}

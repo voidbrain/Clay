@@ -91,6 +91,20 @@ describe('ClaySpecRenderer (F-001-T02)', () => {
     expect(drop.textContent).toContain('Drop a part file');
     expect(drop.querySelector('input[type=file]')!.getAttribute('accept')).toBe('.stl,.3mf');
   });
+
+  it('renders a Bricks meter and sparkline with their invented values', async () => {
+    const { el } = await render(
+      page([
+        { id: 'cpu', part: 'bx-meter', inputs: { label: 'CPU', value: 38, valueText: '38 %' } },
+        { id: 'trend', part: 'bx-sparkline', inputs: { label: 'CPU trend', values: [20, 38] } },
+      ]),
+    );
+    expect(el.querySelector('bx-meter')!.getAttribute('aria-valuetext')).toBe('38 %');
+    expect(el.querySelector('bx-sparkline svg')!.getAttribute('aria-label')).toBe('CPU trend');
+    expect(errors(page([{ id: 'm', part: 'bx-meter' }]))).toEqual([
+      'parts[0].inputs.label: "bx-meter" needs it',
+    ]);
+  });
 });
 
 describe('checkRenderable (F-001-T02)', () => {

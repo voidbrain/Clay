@@ -42,6 +42,16 @@ npm run clay:open -- ../NERV/clay/pages/<id>.page.json --theme simple --mode dar
 
 Options: `--theme` (any Bricks theme; default `base`), `--mode` (`light` or `dark`; default `light`), `--sizes` (widths in px, default `1440,390`), `--port` (default 4310). A page spec is only shown; a board edited there is saved to its file after each edit, only when it passes the board rules (Bricks' board surface version 2: boxes, notes, groups, text labels, project cards, resizing, and arrows solid, dashed or dotted with ends on a side). Examples use invented data only.
 
+## The first page
+
+`npm run clay:open` without a path serves the first page on http://127.0.0.1:4310: every mock and board of your projects, by project, with what changed last on top. A name opens the file as above, in Simple dark at 1440 and 390 px. It lists the `*.page.json` and `*.board.json` files under `docs/design/` of each project a solution file names (🚦 Coordinator's `.solution.json`), and those in the folders you add. Both are named in `~/.config/clay/settings.json`, on your Mac only; both are optional, and `~` is your home folder:
+
+```json
+{ "solution": "~/Projects/coordinator/.solution.json", "folders": ["~/Documents/boards"] }
+```
+
+Folders are read four levels deep, links are not followed, and hidden folders and `node_modules` are left out. The list shows the files as they are on the disk and is read again on each load. A file that cannot be shown says why in its row. The page sends a file's key, never a path: only a listed file opens, and only a listed board is saved.
+
 ## Ask a coding agent
 
 `clay-agent-prompt` (in the library) takes a task for a coding agent and shows its change to the open mock: the diff, and the mock before and after. The owner approves it, rejects it, or asks for another version; a change that does not load, or whose file changed in the meantime, cannot be approved. Until the host sets `connected`, the prompt says that no agent is connected and takes no task. The host starts the run and saves the approved text: 𖣂 NERV's page will, Clay itself starts no agent. To look at it with an invented change, open the example and go to `/?agent`:

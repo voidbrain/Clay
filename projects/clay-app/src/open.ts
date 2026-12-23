@@ -93,8 +93,8 @@ interface Opened {
           }
           <h1>{{ o.name }}</h1>
           <p>
-            The brief: {{ o.theme }}, {{ o.mode }}. Switch to see it in another theme; the file is
-            not changed. Reload to see the file's latest edit.
+            {{ file ? 'Shown in' : 'The brief:' }} {{ o.theme }}, {{ o.mode }}. Switch to see it in
+            another theme; the file is not changed. Reload to see the file's latest edit.
           </p>
           <bx-theme-switch [(choice)]="choice" [target]="doc.body" idPrefix="clay-theme" />
           @for (width of o.sizes; track $index) {

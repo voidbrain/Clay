@@ -91,7 +91,9 @@ interface Opened {
         <main>
           @if (stopped()) {
             <bx-alert tone="warn" announce="polite"
-              ><p>Clay has stopped. Open it again from NERV and go on here; this page notices.</p></bx-alert
+              ><p>
+                Clay has stopped. Open it again from NERV and go on here; this page notices.
+              </p></bx-alert
             >
           }
           @if (file) {

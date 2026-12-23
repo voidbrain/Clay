@@ -67,8 +67,10 @@ const pathsOf = (home: string) => {
 const labelOf = (label: string) => `<key>Label</key><string>${escapeXml(label)}</string>`;
 
 // Finder's file, or a launchd file a kill left half-written.
-const isLitter = (name: string) => name === '.DS_Store' || /^agent\.(?:trial\.)?plist\.\d+\.tmp$/.test(name);
-const namesIn = (folder: string) => (existsSync(folder) ? readdirSync(folder).filter((name) => !isLitter(name)) : []);
+const isLitter = (name: string) =>
+  name === '.DS_Store' || /^agent\.(?:trial\.)?plist\.\d+\.tmp$/.test(name);
+const namesIn = (folder: string) =>
+  existsSync(folder) ? readdirSync(folder).filter((name) => !isLitter(name)) : [];
 
 // Something in ~/.clay that is not this app's, or undefined. Whoever writes or deletes there asks this first.
 // A copy is proven by its own app.json, or by this app's launchd file running from it; its place alone proves nothing.
@@ -77,8 +79,11 @@ function foreign({ home, label }: AppOptions): string | undefined {
   // lstat: a link is neither a file nor a folder here, whatever it leads to.
   const isFolder = (path: string) => lstatSync(path).isDirectory();
   if (lstatSync(base, { throwIfNoEntry: false })?.isDirectory() === false) return base;
-  const isAgent = (path: string) => lstatSync(path).isFile() && readFileSync(path, 'utf8').includes(labelOf(label));
-  const runs = [agent, trial].filter((path) => existsSync(path) && isAgent(path)).map((path) => versionIn(home, path));
+  const isAgent = (path: string) =>
+    lstatSync(path).isFile() && readFileSync(path, 'utf8').includes(labelOf(label));
+  const runs = [agent, trial]
+    .filter((path) => existsSync(path) && isAgent(path))
+    .map((path) => versionIn(home, path));
   const isCopy = (folder: string) => {
     if (!isFolder(folder)) return false;
     if (runs.includes(folder) || readdirSync(folder).length === 0) return true;
@@ -94,7 +99,9 @@ function foreign({ home, label }: AppOptions): string | undefined {
     if (path === first || path === `${first}.new`) return isCopy(path);
     if (!isFolder(path)) return false;
     if (path === versions)
-      return namesIn(path).every((commit) => /^[0-9a-f]{40}(?:\.new)?$/.test(commit) && isCopy(join(path, commit)));
+      return namesIn(path).every(
+        (commit) => /^[0-9a-f]{40}(?:\.new)?$/.test(commit) && isCopy(join(path, commit)),
+      );
     return name === 'logs' && namesIn(path).every((log) => log === 'app.log');
   };
   const name = namesIn(base).find((entry) => !isOurs(entry));
@@ -124,7 +131,8 @@ function stableNode(node: string): string {
   return existsSync(link) ? link : node;
 }
 
-const escapeXml = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const escapeXml = (text: string) =>
+  text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 function agentOf(options: AppOptions, version: string): string {
   const { base } = pathsOf(options.home);
@@ -150,7 +158,8 @@ function agentOf(options: AppOptions, version: string): string {
 }
 
 type AppFile = { id: string; version: string; source: { commit: string } };
-const appFile = (version: string): AppFile => JSON.parse(readFileSync(join(version, 'app.json'), 'utf8')) as AppFile;
+const appFile = (version: string): AppFile =>
+  JSON.parse(readFileSync(join(version, 'app.json'), 'utf8')) as AppFile;
 
 // The version folder the installed launchd file starts.
 function currentVersion(home: string): string | undefined {
@@ -187,7 +196,9 @@ function copy({ repo, port }: AppOptions, folder: string, commit: string): void 
   const next = `${folder}.new`;
   removeCopy(next);
   mkdirSync(next, { recursive: true });
-  const { version } = JSON.parse(readFileSync(join(repo, 'package.json'), 'utf8')) as { version: string };
+  const { version } = JSON.parse(readFileSync(join(repo, 'package.json'), 'utf8')) as {
+    version: string;
+  };
   const app = {
     contract: 1,
     id: 'clay',
@@ -209,7 +220,8 @@ function copy({ repo, port }: AppOptions, folder: string, commit: string): void 
 }
 
 const target = (label: string) => `gui/${process.getuid!()}/${label}`;
-const isLoaded = ({ run, label }: AppOptions) => run('launchctl', ['print', target(label)]).status === 0;
+const isLoaded = ({ run, label }: AppOptions) =>
+  run('launchctl', ['print', target(label)]).status === 0;
 
 const portFree = (port: number) =>
   new Promise<boolean>((resolve) => {
@@ -220,7 +232,9 @@ const portFree = (port: number) =>
 
 async function answers(port: number, version: string): Promise<boolean> {
   try {
-    const reply = await fetch(`http://127.0.0.1:${port}/app/health`, { signal: AbortSignal.timeout(2000) });
+    const reply = await fetch(`http://127.0.0.1:${port}/app/health`, {
+      signal: AbortSignal.timeout(2000),
+    });
     const health = (await reply.json()) as { app?: unknown; version?: unknown };
     return health.app === 'clay' && health.version === version;
   } catch {
@@ -229,7 +243,11 @@ async function answers(port: number, version: string): Promise<boolean> {
 }
 
 // launchd answers before a change is complete, so each result is waited for.
-async function eventually({ patienceMs }: AppOptions, attempt: () => boolean | Promise<boolean>, failure: string) {
+async function eventually(
+  { patienceMs }: AppOptions,
+  attempt: () => boolean | Promise<boolean>,
+  failure: string,
+) {
   const end = Date.now() + patienceMs;
   while (!(await attempt())) {
     if (Date.now() > end) throw new Error(failure);
@@ -255,7 +273,8 @@ async function startFrom(options: AppOptions, agent: string, version: string): P
   const { base } = pathsOf(options.home);
   // An app that ended by itself stays loaded without a process.
   if (!(await answers(options.port, appFile(version).version))) await stop(options);
-  if (!isLoaded(options)) options.run('launchctl', ['bootstrap', `gui/${process.getuid!()}`, agent]);
+  if (!isLoaded(options))
+    options.run('launchctl', ['bootstrap', `gui/${process.getuid!()}`, agent]);
   const failure = `Clay did not answer on port ${options.port}; what went wrong: ${join(base, 'logs/app.log')}`;
   await eventually(options, () => answers(options.port, appFile(version).version), failure);
 }
@@ -268,7 +287,8 @@ async function check(options: AppOptions): Promise<string> {
     throw new Error(`${repo} has changes that are not committed`);
   const commit = run('git', ['rev-parse', 'HEAD'], repo).stdout.trim();
   if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error(`${repo} is not a Git checkout`);
-  if (!isLoaded(options) && !(await portFree(port))) throw new Error(`port ${port} is used by another program`);
+  if (!isLoaded(options) && !(await portFree(port)))
+    throw new Error(`port ${port} is used by another program`);
   return commit;
 }
 
@@ -301,7 +321,9 @@ export async function install(options: AppOptions): Promise<{ version: string; r
     // The files first: the port may be another program's by now, and then neither a stop nor a start succeeds.
     if (oldAgent) writeAtomic(paths.agent, oldAgent);
     else rmSync(paths.agent, { force: true });
-    let now = oldAgent ? 'The version before is installed again, and off as it was' : 'Nothing is installed';
+    let now = oldAgent
+      ? 'The version before is installed again, and off as it was'
+      : 'Nothing is installed';
     try {
       await stop(options);
       if (oldAgent && wasRunning) {
@@ -334,7 +356,8 @@ export async function uninstall(options: AppOptions): Promise<void> {
   // The launchd file first: should this end halfway, nothing starts a copy that is half gone.
   for (const file of [agent, trial]) rmSync(file, { force: true });
   for (const folder of [first, `${first}.new`, ...versionFolders(versions)]) removeCopy(folder);
-  for (const name of ['versions', 'logs']) rmSync(join(base, name), { recursive: true, force: true });
+  for (const name of ['versions', 'logs'])
+    rmSync(join(base, name), { recursive: true, force: true });
   for (const name of readdirSync(base)) rmSync(join(base, name));
   rmdirSync(base);
 }

@@ -27,7 +27,11 @@ import { install, start, stop, uninstall, type AppOptions } from '../cli/app-ins
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 const PROGRAM = 'projects/clay-app/cli/serve.ts';
-const [FIRST, SECOND, THIRD] = ['1', '2', '3'].map((digit) => digit.repeat(40)) as [string, string, string];
+const [FIRST, SECOND, THIRD] = ['1', '2', '3'].map((digit) => digit.repeat(40)) as [
+  string,
+  string,
+  string,
+];
 
 async function freePort(): Promise<number> {
   const probe = createServer();
@@ -51,14 +55,21 @@ async function scratch(t: TestContext) {
   mkdirSync(join(settings, '..'), { recursive: true });
   writeFileSync(settings, JSON.stringify({ folders: [data] }));
 
-  const mac = { commit: FIRST, dirty: '', builds: 0, child: undefined as ChildProcess | undefined, calls: [''] };
+  const mac = {
+    commit: FIRST,
+    dirty: '',
+    builds: 0,
+    child: undefined as ChildProcess | undefined,
+    calls: [''],
+  };
   mac.calls = [];
   const strings = (xml: string) =>
     [...xml.matchAll(/<string>(.*?)<\/string>/g)].map((m) => m[1]!.replaceAll('&amp;', '&'));
   const run: AppOptions['run'] = (command, args) => {
     mac.calls.push([command, ...args].join(' '));
     if (command === 'npm') mac.builds += 1;
-    if (command === 'git') return { status: 0, stdout: args[0] === 'status' ? mac.dirty : `${mac.commit}\n` };
+    if (command === 'git')
+      return { status: 0, stdout: args[0] === 'status' ? mac.dirty : `${mac.commit}\n` };
     if (command !== 'launchctl') return { status: 0, stdout: '' };
     if (args[0] === 'print') return { status: mac.child ? 0 : 113, stdout: '' };
     if (args[0] === 'bootout') {
@@ -95,7 +106,17 @@ async function scratch(t: TestContext) {
   });
   const get = async (path: string) => fetch(`http://127.0.0.1:${options.port}${path}`);
   const base = join(options.home, '.clay');
-  return { dir, repo, data, settings, mac, options, get, base, plist: () => readFileSync(join(base, 'agent.plist'), 'utf8') };
+  return {
+    dir,
+    repo,
+    data,
+    settings,
+    mac,
+    options,
+    get,
+    base,
+    plist: () => readFileSync(join(base, 'agent.plist'), 'utf8'),
+  };
 }
 
 const health = async (get: (path: string) => Promise<Response>) =>
@@ -182,7 +203,10 @@ test('an update that does not answer leaves the version before running', async (
   const [old, agent, before] = [(await health(get)).version, plist(), contents(data)];
   mac.commit = SECOND;
   writeFileSync(join(repo, PROGRAM), 'process.exit(1);');
-  await assert.rejects(install({ ...options, patienceMs: 1500 }), /did not answer.*The version before runs again/s);
+  await assert.rejects(
+    install({ ...options, patienceMs: 1500 }),
+    /did not answer.*The version before runs again/s,
+  );
   assert.equal((await health(get)).version, old);
   assert.equal(plist(), agent);
   assert.equal(existsSync(join(base, 'versions', SECOND)), false);
@@ -247,7 +271,10 @@ test('a first install killed before it answers can be made again', async (t) => 
 test('a first install that does not answer leaves nothing behind but its log', async (t) => {
   const { repo, mac, options, base } = await scratch(t);
   writeFileSync(join(repo, PROGRAM), 'process.exit(1);');
-  await assert.rejects(install({ ...options, patienceMs: 1000 }), /did not answer.*Nothing is installed/s);
+  await assert.rejects(
+    install({ ...options, patienceMs: 1000 }),
+    /did not answer.*Nothing is installed/s,
+  );
   assert.equal(mac.child, undefined);
   assert.deepEqual(readdirSync(base), ['logs']);
 });
@@ -309,7 +336,10 @@ test('another program’s ~/.clay is never written to or deleted', async (t) => 
   const agent = plist();
   mkdirSync(join(base, 'app'));
   writeFileSync(join(base, 'app/their-data.db'), 'theirs');
-  const elsewhere = agent.replaceAll(join(base, 'versions', SECOND).replaceAll('&', '&amp;'), '/elsewhere');
+  const elsewhere = agent.replaceAll(
+    join(base, 'versions', SECOND).replaceAll('&', '&amp;'),
+    '/elsewhere',
+  );
   assert.notEqual(elsewhere, agent);
   writeFileSync(join(base, 'agent.plist'), elsewhere);
   await assert.rejects(uninstall(options), /is not this app's: look at .*\/app first/);

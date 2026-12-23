@@ -182,7 +182,10 @@ export function serveMock(root: string, o: ServeOptions): Promise<Server> {
     const framed = path === '/' && url.searchParams.has('size');
     res.setHeader('content-security-policy', `frame-ancestors ${framed ? "'self'" : "'none'"}`);
     res.setHeader('x-content-type-options', 'nosniff');
-    if (!LOOPBACK.test(req.headers.host ?? '') || (/^\/(clay|app\/ping)\b/.test(path) && fromElsewhere(req)))
+    if (
+      !LOOPBACK.test(req.headers.host ?? '') ||
+      (/^\/(clay|app\/ping)\b/.test(path) && fromElsewhere(req))
+    )
       return void refuse(403, 'Only the Clay page on this Mac may ask.');
     const json = (value: unknown) =>
       res
@@ -201,8 +204,7 @@ export function serveMock(root: string, o: ServeOptions): Promise<Server> {
     }
     if (o.settings && path === '/' && !url.search)
       return void res.writeHead(302, { location: '/?list' }).end();
-    if (o.settings && path === '/clay/list.json')
-      return void json(readLibrary(o.settings));
+    if (o.settings && path === '/clay/list.json') return void json(readLibrary(o.settings));
     let open = o.file;
     if (o.settings && path === '/clay/open.json') {
       open = pathOf(o.settings, url.searchParams.get('file') ?? '');

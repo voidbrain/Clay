@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "id": "B-006",
-  "kind": "bug",
-  "title": "The agent's change can hide characters the owner cannot see",
-  "priority": "P2",
-  "opened": "2026-12-22",
-  "reviewed": "2026-12-22"
-}

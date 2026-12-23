@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 1 | 2 |
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 3 | 4 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 12 | 1 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
 <!-- archive-recap:end -->
@@ -636,6 +636,152 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-12-20 |
 | Verification | 2026-12-22: npm audit --package-lock-only on main a6dc3cc: 0 vulnerabilities; CI build, build:app and tests green |
 | Reviewed | 2026-12-20 |
+
+</details>
+
+---
+
+## Closed 2026-12-23
+
+### B-006
+
+**The agent's change can hide characters the owner cannot see**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: its steps are closed, their PRs merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | Found in the review of #69. In the diff a zero-width character shows as two equal lines, and a direction mark can make moc.live read as evil.com, so the owner approves what the page does not show. |
+| **Reproduce** | Give clay-agent-prompt a change that adds U+200B to a label, or puts U+202E before moc.live. |
+| **Check** | The diff and the shown mock write such characters as codes, [U+202E]; Italian accents and emoji stay as they are. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: its steps are closed, their PRs merged on green CI. 2026-12-22: opened; first step B-006-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### B-008
+
+**README says which uses of Clay are planned and that it is not on npm**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: its steps are closed, their PRs merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | README.md says NERV uses Clay (NERV F-175-T04 is planned) and that Clay ships as @voidbrain/clay (not on npm), and lists four themes for clay:open although it takes every Bricks theme. |
+| **Reproduce** | Read README.md beside the code, npm and the step records on origin/main (2026-12-23); npm view @voidbrain/clay answers 404. |
+| **Check** | The three sentences match npm, NERV's step and projects/clay-app/cli/server.ts. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: its steps are closed, their PRs merged on green CI. 2026-12-22: opened; first step B-008-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### F-023
+
+**Reconcile 🦺 Harness 14.9.0 to 14.13.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: its steps are closed, their PRs merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | 🦺 Harness 14.13.0 is out: a safer lander and sweep, claims recovered before they expire, records-only PRs that skip the heavy CI steps. Clay is on 14.9.0. |
+| **Reproduce** | npm run check:freshness lists the template files changed since v14.9.0. |
+| **Check** | check-harness --strict matches v14.13.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: its steps are closed, their PRs merged on green CI. 2026-12-22: opened; first step F-023-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### F-021
+
+**A PR that changes only records skips the heavy CI steps**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: its step is closed; CI runs of both kinds.
+
+| | |
+|---|---|
+| **Issue** | CI runs every step on every PR (1.6 min, 1 job, median of eight runs on 2026-12-22), also when only records changed: the verification planner is off here. Owner 2026-12-22 in chat, about running only the tests a change needs: "shouldnt have been already ??", then "on on all". |
+| **Reproduce** | Open a PR that changes only docs/work/**: every test step runs. |
+| **Check** | A records-only PR skips the heavy steps, says so in the job summary and still reports every check under its own name; any other change, a train, a push to main and a failed plan run everything. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: its step is closed; CI runs of both kinds. 2026-12-22: opened; first step F-021-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
 
 </details>
 

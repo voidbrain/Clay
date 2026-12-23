@@ -171,12 +171,14 @@ export function serveMock(root: string, o: ServeOptions): Promise<Server> {
   /** Saves coming in: what a stop would lose. */
   let saving = 0;
   const server = createServer((req, res) => {
-    const url = new URL(req.url ?? '/', 'http://x');
-    const path = normalize(url.pathname).replace(/^(\.\.[/\\])+/, '');
     const refuse = (status: number, message: string) =>
       res
         .writeHead(status, { 'content-type': 'text/plain', connection: 'close' })
         .end(message, () => !req.complete && req.destroy());
+    // Null for an address such as `//`: an error thrown here would end the program.
+    const url = URL.parse(req.url ?? '/', 'http://x');
+    if (!url) return void refuse(400, 'This address cannot be read.');
+    const path = normalize(url.pathname).replace(/^(\.\.[/\\])+/, '');
     // Only the size frames of a mock may be framed, and only by this page: in a hidden frame elsewhere the page would
     // ping as itself and never be stopped as unused.
     const framed = path === '/' && url.searchParams.has('size');

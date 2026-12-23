@@ -230,6 +230,12 @@ const portFree = (port: number) =>
     probe.listen(port, '127.0.0.1', () => probe.close(() => resolve(true)));
   });
 
+/** Another program holds the port: nothing is loaded into launchd then, because it could not listen. */
+async function refuseTakenPort(options: AppOptions): Promise<void> {
+  if (!isLoaded(options) && !(await portFree(options.port)))
+    throw new Error(`port ${options.port} is used by another program`);
+}
+
 async function answers(port: number, version: string): Promise<boolean> {
   try {
     const reply = await fetch(`http://127.0.0.1:${port}/app/health`, {
@@ -273,6 +279,7 @@ async function startFrom(options: AppOptions, agent: string, version: string): P
   const { base } = pathsOf(options.home);
   // An app that ended by itself stays loaded without a process.
   if (!(await answers(options.port, appFile(version).version))) await stop(options);
+  await refuseTakenPort(options);
   if (!isLoaded(options))
     options.run('launchctl', ['bootstrap', `gui/${process.getuid!()}`, agent]);
   const failure = `Clay did not answer on port ${options.port}; what went wrong: ${join(base, 'logs/app.log')}`;
@@ -280,15 +287,14 @@ async function startFrom(options: AppOptions, agent: string, version: string): P
 }
 
 async function check(options: AppOptions): Promise<string> {
-  const { repo, port, run } = options;
+  const { repo, run } = options;
   refuseForeign(options);
   // The copy names its commit, so it is made from that commit only.
   if (run('git', ['status', '--porcelain'], repo).stdout.trim() !== '')
     throw new Error(`${repo} has changes that are not committed`);
   const commit = run('git', ['rev-parse', 'HEAD'], repo).stdout.trim();
   if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error(`${repo} is not a Git checkout`);
-  if (!isLoaded(options) && !(await portFree(port)))
-    throw new Error(`port ${port} is used by another program`);
+  await refuseTakenPort(options);
   return commit;
 }
 

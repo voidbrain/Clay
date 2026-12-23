@@ -4,7 +4,7 @@ Current work ledger, reviewed 23 December 2026 against main `5a03094`. Closing s
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 30.5 h across 20 open steps of 7 features and 3 other records. Generated from the task files.
+**Remaining effort:** 32 h across 21 open steps of 7 features and 3 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -17,7 +17,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟡 Medium | 2.75 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔺 P1 | 🔴 Large | 4.25 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-022-T01 — First page: the boards and mocks of the owner's folders, each opens (Implemented; verification pending).
 
@@ -32,8 +32,9 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟡 Medium | <a id="f-022-t01"></a>F-022-T01 — First page: the boards and mocks of the owner's folders, each opens | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | — | [F-022-T02](#f-022-t02) | app | [PR #72](https://github.com/voidbrain/Clay/pull/72) recorded; [PR #81](https://github.com/voidbrain/Clay/pull/81) recorded |
-| 🟡 Medium | <a id="f-022-t02"></a>F-022-T02 — Install, start and stop Clay without npm | 1.25 h | 0 h | 1.25 h | Ready | [F-022-T01](#f-022-t01) | — | app | [PR #72](https://github.com/voidbrain/Clay/pull/72) recorded |
-| 🟡 Medium | **Total** | 2.75 h | 0 h (0 of 2 steps recorded) | 2.75 h | 0 of 2 completed | | | | |
+| 🟡 Medium | <a id="f-022-t02"></a>F-022-T02 — Install, start and stop Clay without npm | 1.25 h | 0 h | 1.25 h | Implemented; verification pending | [F-022-T01](#f-022-t01) | [F-022-T03](#f-022-t03) | app | [PR #72](https://github.com/voidbrain/Clay/pull/72) recorded; [PR #82](https://github.com/voidbrain/Clay/pull/82) recorded |
+| 🟡 Medium | <a id="f-022-t03"></a>F-022-T03 — A build file, so that NERV's Update button can build Clay's next version | — | 0 h | 1.5 h | Planned | [F-022-T02](#f-022-t02) | — | app | [PR #82](https://github.com/voidbrain/Clay/pull/82) recorded |
+| 🔴 Large | **Total** | 2.75 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 4.25 h | 0 of 3 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -42,7 +43,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-022-T01: [PR #72](https://github.com/voidbrain/Clay/pull/72) recorded; [PR #81](https://github.com/voidbrain/Clay/pull/81) recorded · F-022-T02: [PR #72](https://github.com/voidbrain/Clay/pull/72) recorded. — |
+| PR / evidence | Steps: F-022-T01: [PR #72](https://github.com/voidbrain/Clay/pull/72) recorded; [PR #81](https://github.com/voidbrain/Clay/pull/81) recorded · F-022-T02: [PR #72](https://github.com/voidbrain/Clay/pull/72) recorded; [PR #82](https://github.com/voidbrain/Clay/pull/82) recorded · F-022-T03: [PR #82](https://github.com/voidbrain/Clay/pull/82) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |

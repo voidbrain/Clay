@@ -12,6 +12,7 @@ import {
   type TableRow,
 } from '@voidbrain/bricks/patterns';
 import { applyThemeChoice } from '@voidbrain/bricks/themes';
+import { clayStopped } from './in-use';
 import type { Library, LibraryFile } from './library';
 
 const COLUMNS: readonly TableColumn[] = [
@@ -61,6 +62,13 @@ function fileRow(file: LibraryFile, group: string): TableRow {
   template: `
     <main>
       <h1 class="bx-sr-only">Clay</h1>
+      @if (stopped()) {
+        <bx-alert tone="warn" announce="polite"
+          ><p>
+            Clay has stopped. Open it again from NERV and go on here; this page notices.
+          </p></bx-alert
+        >
+      }
       @for (problem of problems(); track $index) {
         <bx-alert tone="danger"
           ><p>{{ problem }}</p></bx-alert
@@ -98,6 +106,7 @@ function fileRow(file: LibraryFile, group: string): TableRow {
 })
 export class ClayList {
   protected readonly columns = COLUMNS;
+  protected readonly stopped = clayStopped();
   protected readonly library = signal<Library | null>(null);
   private readonly failed = signal('');
   protected readonly problems = computed(() =>

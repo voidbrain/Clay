@@ -52,6 +52,17 @@ Options: `--theme` (any Bricks theme; default `base`), `--mode` (`light` or `dar
 
 Folders are read four levels deep, links are not followed, and hidden folders and `node_modules` are left out. The list shows the files as they are on the disk and is read again on each load. A file that cannot be shown says why in its row. The page sends a file's key, never a path: only a listed file opens, and only a listed board is saved.
 
+### Clay as an installed app
+
+`npm run app -- install` (macOS) builds Clay and puts a copy in `~/.clay`, which launchd starts under the label `com.voidbrain.clay` on http://127.0.0.1:4310. The copy shows the first page and needs no terminal, npm or checkout. It does not start at login, nor again after a crash.
+
+- `npm run app -- start`, `stop` and `uninstall`; without npm, `launchctl bootstrap gui/$(id -u) ~/.clay/agent.plist` and `launchctl bootout gui/$(id -u)/com.voidbrain.clay`. An uninstall removes `~/.clay` and leaves your settings, mocks and boards. The log is `~/.clay/logs/app.log`.
+- Installing again updates it to this checkout's commit, in a folder beside the version before. If the new version does not answer, it is removed and the version before is put back, running if it ran; an install killed halfway leaves the version before in place. An install is refused with changes not committed, with port 4310 in use, or when `~/.clay` holds something that is not Clay's or a mock or board of yours; an uninstall refuses the last two as well. A start is refused too with port 4310 in use.
+- `GET /app/health` answers `{app, version, lastUse, busy}` and nothing of your files, as 𖣂 NERV's app contract asks (nerv:F-265-T02). Only the visible page's own ping is a use, at once and each minute; `busy` is true while a save comes in, and a stop waits for that save. A page left open says when Clay has stopped and goes on once it runs again.
+- Only the size frames of a mock may be framed, and only by Clay's own page (`frame-ancestors 'self'`); every other answer has `'none'`.
+
+While the app runs, give `npm run clay:open -- <file>` another `--port`.
+
 ## Ask a coding agent
 
 `clay-agent-prompt` (in the library) takes a task for a coding agent and shows its change to the open mock: the diff, and the mock before and after. The owner approves it, rejects it, or asks for another version; a change that does not load, or whose file changed in the meantime, cannot be approved. Until the host sets `connected`, the prompt says that no agent is connected and takes no task. The host starts the run and saves the approved text: 𖣂 NERV's page will, Clay itself starts no agent. To look at it with an invented change, open the example and go to `/?agent`:

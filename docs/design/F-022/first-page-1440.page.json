@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "kind": "page",
+  "id": "first-page-1440",
+  "title": "First page at 1440 px: every mock and board",
+  "description": "Clay opened without a file: the mocks and boards of the owner's folders, by project. Invented data.",
+  "parts": [
+    {
+      "id": "files",
+      "part": "bx-card",
+      "inputs": {
+        "heading": "Mocks and boards"
+      },
+      "children": [
+        {
+          "id": "list",
+          "part": "bx-data-table",
+          "inputs": {
+            "label": "Mocks and boards",
+            "columns": [
+              {
+                "id": "name",
+                "label": "Name",
+                "wrap": true
+              },
+              {
+                "id": "kind",
+                "label": "Kind"
+              },
+              {
+                "id": "changed",
+                "label": "Changed"
+              },
+              {
+                "id": "feature",
+                "label": "Feature"
+              }
+            ],
+            "rows": [
+              {
+                "id": "🏗️ Blueprints",
+                "cells": {
+                  "name": "🏗️ Blueprints"
+                }
+              },
+              {
+                "id": "parts",
+                "group": "🏗️ Blueprints",
+                "cells": {
+                  "name": {
+                    "kind": "link",
+                    "label": "Parts list and notes",
+                    "href": "#"
+                  },
+                  "kind": "Mock",
+                  "changed": "23 Dec 2026",
+                  "feature": "F-004"
+                }
+              },
+              {
+                "id": "wiring",
+                "group": "🏗️ Blueprints",
+                "cells": {
+                  "name": {
+                    "kind": "link",
+                    "label": "Wiring beside the top view",
+                    "href": "#"
+                  },
+                  "kind": "Mock",
+                  "changed": "21 Dec 2026",
+                  "feature": "wiring"
+                }
+              },
+              {
+                "id": "𖣂 NERV",
+                "cells": {
+                  "name": "𖣂 NERV"
+                }
+              },
+              {
+                "id": "host",
+                "group": "𖣂 NERV",
+                "cells": {
+                  "name": {
+                    "kind": "link",
+                    "label": "Host usage panel",
+                    "href": "#"
+                  },
+                  "kind": "Mock",
+                  "changed": "23 Dec 2026",
+                  "feature": "F-215"
+                }
+              },
+              {
+                "id": "river",
+                "group": "𖣂 NERV",
+                "cells": {
+                  "name": {
+                    "kind": "link",
+                    "label": "River, landing board",
+                    "href": "#"
+                  },
+                  "kind": "Board",
+                  "changed": "19 Dec 2026",
+                  "feature": "river-v2"
+                }
+              },
+              {
+                "id": "broken",
+                "group": "𖣂 NERV",
+                "cells": {
+                  "name": {
+                    "kind": "link",
+                    "label": "night-runs.page.json",
+                    "href": "#"
+                  },
+                  "kind": {
+                    "kind": "text",
+                    "label": "Mock",
+                    "marks": [
+                      {
+                        "glyph": "⚠ Cannot be shown",
+                        "name": "Cannot be shown: not valid JSON"
+                      }
+                    ]
+                  },
+                  "changed": "18 Dec 2026",
+                  "feature": "F-181"
+                }
+              },
+              {
+                "id": "📁 Documents/boards",
+                "cells": {
+                  "name": "📁 Documents/boards"
+                }
+              },
+              {
+                "id": "eco",
+                "group": "📁 Documents/boards",
+                "cells": {
+                  "name": {
+                    "kind": "link",
+                    "label": "How the projects fit together",
+                    "href": "#"
+                  },
+                  "kind": "Board",
+                  "changed": "22 Dec 2026",
+                  "feature": ""
+                }
+              },
+              {
+                "id": "🗺️ Hobo",
+                "cells": {
+                  "name": "🗺️ Hobo"
+                }
+              },
+              {
+                "id": "places",
+                "group": "🗺️ Hobo",
+                "cells": {
+                  "name": {
+                    "kind": "link",
+                    "label": "Places near the route",
+                    "href": "#"
+                  },
+                  "kind": "Mock",
+                  "changed": "14 Dec 2026",
+                  "feature": "F-027"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

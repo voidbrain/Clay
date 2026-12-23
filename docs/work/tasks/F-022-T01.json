@@ -4,15 +4,24 @@
   "parent": "F-022",
   "title": "First page: the boards and mocks of the owner's folders, each opens",
   "goal": "First page: the boards and mocks of the owner's folders, each opens",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "Opened without a file, the app shows the boards and mocks of the folders the owner named in a local settings file, by name and last change, and a tap opens one; `npm run clay:open -- <file>` keeps working as today",
+    "Opened without a file, the app shows the mocks and boards (`*.page.json`, `*.board.json`) under `docs/design/` of each project of the solution, and those of the folders the owner added, all named in a local settings file: title, project with its icon, mock or board, last change and the feature's folder; a tap opens one; `npm run clay:open -- <file>` keeps working as today",
     "Only files of those folders open or are saved: another path, a link out of them or a name with .. is refused, with a test for each; an edit is saved to its own file only when it passes the board rules, as today",
-    "Existing Bricks parts, an empty state without folders, axe clean at 1440 px and 390 px; tests first"
+    "Existing Bricks parts, an empty state without folders, axe clean at 1440 px and 390 px; tests first",
+    "Coordinator 2026-12-23: the projects' rule puts mocks in `docs/design/<feature>/`, not in `clay/pages`; Clay's own examples are listed only when their folder is added to the settings",
+    "2026-12-23, implemented: a file that cannot be read says so in its row and the others stay; only a loopback Host and this server's own page are answered. The mock is docs/design/F-022/ (one file per width), the owner said yes to the page on 2026-12-23. No small preview: Clay keeps no pictures of its files, and drawing each one live is not cheap",
+    "Choice: the list shows what is on the disk, so a project whose checkout is behind its main shows the mocks of that older day"
   ],
   "dependsOn": [],
   "resources": [
-    "projects/clay-app"
+    "projects/clay-app/**",
+    "e2e/list.spec.mts",
+    "docs/design/F-022/**",
+    "docs/STYLE-GUIDE.md",
+    "README.md",
+    "docs/work/records/F-022.json",
+    "docs/work/tasks/F-022-T01.json"
   ],
   "capabilities": [
     "bounded-edit"
@@ -37,6 +46,10 @@
   "prs": [
     {
       "pr": 72,
+      "note": "recorded"
+    },
+    {
+      "pr": 81,
       "note": "recorded"
     }
   ],

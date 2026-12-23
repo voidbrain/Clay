@@ -18,6 +18,7 @@
     "test:app": "node --test \"projects/clay-app/test/*.test.ts\"",
     "test:browser": "playwright test",
     "clay:open": "node projects/clay-app/cli/open.ts",
+    "app": "node projects/clay-app/cli/app.ts",
     "clay:compare": "node projects/clay-app/cli/compare.ts",
     "clay:seed": "node projects/clay-app/cli/seed-ecosystem.ts",
     "clay:sketch": "node projects/clay-app/cli/sketch-photo.ts",

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "F-022-T03",
+  "parent": "F-022",
+  "title": "A build file, so that NERV's Update button can build Clay's next version",
+  "goal": "A build file, so that NERV's Update button can build Clay's next version",
+  "status": "planned",
+  "acceptance": [
+    "NERV's app contract (nerv:F-265-T02, docs/decisions/app-contract.md, \"Update\") runs `<node> <version folder>/<build file> <new folder> <commit>`: it builds that commit in a temporary folder, writes nothing in the checkout and leaves a version folder like the installer's; app.json names the file in `build`",
+    "Until then the owner updates Clay with `npm run app -- install`",
+    "Tests first, with a scratch checkout; the installer and the build file share the copying"
+  ],
+  "dependsOn": [
+    "F-022-T02"
+  ],
+  "resources": [
+    "projects/clay-app/cli/**"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 82,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "app"
+  ]
+}

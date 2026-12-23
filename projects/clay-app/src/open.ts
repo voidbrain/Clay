@@ -24,6 +24,7 @@ import {
   themeChoice,
   type ThemeChoice,
 } from '@voidbrain/bricks/themes';
+import { clayStopped } from './in-use';
 
 interface Opened {
   name: string;
@@ -38,8 +39,10 @@ interface Opened {
   selector: 'clay-open',
   imports: [BxAlert, BxCard, BxThemeSwitch, ClayBoard, ClaySpecRenderer],
   styles: `
+    /* No wider than the frame: a wide table scrolls in its own box, as on a built page. */
     main {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--bx-space-4);
       padding: var(--bx-space-4);
     }
@@ -50,6 +53,10 @@ interface Opened {
     p {
       margin: 0;
       color: var(--bx-text-muted);
+    }
+    a {
+      justify-self: start;
+      color: var(--bx-accent);
     }
     iframe {
       display: block;
@@ -82,10 +89,20 @@ interface Opened {
         </main>
       } @else {
         <main>
+          @if (stopped()) {
+            <bx-alert tone="warn" announce="polite"
+              ><p>
+                Clay has stopped. Open it again from NERV and go on here; this page notices.
+              </p></bx-alert
+            >
+          }
+          @if (file) {
+            <a href="/">All mocks and boards</a>
+          }
           <h1>{{ o.name }}</h1>
           <p>
-            The brief: {{ o.theme }}, {{ o.mode }}. Switch to see it in another theme; the file is
-            not changed. Reload to see the file's latest edit.
+            {{ file ? 'Shown in' : 'The brief:' }} {{ o.theme }}, {{ o.mode }}. Switch to see it in
+            another theme; the file is not changed. Reload to see the file's latest edit.
           </p>
           <bx-theme-switch [(choice)]="choice" [target]="doc.body" idPrefix="clay-theme" />
           @for (width of o.sizes; track $index) {
@@ -109,6 +126,15 @@ export class ClayOpen {
   private readonly sanitizer = inject(DomSanitizer);
   /** The width this frame renders at; none on the page that lists the sizes. */
   protected readonly size = new URLSearchParams(this.doc.location.search).get('size');
+  /** The key of the file the first page opened (F-022-T01); none when the server has one file. */
+  protected readonly file = new URLSearchParams(this.doc.location.search).get('file');
+  private readonly source = this.file
+    ? `/clay/open.json?file=${encodeURIComponent(this.file)}`
+    : '/clay/open.json';
+  /** Only the page itself is in use; its frames are part of it. */
+  protected readonly stopped = this.size ? signal(false) : clayStopped();
+  /** An edit that did not reach the server: leaving the page would lose it. */
+  private readonly unsaved = signal(false);
   protected readonly opened = signal<Opened | null>(null);
   protected readonly failed = signal('');
   /** The switch's choice: the brief's theme and mode until the owner picks another. */
@@ -125,7 +151,7 @@ export class ClayOpen {
   });
 
   constructor() {
-    fetch('/clay/open.json')
+    fetch(this.source)
       .then(async (r) => {
         if (!r.ok) throw new Error(await r.text());
         const o = (await r.json()) as Opened;
@@ -138,24 +164,40 @@ export class ClayOpen {
       })
       .catch((e: Error) =>
         this.failed.set(
-          `Could not open the file: ${e.message}. Check the path and run clay:open again.`,
+          this.file
+            ? `Could not open the file: ${e.message} Go back to the list and open it again.`
+            : `Could not open the file: ${e.message}. Check the path and run clay:open again.`,
         ),
       );
+    this.doc.defaultView?.addEventListener('beforeunload', (event) => {
+      if (this.unsaved()) event.preventDefault();
+    });
     effect(() => {
       const choice = this.choice();
       for (const f of this.frames()) this.paint(f.nativeElement, choice);
     });
   }
 
-  /** Writes the owner's edit to the open board file (F-002-T05); the server keeps only a valid board. */
+  /**
+   * Writes the owner's edit to the open board file (F-002-T05); the server keeps only a valid board. Each edit sends the
+   * whole board, so after a stop the next one saves what was missed.
+   */
   protected store(text: string) {
-    fetch('/clay/open.json', { method: 'PUT', body: text })
+    fetch(this.source, { method: 'PUT', body: text })
       .then(async (r) => {
+        this.unsaved.set(false);
         if (!r.ok) throw new Error(await r.text());
+        this.failed.set('');
       })
-      .catch((e: Error) =>
-        this.failed.set(`The edit was not saved: ${e.message}. Reload to see the file as saved.`),
-      );
+      .catch((e: Error) => {
+        // fetch rejects with a TypeError when nothing answers.
+        this.unsaved.set(e instanceof TypeError);
+        this.failed.set(
+          this.unsaved()
+            ? 'The edit is not saved: Clay has stopped. Keep this page open, open Clay again from NERV and change the board once more: that saves all of it.'
+            : `The edit was not saved: ${e.message}. Reload to see the file as saved.`,
+        );
+      });
   }
 
   /** Sets the switch's choice on a frame's page (same origin), when it loads and on every switch. */
@@ -170,7 +212,9 @@ export class ClayOpen {
    */
   protected readonly addresses = computed(() =>
     (this.opened()?.sizes ?? []).map((w) =>
-      this.sanitizer.bypassSecurityTrustResourceUrl(`/?size=${w}`),
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        this.file ? `/?file=${encodeURIComponent(this.file)}&size=${w}` : `/?size=${w}`,
+      ),
     ),
   );
 }

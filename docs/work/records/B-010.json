@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-010",
+  "kind": "bug",
+  "title": "Clay does not open the Blueprint wiring drawing: it cannot draw a wiring board or a board card",
+  "priority": "P2",
+  "opened": "2026-12-25",
+  "reviewed": "2026-12-25"
+}

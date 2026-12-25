@@ -4,7 +4,7 @@ Current work ledger, reviewed 23 December 2026 against main `5a03094`. Closing s
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 46.75 h across 32 open steps of 8 features and 3 other records. Generated from the task files.
+**Remaining effort:** 47 h across 33 open steps of 8 features and 4 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -183,6 +183,47 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Opened | 2026-12-23 |
 | Verification | Pending |
 | Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+### <a id="b-010"></a>[🐞 B-010](#top)
+
+**Clay does not open the Blueprint wiring drawing: it cannot draw a wiring board or a board card**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-010-T01 — Clay does not open the Blueprint wiring drawing: it cannot draw a wiring board or a board card (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Owner, 2026-12-25 in chat: 'This spec cannot render ... parts[2].part: Clay cannot render "bx-wiring-board" yet'. The registry of parts in projects/clay/src/render/registry.ts lacks both, though the Bricks version Clay uses has them |
+| **Reproduce** | Open Blueprints docs/design/wiring/wiring-and-top-view-1440.page.json in Clay |
+| **Check** | The drawing opens with its wiring and its top view; a spec test covers both parts |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-010-t01"></a>B-010-T01 — Clay does not open the Blueprint wiring drawing: it cannot draw a wiring board or a board card | — | 0 h | 0.25 h | Implemented; verification pending | mocks-and-mcp | [PR #84](https://github.com/voidbrain/Clay/pull/84) implemented |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-010.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-010-T01: [PR #84](https://github.com/voidbrain/Clay/pull/84) implemented. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-25 |
+| Verification | Pending |
+| Reviewed | 2026-12-25 |
 
 </details>
 

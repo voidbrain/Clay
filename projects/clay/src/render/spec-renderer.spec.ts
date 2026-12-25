@@ -48,6 +48,69 @@ describe('ClaySpecRenderer (F-001-T02)', () => {
     expect(proposed.textContent).toContain('No Bricks part shows where a relay stands');
   });
 
+  it('renders a wiring board and a board card, as the Blueprint wiring page uses them', async () => {
+    const board = {
+      title: 'Wiring',
+      readOnly: true,
+      items: [
+        {
+          id: 'rx',
+          kind: 'box',
+          x: 0,
+          y: 0,
+          w: 150,
+          h: 110,
+          label: 'Receiver',
+          pads: [{ id: 'p1', label: '5V', side: 'e' }],
+        },
+        {
+          id: 'fc',
+          kind: 'box',
+          x: 300,
+          y: 0,
+          w: 150,
+          h: 110,
+          label: 'Controller',
+          pads: [{ id: 'p1', label: '5V', side: 'w' }],
+        },
+      ],
+      links: [{ id: 'w1', from: 'rx', to: 'fc', fromPad: 'p1', toPad: 'p1' }],
+    };
+    const surface = {
+      version: 2,
+      component: 'nerv-board-card',
+      props: {
+        title: 'Top view',
+        readOnly: true,
+        items: [{ id: 'a', kind: 'box', x: 0, y: 0, w: 100, h: 60, label: 'Frame' }],
+        links: [],
+      },
+    };
+    const { el } = await render(
+      page([
+        { id: 'w', part: 'bx-wiring-board', inputs: { board } },
+        { id: 't', part: 'bx-board-card', inputs: { surface } },
+      ]),
+    );
+    expect(el.querySelector('bx-alert')).toBeNull();
+    expect(el.querySelector('bx-wiring-board')!.textContent).toContain('Receiver');
+    expect(el.querySelector('bx-board-card')!.textContent).toContain('Top view');
+  });
+
+  it('refuses a wiring board without its board and a board card without its surface', () => {
+    expect(
+      errors(
+        page([
+          { id: 'w', part: 'bx-wiring-board' },
+          { id: 't', part: 'bx-board-card' },
+        ]),
+      ),
+    ).toEqual([
+      'parts[0].inputs.board: "bx-wiring-board" needs it',
+      'parts[1].inputs.surface: "bx-board-card" needs it',
+    ]);
+  });
+
   it('keeps the parts usable: a sortable header sorts the rows', async () => {
     const { fixture, el } = await render(example());
     const names = () =>

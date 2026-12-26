@@ -4,11 +4,12 @@
   "parent": "F-004",
   "title": "MCP server: a dry run of operations on a mock or a board returns the result without writing it",
   "goal": "A proposed change can be shown before it is written",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Split from F-004-T02 on 2026-12-22 (its acceptance of 2026-12-15, docs/design/prompts.md): 𖣂 NERV needs the dry run before the prompt exists",
     "The page-spec operations and edit_board take a dry run: validated as a real call, they return the resulting spec or board and the file stays byte-identical; a refused operation gives the same reason as a real call",
-    "Failing tests first for a valid and a refused operation on a page spec and on a board"
+    "Failing tests first for a valid and a refused operation on a page spec and on a board",
+    "2026-12-26, implemented on branch coding/f-004-t04-48ce03a3: every tool that writes takes dryRun: true (the page-spec operations with create_spec, edit_board, and create_board too, so a dry run never writes on any tool); it returns what the real call returns, or the same refusal, and the file stays byte-identical; a dryRun that is not true or false is refused. Failing tests committed first in projects/clay-mcp/test/. Not tried from NERV: its side is NERV's record"
   ],
   "dependsOn": [
     "F-001-T03",
@@ -16,7 +17,8 @@
   ],
   "resources": [
     "projects/clay-mcp/**",
-    "docs/work/records/F-004.md"
+    "docs/work/records/F-004.md",
+    "README.md"
   ],
   "capabilities": [
     "typescript",
@@ -38,7 +40,9 @@
     "estimate": "1 h agent",
     "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
     "reviewed": "2026-12-22",
-    "agentHours": 1
+    "agentHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
   },
   "areas": [
     "app"

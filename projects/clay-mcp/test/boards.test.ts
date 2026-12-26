@@ -72,6 +72,29 @@ describe('board operations (F-001-T08)', () => {
     assert.deepEqual(JSON.parse(readFileSync(file(), 'utf8')), board);
   });
 
+  it('keeps an edit saved between its read and its write (B-005-T01)', () => {
+    /** The owner's page saves while the agent's operation is being read. */
+    const owner = () => {
+      const board = JSON.parse(readFileSync(file(), 'utf8'));
+      board.items.find((i: { id: string }) => i.id === 'north').label = 'By the owner';
+      writeFileSync(file(), JSON.stringify(board));
+      return 40;
+    };
+    const op = {
+      op: 'move',
+      id: 'todo',
+      get x() {
+        return owner();
+      },
+      y: 300,
+    };
+    const { items } = ok('edit_board', { id: 'relay-mesh', ops: [op] });
+    const saved = JSON.parse(readFileSync(file(), 'utf8')).items;
+    assert.deepEqual(saved, items);
+    const of = (id: string) => saved.find((i: { id: string }) => i.id === id);
+    assert.deepEqual([of('north').label, of('todo').y], ['By the owner', 300]);
+  });
+
   it('creates a board, and refuses one whose id is taken or which is invalid', () => {
     const board = {
       version: 1,

@@ -4,7 +4,7 @@ Current work ledger, reviewed 23 December 2026 against main `5a03094`. Closing s
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 47 h across 33 open steps of 8 features and 4 other records. Generated from the task files.
+**Remaining effort:** 45.25 h across 29 open steps of 8 features and 2 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -17,7 +17,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🔴 Large | 4.25 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔺 P1 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-022-T01 — First page: the boards and mocks of the owner's folders, each opens (Implemented; verification pending).
 
@@ -29,12 +29,19 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-022-t01"></a>F-022-T01 — First page: the boards and mocks of the owner's folders, each opens | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | — | [F-022-T02](#f-022-t02) | app | [PR #72](https://github.com/voidbrain/Clay/pull/72) recorded; [PR #81](https://github.com/voidbrain/Clay/pull/81) recorded |
-| 🟡 Medium | <a id="f-022-t02"></a>F-022-T02 — Install, start and stop Clay without npm | 1.25 h | 0 h | 1.25 h | Implemented; verification pending | [F-022-T01](#f-022-t01) | [F-022-T03](#f-022-t03) | app | [PR #72](https://github.com/voidbrain/Clay/pull/72) recorded; [PR #82](https://github.com/voidbrain/Clay/pull/82) recorded |
-| 🟡 Medium | <a id="f-022-t03"></a>F-022-T03 — A build file, so that NERV's Update button can build Clay's next version | — | 0 h | 1.5 h | Planned | [F-022-T02](#f-022-t02) | — | app | [PR #82](https://github.com/voidbrain/Clay/pull/82) recorded |
-| 🔴 Large | **Total** | 2.75 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 4.25 h | 0 of 3 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-022-t01"></a>F-022-T01 — First page: the boards and mocks of the owner's folders, each opens | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | app | [PR #72](https://github.com/voidbrain/Clay/pull/72) recorded; [PR #81](https://github.com/voidbrain/Clay/pull/81) recorded |
+| 🟡 Medium | <a id="f-022-t03"></a>F-022-T03 — A build file, so that NERV's Update button can build Clay's next version | — | 0 h | 1.5 h | Planned | app | [PR #82](https://github.com/voidbrain/Clay/pull/82) recorded |
+| 🟡 Medium | **Total** | 2.75 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 3 h | 1 of 3 completed | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-022-t02"></a>F-022-T02 — Install, start and stop Clay without npm | 1.25 h | 0 h | Completed | [PR #72](https://github.com/voidbrain/Clay/pull/72) recorded; [PR #82](https://github.com/voidbrain/Clay/pull/82) recorded |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -153,9 +160,9 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: B-009-T01 — Agent rules describe the project as it is on main (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -165,10 +172,17 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-009-t01"></a>B-009-T01 — Agent rules describe the project as it is on main | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | [PR #79](https://github.com/voidbrain/Clay/pull/79) recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-009-t01"></a>B-009-T01 — Agent rules describe the project as it is on main | — | 0 h | Completed | [PR #79](https://github.com/voidbrain/Clay/pull/79) recorded; [PR #85](https://github.com/voidbrain/Clay/pull/85) recorded |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -177,7 +191,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-009-T01: [PR #79](https://github.com/voidbrain/Clay/pull/79) recorded. — |
+| PR / evidence | Steps: B-009-T01: [PR #79](https://github.com/voidbrain/Clay/pull/79) recorded; [PR #85](https://github.com/voidbrain/Clay/pull/85) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |
@@ -194,9 +208,9 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: B-010-T01 — Clay does not open the Blueprint wiring drawing: it cannot draw a wiring board or a board card (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -206,10 +220,17 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-010-t01"></a>B-010-T01 — Clay does not open the Blueprint wiring drawing: it cannot draw a wiring board or a board card | — | 0 h | 0.25 h | Implemented; verification pending | mocks-and-mcp | [PR #84](https://github.com/voidbrain/Clay/pull/84) implemented |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-010-t01"></a>B-010-T01 — Clay does not open the Blueprint wiring drawing: it cannot draw a wiring board or a board card | — | 0 h | Completed | [PR #84](https://github.com/voidbrain/Clay/pull/84) implemented |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -327,7 +348,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟣 Very large | 14.75 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-024-T01 — The spec renderer draws a Bricks meter and sparkline (Implemented; verification pending).
+💻 **→** Next: F-024-T03 — Approve an open mock: who, when and exactly which version (Planned).
 
 | | |
 |---|---|
@@ -339,7 +360,6 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-024-t01"></a>F-024-T01 — The spec renderer draws a Bricks meter and sparkline | 0.25 h | 0 h | 0 h | Implemented; verification pending | — | — | app | [PR #80](https://github.com/voidbrain/Clay/pull/80) recorded |
 | 🟡 Medium | <a id="f-024-t03"></a>F-024-T03 — Approve an open mock: who, when and exactly which version | — | 0 h | 2 h | Planned | — | [F-024-T02](#f-024-t02) | app | — |
 | 🟡 Medium | <a id="f-024-t04"></a>F-024-T04 — Two or three versions of a mock side by side | — | 0 h | 2 h | Planned | — | — | app | — |
 | 🟡 Medium | <a id="f-024-t05"></a>F-024-T05 — Compare a mock with a built panel: a ready screenshot, or one element of the page | — | 0 h | 1.5 h | Planned | — | — | app | — |
@@ -350,7 +370,15 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | 🟢 Small | <a id="f-024-t10"></a>F-024-T10 — Space between the top parts of a page spec | — | 0 h | 0.25 h | Planned | — | — | app | — |
 | 🟡 Medium | <a id="f-024-t11"></a>F-024-T11 — A page spec places parts side by side, also per width | — | 0 h | 2 h | Planned | — | — | app | — |
 | 🟡 Medium | <a id="f-024-t02"></a>F-024-T02 — The owner writes a remark on a part of an open mock, kept beside the mock's file | — | 0 h | 3 h | Planned | [F-024-T03](#f-024-t03) | — | app | — |
-| 🟣 Very large | **Total** | 0.25 h (1 of 11 steps) | 0 h (0 of 11 steps recorded) | 14.75 h | 0 of 11 completed | | | | |
+| 🟣 Very large | **Total** | 0.25 h (1 of 11 steps) | 0 h (0 of 11 steps recorded) | 14.75 h | 1 of 11 completed | | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-024-t01"></a>F-024-T01 — The spec renderer draws a Bricks meter and sparkline | 0.25 h | 0 h | Completed | [PR #80](https://github.com/voidbrain/Clay/pull/80) recorded |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>

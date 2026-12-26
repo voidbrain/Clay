@@ -4,9 +4,10 @@
   "parent": "B-010",
   "title": "Clay does not open the Blueprint wiring drawing: it cannot draw a wiring board or a board card",
   "goal": "Clay does not open the Blueprint wiring drawing: it cannot draw a wiring board or a board card",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "The drawing opens with its wiring and its top view; a spec test covers both parts"
+    "The drawing opens with its wiring and its top view; a spec test covers both parts",
+    "2026-12-26, verified on main by a reader who did not build it, closed: registry.ts:18, :25; spec-renderer.spec.ts:51 renders both parts, :100 required inputs; pass. Every part in Blueprints wiring-and-top-view-1440/390.page.json is in the registry (compared; not opened in a browser)."
   ],
   "dependsOn": [],
   "resources": [
@@ -24,10 +25,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent",
-    "basis": "Estimated 2026-12-25 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-25",
-    "agentHours": 0.25
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-25 at agent speed. Not a measurement. Closed 2026-12-26 (verification).",
+    "reviewed": "2026-12-26",
+    "agentHours": 0
   },
   "category": "code",
   "prs": [

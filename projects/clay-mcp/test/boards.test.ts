@@ -3,6 +3,7 @@ import {
   copyFileSync,
   existsSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -167,6 +168,37 @@ describe('board operations (F-001-T08)', () => {
       { id: 'relay-mesh', ops: [{ op: 'move', id: 'north', x: 0, y: 0 }] },
       /read-only/,
     );
+  });
+
+  it('dry run (F-004-T04): edit_board returns what the real call returns and leaves the file', () => {
+    const args = { id: 'relay-mesh', ops: [{ op: 'move', id: 'north', x: 0, y: 0 }] };
+    const before = readFileSync(file(), 'utf8');
+    const shown = ok('edit_board', { ...args, dryRun: true });
+    assert.equal(readFileSync(file(), 'utf8'), before);
+    assert.deepEqual(readdirSync(dir), ['relay-mesh.board.json']);
+    assert.deepEqual(shown, ok('edit_board', args));
+    assert.notEqual(readFileSync(file(), 'utf8'), before);
+  });
+
+  it('dry run (F-004-T04): create_board returns the board and writes no file', () => {
+    const board = {
+      version: 1,
+      kind: 'board',
+      id: 'orders',
+      title: 'Orders',
+      readOnly: false,
+      items: [],
+      links: [],
+    };
+    assert.equal(ok('create_board', { board, dryRun: true }).id, 'orders');
+    assert.equal(existsSync(join(dir, 'orders.board.json')), false);
+  });
+
+  it('dry run (F-004-T04): a refused edit_board gives the reason of the real call', () => {
+    const args = { id: 'relay-mesh', ops: [{ op: 'move', id: 'gone', x: 0, y: 0 }] };
+    refused('edit_board', { ...args, dryRun: true }, /no item or link 'gone'/);
+    assert.deepEqual(call('edit_board', { ...args, dryRun: true }), call('edit_board', args));
+    refused('edit_board', { ...args, dryRun: 1 }, /dryRun: must be true or false/);
   });
 
   it('refuses board tools when the server has no boards folder', () => {

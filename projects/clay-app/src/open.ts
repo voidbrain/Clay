@@ -17,6 +17,7 @@ import {
 } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ClayBoard, ClaySpecRenderer } from '@voidbrain/clay';
+import type { BoardOp } from '@voidbrain/bricks/contract';
 import { BxAlert, BxCard, BxThemeSwitch } from '@voidbrain/bricks/components';
 import {
   THEME_ATTRIBUTE,
@@ -76,7 +77,10 @@ interface Opened {
       @if (size) {
         <main>
           @if (o.kind === 'board') {
-            <clay-board [source]="o.text" author="owner" (save)="store($event)" />
+            <!-- A new board for each reading of the file: one that kept a refused edit would go on showing it. -->
+            @for (reading of [o]; track reading) {
+              <clay-board [source]="reading.text" author="owner" (save)="store($event)" />
+            }
           } @else if (spec(); as s) {
             @if (s.ok) {
               <clay-spec-renderer [spec]="s.value" />
@@ -133,8 +137,9 @@ export class ClayOpen {
     : '/clay/open.json';
   /** Only the page itself is in use; its frames are part of it. */
   protected readonly stopped = this.size ? signal(false) : clayStopped();
-  /** An edit that did not reach the server: leaving the page would lose it. */
-  private readonly unsaved = signal(false);
+  /** The edits that have not reached the server, the oldest first: leaving the page would lose them. */
+  private readonly unsent: BoardOp[] = [];
+  private sending = false;
   protected readonly opened = signal<Opened | null>(null);
   protected readonly failed = signal('');
   /** The switch's choice: the brief's theme and mode until the owner picks another. */
@@ -151,10 +156,8 @@ export class ClayOpen {
   });
 
   constructor() {
-    fetch(this.source)
-      .then(async (r) => {
-        if (!r.ok) throw new Error(await r.text());
-        const o = (await r.json()) as Opened;
+    this.read()
+      .then((o) => {
         // A frame keeps the theme its page already set on it (paint); the page starts from the brief.
         if (!this.size) this.choice.set(themeChoice({ theme: o.theme, mode: o.mode }));
         else if (!this.doc.body.hasAttribute(THEME_ATTRIBUTE))
@@ -170,7 +173,7 @@ export class ClayOpen {
         ),
       );
     this.doc.defaultView?.addEventListener('beforeunload', (event) => {
-      if (this.unsaved()) event.preventDefault();
+      if (this.unsent.length) event.preventDefault();
     });
     effect(() => {
       const choice = this.choice();
@@ -178,26 +181,45 @@ export class ClayOpen {
     });
   }
 
+  private async read(): Promise<Opened> {
+    const r = await fetch(this.source);
+    if (!r.ok) throw new Error(await r.text());
+    return (await r.json()) as Opened;
+  }
+
   /**
-   * Writes the owner's edit to the open board file (F-002-T05); the server keeps only a valid board. Each edit sends the
-   * whole board, so after a stop the next one saves what was missed.
+   * Sends the owner's edits to the open board file (F-002-T05), one after the other in the order they were made; the
+   * server applies each to the file as it is then (B-005-T01). After a stop the next edit sends what was missed. When
+   * one is refused, the board is shown again as saved.
    */
-  protected store(text: string) {
-    fetch(this.source, { method: 'PUT', body: text })
-      .then(async (r) => {
-        this.unsaved.set(false);
-        if (!r.ok) throw new Error(await r.text());
-        this.failed.set('');
-      })
-      .catch((e: Error) => {
-        // fetch rejects with a TypeError when nothing answers.
-        this.unsaved.set(e instanceof TypeError);
-        this.failed.set(
-          this.unsaved()
-            ? 'The edit is not saved: Clay has stopped. Keep this page open, open Clay again from NERV and change the board once more: that saves all of it.'
-            : `The edit was not saved: ${e.message}. Reload to see the file as saved.`,
-        );
-      });
+  protected async store(op: BoardOp) {
+    this.unsent.push(op);
+    if (this.sending) return;
+    this.sending = true;
+    let refused = '';
+    try {
+      while (this.unsent.length) {
+        const r = await fetch(this.source, { method: 'PUT', body: JSON.stringify(this.unsent[0]) });
+        if (!r.ok) refused ||= await r.text();
+        this.unsent.shift();
+        if (!refused || this.unsent.length) continue;
+        const saved = await this.read();
+        // An edit made while the file was read goes first.
+        if (!this.unsent.length) this.opened.set(saved);
+      }
+      const stop = refused.endsWith('.') ? '' : '.';
+      this.failed.set(
+        refused && `The edit was not saved: ${refused}${stop} The board shows the file as saved.`,
+      );
+    } catch {
+      this.failed.set(
+        this.unsent.length
+          ? 'The edit is not saved: Clay has stopped. Keep this page open, open Clay again from NERV and change the board once more: that saves all of it.'
+          : `The edit was not saved: ${refused} Reload to see the file as saved.`,
+      );
+    } finally {
+      this.sending = false;
+    }
   }
 
   /** Sets the switch's choice on a frame's page (same origin), when it loads and on every switch. */

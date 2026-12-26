@@ -7,8 +7,8 @@
  */
 import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { editBoardFile } from '../../clay-app/cli/board-edit.ts';
 import {
-  applyBoardFileOps,
   parseBoardFile,
   serializeBoardFile,
   validateBoardFile,
@@ -152,12 +152,10 @@ export class BoardFolder {
 
   /** Applies the agent's operations, all or nothing; a read-only board is a generated view and is refused. */
   edit(id: unknown, ops: unknown): BoardFile {
-    const file = this.read(id);
-    if (file.readOnly) throw new Refused(`board "${file.id}" is read-only`);
+    this.read(id);
     if (!Array.isArray(ops)) throw new Refused('ops: must be a list of operations');
-    const r = applyBoardFileOps(file, byAgent(ops) as unknown[]);
+    const r = editBoardFile(this.path(id), byAgent(ops) as unknown[]);
     if (!r.ok) throw new Refused(r.reason);
-    this.write(r.file);
     return r.file;
   }
 }

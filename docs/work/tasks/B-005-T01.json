@@ -4,7 +4,7 @@
   "parent": "B-005",
   "title": "Failing test first: the open board saves its edit as an operation, so two edits at once are both kept",
   "goal": "No edit on an open board is lost to another one",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner 2026-12-22 in chat: \"clay board is only for human, in nerv will be too + agent chat to work together?\"",
     "Cause: clay-board applies the owner's operation to the copy it loaded and the page PUTs the whole board (projects/clay/src/board/clay-board.ts, projects/clay-app/src/open.ts), so it overwrites what anybody else saved since. Audit 2026-12-20: A3, proposal AUD-P1",
@@ -38,10 +38,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "2 h agent",
-    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-22",
-    "agentHours": 2
+    "estimate": "0.25 h agent",
+    "basis": "What remains on 2026-12-26: read the PR's CI, where the browser tests and the clay-board specs run for the first time. Not a measurement.",
+    "reviewed": "2026-12-26",
+    "agentHours": 0.25
   },
   "areas": [
     "app"

@@ -89,6 +89,7 @@ export function checkRenderable(value: unknown): Checked {
   imports: [BxAlert],
   // The parts are created here, so they carry none of this component's style marks.
   encapsulation: ViewEncapsulation.None,
+  host: { '[style.max-inline-size]': 'width()' },
   // A margin and not a grid's gap: small parts (badges, buttons) keep sharing a line at their own width.
   styles: `
     clay-spec-renderer {
@@ -126,6 +127,14 @@ export class ClaySpecRenderer {
   private readonly outlet = viewChild.required('outlet', { read: ViewContainerRef });
   private readonly checked = computed(() => checkRenderable(this.spec()));
   protected readonly errors = signal<string[]>([]);
+  /** The content's width once the frame is as wide as its page; one pixel less and the limit is past any frame. */
+  protected readonly width = computed(() => {
+    const checked = this.checked();
+    const content = checked.ok && checked.spec.content;
+    return content
+      ? `max(${content.width}px, calc((${content.page}px - 100vw) * 10000))`
+      : undefined;
+  });
 
   private readonly env = inject(EnvironmentInjector);
   private readonly app = inject(ApplicationRef);

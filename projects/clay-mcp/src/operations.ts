@@ -47,9 +47,19 @@ export const TOOLS = [
   },
   {
     name: 'set_page',
-    description: "Changes the page's title or description (null removes the description).",
+    description:
+      "Changes the page's title, description or content width (null removes the description or the width).",
     inputSchema: schema(
-      { id, title: { type: 'string' }, description: { type: ['string', 'null'] } },
+      {
+        id,
+        title: { type: 'string' },
+        description: { type: ['string', 'null'] },
+        content: {
+          type: ['object', 'null'],
+          description:
+            'The width in px the content has once its page is `page` px wide, for a panel in a column: { width, page }',
+        },
+      },
       ['id'],
     ),
   },
@@ -133,6 +143,7 @@ export function edit(current: PageSpec, name: string, args: Args): Edit {
     case 'set_page':
       setOrDelete(spec as unknown as Args, 'title', args['title']);
       setOrDelete(spec as unknown as Args, 'description', args['description']);
+      setOrDelete(spec as unknown as Args, 'content', args['content']);
       break;
     case 'add_part':
       reason = insert(spec, structuredClone(args['part']) as SpecPart, args);

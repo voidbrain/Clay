@@ -24,6 +24,8 @@ export interface SpecPart {
   text?: string;
   /** Parts inside this one, in order. */
   children?: SpecPart[];
+  /** The slot of the part around it that it goes into, by Bricks' name: `bx-card-meta`. Without it: the body. */
+  slot?: string;
   /** Set when no Bricks part fits yet: why this new part is needed. */
   proposed?: string;
 }
@@ -35,6 +37,11 @@ export interface PageSpec {
   id: string;
   title: string;
   description?: string;
+  /**
+   * The width in px the content has on the real page once that page is `page` px wide, for a panel in a column. A
+   * narrower frame gives it the frame's whole width, and so does a spec without it.
+   */
+  content?: { width: number; page: number };
   parts: SpecPart[];
 }
 
@@ -43,6 +50,8 @@ export const PAGE_SPEC_LIMITS = {
   description: 500,
   text: 2000,
   proposed: 500,
+  /** The narrowest and widest content or page, in px: the sizes a mock opens at. */
+  width: [200, 3840],
   parts: 200,
   depth: 8,
 } as const;
@@ -51,6 +60,7 @@ export type PageSpecResult = { ok: true; spec: PageSpec } | { ok: false; errors:
 
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SELECTOR = /^bx-[a-z0-9]+(-[a-z0-9]+)*$/;
+const SLOT = /^bx[a-zA-Z0-9-]+$/;
 const INPUT = /^[a-z][a-zA-Z0-9]*$/;
 
 function isRecord(v: unknown): v is Record<string, unknown> {
@@ -84,7 +94,7 @@ export function validatePageSpec(value: unknown): PageSpecResult {
       errors.push(`${path}: must be an object`);
       return;
     }
-    known(p, `${path}.`, ['id', 'part', 'inputs', 'text', 'children', 'proposed']);
+    known(p, `${path}.`, ['id', 'part', 'inputs', 'text', 'children', 'slot', 'proposed']);
     if (typeof p['id'] !== 'string' || !KEBAB.test(p['id']))
       errors.push(`${path}.id: must be kebab-case`);
     else if (ids.has(p['id'])) errors.push(`${path}.id: repeats "${p['id']}"`);
@@ -103,6 +113,11 @@ export function validatePageSpec(value: unknown): PageSpecResult {
     if (p['text'] !== undefined) text(p['text'], `${path}.text`, 1, PAGE_SPEC_LIMITS.text);
     if (p['proposed'] !== undefined)
       text(p['proposed'], `${path}.proposed`, 1, PAGE_SPEC_LIMITS.proposed);
+    if (p['slot'] !== undefined) {
+      if (depth === 1) errors.push(`${path}.slot: only a part inside another goes into a slot`);
+      else if (typeof p['slot'] !== 'string' || !SLOT.test(p['slot']))
+        errors.push(`${path}.slot: must be a Bricks slot's name (bx-card-meta)`);
+    }
     if (p['children'] !== undefined) {
       if (!Array.isArray(p['children']) || p['children'].length === 0)
         errors.push(`${path}.children: must be a list of parts`);
@@ -112,7 +127,7 @@ export function validatePageSpec(value: unknown): PageSpecResult {
     }
   };
 
-  known(value, '', ['version', 'kind', 'id', 'title', 'description', 'parts']);
+  known(value, '', ['version', 'kind', 'id', 'title', 'description', 'content', 'parts']);
   if (value['version'] !== 1) errors.push('version: must be 1');
   if (value['kind'] !== 'page') errors.push('kind: must be "page"');
   if (typeof value['id'] !== 'string' || !KEBAB.test(value['id']))
@@ -120,6 +135,18 @@ export function validatePageSpec(value: unknown): PageSpecResult {
   text(value['title'], 'title', 1, PAGE_SPEC_LIMITS.title);
   if (value['description'] !== undefined)
     text(value['description'], 'description', 1, PAGE_SPEC_LIMITS.description);
+  const content = value['content'];
+  if (content !== undefined && !isRecord(content)) errors.push('content: must be an object');
+  else if (content) {
+    known(content, 'content.', ['width', 'page']);
+    const [min, max] = PAGE_SPEC_LIMITS.width;
+    const inRange = (v: unknown): v is number => typeof v === 'number' && v >= min && v <= max;
+    const { width, page } = content;
+    if (!inRange(width)) errors.push(`content.width: must be a number from ${min} to ${max}`);
+    if (!inRange(page)) errors.push(`content.page: must be a number from ${min} to ${max}`);
+    else if (inRange(width) && width > page)
+      errors.push('content.width: cannot be wider than content.page');
+  }
   const parts = value['parts'];
   if (!Array.isArray(parts) || parts.length === 0 || parts.length > PAGE_SPEC_LIMITS.parts)
     errors.push(`parts: must hold 1 to ${PAGE_SPEC_LIMITS.parts} parts`);

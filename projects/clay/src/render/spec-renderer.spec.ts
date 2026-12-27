@@ -168,6 +168,60 @@ describe('ClaySpecRenderer (F-001-T02)', () => {
       'parts[0].inputs.label: "bx-meter" needs it',
     ]);
   });
+
+  it('puts a part in the slot it names, the others in order beside it (F-024-T08)', async () => {
+    const badge = (id: string, slot?: string) => ({ id, part: 'bx-badge', text: id, slot });
+    const { el } = await render(
+      JSON.parse(
+        JSON.stringify(
+          page([
+            {
+              id: 'c',
+              part: 'bx-card',
+              inputs: { heading: 'Relay north' },
+              children: [
+                badge('first'),
+                badge('live', 'bx-card-meta'),
+                badge('last'),
+                { id: 'map', part: 'bx-floor-plan', proposed: 'Why', slot: 'bx-card-grow' },
+              ],
+            },
+            {
+              id: 'r',
+              part: 'bx-status-row',
+              inputs: { label: 'Mesh', status: 'Up' },
+              children: [badge('new', 'bx-status-row-actions')],
+            },
+          ]),
+        ),
+      ),
+    );
+    expect(el.querySelector('bx-alert')).toBeNull();
+    const inside = (selector: string) =>
+      [...el.querySelector(selector)!.querySelectorAll('bx-badge')].map((b) =>
+        b.textContent.trim(),
+      );
+    expect(inside('.bx-card-meta')).toEqual(['live']);
+    expect(inside('.bx-card-body')).toEqual(['first', 'last']);
+    expect(el.querySelector('.bx-card-grow')!.textContent).toContain('Proposed part');
+    expect(inside('bx-status-row')).toEqual(['Up', 'new']);
+  });
+
+  it('says so when a part does not show the slot with its inputs (F-024-T08)', async () => {
+    const { el } = await render(
+      page([
+        {
+          id: 'c',
+          part: 'bx-card',
+          children: [{ id: 'live', part: 'bx-badge', text: 'Live', slot: 'bx-card-meta' }],
+        },
+      ]),
+    );
+    expect(el.querySelector('bx-alert')!.textContent).toContain(
+      'live: "bx-card" does not show its slot "bx-card-meta" with these inputs',
+    );
+    expect(el.querySelector('bx-card')).toBeNull();
+  });
 });
 
 describe('checkRenderable (F-001-T02)', () => {
@@ -190,6 +244,37 @@ describe('checkRenderable (F-001-T02)', () => {
     ]);
   });
 
+  it("refuses a meter value that isn't a number, and keeps the ones Bricks reads (F-024-T09)", () => {
+    const meter = (value: unknown) =>
+      errors(page([{ id: 'm', part: 'bx-meter', inputs: { label: 'CPU', value } }]));
+    for (const value of ['high', '', '38 %', '1e999', null, true, [38], { now: 38 }])
+      expect(meter(value), JSON.stringify(value)).toEqual([
+        'parts[0].inputs.value: "bx-meter" needs a number here',
+      ]);
+    for (const value of [38, 0, -4, 1.5, '38']) expect(meter(value)).toEqual([]);
+    expect(errors(page([{ id: 'm', part: 'bx-meter', inputs: { label: 'CPU' } }]))).toEqual([]);
+  });
+
+  it('refuses an empty name on a part that needs one, nested parts included (F-024-T09)', () => {
+    expect(
+      errors(
+        page([
+          { id: 'm', part: 'bx-meter', inputs: { label: '' } },
+          {
+            id: 'c',
+            part: 'bx-card',
+            inputs: { label: '' },
+            children: [{ id: 'e', part: 'bx-empty-state', inputs: { title: '  ' } }],
+          },
+          { id: 'r', part: 'bx-status-row', inputs: { label: 'Mesh', status: '' } },
+        ]),
+      ),
+    ).toEqual([
+      'parts[0].inputs.label: "bx-meter" needs a name here, not an empty text',
+      'parts[1].children[0].inputs.title: "bx-empty-state" needs a name here, not an empty text',
+    ]);
+  });
+
   it('refuses text or parts inside a part with no content slot, nested parts included', () => {
     expect(
       errors(
@@ -202,6 +287,20 @@ describe('checkRenderable (F-001-T02)', () => {
         ]),
       ),
     ).toEqual(['parts[0].children[0]: "bx-empty-state" takes no text or parts inside it']);
+  });
+
+  it('names a slot the part does not have, and the ones it has (F-024-T08)', () => {
+    const inside = (part: string, inputs: object, slot: string) =>
+      errors(page([{ id: 'a', part, inputs, children: [{ id: 'b', part: 'bx-badge', slot }] }]));
+    expect(inside('bx-card', {}, 'bx-card-foot')).toEqual([
+      'parts[0].children[0].slot: "bx-card" has no slot "bx-card-foot" (it has bx-card-grow, bx-card-meta)',
+    ]);
+    expect(inside('bx-meter', { label: 'CPU' }, 'bx-card-meta')).toEqual([
+      'parts[0].children[0].slot: "bx-meter" has no slot "bx-card-meta"',
+    ]);
+    expect(inside('bx-status-row', { label: 'A', status: 'B' }, 'bx-status-row-actions')).toEqual(
+      [],
+    );
   });
 
   it('refuses parts inside a proposed part', () => {

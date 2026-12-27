@@ -13,7 +13,7 @@ const partId = { type: 'string', description: 'The id of a part in the spec' };
 const part = {
   type: 'object',
   description:
-    'A part: { id, part: "bx-…" selector, inputs?, text?, children?, proposed? } with invented data only',
+    'A part: { id, part: "bx-…" selector, inputs?, text?, children?, slot?, proposed? } with invented data only',
 };
 const place = {
   parent: { type: 'string', description: 'The part to put it inside; omitted: the page' },
@@ -47,9 +47,19 @@ export const TOOLS = [
   },
   {
     name: 'set_page',
-    description: "Changes the page's title or description (null removes the description).",
+    description:
+      "Changes the page's title, description or content width (null removes the description or the width).",
     inputSchema: schema(
-      { id, title: { type: 'string' }, description: { type: ['string', 'null'] } },
+      {
+        id,
+        title: { type: 'string' },
+        description: { type: ['string', 'null'] },
+        content: {
+          type: ['object', 'null'],
+          description:
+            'The width in px the content has once its page is `page` px wide, for a panel in a column: { width, page }',
+        },
+      },
       ['id'],
     ),
   },
@@ -61,7 +71,7 @@ export const TOOLS = [
   {
     name: 'update_part',
     description:
-      'Changes a part: inputs replaces all its inputs; text and proposed set them, null removes them. Its id and children stay.',
+      'Changes a part: inputs replaces all its inputs; text, proposed and slot (the slot of the part around it, such as bx-card-meta) set them, null removes them. Its id and children stay.',
     inputSchema: schema(
       {
         id,
@@ -70,6 +80,7 @@ export const TOOLS = [
         inputs: { type: 'object' },
         text: { type: ['string', 'null'] },
         proposed: { type: ['string', 'null'] },
+        slot: { type: ['string', 'null'] },
       },
       ['id', 'partId'],
     ),
@@ -133,6 +144,7 @@ export function edit(current: PageSpec, name: string, args: Args): Edit {
     case 'set_page':
       setOrDelete(spec as unknown as Args, 'title', args['title']);
       setOrDelete(spec as unknown as Args, 'description', args['description']);
+      setOrDelete(spec as unknown as Args, 'content', args['content']);
       break;
     case 'add_part':
       reason = insert(spec, structuredClone(args['part']) as SpecPart, args);
@@ -145,6 +157,7 @@ export function edit(current: PageSpec, name: string, args: Args): Edit {
       if (args['inputs'] !== undefined) p['inputs'] = args['inputs'];
       setOrDelete(p, 'text', args['text']);
       setOrDelete(p, 'proposed', args['proposed']);
+      setOrDelete(p, 'slot', args['slot']);
       break;
     }
     case 'move_part': {

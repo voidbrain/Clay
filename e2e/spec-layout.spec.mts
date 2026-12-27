@@ -7,7 +7,7 @@ import { serveMock } from '../projects/clay-app/cli/server.ts';
 
 // Where a page spec's parts stand in a frame (F-024): only a browser lays them out.
 const ROOT = join(import.meta.dirname, '..', 'dist', 'clay-app', 'browser');
-const PORT = 4318;
+const PORT = 4321;
 let folder: string;
 let server: Server | undefined;
 

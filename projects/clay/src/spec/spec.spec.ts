@@ -29,9 +29,11 @@ describe('page spec format, version 1 (F-001-T01)', () => {
     if (r.ok) expect(r.spec.parts[0]!.children![0]!.text).toBe('3 up');
   });
 
-  it('accepts the committed example spec', () => {
-    const example = JSON.parse(readFileSync('examples/pages/relay-status.page.json', 'utf8'));
-    expect(errors(example)).toEqual([]);
+  it('accepts the committed example specs', () => {
+    for (const name of ['relay-status', 'relay-panel'])
+      expect(errors(JSON.parse(readFileSync(`examples/pages/${name}.page.json`, 'utf8')))).toEqual(
+        [],
+      );
   });
 
   it('rejects another version or kind, and a spec that is not an object', () => {

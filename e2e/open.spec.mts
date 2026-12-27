@@ -8,6 +8,7 @@ import { axeReport, axeRoutes } from '../tools/axe-routes.mjs';
 const ROOT = join(import.meta.dirname, '..', 'dist', 'clay-app', 'browser');
 const EXAMPLES = [
   { file: 'examples/pages/relay-status.page.json', port: 4311, theme: 'base', mode: 'light' },
+  { file: 'examples/pages/relay-panel.page.json', port: 4319, theme: 'simple', mode: 'dark' },
   { file: 'examples/boards/relay-mesh.board.json', port: 4312, theme: 'simple', mode: 'dark' },
 ] as const;
 const SIZES = [1440, 390];

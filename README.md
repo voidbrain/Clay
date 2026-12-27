@@ -40,6 +40,12 @@ npm run clay:open -- examples/boards/relay-mesh.board.json
 npm run clay:open -- examples/pages/relay-status.page.json --theme simple --mode dark --sizes 1440,390
 ```
 
+A page spec can say more than its parts ([a panel that does](examples/pages/relay-panel.page.json)):
+
+- `"content": { "width": 395, "page": 1440 }` on the spec: the content is 395 px wide once the page is 1440 px wide, as a panel in a column; a narrower frame gives it its whole width.
+- `"slot": "bx-card-meta"` on a part inside another: it goes into that slot of the Bricks part around it. A slot the part does not have, or does not show with its inputs, is an error.
+- `"part"`: any 🧱 Bricks component or pattern whose inputs are data (`projects/clay/src/render/registry.ts`). An empty name and a meter value that is not a number are errors.
+
 Options: `--theme` (any Bricks theme; default `base`), `--mode` (`light` or `dark`; default `light`), `--sizes` (widths in px, default `1440,390`), `--port` (default 4310). A page spec is only shown; a board edited there is saved to its file after each edit, only when it passes the board rules (Bricks' board surface version 2: boxes, notes, groups, text labels, project cards, resizing, and arrows solid, dashed or dotted with ends on a side). Examples use invented data only.
 
 ## The first page

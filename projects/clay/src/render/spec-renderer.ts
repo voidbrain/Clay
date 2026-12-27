@@ -10,6 +10,7 @@ import {
   DOCUMENT,
   DestroyRef,
   EnvironmentInjector,
+  Type,
   ViewContainerRef,
   ViewEncapsulation,
   computed,
@@ -29,6 +30,14 @@ import { RENDERABLE_PARTS } from './registry';
 
 type Checked = { ok: true; spec: PageSpec } | { ok: false; errors: string[] };
 
+/** A part ready to be created; `slotted` are the children that go into a named slot. */
+interface Prepared {
+  component: Type<unknown>;
+  content: Node[][];
+  part: SpecPart;
+  slotted: { child: SpecPart; node: Element }[];
+}
+
 /** The placeholder for a proposed part. */
 function proposedPart(p: SpecPart): SpecPart {
   return {
@@ -47,6 +56,9 @@ const isBlank = (v: SpecValue | undefined) => v === null || (typeof v === 'strin
 const isNumber = (v: SpecValue | undefined) =>
   (typeof v === 'number' || (typeof v === 'string' && v.trim() !== '')) &&
   Number.isFinite(Number(v));
+
+/** A slot's name in a spec: the attribute its selector asks for, `bx-card-meta` for `[bx-card-meta]`. */
+const slotName = (selector: string) => selector.replace(/^\[|\]$/g, '');
 
 /** validatePageSpec, then whether every part can render: known selector, inputs it has, needs and can read, content slot. */
 export function checkRenderable(value: unknown): Checked {
@@ -76,7 +88,17 @@ export function checkRenderable(value: unknown): Checked {
           errors.push(`${at}.inputs.${name}: "${p.part}" needs a name here, not an empty text`);
       if (entry.number && p.inputs && entry.number in p.inputs && !isNumber(p.inputs[entry.number]))
         errors.push(`${at}.inputs.${entry.number}: "${p.part}" needs a number here`);
-      if ((p.text !== undefined || p.children) && !mirror.ngContentSelectors.includes('*'))
+      const slots = mirror.ngContentSelectors
+        .filter((s) => s !== '*')
+        .map(slotName)
+        .sort();
+      p.children?.forEach(({ slot }, j) => {
+        if (slot === undefined || slots.includes(slot)) return;
+        const has = slots.length ? ` (it has ${slots.join(', ')})` : '';
+        errors.push(`${at}.children[${j}].slot: "${p.part}" has no slot "${slot}"${has}`);
+      });
+      const inBody = p.text !== undefined || p.children?.some((c) => c.slot === undefined);
+      if (inBody && !mirror.ngContentSelectors.includes('*'))
         errors.push(`${at}: "${p.part}" takes no text or parts inside it`);
       if (p.children) walk(p.children, `${at}.children`);
     });
@@ -159,12 +181,12 @@ export class ClaySpecRenderer {
   private render(spec: PageSpec, outlet: ViewContainerRef): string[] {
     try {
       for (const p of spec.parts) {
-        const { component, content, part } = this.prepare(p);
-        const ref = outlet.createComponent(component, {
+        const prepared = this.prepare(p);
+        const ref = outlet.createComponent(prepared.component, {
           environmentInjector: this.env,
-          projectableNodes: content,
+          projectableNodes: prepared.content,
         });
-        this.fill(ref, part);
+        this.fill(ref, prepared);
       }
       return [];
     } catch (e) {
@@ -179,32 +201,41 @@ export class ClaySpecRenderer {
     this.inner = [];
   }
 
-  /** The part's component class and its projected content: text, then the rendered children. */
-  private prepare(spec: SpecPart) {
+  /** The part's component class and its projected content: text, then the rendered children, each in its slot. */
+  private prepare(spec: SpecPart): Prepared {
     const p = spec.proposed !== undefined ? proposedPart(spec) : spec;
     const component = RENDERABLE_PARTS[p.part]!.component;
     const slots = reflectComponentType(component)!.ngContentSelectors;
-    const nodes: Node[] = [];
-    if (p.text !== undefined) nodes.push(this.doc.createTextNode(p.text));
-    for (const child of p.children ?? []) nodes.push(this.renderInner(child));
-    const content = slots.map((s) => (s === '*' ? nodes : []));
-    return { component, content, part: p };
+    const nodes = (p.children ?? []).map((child) => ({
+      child,
+      node: this.renderInner(child),
+    }));
+    const text = p.text !== undefined ? [this.doc.createTextNode(p.text)] : [];
+    const content = slots.map((s): Node[] => {
+      const slot = s === '*' ? undefined : slotName(s);
+      const inside = nodes.filter(({ child }) => child.slot === slot).map(({ node }) => node);
+      return slot ? inside : [...text, ...inside];
+    });
+    return { component, content, part: p, slotted: nodes.filter(({ child }) => child.slot) };
   }
 
-  private renderInner(spec: SpecPart): Node {
-    const { component, content, part } = this.prepare(spec);
-    const ref = createComponent(component, {
+  private renderInner(spec: SpecPart): Element {
+    const prepared = this.prepare(spec);
+    const ref = createComponent(prepared.component, {
       environmentInjector: this.env,
-      projectableNodes: content,
+      projectableNodes: prepared.content,
     });
     this.inner.push(ref);
-    this.fill(ref, part);
+    this.fill(ref, prepared);
     this.app.attachView(ref.hostView);
-    return ref.location.nativeElement;
+    const host = ref.location.nativeElement as Element;
+    // As in a template: Bricks' styles may look for it.
+    if (spec.slot) host.setAttribute(spec.slot, '');
+    return host;
   }
 
   /** Sets the part's inputs and renders it at once, so that data it cannot take fails here and not in the page. */
-  private fill(ref: ComponentRef<unknown>, p: SpecPart) {
+  private fill(ref: ComponentRef<unknown>, { part: p, slotted }: Prepared) {
     try {
       for (const [name, value] of Object.entries(p.inputs ?? {})) ref.setInput(name, value);
       ref.changeDetectorRef.detectChanges();
@@ -214,5 +245,13 @@ export class ClaySpecRenderer {
         cause: e,
       });
     }
+    // Bricks leaves some slots out, such as the meta of a card without a heading: the mock would miss a part.
+    const lost = slotted.find(
+      ({ node }) => !(ref.location.nativeElement as Element).contains(node),
+    );
+    if (lost)
+      throw new Error(
+        `${lost.child.id}: "${p.part}" does not show its slot "${lost.child.slot}" with these inputs`,
+      );
   }
 }

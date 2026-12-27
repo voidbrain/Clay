@@ -26,7 +26,7 @@ import {
 } from '@angular/core';
 import { BxAlert } from '@voidbrain/bricks/components';
 import { validatePageSpec, type PageSpec, type SpecPart, type SpecValue } from '../spec/spec';
-import { RENDERABLE_PARTS } from './registry';
+import { NOT_RENDERABLE, RENDERABLE_PARTS } from './registry';
 
 type Checked = { ok: true; spec: PageSpec } | { ok: false; errors: string[] };
 
@@ -48,7 +48,7 @@ function proposedPart(p: SpecPart): SpecPart {
 }
 
 /** The required inputs that name a part, on the page or for a screen reader. */
-const NAMES = new Set(['label', 'title']);
+const NAMES = new Set(['label', 'title', 'heading', 'name', 'buttonLabel', 'caption']);
 
 const isBlank = (v: SpecValue | undefined) => v === null || (typeof v === 'string' && !v.trim());
 
@@ -74,7 +74,8 @@ export function checkRenderable(value: unknown): Checked {
       }
       const entry = RENDERABLE_PARTS[p.part];
       if (!entry) {
-        errors.push(`${at}.part: Clay cannot render "${p.part}" yet`);
+        const why = NOT_RENDERABLE[p.part];
+        errors.push(`${at}.part: Clay cannot render "${p.part}"${why ? `: ${why}` : ' yet'}`);
         return;
       }
       const mirror = reflectComponentType(entry.component)!;

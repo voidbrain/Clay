@@ -89,3 +89,14 @@ test("a panel's content is as wide as on its page, and a narrower frame's width 
   expect(await widths(panel, 390)).toEqual([358, 358]);
   expect(await widths({ parts }, 1440)).toEqual([1408, 1408]);
 });
+
+test("a card's meta stands on the line of its heading, at its end (F-024-T08)", async ({
+  page,
+}) => {
+  const live = { id: 'live', part: 'bx-badge', text: 'Live', slot: 'bx-card-meta' };
+  await show(page, { parts: [{ ...card('one'), children: [live] }] }, 390);
+  const heading = (await page.getByRole('heading', { name: 'one' }).boundingBox())!;
+  const badge = (await page.locator('bx-badge').boundingBox())!;
+  expect(badge.x).toBeGreaterThan(heading.x + heading.width);
+  expect(Math.abs(badge.y + badge.height / 2 - heading.y - heading.height / 2)).toBeLessThan(4);
+});

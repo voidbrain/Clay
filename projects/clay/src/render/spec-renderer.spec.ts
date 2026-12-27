@@ -293,7 +293,7 @@ describe('checkRenderable (F-001-T02)', () => {
     const inside = (part: string, inputs: object, slot: string) =>
       errors(page([{ id: 'a', part, inputs, children: [{ id: 'b', part: 'bx-badge', slot }] }]));
     expect(inside('bx-card', {}, 'bx-card-foot')).toEqual([
-      'parts[0].children[0].slot: "bx-card" has no slot "bx-card-foot" (it has bx-card-meta, bx-card-grow)',
+      'parts[0].children[0].slot: "bx-card" has no slot "bx-card-foot" (it has bx-card-grow, bx-card-meta)',
     ]);
     expect(inside('bx-meter', { label: 'CPU' }, 'bx-card-meta')).toEqual([
       'parts[0].children[0].slot: "bx-meter" has no slot "bx-card-meta"',

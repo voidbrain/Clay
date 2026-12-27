@@ -11,6 +11,8 @@ import { BxBoardCard, BxWiringBoard } from '@voidbrain/bricks/surfaces';
 export interface RenderablePart {
   component: Type<unknown>;
   required?: readonly string[];
+  /** The input that must be a number when given: Bricks draws anything else as 0. */
+  number?: string;
 }
 
 export const RENDERABLE_PARTS: Readonly<Record<string, RenderablePart>> = {
@@ -19,7 +21,7 @@ export const RENDERABLE_PARTS: Readonly<Record<string, RenderablePart>> = {
   'bx-card': { component: BxCard },
   'bx-data-table': { component: BxDataTable, required: ['label', 'columns', 'rows'] },
   'bx-file-drop': { component: BxFileDrop },
-  'bx-meter': { component: BxMeter, required: ['label'] },
+  'bx-meter': { component: BxMeter, required: ['label'], number: 'value' },
   'bx-sparkline': { component: BxSparkline, required: ['label'] },
   'bx-empty-state': { component: BxEmptyState, required: ['title'] },
   'bx-wiring-board': { component: BxWiringBoard, required: ['board'] },

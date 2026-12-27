@@ -23,7 +23,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { BxAlert } from '@voidbrain/bricks/components';
-import { validatePageSpec, type PageSpec, type SpecPart } from '../spec/spec';
+import { validatePageSpec, type PageSpec, type SpecPart, type SpecValue } from '../spec/spec';
 import { RENDERABLE_PARTS } from './registry';
 
 type Checked = { ok: true; spec: PageSpec } | { ok: false; errors: string[] };
@@ -37,7 +37,17 @@ function proposedPart(p: SpecPart): SpecPart {
   };
 }
 
-/** validatePageSpec, then whether every part can render: known selector, known and required inputs, content slot. */
+/** The required inputs that name a part, on the page or for a screen reader. */
+const NAMES = new Set(['label', 'title']);
+
+const isBlank = (v: SpecValue | undefined) => v === null || (typeof v === 'string' && !v.trim());
+
+/** What Bricks reads as a number, a text such as "38" included; it draws anything else as 0. */
+const isNumber = (v: SpecValue | undefined) =>
+  (typeof v === 'number' || (typeof v === 'string' && v.trim() !== '')) &&
+  Number.isFinite(Number(v));
+
+/** validatePageSpec, then whether every part can render: known selector, inputs it has, needs and can read, content slot. */
 export function checkRenderable(value: unknown): Checked {
   const result = validatePageSpec(value);
   if (!result.ok) return result;
@@ -61,6 +71,10 @@ export function checkRenderable(value: unknown): Checked {
       for (const name of entry.required ?? [])
         if (p.inputs?.[name] === undefined)
           errors.push(`${at}.inputs.${name}: "${p.part}" needs it`);
+        else if (NAMES.has(name) && isBlank(p.inputs[name]))
+          errors.push(`${at}.inputs.${name}: "${p.part}" needs a name here, not an empty text`);
+      if (entry.number && p.inputs && entry.number in p.inputs && !isNumber(p.inputs[entry.number]))
+        errors.push(`${at}.inputs.${entry.number}: "${p.part}" needs a number here`);
       if ((p.text !== undefined || p.children) && !mirror.ngContentSelectors.includes('*'))
         errors.push(`${at}: "${p.part}" takes no text or parts inside it`);
       if (p.children) walk(p.children, `${at}.children`);

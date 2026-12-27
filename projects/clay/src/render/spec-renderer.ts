@@ -11,6 +11,7 @@ import {
   DestroyRef,
   EnvironmentInjector,
   ViewContainerRef,
+  ViewEncapsulation,
   computed,
   createComponent,
   effect,
@@ -86,6 +87,21 @@ export function checkRenderable(value: unknown): Checked {
 @Component({
   selector: 'clay-spec-renderer',
   imports: [BxAlert],
+  // The parts are created here, so they carry none of this component's style marks.
+  encapsulation: ViewEncapsulation.None,
+  // A margin and not a grid's gap: small parts (badges, buttons) keep sharing a line at their own width.
+  styles: `
+    clay-spec-renderer {
+      display: block;
+    }
+    /* Some Bricks hosts set no display, and an inline one takes no space above; a display Bricks sets wins. */
+    :where(clay-spec-renderer > *) {
+      display: block;
+    }
+    clay-spec-renderer > * + * {
+      margin-block-start: var(--bx-space-4);
+    }
+  `,
   template: `
     @if (errors().length) {
       <bx-alert tone="danger">

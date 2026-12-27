@@ -78,6 +78,20 @@ describe('page spec operations (F-001-T03)', () => {
     assert.equal(spec.parts[2].children, undefined);
   });
 
+  it('puts a part in a slot and takes it out (F-024-T08)', () => {
+    const at = { id: 'relay-status', partId: 'detail-state' };
+    const slotOf = (spec: { parts: { children: object[] }[] }) => spec.parts[2]!.children[0]!;
+    assert.deepEqual(slotOf(ok('update_part', { ...at, slot: 'bx-card-meta' })), {
+      id: 'detail-state',
+      part: 'bx-badge',
+      inputs: { tone: 'ok' },
+      text: 'Up',
+      slot: 'bx-card-meta',
+    });
+    refused('move_part', at, /only a part inside another goes into a slot/);
+    assert.equal('slot' in slotOf(ok('update_part', { ...at, slot: null })), false);
+  });
+
   it('sets the title and removes the description', () => {
     const spec = ok('set_page', { id: 'relay-status', title: 'Relays', description: null });
     assert.equal(spec.title, 'Relays');

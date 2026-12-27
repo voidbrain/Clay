@@ -114,4 +114,21 @@ describe('page spec format, version 1 (F-001-T01)', () => {
     expect(of({ width: 395, page: 1440, unit: 'px' })).toEqual(['content.unit: unknown field']);
     expect(of(395)).toEqual(['content: must be an object']);
   });
+
+  it('takes the slot a part inside another goes into, and refuses any other use (F-024-T08)', () => {
+    const inside = (slot: unknown) => {
+      const spec = valid();
+      Object.assign(spec.parts[0]!.children![0]!, { slot });
+      return spec;
+    };
+    expect(errors(inside('bx-card-meta'))).toEqual([]);
+    expect(errors(inside('bxStepCardActions'))).toEqual([]);
+    for (const slot of ['meta', '[bx-card-meta]', '', 5])
+      expect(errors(inside(slot))).toEqual([
+        "parts[0].children[0].slot: must be a Bricks slot's name (bx-card-meta)",
+      ]);
+    const top = valid();
+    Object.assign(top.parts[1]!, { slot: 'bx-card-meta' });
+    expect(errors(top)).toEqual(['parts[1].slot: only a part inside another goes into a slot']);
+  });
 });

@@ -72,3 +72,20 @@ test('small parts that share a line keep sharing it (F-024-T10)', async ({ page 
   expect(up!.width).toBeLessThan(one!.width / 2);
   expect(up!.top - one!.bottom).toBeGreaterThanOrEqual(16);
 });
+
+test("a panel's content is as wide as on its page, and a narrower frame's width below it (F-024-T07)", async ({
+  page,
+}) => {
+  const parts = [card('one'), card('two')];
+  const widths = async (spec: object, size: number) => {
+    await show(page, spec, size);
+    return (await boxes(page)).map(({ width }) => width);
+  };
+  const panel = { parts, content: { width: 395, page: 1440 } };
+  expect(await widths(panel, 1600)).toEqual([395, 395]);
+  expect(await widths(panel, 1440)).toEqual([395, 395]);
+  // Below the page's width its columns are gone: the content takes the frame, less its padding.
+  expect(await widths(panel, 1439)).toEqual([1407, 1407]);
+  expect(await widths(panel, 390)).toEqual([358, 358]);
+  expect(await widths({ parts }, 1440)).toEqual([1408, 1408]);
+});

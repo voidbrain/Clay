@@ -84,6 +84,13 @@ describe('page spec operations (F-001-T03)', () => {
     assert.equal('description' in spec, false);
   });
 
+  it('sets and removes the width the content has (F-024-T07)', () => {
+    const content = { width: 395, page: 1440 };
+    assert.deepEqual(ok('set_page', { id: 'relay-status', content }).content, content);
+    refused('set_page', { id: 'relay-status', content: { width: 9, page: 1440 } }, /content.width/);
+    assert.equal('content' in ok('set_page', { id: 'relay-status', content: null }), false);
+  });
+
   it('creates a spec, and refuses one whose id is taken or which is invalid', () => {
     const spec = { version: 1, kind: 'page', id: 'orders', title: 'Orders', parts: [] };
     assert.equal(call('create_spec', { spec }).isError, true);

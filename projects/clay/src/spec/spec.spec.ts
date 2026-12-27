@@ -94,4 +94,24 @@ describe('page spec format, version 1 (F-001-T01)', () => {
       ),
     ).toBe(true);
   });
+
+  it('takes the width the content has at a page width (F-024-T07)', () => {
+    const content = { width: 395, page: 1440 };
+    const r = validatePageSpec({ ...valid(), content });
+    expect(r.ok && r.spec.content).toEqual(content);
+    expect(errors({ ...valid(), content: { width: 1440, page: 1440 } })).toEqual([]);
+  });
+
+  it('rejects a content width that is not a number in the range, by its path (F-024-T07)', () => {
+    const range = 'must be a number from 200 to 3840';
+    const of = (content: unknown) => errors({ ...valid(), content });
+    for (const width of ['395', null, 199, 3841, Infinity])
+      expect(of({ width, page: 3840 })).toEqual([`content.width: ${range}`]);
+    expect(of({ width: 395 })).toEqual([`content.page: ${range}`]);
+    expect(of({ width: 1441, page: 1440 })).toEqual([
+      'content.width: cannot be wider than content.page',
+    ]);
+    expect(of({ width: 395, page: 1440, unit: 'px' })).toEqual(['content.unit: unknown field']);
+    expect(of(395)).toEqual(['content: must be an object']);
+  });
 });

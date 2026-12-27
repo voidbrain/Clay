@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "kind": "page",
+  "id": "relay-panel",
+  "title": "Relay panel",
+  "description": "An invented example: a panel in a 395 px column of a 1440 px page, with parts in the slots of others.",
+  "content": { "width": 395, "page": 1440 },
+  "parts": [
+    {
+      "id": "views",
+      "part": "bx-tabs",
+      "inputs": {
+        "label": "Relay views",
+        "tablistOnly": true,
+        "selected": "now",
+        "tabs": [
+          { "id": "now", "label": "Now" },
+          { "id": "history", "label": "History" }
+        ]
+      }
+    },
+    {
+      "id": "relay",
+      "part": "bx-card",
+      "inputs": { "heading": "Relay north" },
+      "children": [
+        {
+          "id": "relay-state",
+          "part": "bx-badge",
+          "slot": "bx-card-meta",
+          "inputs": { "tone": "ok" },
+          "text": "Up"
+        },
+        {
+          "id": "battery",
+          "part": "bx-meter",
+          "inputs": { "label": "Battery", "value": 72, "valueText": "72 %" }
+        },
+        {
+          "id": "queue",
+          "part": "bx-stat",
+          "inputs": { "label": "Messages waiting", "value": "4", "detail": "2 fewer than an hour ago" }
+        },
+        {
+          "id": "signal",
+          "part": "bx-line-chart",
+          "inputs": {
+            "label": "Signal, last hour",
+            "unit": "%",
+            "height": 160,
+            "series": [
+              {
+                "id": "north",
+                "name": "Relay north",
+                "points": [
+                  { "x": 0, "y": 61 },
+                  { "x": 20, "y": 74 },
+                  { "x": 40, "y": 68 },
+                  { "x": 60, "y": 82 }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "update",
+      "part": "bx-status-row",
+      "inputs": { "label": "Update", "status": "Ready", "tone": "info", "detail": "Version 2.4" },
+      "children": [
+        {
+          "id": "install",
+          "part": "bx-button",
+          "slot": "bx-status-row-actions",
+          "inputs": { "size": "sm" },
+          "text": "Install"
+        }
+      ]
+    },
+    {
+      "id": "late",
+      "part": "bx-alert",
+      "inputs": { "tone": "warn" },
+      "text": "Relay east has not answered for 12 minutes.",
+      "children": [
+        {
+          "id": "ping",
+          "part": "bx-button",
+          "slot": "bx-alert-actions",
+          "inputs": { "size": "sm", "variant": "secondary" },
+          "text": "Ping it"
+        }
+      ]
+    }
+  ]
+}

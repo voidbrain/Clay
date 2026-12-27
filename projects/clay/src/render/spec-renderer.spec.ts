@@ -190,6 +190,37 @@ describe('checkRenderable (F-001-T02)', () => {
     ]);
   });
 
+  it("refuses a meter value that isn't a number, and keeps the ones Bricks reads (F-024-T09)", () => {
+    const meter = (value: unknown) =>
+      errors(page([{ id: 'm', part: 'bx-meter', inputs: { label: 'CPU', value } }]));
+    for (const value of ['high', '', '38 %', '1e999', null, true, [38], { now: 38 }])
+      expect(meter(value), JSON.stringify(value)).toEqual([
+        'parts[0].inputs.value: "bx-meter" needs a number here',
+      ]);
+    for (const value of [38, 0, -4, 1.5, '38']) expect(meter(value)).toEqual([]);
+    expect(errors(page([{ id: 'm', part: 'bx-meter', inputs: { label: 'CPU' } }]))).toEqual([]);
+  });
+
+  it('refuses an empty name on a part that needs one, nested parts included (F-024-T09)', () => {
+    expect(
+      errors(
+        page([
+          { id: 'm', part: 'bx-meter', inputs: { label: '' } },
+          {
+            id: 'c',
+            part: 'bx-card',
+            inputs: { label: '' },
+            children: [{ id: 'e', part: 'bx-empty-state', inputs: { title: '  ' } }],
+          },
+          { id: 'r', part: 'bx-status-row', inputs: { label: 'Mesh', status: '' } },
+        ]),
+      ),
+    ).toEqual([
+      'parts[0].inputs.label: "bx-meter" needs a name here, not an empty text',
+      'parts[1].children[0].inputs.title: "bx-empty-state" needs a name here, not an empty text',
+    ]);
+  });
+
   it('refuses text or parts inside a part with no content slot, nested parts included', () => {
     expect(
       errors(

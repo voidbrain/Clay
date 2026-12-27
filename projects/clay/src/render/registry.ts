@@ -27,3 +27,6 @@ export const RENDERABLE_PARTS: Readonly<Record<string, RenderablePart>> = {
   'bx-wiring-board': { component: BxWiringBoard, required: ['board'] },
   'bx-status-row': { component: BxStatusRow, required: ['label', 'status'] },
 };
+
+/** The Bricks parts Clay leaves out, with the reason. */
+export const NOT_RENDERABLE: Readonly<Record<string, string>> = {};

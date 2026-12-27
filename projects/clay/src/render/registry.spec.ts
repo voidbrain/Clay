@@ -69,7 +69,7 @@ const COMMON: Record<string, SpecValue> = {
   tools: [{ ...item, icon: 'check' }],
   batch,
   queues: ['main'],
-  batches: [{ ...batch, zone: 'now' }],
+  batches: [{ ...batch, zone: 'running' }],
   train: { id: 't', label: 'Train 1', state: 'running', prs: [] },
   entries: [{ path: 'relay.md', name: 'relay.md', kind: 'file' }],
   photos: [{ id: 'a', src: 'data:,', alt: 'A relay' }],
@@ -119,6 +119,7 @@ describe('the parts a page spec draws (F-024-T06)', () => {
       fixture.componentRef.setInput('spec', page([sample(selector, required)]));
       await fixture.whenStable();
       const el = fixture.nativeElement as HTMLElement;
+      expect(fixture.componentInstance['errors']()).toEqual([]);
       expect(el.querySelector(selector)).not.toBeNull();
       expect(fixture.componentInstance['errors']()).toEqual([]);
     },

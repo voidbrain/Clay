@@ -4,10 +4,11 @@
   "parent": "F-024",
   "title": "A page spec names the width its content has on the real page",
   "goal": "A panel's mock looks as wide as the panel",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A spec can name the content width at a page width (a panel in a 395 px column of a 1440 px page); on a narrower frame it takes the frame's width",
-    "A width that isn't a number in the allowed range is refused by validatePageSpec; a spec without it renders as today; failing tests first"
+    "A width that isn't a number in the allowed range is refused by validatePageSpec; a spec without it renders as today; failing tests first",
+    "2026-12-27, content: { width, page } on a spec, in px: at 1440 px and wider the content is 395 px, at 1439 and 390 px it takes the frame's width (browser test). validatePageSpec refuses a width that is not a number from 200 to 3840 (the sizes clay:open takes) or is wider than its page. The MCP server's set_page sets and removes it. A spec without it draws as before. Failing tests first"
   ],
   "dependsOn": [],
   "resources": [
@@ -26,10 +27,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
-    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-23",
-    "agentHours": 1
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement. Implemented 2026-12-27.",
+    "reviewed": "2026-12-27",
+    "agentHours": 0
   },
   "category": "code",
   "prs": [],

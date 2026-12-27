@@ -4,10 +4,11 @@
   "parent": "F-024",
   "title": "A page spec draws every Bricks part whose inputs are data",
   "goal": "A page spec draws every Bricks part whose inputs are data",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Every Bricks component and pattern whose required inputs are JSON data can be drawn, from one list checked against the Bricks version in use; the others are named with the reason",
-    "A spec that renders today renders the same; failing tests first"
+    "A spec that renders today renders the same; failing tests first",
+    "2026-12-27, 79 of the 80 components and patterns of Bricks 0.38.0 draw from data, each one tested with invented data and drawn together in the browser at 1440 and 390 px without an error. registry.spec.ts compares the list and each part's required inputs with the Bricks in use, so an update that adds a part fails until it is listed or left out with a reason. Left out: bx-window-layout, whose windows are Angular templates. Of Bricks' surfaces only the two boards draw: they are neither components nor patterns. Existing specs draw the same"
   ],
   "dependsOn": [],
   "resources": [
@@ -25,10 +26,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1.5 h agent",
-    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-23",
-    "agentHours": 1.5
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement. Implemented 2026-12-27.",
+    "reviewed": "2026-12-27",
+    "agentHours": 0
   },
   "category": "code",
   "prs": [],

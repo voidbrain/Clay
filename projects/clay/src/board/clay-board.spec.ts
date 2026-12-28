@@ -86,6 +86,19 @@ describe('ClayBoard (F-002-T01)', () => {
     expect(r.file.items.find((i) => i.id === 'todo')!.group).toBe(r.file.items[4]!.id);
   });
 
+  it('shows what an arrow colour means, and sends a new meaning as it is (F-025-T01)', async () => {
+    const board = JSON.parse(source());
+    board.links[0].color = 'green';
+    board.legend = [{ color: 'green', label: 'Works' }];
+    const { fixture, el, saved } = await open(JSON.stringify(board));
+    const field = el.querySelector<HTMLInputElement>('[data-legend="green"]')!;
+    expect(field.value).toBe('Works');
+    field.value = 'Works well';
+    field.dispatchEvent(new Event('change', { bubbles: true }));
+    await fixture.whenStable();
+    expect(saved).toEqual([{ op: 'legend', by: 'owner', color: 'green', label: 'Works well' }]);
+  });
+
   it('shows the errors of a file that does not load instead of a board', async () => {
     const { el } = await open('{ "version": 2 }');
     expect(el.querySelector('bx-board-card')).toBeNull();

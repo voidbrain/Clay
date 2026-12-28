@@ -11,7 +11,8 @@
     "2026-12-15 Queue CL2 (branch queue/cl2-1215): skipped, Bricks part not released. The Bricks record exists: 🧱 Bricks:F-080-T01 (image item in the version-2 board contract, on F-043-T03), implemented on Bricks branch queue/by-1215, not merged or released; @voidbrain/bricks 0.33.0 still has box, note and group only. This step waits for the Bricks release carrying F-080-T01 and F-043-T03, then bumps Clay to it; no Clay-only image item"
   ],
   "dependsOn": [
-    "bricks:F-080-T01"
+    "bricks:F-080-T01",
+    "F-025-T01"
   ],
   "resources": [
     "AGENTS.md"

@@ -1,14 +1,14 @@
 {
  "projects/clay/": {
-  "lines": 98.3,
-  "statements": 96.1,
-  "branches": 92.1,
-  "functions": 96.6
+  "lines": 99.2,
+  "statements": 97.9,
+  "branches": 94.7,
+  "functions": 98.3
  },
  "all": {
-  "lines": 98.3,
-  "statements": 96.1,
-  "branches": 92.1,
-  "functions": 96.6
+  "lines": 99.2,
+  "statements": 97.9,
+  "branches": 94.7,
+  "functions": 98.3
  }
 }

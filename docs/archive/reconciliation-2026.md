@@ -94,3 +94,7 @@ Kept implemented: F-003-T02 (the owner's river sketch has not been run through c
 ## 2026-12-23 — main `5a03094`
 
 Closing sweep #78, records only: B-006-T01, B-008-T01 and F-023-T02 closed. Left implemented: F-003-T02, F-004-T03 (no real run yet), F-008-T01. F-021-T01 closed on the CI runs of #78 and #77.
+
+## 2026-12-28 — main `f8b23ca`
+
+#93, records only: F-024-T06 to T10 (#86) closed, replayed on main with each fix taken out, by a reader who built none of them. F-024 stays open for its planned steps. The other records and the PRs merged since the last entry were not reconciled here.

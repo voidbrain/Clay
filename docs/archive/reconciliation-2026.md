@@ -98,3 +98,7 @@ Closing sweep #78, records only: B-006-T01, B-008-T01 and F-023-T02 closed. Left
 ## 2026-12-28 — main `f8b23ca`
 
 #93, records only: F-024-T06 to T10 (#86) closed, replayed on main with each fix taken out, by a reader who built none of them. F-024 stays open for its planned steps. The other records and the PRs merged since the last entry were not reconciled here.
+
+## 2026-12-28 — main `f34c21f`
+
+#94, records only: B-009 and B-010 archived; their steps were closed already, and each check was read again on main by a reader who built none of it.

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-012",
+  "kind": "bug",
+  "title": "add_part answers a missing or wrong part with an internal error",
+  "priority": "P3",
+  "opened": "2026-12-28",
+  "reviewed": "2026-12-28"
+}

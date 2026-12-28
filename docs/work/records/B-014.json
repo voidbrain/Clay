@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-014",
+  "kind": "bug",
+  "title": "An advisory for domutils in the build chain",
+  "priority": "P3",
+  "opened": "2026-12-28",
+  "reviewed": "2026-12-28"
+}

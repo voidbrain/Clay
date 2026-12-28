@@ -110,7 +110,7 @@ It takes the `clay:open` options; `--url` (an http or https address) is required
 ```
 projects/clay/      the @voidbrain/clay library (public API: src/public-api.ts)
 projects/clay-mcp/  the MCP server (Node 24 TypeScript, no build step)
-projects/clay-app/  the mock viewer behind npm run clay:open and clay:compare, and clay:sketch
+projects/clay-app/  the first page and mock viewer (clay:open, clay:compare, the installed app), and clay:sketch and clay:seed
 e2e/                the browser suite (Playwright, axe per route)
 examples/pages/     invented example page specs (<id>.page.json)
 examples/boards/    invented example boards (<id>.board.json)

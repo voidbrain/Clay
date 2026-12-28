@@ -2,7 +2,7 @@
 
 How the product looks and talks, and how this repository's documents are written. Read it before changing UI (templates, component styles, global styles, user-facing text). The values live in code: Clay defines no tokens of its own; it uses 🧱 Bricks' tokens and themes (`@voidbrain/bricks`, its `docs/STYLE-GUIDE.md`). When this guide and the code disagree, the code is what ships: fix whichever is wrong and record the discrepancy in the backlog if it is not fixed in the same change.
 
-Clay is a working surface for the owner and agents: a board to draw on and a mock that looks like the page it becomes. The look is Bricks' look in the consuming project's theme; Clay adds no art direction of its own. No UI ships yet.
+Clay is a working surface for the owner and agents: a board to draw on and a mock that looks like the page it becomes. The look is Bricks' look in the consuming project's theme; Clay adds no art direction of its own. Its own pages, the first page and the mock viewer, run on the owner's Mac; the package is not published yet.
 
 ## Documentation ownership
 

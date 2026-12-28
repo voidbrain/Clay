@@ -169,10 +169,10 @@ describe('the first page and its files over HTTP (F-022-T01)', () => {
       ['mine.board.json', 'simple', 'dark'],
     );
     const other = readFileSync(at('relay/docs/design/F-002/old/mesh.board.json'), 'utf8');
-    const board = { ...(JSON.parse(opened['text'] as string) as object), title: 'Changed' };
-    const saved = await open(key, { method: 'PUT', body: JSON.stringify(board) });
+    const op = { op: 'label', by: 'owner', id: 'north', label: 'Changed' };
+    const saved = await open(key, { method: 'PUT', body: JSON.stringify(op) });
     assert.equal(saved.status, 204);
-    assert.match(readFileSync(at('loose/mine.board.json'), 'utf8'), /"title": "Changed"/);
+    assert.match(readFileSync(at('loose/mine.board.json'), 'utf8'), /"label": "Changed"/);
     assert.equal(readFileSync(at('relay/docs/design/F-002/old/mesh.board.json'), 'utf8'), other);
     const before = readFileSync(at('loose/mine.board.json'), 'utf8');
     assert.equal((await open(key, { method: 'PUT', body: '{"version":1}' })).status, 400);

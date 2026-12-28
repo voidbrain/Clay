@@ -4,7 +4,7 @@ Current work ledger, reviewed 23 December 2026 against main `5a03094`. Closing s
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 48.25 h across 35 open steps of 10 features and 6 other records. Generated from the task files.
+**Remaining effort:** 45.5 h across 35 open steps of 10 features and 6 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -108,9 +108,9 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 2 h | — | [F-002-T09](#f-002-t09) | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.25 h | — | [F-002-T09](#f-002-t09) | 🤖 | — | — |
 
-💻 **→** Next: B-005-T01 — Failing test first: the open board saves its edit as an operation, so two edits at once are both kept (Planned).
+💻 **→** Next: B-005-T01 — Failing test first: the open board saves its edit as an operation, so two edits at once are both kept (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -122,8 +122,8 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-005-t01"></a>B-005-T01 — Failing test first: the open board saves its edit as an operation, so two edits at once are both kept | — | 0 h | 2 h | Planned | — | [F-002-T09](#f-002-t09) | app | [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | | | |
+| 🟢 Small | <a id="b-005-t01"></a>B-005-T01 — Failing test first: the open board saves its edit as an operation, so two edits at once are both kept | — | 0 h | 0.25 h | Implemented; verification pending | — | [F-002-T09](#f-002-t09) | app | [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded; [PR #87](https://github.com/voidbrain/Clay/pull/87) recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -132,12 +132,12 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-005-T01: [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded. — |
+| PR / evidence | Steps: B-005-T01: [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded; [PR #87](https://github.com/voidbrain/Clay/pull/87) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
 | Verification | Pending |
-| Reviewed | 2026-12-22 |
+| Reviewed | 2026-12-26 |
 
 </details>
 
@@ -659,7 +659,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 4 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-004-T03 — The Claude prompt runs a coding agent on the mock spec and shows the diff to approve (Implemented; verification pending).
 
@@ -674,9 +674,9 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-004-t03"></a>F-004-T03 — The Claude prompt runs a coding agent on the mock spec and shows the diff to approve | 4 h | 0 h | 0 h | Implemented; verification pending | — | — | app | [PR #69](https://github.com/voidbrain/Clay/pull/69) implemented |
-| 🟢 Small | <a id="f-004-t04"></a>F-004-T04 — MCP server: a dry run of operations on a mock or a board returns the result without writing it | — | 0 h | 1 h | Planned | — | [F-004-T02](#f-004-t02) | app | [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded |
+| 🟢 Small | <a id="f-004-t04"></a>F-004-T04 — MCP server: a dry run of operations on a mock or a board returns the result without writing it | 1 h | 0 h | 0 h | Implemented; verification pending | — | [F-004-T02](#f-004-t02) | app | [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded; [PR #87](https://github.com/voidbrain/Clay/pull/87) recorded |
 | 🟡 Medium | <a id="f-004-t02"></a>F-004-T02 — The Misato prompt edits the open mock or board through the MCP operations | 4 h | 0 h | 3 h | Planned | [F-004-T04](#f-004-t04) | — | app | [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded; [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded; [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded |
-| 🟡 Medium | **Total** | 10 h (3 of 4 steps) | 0 h (0 of 4 steps recorded) | 4 h | 1 of 4 completed | | | | |
+| 🟡 Medium | **Total** | 11 h | 0 h (0 of 4 steps recorded) | 3 h | 1 of 4 completed | | | | |
 
 <details><summary>Done steps (1)</summary>
 
@@ -693,7 +693,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-004-T01: [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded; [PR #48](https://github.com/voidbrain/Clay/pull/48) closing sweep 2026-12-21 · F-004-T02: [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded; [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded; [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded · F-004-T03: [PR #69](https://github.com/voidbrain/Clay/pull/69) implemented · F-004-T04: [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded. — |
+| PR / evidence | Steps: F-004-T01: [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded; [PR #48](https://github.com/voidbrain/Clay/pull/48) closing sweep 2026-12-21 · F-004-T02: [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded; [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded; [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded · F-004-T03: [PR #69](https://github.com/voidbrain/Clay/pull/69) implemented · F-004-T04: [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded; [PR #87](https://github.com/voidbrain/Clay/pull/87) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |

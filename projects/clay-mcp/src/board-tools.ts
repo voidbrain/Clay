@@ -3,7 +3,7 @@
  * through Bricks' board operations (applyBoardFileOps), as they edit page specs. Every operation is attributed to
  * the agent (`by: "agent"`, set by the server); the operations of one call apply all or nothing.
  */
-import type { Args } from './operations.ts';
+import { dryRun, type Args } from './operations.ts';
 
 const id = {
   type: 'string',
@@ -38,6 +38,7 @@ export const BOARD_TOOLS = [
           description:
             'A version 1 board file: { version: 1, kind: "board", id, title, readOnly, items, links } with invented data only',
         },
+        dryRun,
       },
       ['board'],
     ),
@@ -59,6 +60,7 @@ export const BOARD_TOOLS = [
               '{ op: "add" | "connect" | "move" | "group" | "label" | "resize" | "describe" | "arrow", … }',
           },
         },
+        dryRun,
       },
       ['id', 'ops'],
     ),

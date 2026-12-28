@@ -2,23 +2,16 @@
  * Opens a mock (F-001-T05): `npm run clay:open -- <path>` serves the built clay-app and the one spec or board file it
  * names, in the theme, mode and sizes given (from the mock's brief, docs/brief.md). The file is read again on every
  * load, so a reload shows an agent's latest edit. Local only: it listens on 127.0.0.1. The owner's edits to a board
- * come back as a PUT of the new board file, written only once it passes the board rules (F-002-T05). With a settings
+ * come back one by one, each a PUT of its Bricks board operation, applied to the file as it is then (F-002-T05,
+ * B-005-T01). With a settings
  * file instead of a file it serves the first page (F-022-T01, library.ts): `/` lists the files of the owner's folders
  * and `?file=<key>` names the one to open or save; only a listed file has a key.
  */
-import {
-  chmodSync,
-  existsSync,
-  readFileSync,
-  renameSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-} from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server } from 'node:http';
 import { basename, extname, join, normalize, resolve } from 'node:path';
 import { isMode, isThemeName, type Mode, type ThemeName } from '@voidbrain/bricks/themes';
-import { parseBoardFile, serializeBoardFile } from '../../clay/src/spec/board.ts';
+import { editBoardFile } from './board-edit.ts';
 import { pathOf, readLibrary } from './library.ts';
 
 export interface OpenOptions {
@@ -100,8 +93,8 @@ const TYPES: Record<string, string> = {
 /** The files a compare folder serves: its manifest and its pictures, nothing else from that folder. */
 const COMPARE_FILE = /^\/clay\/compare(\.json|\/(mock|before|after)-\d+\.png)$/;
 
-/** The largest board file a PUT may send. */
-const MAX_BOARD = 1_000_000;
+/** The largest edit a PUT may send. */
+const MAX_EDIT = 1_000_000;
 
 /** The request's body, or null when it is over the cap (reading stops there) or the upload failed or was aborted. */
 function readBody(req: IncomingMessage): Promise<string | null> {
@@ -110,7 +103,7 @@ function readBody(req: IncomingMessage): Promise<string | null> {
     let size = 0;
     req.on('data', (c: Buffer) => {
       size += c.length;
-      if (size <= MAX_BOARD) chunks.push(c);
+      if (size <= MAX_EDIT) chunks.push(c);
       else {
         req.removeAllListeners('data');
         req.pause();
@@ -136,9 +129,8 @@ const fromElsewhere = (req: IncomingMessage) =>
   ['cross-site', 'same-site'].includes(String(req.headers['sec-fetch-site']));
 
 /**
- * Writes the owner's edited board over the open file: only a board, only from this server's own page, only a file
- * that passes the board rules; written beside with the file's mode and renamed, so a failed write leaves the file
- * whole and no temp file behind.
+ * Applies the owner's edit, one Bricks board operation, to the open file as it is now (board-edit.ts): only a board,
+ * only from this server's own page.
  */
 async function saveBoard(
   req: IncomingMessage,
@@ -150,19 +142,19 @@ async function saveBoard(
   if (origin !== undefined && !ownOrigin(origin, port)) return [403, 'Only the Clay page saves.'];
   const text = await readBody(req);
   // Over the cap, or an upload that broke off (its answer then goes nowhere).
-  if (text === null) return [413, 'The board is too large.'];
-  const r = parseBoardFile(text);
-  if (!r.ok) return [400, r.errors.join('\n')];
-  const temp = `${file}.saving`;
+  if (text === null) return [413, 'The edit is too large.'];
+  let op: unknown;
   try {
-    writeFileSync(temp, serializeBoardFile(r.file));
-    chmodSync(temp, statSync(file).mode & 0o777);
-    renameSync(temp, file);
+    op = JSON.parse(text);
+  } catch {
+    return [400, 'The edit is not JSON.'];
+  }
+  try {
+    const r = editBoardFile(file, [op]);
+    return r.ok ? [204, ''] : [400, r.reason];
   } catch (e) {
-    rmSync(temp, { force: true });
     return [500, `The board was not saved: ${(e as NodeJS.ErrnoException).code ?? String(e)}.`];
   }
-  return [204, ''];
 }
 
 /** Serves the built app from `root`, the open file at /clay/open.json and the list at /clay/list.json. Resolves once it listens. */

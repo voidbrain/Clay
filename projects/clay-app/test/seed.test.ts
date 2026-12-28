@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import {
   chmodSync,
   copyFileSync,
-  existsSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   statSync,
@@ -108,37 +108,39 @@ describe('clay:open saves the owner board edits (F-002-T05)', () => {
     rmSync(folder, { recursive: true, force: true });
   });
 
-  it('writes a valid board the open page sends, and serves it back', async () => {
-    const r = solutionBoard(SOLUTION, 'mesh', 'Ecosystem');
-    assert.ok(r.ok);
-    const res = await put(JSON.stringify(r.file));
+  /** An edit as the page sends it: Bricks' board operation (B-005-T01). */
+  const EDIT = JSON.stringify({ op: 'move', by: 'owner', id: 'north', x: 50, y: 60 });
+
+  it('applies the edit the open page sends to the file, and serves it back', async () => {
+    const res = await put(EDIT);
     assert.equal(res.status, 204);
     const saved = parseBoardFile(readFileSync(file, 'utf8'));
     assert.ok(saved.ok);
-    assert.equal(saved.file.items.length, 5);
+    assert.equal(saved.file.items.find((i) => i.id === 'north')!.x, 50);
+    assert.equal(saved.file.items.length, 4);
     const served = (await (await fetch(base)).json()) as { text: string };
     assert.equal(served.text, readFileSync(file, 'utf8'));
   });
 
-  it('refuses an invalid board or another origin and leaves the file as it was', async () => {
+  it('refuses an invalid edit or another origin and leaves the file as it was', async () => {
     const before = readFileSync(file, 'utf8');
-    const bad = await put('{"version":1,"kind":"board","id":"mesh"}');
-    assert.equal(bad.status, 400);
-    const foreign = await put(before, 'http://example.test');
+    for (const body of ['{"op":"paint","by":"owner","id":"north"}', '{"op":', 'null', '[]'])
+      assert.equal((await put(body)).status, 400, body);
+    const foreign = await put(EDIT, 'http://example.test');
     assert.equal(foreign.status, 403);
     assert.equal(readFileSync(file, 'utf8'), before);
   });
 
   it('takes the page opened at localhost on the same port as its own origin', async () => {
-    const res = await put(readFileSync(file, 'utf8'), `http://localhost:${PORT}`);
+    const res = await put(EDIT, `http://localhost:${PORT}`);
     assert.equal(res.status, 204);
-    const other = await put(readFileSync(file, 'utf8'), `http://localhost:${PORT + 1}`);
+    const other = await put(EDIT, `http://localhost:${PORT + 1}`);
     assert.equal(other.status, 403);
   });
 
   it('keeps the board file mode when it saves', async () => {
     chmodSync(file, 0o600);
-    const res = await put(readFileSync(file, 'utf8'));
+    const res = await put(EDIT);
     assert.equal(res.status, 204);
     assert.equal(statSync(file).mode & 0o777, 0o600);
     chmodSync(file, 0o644);
@@ -148,20 +150,20 @@ describe('clay:open saves the owner board edits (F-002-T05)', () => {
     const before = readFileSync(file, 'utf8');
     chmodSync(folder, 0o555);
     try {
-      const res = await put(before);
+      const res = await put(EDIT);
       assert.equal(res.status, 500);
       assert.match(await res.text(), /not saved/);
     } finally {
       chmodSync(folder, 0o755);
     }
-    assert.equal(existsSync(`${file}.saving`), false);
+    assert.deepEqual(readdirSync(folder), ['mesh.board.json']);
     assert.equal(readFileSync(file, 'utf8'), before);
     assert.equal((await fetch(base)).status, 200);
   });
 
-  it('refuses a board over 1 MB with 413 and keeps serving', async () => {
+  it('refuses an edit over 1 MB with 413 and keeps serving', async () => {
     const before = readFileSync(file, 'utf8');
-    const res = await put(' '.repeat(1_100_000) + before);
+    const res = await put(' '.repeat(1_100_000) + EDIT);
     assert.equal(res.status, 413);
     assert.equal(readFileSync(file, 'utf8'), before);
     assert.equal((await fetch(base)).status, 200);

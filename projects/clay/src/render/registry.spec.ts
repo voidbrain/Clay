@@ -3,6 +3,7 @@ import { reflectComponentType, type Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import * as components from '@voidbrain/bricks/components';
 import * as patterns from '@voidbrain/bricks/patterns';
+import { BRICKS_PARTS } from '../spec/bricks-parts';
 import type { SpecPart, SpecValue } from '../spec/spec';
 import { NOT_RENDERABLE, RENDERABLE_PARTS } from './registry';
 import { ClaySpecRenderer, checkRenderable } from './spec-renderer';
@@ -101,6 +102,12 @@ describe('the parts a page spec draws (F-024-T06)', () => {
       (s) => s in RENDERABLE_PARTS || !BRICKS.some(({ selector }) => selector === s),
     );
     expect(gone).toEqual([]);
+  });
+
+  it('is the list of names a drawing is read with, which holds no Angular (B-011-T01)', () => {
+    expect([...BRICKS_PARTS]).toEqual(
+      [...Object.keys(RENDERABLE_PARTS), ...Object.keys(NOT_RENDERABLE)].sort(),
+    );
   });
 
   it('lists each part under its own selector, with the inputs Bricks needs', () => {

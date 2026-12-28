@@ -346,9 +346,9 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-011-T01 — Failing tests first, then treat a box without a label and never propose a part Bricks has (Planned).
+💻 **→** Next: B-011-T01 — Failing tests first, then treat a box without a label and never propose a part Bricks has (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -360,7 +360,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-011-t01"></a>B-011-T01 — Failing tests first, then treat a box without a label and never propose a part Bricks has | — | 0 h | 1.5 h | Planned | bricks-adoption | [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded |
+| 🟡 Medium | <a id="b-011-t01"></a>B-011-T01 — Failing tests first, then treat a box without a label and never propose a part Bricks has | — | 0 h | 1.5 h | Implemented; verification pending | bricks-adoption | [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #91](https://github.com/voidbrain/Clay/pull/91) implemented |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
 
 <details>
@@ -370,7 +370,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-011-T01: [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded. — |
+| PR / evidence | Steps: B-011-T01: [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #91](https://github.com/voidbrain/Clay/pull/91) implemented. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-28 |

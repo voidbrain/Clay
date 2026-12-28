@@ -4,13 +4,15 @@
   "parent": "B-011",
   "title": "Failing tests first, then treat a box without a label and never propose a part Bricks has",
   "goal": "Failing tests first, then treat a box without a label and never propose a part Bricks has",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "No proposal names a part the Bricks in use has; a box without a label never stops the other boxes from becoming parts, and gets a stated treatment without a proposal; failing tests first"
   ],
   "dependsOn": [],
   "resources": [
     "projects/clay/src/spec/**",
+    "projects/clay/src/render/registry.spec.ts",
+    "projects/clay/src/render/spec-renderer.spec.ts",
     "docs/work/records/B-011.md"
   ],
   "capabilities": [
@@ -35,6 +37,10 @@
     {
       "pr": 88,
       "note": "recorded"
+    },
+    {
+      "pr": 91,
+      "note": "implemented"
     }
   ],
   "areas": [

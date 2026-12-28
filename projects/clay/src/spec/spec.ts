@@ -28,6 +28,8 @@ export interface SpecPart {
   slot?: string;
   /** Set when no Bricks part fits yet: why this new part is needed. */
   proposed?: string;
+  /** The column (from 1) of the page this part stands in, once `columns` apply; only for a part of the page. */
+  column?: number;
 }
 
 export interface PageSpec {
@@ -42,6 +44,11 @@ export interface PageSpec {
    * narrower frame gives it the frame's whole width, and so does a spec without it.
    */
   content?: { width: number; page: number };
+  /**
+   * From a frame `from` px wide, the parts stand side by side in `count` columns, each in the `column` it names (the
+   * first without one); narrower, they stand one below the other in the order of `parts`.
+   */
+  columns?: { count: number; from: number };
   parts: SpecPart[];
 }
 
@@ -52,6 +59,8 @@ export const PAGE_SPEC_LIMITS = {
   proposed: 500,
   /** The narrowest and widest content or page, in px: the sizes a mock opens at. */
   width: [200, 3840],
+  /** The fewest and most columns of a page. */
+  columns: [2, 4],
   parts: 200,
   depth: 8,
 } as const;
@@ -88,13 +97,23 @@ export function validatePageSpec(value: unknown): PageSpecResult {
     if (typeof v !== 'string' || v.length < min || v.length > max)
       errors.push(`${path}: must be ${min} to ${max} characters`);
   };
+  let columns: { count: number } | undefined;
   const part = (p: unknown, path: string, depth: number): void => {
     count++;
     if (!isRecord(p)) {
       errors.push(`${path}: must be an object`);
       return;
     }
-    known(p, `${path}.`, ['id', 'part', 'inputs', 'text', 'children', 'slot', 'proposed']);
+    known(p, `${path}.`, [
+      'id',
+      'part',
+      'inputs',
+      'text',
+      'children',
+      'slot',
+      'proposed',
+      'column',
+    ]);
     if (typeof p['id'] !== 'string' || !KEBAB.test(p['id']))
       errors.push(`${path}.id: must be kebab-case`);
     else if (ids.has(p['id'])) errors.push(`${path}.id: repeats "${p['id']}"`);
@@ -118,6 +137,15 @@ export function validatePageSpec(value: unknown): PageSpecResult {
       else if (typeof p['slot'] !== 'string' || !SLOT.test(p['slot']))
         errors.push(`${path}.slot: must be a Bricks slot's name (bx-card-meta)`);
     }
+    if (p['column'] !== undefined) {
+      const c = p['column'];
+      if (depth > 1) errors.push(`${path}.column: only a part of the page goes into a column`);
+      else if (!columns) errors.push(`${path}.column: the spec has no columns`);
+      else if (typeof c !== 'number' || !Number.isInteger(c) || c < 1 || c > columns.count)
+        errors.push(
+          `${path}.column: must be a whole number from 1 to ${columns.count} (columns.count)`,
+        );
+    }
     if (p['children'] !== undefined) {
       if (!Array.isArray(p['children']) || p['children'].length === 0)
         errors.push(`${path}.children: must be a list of parts`);
@@ -127,7 +155,16 @@ export function validatePageSpec(value: unknown): PageSpecResult {
     }
   };
 
-  known(value, '', ['version', 'kind', 'id', 'title', 'description', 'content', 'parts']);
+  known(value, '', [
+    'version',
+    'kind',
+    'id',
+    'title',
+    'description',
+    'content',
+    'columns',
+    'parts',
+  ]);
   if (value['version'] !== 1) errors.push('version: must be 1');
   if (value['kind'] !== 'page') errors.push('kind: must be "page"');
   if (typeof value['id'] !== 'string' || !KEBAB.test(value['id']))
@@ -146,6 +183,19 @@ export function validatePageSpec(value: unknown): PageSpecResult {
     if (!inRange(page)) errors.push(`content.page: must be a number from ${min} to ${max}`);
     else if (inRange(width) && width > page)
       errors.push('content.width: cannot be wider than content.page');
+  }
+  const cols = value['columns'];
+  if (cols !== undefined && !isRecord(cols)) errors.push('columns: must be an object');
+  else if (cols) {
+    known(cols, 'columns.', ['count', 'from']);
+    const [fewest, most] = PAGE_SPEC_LIMITS.columns;
+    const [min, max] = PAGE_SPEC_LIMITS.width;
+    const { count, from } = cols;
+    if (typeof count === 'number' && Number.isInteger(count) && count >= fewest && count <= most)
+      columns = { count };
+    else errors.push(`columns.count: must be a whole number from ${fewest} to ${most}`);
+    if (typeof from !== 'number' || from < min || from > max)
+      errors.push(`columns.from: must be a number from ${min} to ${max}`);
   }
   const parts = value['parts'];
   if (!Array.isArray(parts) || parts.length === 0 || parts.length > PAGE_SPEC_LIMITS.parts)

@@ -4,10 +4,11 @@
   "parent": "F-024",
   "title": "A page spec places parts side by side, also per width",
   "goal": "One mock file covers a wide and a narrow page",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Seen 2026-12-23 in F-022-T01's mock, which needed one file per width: a spec can put parts in columns and say from which page width they stand side by side; narrower, they stand one below the other in reading order",
-    "validatePageSpec refuses unknown or impossible values; a spec without columns renders as today; failing tests first, axe clean at 1440 and 390 px"
+    "validatePageSpec refuses unknown or impossible values; a spec without columns renders as today; failing tests first, axe clean at 1440 and 390 px",
+    "2026-12-28, implemented on job branch coding/f-024-t11-7da24040: a spec's columns {count 2 to 4, from} and a top part's column (validatePageSpec, failing test first in its own commit); the renderer is a grid from the page width `from`, one below the other in spec order under it; e2e/spec-layout.spec.mts checks both widths. Lint and typecheck pass; the unit tests (ng test cannot read its home config in this sandbox), the browser test and axe at 1440 and 390 px are for CI and a person to look at"
   ],
   "dependsOn": [],
   "resources": [
@@ -27,10 +28,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h agent",
-    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-23",
-    "agentHours": 2
+    "estimate": "0.5 h remaining",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement. Implemented 2026-12-28; the CI checks remain.",
+    "reviewed": "2026-12-28",
+    "agentHours": 0.5
   },
   "category": "code",
   "prs": [],

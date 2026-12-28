@@ -335,6 +335,8 @@ describe('a board written as a spec (F-003-T01)', () => {
         box('table', 'Orders table', 400, 640, 300),
         box('none', 'Nothing yet', 800, 300, 120),
         box('floor', 'Floor plan', 1000, 400, 260),
+        box('month', 'Calendar', 1300, 400, 260),
+        box('blank', '', 1600, 60, 30),
       ],
       links: [],
     });
@@ -349,5 +351,8 @@ describe('a board written as a spec (F-003-T01)', () => {
     const shown = [...el.querySelectorAll('bx-empty-state')].map((e) => e.textContent);
     expect(shown.some((t) => t!.includes('Nothing yet'))).toBe(true);
     expect(shown.some((t) => t!.includes('Proposed part: bx-floor-plan'))).toBe(true);
+    expect(shown.some((t) => t!.includes('Proposed part: bx-calendar'))).toBe(true);
+    expect(el.querySelector('bx-calendar')).toBeNull();
+    expect(el.querySelector('[aria-label="Box without a label (60 × 30)"]')).not.toBeNull();
   });
 });

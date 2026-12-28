@@ -195,7 +195,8 @@ describe('from a board to Bricks parts (F-003-T01)', () => {
       ['orders', 'bx-data-table', false],
     ]);
     expect(r.matches.map((m) => m.item)).toEqual(['avatar', 'up', 'orders']);
-    expect(r.proposals.map((p) => p.item)).toEqual(['avatar']);
+    // Bricks has bx-avatar, so nothing is proposed for it (B-011).
+    expect(r.proposals).toEqual([]);
   });
 
   it('scores an ellipse inside a group like a box inside it, and leaves a line in it out (B-002-T05)', () => {
@@ -233,5 +234,72 @@ describe('from a board to Bricks parts (F-003-T01)', () => {
     ]);
     expect(r.matches.map((m) => m.item)).toEqual(['profile', 'photo', 'on', 'bio']);
     expect(r.proposals.map((p) => p.item)).toEqual(['photo']);
+  });
+
+  it('never proposes a part Bricks has: the box keeps its part, without inputs (B-011-T01)', () => {
+    const labels = ['Calendar', 'Button', 'Tabs', 'Toggle', 'Avatar'];
+    const r = convert(labels.map((label, i) => box(`box-${i}`, label, 200, 100, { y: i * 120 })));
+    expect(r.proposals).toEqual([]);
+    const parts = ['bx-calendar', 'bx-button', 'bx-tabs', 'bx-toggle', 'bx-avatar'];
+    expect(r.spec.parts.map((p) => p.part)).toEqual(parts);
+    expect(r.matches.map((m) => m.part)).toEqual(parts);
+    expect(r.spec.parts[0]).toEqual({
+      id: 'box-0',
+      part: 'bx-calendar',
+      proposed: 'Bricks has bx-calendar, but the drawing does not give its inputs',
+    });
+  });
+
+  it('still proposes a part Bricks does not have, and gives boxes named alike their own ids (B-011-T01)', () => {
+    const r = convert([
+      box('dial', 'Relay dial', 200, 100),
+      box('Dial', 'Calendar', 200, 100, { y: 120 }),
+    ]);
+    expect(r.spec.parts.map((p) => [p.id, p.part])).toEqual([
+      ['dial', 'bx-relay-dial'],
+      ['dial-2', 'bx-calendar'],
+    ]);
+    expect(r.matches[0]).toEqual({ item: 'dial', part: null });
+    expect(r.proposals.map((p) => p.item)).toEqual(['dial']);
+  });
+
+  it('makes a card that says so of a box without a label, whatever its size, and keeps the others (B-011-T01)', () => {
+    const r = convert([
+      box('small', '', 60, 30),
+      box('orders', 'Orders table', 640, 300, { y: 60 }),
+      box('large', '', 640, 300, { y: 400 }),
+      box('spaces', '   ', 200, 100, { y: 740 }),
+      { id: 'round', kind: 'ellipse', x: 0, y: 860, w: 48, h: 48, label: '' },
+    ]);
+    const card = (id: string, size: string) => ({
+      id,
+      part: 'bx-card',
+      inputs: { label: `Box without a label (${size})` },
+    });
+    expect(r.spec.parts).toEqual([
+      card('small', '60 × 30'),
+      expect.objectContaining({ id: 'orders', part: 'bx-data-table' }),
+      card('large', '640 × 300'),
+      card('spaces', '200 × 100'),
+      card('round', '48 × 48'),
+    ]);
+    expect(r.matches[0]).toEqual({ item: 'small', part: 'bx-card' });
+    expect(r.proposals).toEqual([]);
+  });
+
+  it('names a group without a label, and keeps the boxes inside it (B-011-T01)', () => {
+    const r = convert([
+      { id: 'site', kind: 'group', x: 0, y: 0, w: 600, h: 300, label: ' ' },
+      box('state', 'Up', 80, 30, { x: 20, y: 40, group: 'site' }),
+    ]);
+    expect(r.spec.parts).toEqual([
+      {
+        id: 'site',
+        part: 'bx-card',
+        inputs: { label: 'Group without a label' },
+        children: [{ id: 'state', part: 'bx-badge', text: 'Up' }],
+      },
+    ]);
+    expect(r.proposals).toEqual([]);
   });
 });

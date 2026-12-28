@@ -1,6 +1,6 @@
 # <a id="top"></a>🗿 Clay backlog
 
-Current work ledger, reviewed 28 December 2026 against main `f8b23ca`. #93, records only: F-024-T06 to T10 (#86) closed, replayed on main with each fix taken out, by a reader who built none of them. F-024 stays open for its planned steps. The other records and the PRs merged since the last entry were not reconciled here.
+Current work ledger, reviewed 28 December 2026 against main `f34c21f`. #94, records only: B-009 and B-010 archived; their steps were closed already, and each check was read again on main by a reader who built none of it.
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
@@ -190,102 +190,6 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Opened | 2026-12-20 |
 | Verification | Pending |
 | Reviewed | 2026-12-20 |
-
-</details>
-
----
-
-### <a id="b-009"></a>[🐞 B-009](#top)
-
-**Agent rules describe the project as it is on main**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | AGENTS.md says main has no branch protection and the public API is empty until F-001; areas.md waits for a browser suite that exists; two comments leave out the clay-mcp and clay-app tests, and two rules are written twice. |
-| **Reproduce** | Read the lines named in the Issue at the commit before this fix, against the files, scripts, records and GitHub settings they describe (prompt audit, 2026-12-23). |
-| **Check** | Each of these lines matches main and GitHub's branch protection; each repeated rule stands once. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-009-t01"></a>B-009-T01 — Agent rules describe the project as it is on main | — | 0 h | Completed | [PR #79](https://github.com/voidbrain/Clay/pull/79) recorded; [PR #85](https://github.com/voidbrain/Clay/pull/85) recorded |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-009.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-009-T01: [PR #79](https://github.com/voidbrain/Clay/pull/79) recorded; [PR #85](https://github.com/voidbrain/Clay/pull/85) recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-23 |
-| Verification | Pending |
-| Reviewed | 2026-12-23 |
-
-</details>
-
----
-
-### <a id="b-010"></a>[🐞 B-010](#top)
-
-**Clay does not open the Blueprint wiring drawing: it cannot draw a wiring board or a board card**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | Owner, 2026-12-25 in chat: 'This spec cannot render ... parts[2].part: Clay cannot render "bx-wiring-board" yet'. The registry of parts in projects/clay/src/render/registry.ts lacks both, though the Bricks version Clay uses has them |
-| **Reproduce** | Open Blueprints docs/design/wiring/wiring-and-top-view-1440.page.json in Clay |
-| **Check** | The drawing opens with its wiring and its top view; a spec test covers both parts |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-010-t01"></a>B-010-T01 — Clay does not open the Blueprint wiring drawing: it cannot draw a wiring board or a board card | — | 0 h | Completed | [PR #84](https://github.com/voidbrain/Clay/pull/84) implemented |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-010.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-010-T01: [PR #84](https://github.com/voidbrain/Clay/pull/84) implemented. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-25 |
-| Verification | Pending |
-| Reviewed | 2026-12-25 |
 
 </details>
 

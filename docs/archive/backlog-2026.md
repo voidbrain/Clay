@@ -9,6 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 0 | 2 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 3 | 4 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 12 | 1 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
@@ -782,6 +783,81 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-12-22 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+<a id="archive-week-2026-12-28"></a>
+## Closed 2026-12-28
+
+### B-009
+
+**Agent rules describe the project as it is on main**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-28: B-009-T01 closed: #79.
+
+| | |
+|---|---|
+| **Issue** | AGENTS.md says main has no branch protection and the public API is empty until F-001; areas.md waits for a browser suite that exists; two comments leave out the clay-mcp and clay-app tests, and two rules are written twice. |
+| **Reproduce** | Read the lines named in the Issue at the commit before this fix, against the files, scripts, records and GitHub settings they describe (prompt audit, 2026-12-23). |
+| **Check** | Each of these lines matches main and GitHub's branch protection; each repeated rule stands once. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-28: B-009-T01 closed: #79. 2026-12-23: opened; first step B-009-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | 2026-12-28, by a reader who did not build it, on main f34c21f: the branch protection line matches GitHub (check is required), the public API line names the file, the test and typecheck comments match package.json. |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+### B-010
+
+**Clay does not open the Blueprint wiring drawing: it cannot draw a wiring board or a board card**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-28: B-010-T01 closed: #84.
+
+| | |
+|---|---|
+| **Issue** | Owner, 2026-12-25 in chat: 'This spec cannot render ... parts[2].part: Clay cannot render "bx-wiring-board" yet'. The registry of parts in projects/clay/src/render/registry.ts lacks both, though the Bricks version Clay uses has them |
+| **Reproduce** | Open Blueprints docs/design/wiring/wiring-and-top-view-1440.page.json in Clay |
+| **Check** | The drawing opens with its wiring and its top view; a spec test covers both parts |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-28: B-010-T01 closed: #84. 2026-12-25: opened; first step B-010-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-25 |
+| Verification | 2026-12-28, by a reader who did not build it, on main f34c21f: with Bricks 0.41.0 the renderer's specs pass and draw both parts; every part of Blueprints' wiring-and-top-view pages at 1440 and 390 px is in the registry. |
+| Reviewed | 2026-12-25 |
 
 </details>
 

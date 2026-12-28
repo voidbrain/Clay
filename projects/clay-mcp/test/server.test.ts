@@ -146,6 +146,24 @@ describe('page spec operations (F-001-T03)', () => {
     refused('read_spec', { id: '../secrets' }, /id: must be kebab-case/);
     refused('read_spec', { id: 'missing' }, /no spec "missing"/);
   });
+
+  it('refuses a missing or malformed part and leaves the file unchanged', () => {
+    refused('add_part', { id: 'relay-status' }, /part: must be an object/);
+    refused('add_part', { id: 'relay-status', part: null }, /part: must be an object/);
+    refused('add_part', { id: 'relay-status', part: 5 }, /part: must be an object/);
+    refused(
+      'add_part',
+      {
+        id: 'relay-status',
+        part: {
+          id: 'outer',
+          part: 'bx-card',
+          children: [{ id: 'inner', part: 'bx-card', children: 5 }],
+        },
+      },
+      /children: must be a list of parts/,
+    );
+  });
 });
 
 describe('dry run of page spec operations (F-004-T04)', () => {

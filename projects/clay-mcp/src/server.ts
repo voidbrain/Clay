@@ -180,6 +180,10 @@ export function callTool(folder: SpecFolder, name: string, args: Args, boards?: 
     ...(isError ? { isError: true } : {}),
   });
   try {
+    // An argument the tool does not know is refused: a misspelt dryRun would write (F-004-T04).
+    const known = [...TOOLS, ...BOARD_TOOLS].find((t) => t.name === name)?.inputSchema.properties;
+    const unknown = Object.keys(args).find((key) => !Object.hasOwn(known ?? {}, key));
+    if (unknown) throw new Refused(`${unknown}: ${name} has no such argument`);
     const { dryRun = false } = args;
     if (typeof dryRun !== 'boolean') throw new Refused('dryRun: must be true or false');
     if (BOARD_NAMES.includes(name)) return reply(boardTool(boards, name, args, dryRun));

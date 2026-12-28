@@ -4,7 +4,7 @@ import { parseOpenArgs } from '../cli/server.ts';
 
 const PAGE = 'examples/pages/relay-status.page.json';
 const PANEL = 'examples/pages/relay-panel.page.json';
-const error =(argv: string[]) => {
+const error = (argv: string[]) => {
   const r = parseOpenArgs(argv);
   assert.equal(r.ok, false);
   return r.ok ? '' : r.error;

@@ -27,7 +27,7 @@ if (parsed) {
   const o = parsed.options;
   await serveMock(app, o);
   console.log(
-    `Clay: ${o.file} in ${o.theme} ${o.mode} at ${o.sizes.join(' and ')} px on http://127.0.0.1:${o.port}/ (Ctrl-C stops it)`,
+    `Clay: ${o.versions.map((v) => v.label).join(' beside ')} in ${o.theme} ${o.mode} at ${o.sizes.join(' and ')} px on http://127.0.0.1:${o.port}/ (Ctrl-C stops it)`,
   );
 } else {
   await serveMock(app, { ...FIRST_PAGE, settings: SETTINGS });

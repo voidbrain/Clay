@@ -21,14 +21,63 @@ const opener = (page: Page, base: string) => async (route: string) => {
   await expect(page.locator('main').first()).toBeVisible();
 };
 
+test.describe('two versions side by side (F-024-T04)', () => {
+  let server: Server;
+  const base = 'http://127.0.0.1:4324';
+  const files = ['examples/pages/relay-status.page.json', 'examples/pages/relay-panel.page.json'];
+  test.beforeAll(async () => {
+    const versions = files.map((f) => ({
+      label: f.split('/').pop()!,
+      file: join(import.meta.dirname, '..', f),
+    }));
+    server = await serveMock(ROOT, {
+      file: versions[0]!.file,
+      versions,
+      port: 4324,
+      theme: 'simple',
+      mode: 'dark',
+      sizes: SIZES,
+    });
+  });
+  test.afterAll(() => new Promise<void>((done) => server.close(() => done())));
+
+  test('shows each version at each size, with its name, in one theme and mode', async ({
+    page,
+  }) => {
+    await opener(page, base)('/');
+    const frames = page.locator('iframe');
+    await expect(frames).toHaveCount(SIZES.length * files.length);
+    for (const name of ['relay-status.page.json', 'relay-panel.page.json']) {
+      await expect(page.getByRole('figure').getByText(name).first()).toBeVisible();
+    }
+    for (const [i, frame] of (await frames.all()).entries()) {
+      const box = await frame.boundingBox();
+      expect(Math.round(box!.width)).toBe(SIZES[Math.floor(i / files.length)]! + 2);
+      await expect(frame.contentFrame().locator('body')).toHaveAttribute('data-bx-mode', 'dark');
+    }
+  });
+
+  test('one axe pass per route @axe', async ({ page }) => {
+    const routes = ['/', ...SIZES.flatMap((s) => files.map((_, v) => `/?version=${v}&size=${s}`))];
+    const results = await axeRoutes(routes, {
+      open: opener(page, base),
+      evaluate: (x: string) => page.evaluate(x),
+    });
+    const { failed, text } = axeReport(results);
+    expect(failed, text).toBe(false);
+  });
+});
+
 for (const example of EXAMPLES) {
   test.describe(example.file, () => {
     let server: Server;
     const base = `http://127.0.0.1:${example.port}`;
     test.beforeAll(async () => {
+      const file = join(import.meta.dirname, '..', example.file);
       const options: OpenOptions = {
         ...example,
-        file: join(import.meta.dirname, '..', example.file),
+        file,
+        versions: [{ label: example.file, file }],
         sizes: SIZES,
       };
       server = await serveMock(ROOT, options);

@@ -34,6 +34,8 @@ interface Opened {
   theme: string;
   mode: string;
   sizes: number[];
+  /** The names of the versions shown side by side (F-024-T04); one means the file alone. */
+  versions: string[];
 }
 
 @Component({
@@ -58,6 +60,18 @@ interface Opened {
     a {
       justify-self: start;
       color: var(--bx-accent);
+    }
+    .versions {
+      display: flex;
+      gap: var(--bx-space-4);
+      overflow-x: auto;
+    }
+    figure {
+      margin: 0;
+    }
+    figcaption {
+      margin-block-end: var(--bx-space-2);
+      font-weight: 600;
     }
     iframe {
       display: block;
@@ -103,21 +117,36 @@ interface Opened {
           @if (file) {
             <a href="/">All mocks and boards</a>
           }
-          <h1>{{ o.name }}</h1>
+          <h1>{{ names().join(' and ') }}</h1>
           <p>
             {{ file ? 'Shown in' : 'The brief:' }} {{ o.theme }}, {{ o.mode }}. Switch to see it in
             another theme; the file is not changed. Reload to see the file's latest edit.
           </p>
           <bx-theme-switch [(choice)]="choice" [target]="doc.body" idPrefix="clay-theme" />
-          @for (width of o.sizes; track $index) {
+          @for (width of o.sizes; track $index; let row = $index) {
             <bx-card [heading]="width + ' px'">
-              <iframe
-                #view
-                (load)="paint(view)"
-                [src]="addresses()[$index]"
-                [title]="o.name + ' at ' + width + ' px'"
-                [style.inline-size.px]="width"
-              ></iframe>
+              <!-- The versions at the same width, theme and mode, each with its name; the row scrolls in its own box. -->
+              <div
+                class="versions"
+                tabindex="0"
+                role="group"
+                [attr.aria-label]="'The versions at ' + width + ' px'"
+              >
+                @for (name of names(); track $index; let col = $index) {
+                  <figure>
+                    @if (names().length > 1) {
+                      <figcaption>{{ name }}</figcaption>
+                    }
+                    <iframe
+                      #view
+                      (load)="paint(view)"
+                      [src]="addresses()[row * names().length + col]"
+                      [title]="name + ' at ' + width + ' px'"
+                      [style.inline-size.px]="width"
+                    ></iframe>
+                  </figure>
+                }
+              </div>
             </bx-card>
           }
         </main>
@@ -132,9 +161,13 @@ export class ClayOpen {
   protected readonly size = new URLSearchParams(this.doc.location.search).get('size');
   /** The key of the file the first page opened (F-022-T01); none when the server has one file. */
   protected readonly file = new URLSearchParams(this.doc.location.search).get('file');
+  /** The version a frame shows (F-024-T04); none on the page that lists them. */
+  private readonly version = new URLSearchParams(this.doc.location.search).get('version');
   private readonly source = this.file
     ? `/clay/open.json?file=${encodeURIComponent(this.file)}`
-    : '/clay/open.json';
+    : this.version
+      ? `/clay/open.json?version=${encodeURIComponent(this.version)}`
+      : '/clay/open.json';
   /** Only the page itself is in use; its frames are part of it. */
   protected readonly stopped = this.size ? signal(false) : clayStopped();
   /** The edits that have not reached the server, the oldest first: leaving the page would lose them. */
@@ -233,10 +266,22 @@ export class ClayOpen {
    * load (which runs change detection) does not hand it a new address and reload it.
    */
   protected readonly addresses = computed(() =>
-    (this.opened()?.sizes ?? []).map((w) =>
-      this.sanitizer.bypassSecurityTrustResourceUrl(
-        this.file ? `/?file=${encodeURIComponent(this.file)}&size=${w}` : `/?size=${w}`,
+    (this.opened()?.sizes ?? []).flatMap((w) =>
+      this.names().map((_, v) =>
+        this.sanitizer.bypassSecurityTrustResourceUrl(
+          this.file
+            ? `/?file=${encodeURIComponent(this.file)}&size=${w}`
+            : this.names().length > 1
+              ? `/?version=${v}&size=${w}`
+              : `/?size=${w}`,
+        ),
       ),
     ),
   );
+
+  /** The versions' names, one per frame at each size: the file's own name when there is no comparison. */
+  protected readonly names = computed(() => {
+    const o = this.opened();
+    return o && o.versions.length > 1 ? o.versions : o ? [o.name] : [];
+  });
 }

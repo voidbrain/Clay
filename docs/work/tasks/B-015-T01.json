@@ -4,7 +4,7 @@
   "parent": "B-015",
   "title": "Show the words of a box without a label in its card",
   "goal": "Show the words of a box without a label in its card",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "The words \"Box without a label (w × h)\" are visible in the card, and a screen reader hears them once; failing tests first; seen at 1280 and 390 px."
   ],
@@ -32,7 +32,12 @@
     "agentHours": 0.25
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 92,
+      "note": "implemented"
+    }
+  ],
   "areas": [
     "bricks-adoption"
   ]

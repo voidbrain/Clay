@@ -4,7 +4,7 @@ Current work ledger, reviewed 23 December 2026 against main `5a03094`. Closing s
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 45.5 h across 35 open steps of 10 features and 6 other records. Generated from the task files.
+**Remaining effort:** 45.75 h across 36 open steps of 10 features and 7 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -593,6 +593,47 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: B-014-T01: [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### <a id="b-015"></a>[🐞 B-015](#top)
+
+**A drawn box without a label shows as an empty card**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-015-T01 — Show the words of a box without a label in its card (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | boardToSpec gives a box or ellipse without a label a bx-card whose label is "Box without a label (60 × 30)" (B-011-T01). A card's label is only its accessible name: a screen reader says it, and a sighted reader sees an empty card. |
+| **Reproduce** | Turn a board with one box without a label into a page spec and render it: the card has no visible text. |
+| **Check** | The words "Box without a label (w × h)" are visible in the card, and a screen reader hears them once; failing tests first; seen at 1280 and 390 px. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-015-t01"></a>B-015-T01 — Show the words of a box without a label in its card | — | 0 h | 0.25 h | Implemented; verification pending | bricks-adoption | [PR #92](https://github.com/voidbrain/Clay/pull/92) implemented |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-015.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-015-T01: [PR #92](https://github.com/voidbrain/Clay/pull/92) implemented. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-28 |

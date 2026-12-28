@@ -263,7 +263,7 @@ describe('from a board to Bricks parts (F-003-T01)', () => {
     expect(r.proposals.map((p) => p.item)).toEqual(['dial']);
   });
 
-  it('makes a card that says so of a box without a label, whatever its size, and keeps the others (B-011-T01)', () => {
+  it('makes a card that says so of a box without a label, whatever its size, and keeps the others (B-011-T01, B-015-T01)', () => {
     const r = convert([
       box('small', '', 60, 30),
       box('orders', 'Orders table', 640, 300, { y: 60 }),
@@ -274,7 +274,7 @@ describe('from a board to Bricks parts (F-003-T01)', () => {
     const card = (id: string, size: string) => ({
       id,
       part: 'bx-card',
-      inputs: { label: `Box without a label (${size})` },
+      text: `Box without a label (${size})`,
     });
     expect(r.spec.parts).toEqual([
       card('small', '60 × 30'),

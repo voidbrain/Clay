@@ -486,9 +486,9 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-012-T01 — Failing tests first, then refuse a missing or wrong part with its reason (Planned).
+💻 **→** Next: B-012-T01 — Failing tests first, then refuse a missing or wrong part with its reason (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -500,7 +500,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-012-t01"></a>B-012-T01 — Failing tests first, then refuse a missing or wrong part with its reason | — | 0 h | 0.5 h | Planned | mocks-and-mcp | [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded |
+| 🟢 Small | <a id="b-012-t01"></a>B-012-T01 — Failing tests first, then refuse a missing or wrong part with its reason | — | 0 h | 0.5 h | Implemented; verification pending | mocks-and-mcp | [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #90](https://github.com/voidbrain/Clay/pull/90) built |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
 
 <details>
@@ -510,7 +510,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-012-T01: [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded. — |
+| PR / evidence | Steps: B-012-T01: [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #90](https://github.com/voidbrain/Clay/pull/90) built. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-28 |

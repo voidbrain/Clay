@@ -14,11 +14,12 @@ import {
 /**
  * Applies Bricks' board operations to the file, all or nothing; a refusal gives its reason and writes nothing. The
  * result is written beside the file, with its mode, and renamed, so a failed write leaves the file whole and no temp
- * file behind.
+ * file behind. A dry run (F-004-T04) returns the result, or the refusal, and writes nothing.
  */
 export function editBoardFile(
   path: string,
   ops: readonly unknown[],
+  dryRun = false,
 ): { ok: true; file: BoardFile } | { ok: false; reason: string } {
   const temp = `${path}.${process.pid}.saving`;
   for (;;) {
@@ -28,7 +29,7 @@ export function editBoardFile(
       return { ok: false, reason: `the file does not load: ${board.errors.join('; ')}` };
     if (board.file.readOnly) return { ok: false, reason: `board "${board.file.id}" is read-only` };
     const edited = applyBoardFileOps(board.file, ops);
-    if (!edited.ok) return edited;
+    if (!edited.ok || dryRun) return edited;
     try {
       writeFileSync(temp, serializeBoardFile(edited.file));
       chmodSync(temp, statSync(path).mode & 0o777);

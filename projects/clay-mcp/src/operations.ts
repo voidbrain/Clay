@@ -19,6 +19,11 @@ const place = {
   parent: { type: 'string', description: 'The part to put it inside; omitted: the page' },
   index: { type: 'integer', minimum: 0, description: 'Its position there; omitted: last' },
 };
+/** On every tool that writes (F-004-T04). */
+export const dryRun = {
+  type: 'boolean',
+  description: 'true: checks the call and returns its result without writing the file',
+};
 const schema = (properties: Args, required: string[]) => ({
   type: 'object',
   properties,
@@ -41,9 +46,10 @@ export const TOOLS = [
   {
     name: 'create_spec',
     description: 'Writes a new page spec; refused when the id is taken or the spec is invalid.',
-    inputSchema: schema({ spec: { type: 'object', description: 'A version 1 page spec' } }, [
-      'spec',
-    ]),
+    inputSchema: schema(
+      { spec: { type: 'object', description: 'A version 1 page spec' }, dryRun },
+      ['spec'],
+    ),
   },
   {
     name: 'set_page',
@@ -59,6 +65,7 @@ export const TOOLS = [
           description:
             'The width in px the content has once its page is `page` px wide, for a panel in a column: { width, page }',
         },
+        dryRun,
       },
       ['id'],
     ),
@@ -66,7 +73,7 @@ export const TOOLS = [
   {
     name: 'add_part',
     description: 'Adds a part on the page or inside another part.',
-    inputSchema: schema({ id, part, ...place }, ['id', 'part']),
+    inputSchema: schema({ id, part, ...place, dryRun }, ['id', 'part']),
   },
   {
     name: 'update_part',
@@ -81,6 +88,7 @@ export const TOOLS = [
         text: { type: ['string', 'null'] },
         proposed: { type: ['string', 'null'] },
         slot: { type: ['string', 'null'] },
+        dryRun,
       },
       ['id', 'partId'],
     ),
@@ -89,12 +97,12 @@ export const TOOLS = [
     name: 'move_part',
     description:
       'Moves a part, with its children, on the page or inside another part; index counts positions after the part is taken out.',
-    inputSchema: schema({ id, partId, ...place }, ['id', 'partId']),
+    inputSchema: schema({ id, partId, ...place, dryRun }, ['id', 'partId']),
   },
   {
     name: 'remove_part',
     description: 'Removes a part and its children.',
-    inputSchema: schema({ id, partId }, ['id', 'partId']),
+    inputSchema: schema({ id, partId, dryRun }, ['id', 'partId']),
   },
 ] as const;
 

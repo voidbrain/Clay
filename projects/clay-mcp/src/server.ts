@@ -3,7 +3,8 @@
  * Hand-written, without the SDK, like 🚦 Coordinator's src/mcp.mjs. It serves one folder of page specs
  * (`<id>.page.json`) and, when given, one folder of boards (`<id>.board.json`, F-001-T08); a file is written only
  * after its operation passed validatePageSpec or Bricks' board operations, so a refused operation leaves it
- * unchanged. Start: node projects/clay-mcp/src/server.ts <pages folder> [<boards folder>] (README, "MCP server").
+ * unchanged; a dry run (`dryRun: true`, F-004-T04) returns the result without the write.
+ * Start: node projects/clay-mcp/src/server.ts <pages folder> [<boards folder>] (README, "MCP server").
  */
 import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -73,18 +74,18 @@ export class SpecFolder {
     renameSync(path + '.tmp', path);
   }
 
-  create(value: unknown): PageSpec {
+  create(value: unknown, dryRun = false): PageSpec {
     const r = validatePageSpec(value);
     if (!r.ok) throw new Refused(r.errors.join('; '));
     if (existsSync(this.path(r.spec.id))) throw new Refused(`spec "${r.spec.id}" exists`);
-    this.write(r.spec);
+    if (!dryRun) this.write(r.spec);
     return r.spec;
   }
 
-  apply(name: string, args: Args): PageSpec {
+  apply(name: string, args: Args, dryRun = false): PageSpec {
     const r = edit(this.read(args['id']), name, args);
     if (!r.ok) throw new Refused(r.reason);
-    this.write(r.spec);
+    if (!dryRun) this.write(r.spec);
     return r.spec;
   }
 }
@@ -136,7 +137,7 @@ export class BoardFolder {
   }
 
   /** Creates a board as the agent: every item and link is the agent's, and a read-only board is refused. */
-  create(value: unknown): BoardFile {
+  create(value: unknown, dryRun = false): BoardFile {
     const r = validateBoardFile(value);
     if (r.ok && r.file.readOnly)
       throw new Refused('readOnly: an agent creates editable boards only');
@@ -146,28 +147,28 @@ export class BoardFolder {
     }
     if (!r.ok) throw new Refused(r.errors.join('; '));
     if (existsSync(this.path(r.file.id))) throw new Refused(`board "${r.file.id}" exists`);
-    this.write(r.file);
+    if (!dryRun) this.write(r.file);
     return r.file;
   }
 
   /** Applies the agent's operations, all or nothing; a read-only board is a generated view and is refused. */
-  edit(id: unknown, ops: unknown): BoardFile {
+  edit(id: unknown, ops: unknown, dryRun = false): BoardFile {
     this.read(id);
     if (!Array.isArray(ops)) throw new Refused('ops: must be a list of operations');
-    const r = editBoardFile(this.path(id), byAgent(ops) as unknown[]);
+    const r = editBoardFile(this.path(id), byAgent(ops) as unknown[], dryRun);
     if (!r.ok) throw new Refused(r.reason);
     return r.file;
   }
 }
 
 /** The board tools without a boards folder: the server was started on page specs only. */
-function boardTool(boards: BoardFolder | undefined, name: string, args: Args) {
+function boardTool(boards: BoardFolder | undefined, name: string, args: Args, dryRun: boolean) {
   if (!boards)
     throw new Refused('no boards folder: start the server with <pages folder> <boards folder>');
   if (name === 'list_boards') return boards.list();
   if (name === 'read_board') return boards.read(args['id']);
-  if (name === 'create_board') return boards.create(args['board']);
-  return boards.edit(args['id'], args['ops']);
+  if (name === 'create_board') return boards.create(args['board'], dryRun);
+  return boards.edit(args['id'], args['ops'], dryRun);
 }
 
 const BOARD_NAMES: readonly string[] = BOARD_TOOLS.map((t) => t.name);
@@ -179,11 +180,13 @@ export function callTool(folder: SpecFolder, name: string, args: Args, boards?: 
     ...(isError ? { isError: true } : {}),
   });
   try {
-    if (BOARD_NAMES.includes(name)) return reply(boardTool(boards, name, args));
+    const { dryRun = false } = args;
+    if (typeof dryRun !== 'boolean') throw new Refused('dryRun: must be true or false');
+    if (BOARD_NAMES.includes(name)) return reply(boardTool(boards, name, args, dryRun));
     if (name === 'list_specs') return reply(folder.list());
     if (name === 'read_spec') return reply(folder.read(args['id']));
-    if (name === 'create_spec') return reply(folder.create(args['spec']));
-    return reply(folder.apply(name, args));
+    if (name === 'create_spec') return reply(folder.create(args['spec'], dryRun));
+    return reply(folder.apply(name, args, dryRun));
   } catch (e) {
     if (e instanceof Refused) {
       const stop = e.message.endsWith('.') ? '' : '.';

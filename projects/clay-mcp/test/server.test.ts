@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, it } from 'node:test';
@@ -138,6 +145,72 @@ describe('page spec operations (F-001-T03)', () => {
     refused('remove_part', { id: 'relay-status', partId: 'ghost' }, /no part "ghost"/);
     refused('read_spec', { id: '../secrets' }, /id: must be kebab-case/);
     refused('read_spec', { id: 'missing' }, /no spec "missing"/);
+  });
+});
+
+describe('dry run of page spec operations (F-004-T04)', () => {
+  const operations: [string, Record<string, unknown>][] = [
+    ['set_page', { id: 'relay-status', title: 'Relays' }],
+    ['add_part', { id: 'relay-status', part: { id: 'new', part: 'bx-badge', text: 'New' } }],
+    ['update_part', { id: 'relay-status', partId: 'header', inputs: { heading: 'Relays' } }],
+    ['move_part', { id: 'relay-status', partId: 'detail', index: 0 }],
+    ['remove_part', { id: 'relay-status', partId: 'relays' }],
+  ];
+  for (const [name, args] of operations)
+    it(`${name}: returns what the real call returns and leaves the file byte for byte`, () => {
+      const before = readFileSync(file(), 'utf8');
+      const shown = ok(name, { ...args, dryRun: true });
+      assert.equal(readFileSync(file(), 'utf8'), before);
+      assert.deepEqual(readdirSync(dir), ['relay-status.page.json']);
+      assert.deepEqual(shown, ok(name, { ...args, dryRun: false }));
+      assert.notEqual(readFileSync(file(), 'utf8'), before);
+    });
+
+  it('create_spec: returns the spec and writes no file', () => {
+    const spec = {
+      version: 1,
+      kind: 'page',
+      id: 'orders',
+      title: 'Orders',
+      parts: [{ id: 'a', part: 'bx-badge', text: 'New' }],
+    };
+    assert.deepEqual(ok('create_spec', { spec, dryRun: true }), spec);
+    assert.deepEqual(readdirSync(dir), ['relay-status.page.json']);
+  });
+
+  it('a refused operation gives the reason of the real call', () => {
+    const args = { id: 'relay-status', part: { id: 'header', part: 'bx-badge' } };
+    refused('add_part', { ...args, dryRun: true }, /repeats "header"/);
+    assert.deepEqual(call('add_part', { ...args, dryRun: true }), call('add_part', args));
+    const taken = { spec: JSON.parse(readFileSync(EXAMPLE, 'utf8')) };
+    refused('create_spec', { ...taken, dryRun: true }, /spec "relay-status" exists/);
+  });
+
+  it('refuses a dryRun that is not true or false, so it never writes by mistake', () => {
+    refused(
+      'set_page',
+      { id: 'relay-status', title: 'Relays', dryRun: 'true' },
+      /dryRun: must be true or false/,
+    );
+  });
+
+  it('every tool that writes offers dryRun, and no other', () => {
+    const out = handle(folder, { jsonrpc: '2.0', id: 1, method: 'tools/list' }) as unknown as {
+      result: { tools: { name: string; inputSchema: { properties: object } }[] };
+    };
+    assert.deepEqual(
+      out.result.tools.filter((t) => 'dryRun' in t.inputSchema.properties).map((t) => t.name),
+      [
+        'create_spec',
+        'set_page',
+        'add_part',
+        'update_part',
+        'move_part',
+        'remove_part',
+        'create_board',
+        'edit_board',
+      ],
+    );
   });
 });
 

@@ -8,7 +8,7 @@ import { BoardFolder } from '../projects/clay-mcp/src/server.ts';
 
 // An open board edited from two places at once (B-005-T01): two size frames, or the page and the agent's edit_board.
 const ROOT = join(import.meta.dirname, '..', 'dist', 'clay-app', 'browser');
-const PORT = 4330;
+const PORT = 4331;
 let folder: string;
 let file: string;
 let server: Server;

@@ -10,7 +10,8 @@
     "2026-12-15, skipped by queue CL2 (branch queue/cl2-1215): @voidbrain/bricks 0.33.0, the latest on npm, still ships no ui-roles.json (🧱 Bricks:F-062-T01 planned; its record PR Bricks#338 merged, the file not released), so conventions.uiRoles has nothing to point at; dependsOn now names bricks:F-062-T01"
   ],
   "dependsOn": [
-    "bricks:F-062-T01"
+    "bricks:F-062-T01",
+    "F-025-T01"
   ],
   "resources": [
     "AGENTS.md"

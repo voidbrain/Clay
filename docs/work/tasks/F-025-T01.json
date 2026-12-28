@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "F-025-T01",
+  "parent": "F-025",
+  "title": "Move to Bricks 0.41.0: read its breaking changes, list its new parts, compare the examples",
+  "goal": "Move to Bricks 0.41.0: read its breaking changes, list its new parts, compare the examples",
+  "status": "planned",
+  "acceptance": [
+    "package.json and the lock are on 0.41.0; render/registry.ts lists or leaves out each new part (registry.spec.ts); the Breaking entries of 0.39 to 0.41 are read and what touches Clay is done; the examples draw as before at 1440 and 390 px; CI passes"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "package.json",
+    "package-lock.json",
+    "projects/clay/src/render/**",
+    "docs/work/records/F-025.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-28",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 88,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "bricks-adoption"
+  ]
+}

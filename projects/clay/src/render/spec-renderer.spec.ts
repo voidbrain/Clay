@@ -353,6 +353,9 @@ describe('a board written as a spec (F-003-T01)', () => {
     expect(shown.some((t) => t!.includes('Proposed part: bx-floor-plan'))).toBe(true);
     expect(shown.some((t) => t!.includes('Proposed part: bx-calendar'))).toBe(true);
     expect(el.querySelector('bx-calendar')).toBeNull();
-    expect(el.querySelector('[aria-label="Box without a label (60 × 30)"]')).not.toBeNull();
+    // Words in the card, for every reader; not in its name too, or a screen reader says them twice (B-015-T01).
+    const blank = [...el.querySelectorAll('bx-card')].at(-1)!;
+    expect(blank.textContent!.trim()).toBe('Box without a label (60 × 30)');
+    expect(blank.querySelector('[aria-label]')).toBeNull();
   });
 });

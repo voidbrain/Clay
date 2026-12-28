@@ -78,6 +78,8 @@ export class ClayBoard {
       }
       case 'group':
         return { ...op, ids: op.ids.map(name), group: op.group && name(op.group) };
+      case 'legend':
+        return op; // It names a colour, no item (F-025-T01).
       default:
         return { ...op, id: name(op.id) };
     }

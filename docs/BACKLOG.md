@@ -1,10 +1,10 @@
 # <a id="top"></a>🗿 Clay backlog
 
-Current work ledger, reviewed 23 December 2026 against main `5a03094`. Closing sweep #78, records only: B-006-T01, B-008-T01 and F-023-T02 closed. Left implemented: F-003-T02, F-004-T03 (no real run yet), F-008-T01. F-021-T01 closed on the CI runs of #78 and #77.
+Current work ledger, reviewed 28 December 2026 against main `f8b23ca`. #93, records only: F-024-T06 to T10 (#86) closed, replayed on main with each fix taken out, by a reader who built none of them. F-024 stays open for its planned steps. The other records and the PRs merged since the last entry were not reconciled here.
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 45.75 h across 36 open steps of 10 features and 7 other records. Generated from the task files.
+**Remaining effort:** 45.75 h across 31 open steps of 10 features and 7 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -445,20 +445,20 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | 🟡 Medium | <a id="f-024-t03"></a>F-024-T03 — Approve an open mock: who, when and exactly which version | — | 0 h | 2 h | Planned | — | [F-024-T02](#f-024-t02) | app | — |
 | 🟡 Medium | <a id="f-024-t04"></a>F-024-T04 — Two or three versions of a mock side by side | — | 0 h | 2 h | Planned | — | — | app | — |
 | 🟡 Medium | <a id="f-024-t05"></a>F-024-T05 — Compare a mock with a built panel: a ready screenshot, or one element of the page | — | 0 h | 1.5 h | Planned | — | — | app | — |
-| 🟢 Small | <a id="f-024-t06"></a>F-024-T06 — A page spec draws every Bricks part whose inputs are data | — | 0 h | 0 h | Implemented; verification pending | — | — | app | [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded |
-| 🟢 Small | <a id="f-024-t07"></a>F-024-T07 — A page spec names the width its content has on the real page | — | 0 h | 0 h | Implemented; verification pending | — | — | app | [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded |
-| 🟢 Small | <a id="f-024-t08"></a>F-024-T08 — A page spec puts parts in a Bricks part's named slot | — | 0 h | 0 h | Implemented; verification pending | — | — | app | [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded |
-| 🟢 Small | <a id="f-024-t09"></a>F-024-T09 — A page spec refuses a meter value that isn't a number and an empty label | — | 0 h | 0 h | Implemented; verification pending | — | — | app | [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded |
-| 🟢 Small | <a id="f-024-t10"></a>F-024-T10 — Space between the top parts of a page spec | — | 0 h | 0 h | Implemented; verification pending | — | — | app | [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded |
 | 🟡 Medium | <a id="f-024-t11"></a>F-024-T11 — A page spec places parts side by side, also per width | — | 0 h | 2 h | Planned | — | — | app | — |
 | 🟡 Medium | <a id="f-024-t02"></a>F-024-T02 — The owner writes a remark on a part of an open mock, kept beside the mock's file | — | 0 h | 3 h | Planned | [F-024-T03](#f-024-t03) | — | app | — |
-| 🟣 Very large | **Total** | 0.25 h (1 of 11 steps) | 0 h (0 of 11 steps recorded) | 10.5 h | 1 of 11 completed | | | | |
+| 🟣 Very large | **Total** | 0.25 h (1 of 11 steps) | 0 h (0 of 11 steps recorded) | 10.5 h | 6 of 11 completed | | | | |
 
-<details><summary>Done steps (1)</summary>
+<details><summary>Done steps (6)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="f-024-t01"></a>F-024-T01 — The spec renderer draws a Bricks meter and sparkline | 0.25 h | 0 h | Completed | [PR #80](https://github.com/voidbrain/Clay/pull/80) recorded |
+| — | <a id="f-024-t06"></a>F-024-T06 — A page spec draws every Bricks part whose inputs are data | — | 0 h | Completed | [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed |
+| — | <a id="f-024-t07"></a>F-024-T07 — A page spec names the width its content has on the real page | — | 0 h | Completed | [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed |
+| — | <a id="f-024-t08"></a>F-024-T08 — A page spec puts parts in a Bricks part's named slot | — | 0 h | Completed | [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed |
+| — | <a id="f-024-t09"></a>F-024-T09 — A page spec refuses a meter value that isn't a number and an empty label | — | 0 h | Completed | [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed |
+| — | <a id="f-024-t10"></a>F-024-T10 — Space between the top parts of a page spec | — | 0 h | Completed | [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed |
 
 </details>
 
@@ -469,7 +469,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-024-T01: [PR #80](https://github.com/voidbrain/Clay/pull/80) recorded · F-024-T06: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded · F-024-T07: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded · F-024-T08: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded · F-024-T09: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded · F-024-T10: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded. — |
+| PR / evidence | Steps: F-024-T01: [PR #80](https://github.com/voidbrain/Clay/pull/80) recorded · F-024-T06: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T07: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T08: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T09: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T10: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |

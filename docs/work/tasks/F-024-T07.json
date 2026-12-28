@@ -4,11 +4,12 @@
   "parent": "F-024",
   "title": "A page spec names the width its content has on the real page",
   "goal": "A panel's mock looks as wide as the panel",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A spec can name the content width at a page width (a panel in a 395 px column of a 1440 px page); on a narrower frame it takes the frame's width",
     "A width that isn't a number in the allowed range is refused by validatePageSpec; a spec without it renders as today; failing tests first",
-    "2026-12-27, content: { width, page } on a spec, in px: at 1440 px and wider the content is 395 px, at 1439 and 390 px it takes the frame's width (browser test). validatePageSpec refuses a width that is not a number from 200 to 3840 (the sizes clay:open takes) or is wider than its page. The MCP server's set_page sets and removes it. A spec without it draws as before. Failing tests first"
+    "2026-12-27, content: { width, page } on a spec, in px: at 1440 px and wider the content is 395 px, at 1439 and 390 px it takes the frame's width (browser test). validatePageSpec refuses a width that is not a number from 200 to 3840 (the sizes clay:open takes) or is wider than its page. The MCP server's set_page sets and removes it. A spec without it draws as before. Failing tests first",
+    "2026-12-28, closed on main f8b23ca (Bricks 0.41.0; CI run 52295261723 green on this tree, the browser tests too) by a reader who built none of it. Replayed: without the width the browser test fails at 1440 px and wider, and without the range the validation test fails; a spec without a width takes the frame's width, as before"
   ],
   "dependsOn": [],
   "resources": [
@@ -37,6 +38,10 @@
     {
       "pr": 86,
       "note": "recorded"
+    },
+    {
+      "pr": 93,
+      "note": "closed"
     }
   ],
   "areas": [

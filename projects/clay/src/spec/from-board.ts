@@ -134,8 +134,8 @@ export function boardToSpec(board: BoardFile): BoardToSpecResult {
     const id = uniqueId(item.id);
     if (!item.label.trim()) {
       matches.push({ item: item.id, part: 'bx-card' });
-      const label = `Box without a label (${item.w} × ${item.h})`;
-      return { id, part: 'bx-card', inputs: { label } };
+      // Text and not the card's label: only a screen reader gets that one (B-015).
+      return { id, part: 'bx-card', text: `Box without a label (${item.w} × ${item.h})` };
     }
     const found = nearest(item);
     if (found) {

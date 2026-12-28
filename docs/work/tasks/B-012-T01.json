@@ -4,7 +4,7 @@
   "parent": "B-012",
   "title": "Failing tests first, then refuse a missing or wrong part with its reason",
   "goal": "Failing tests first, then refuse a missing or wrong part with its reason",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "add_part refuses a part that is missing, null or of the wrong shape with the reason, and the file stays as it was; failing tests first, on page specs"
   ],
@@ -35,6 +35,10 @@
     {
       "pr": 88,
       "note": "recorded"
+    },
+    {
+      "pr": 90,
+      "note": "built"
     }
   ],
   "areas": [

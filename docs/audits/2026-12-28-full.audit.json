@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-28T06:46:00.000Z",
+  "baseline": "2928c49743e6d9e9f6fac108b0576c876467fc4c",
+  "report": "docs/audits/2026-12-28-full.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "All product sources read. Writes go through a check, a temporary file and a rename. No TODO, FIXME or stub. `check:fast`, `check:conventions`, `build` and `build:app` pass. Confirmed defects: C1 to C5.",
+      "limits": "No profiling. Bricks is taken as its own project tests it."
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "Followed from end to end: page spec to screen, sketch to board to spec, an agent's edit, the page's save, and the comparison of two specs. 200,000 random pairs through the text comparison: no change missed, none invented. B-005 was only read from the code before; it is now run and confirmed (C6).",
+      "limits": "No model was asked to read a sketch. The board was not edited by pointer."
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "All pass: Vitest 168, `test:mcp` 54, `test:app` 56, Playwright 33 with axe on the pages, and the Gauntlet pack is valid (36 cases). Coverage of `projects/clay/`: 99.2 % of lines, 94.7 % of branches; the table is refreshed here. No `.skip` or `.only`. Node's own coverage, not in the project's table: `clay-mcp` 94.2 % of lines, `clay-app` 91.9 %; the lowest is `cli/capture.ts` with 51.7 %, whose browser part has no unit test.",
+      "limits": "The coverage table still measures `projects/clay/` only (AUD-P3). No test on a phone."
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "README, the brief, the style guide and the area notes compared with the code. Corrected here: README's line for `projects/clay-app`, and the style guide's \"No UI ships yet\". README's promise that a sketch keeps the photo's proportions does not hold for some phone photos (C5). The area notes still have no part for the MCP server and the app (AUD-P4).",
+      "limits": "Bricks' own pages were not checked."
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "`check:rules`, `check:maintenance`, `check:tooling`, `check:integrations` and `check:archive-recap` pass. 15 triggers read more than their budget, all in template pages (a warning). The project is on Harness 14.14.0 and the template on 14.16.0 (C8).",
+      "limits": "The template belongs to its own project. Behaviour checks were not run: no runner is set."
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "Tried on the running local server: another host name, a request from another site and a save from another origin are refused; a path cannot leave the served folder. The MCP input is bounded, except for C3 and C4, which leave the file whole. A search of the tracked files for secrets, home folders and addresses found none. The production dependencies have no finding; one build-time package has (C9). Actions are pinned to full commits with read permission; the vendored Gauntlet package has the hash its provenance names. Secret scanning and push protection are on, with no alert.",
+      "limits": "No penetration test. Dependabot alerts and code scanning are off, as on 2026-12-20: the owner's settings."
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "CI on main is green for every merge since 2026-12-23. The daily maintenance run was green until 2026-12-27; since then every pull request fails at the audit check until this report lands. Main requires `check`, for admins too. Nothing is published (0.0.0). Clay is three minor releases behind Bricks (C7).",
+      "limits": "The local runs are not CI's; the pull request's own run is the proof."
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "77 steps: 48 closed, 20 planned, 9 implemented. #86 is merged with green CI, so F-024-T06 to T10 can be closed by someone who did not build them; B-009 and B-010 have only closed steps. Rightly open: F-003-T02 (first run on a real sketch), F-004-T03 (no run with a real agent), F-008-T01, F-022-T01. `check:work`, `check:backlog`, `check:queue`, `check:dependencies` and `check:overlap` pass.",
+      "limits": "Estimates were not measured again. No step was closed here."
+    }
+  },
+  "findings": [
+    {
+      "id": "C1",
+      "text": "Confirmed defect. logic: `projects/clay/src/spec/from-board.ts`, the five candidate parts: Probe: a box labelled Calendar, Button, Tabs, Toggle or Avatar becomes a proposed part `bx-calendar` and so on, with a Bricks record proposal. Bricks 0.38.0 has them, and the page draws them since F-024-T06",
+      "evidence": "docs/work/records/B-011.md"
+    },
+    {
+      "id": "C2",
+      "text": "Confirmed defect. logic: the same file, boxes without a label: Probe: one box of 60 x 30 without a label becomes a badge with an empty text; the whole board then gives no spec. A larger one gives a proposal for a part named after its id",
+      "evidence": "docs/work/records/B-011.md"
+    },
+    {
+      "id": "C3",
+      "text": "Confirmed defect. code: `projects/clay-mcp/src/server.ts`: Probe: an argument the tool does not know is left out and the call is answered as done. On #87 a misspelt `dry_run: true` writes the file",
+      "evidence": "https://github.com/voidbrain/Clay/pull/87"
+    },
+    {
+      "id": "C4",
+      "text": "Confirmed defect. code: `projects/clay-mcp/src/operations.ts`, `add_part`: Probe: a part that is missing, null, or has a number for children ends in an internal error, not in a refusal with its reason. The file stays whole",
+      "evidence": "docs/work/records/B-012.md"
+    },
+    {
+      "id": "C5",
+      "text": "Confirmed defect. code: `projects/clay-app/cli/sketch.ts`, `imageSize`: Probe: a photo stored lying down with orientation 6 is read as 4032 x 3024",
+      "evidence": "docs/work/records/B-013.md"
+    },
+    {
+      "id": "C6",
+      "text": "Known defect, now run. logic: the page's save of a whole board: Run: after an agent's `edit_board`, the page's next save removes the agent's item; two saves that end out of order leave the older one",
+      "evidence": "docs/work/records/B-005.md"
+    },
+    {
+      "id": "C7",
+      "text": "Work not planned. delivery: `package.json`, `@voidbrain/bricks` ^0.38.0: npm has 0.41.0. F-002-T07, B-002-T04, F-008-T03 and F-012-T02 wait for what it brings, and no step moved Clay there",
+      "evidence": "docs/work/records/F-025.md"
+    },
+    {
+      "id": "C8",
+      "text": "Context (harness). `.harness.json`: `check:freshness`: 14.14.0 against 14.16.0",
+      "evidence": "docs/work/records/F-026.md"
+    },
+    {
+      "id": "C9",
+      "text": "Confirmed defect (dependency). security: `domutils` 4.0.2 under `@angular/build`: `npm audit`: one package, high; a fix is available. The production audit is clean",
+      "evidence": "docs/work/records/B-014.md"
+    },
+    {
+      "id": "C10",
+      "text": "Annotation. `list_specs`, `clay:compare`, `maintenance.yml`: By reading: a file whose id differs from its name is listed though `read_spec` refuses it; a comparison would take a picture of the error text of a spec that does not draw; the maintenance run uses Node 22 while the project asks for 24 or later",
+      "evidence": null
+    }
+  ]
+}

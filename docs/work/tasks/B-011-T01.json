@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "B-011-T01",
+  "parent": "B-011",
+  "title": "Failing tests first, then treat a box without a label and never propose a part Bricks has",
+  "goal": "Failing tests first, then treat a box without a label and never propose a part Bricks has",
+  "status": "planned",
+  "acceptance": [
+    "No proposal names a part the Bricks in use has; a box without a label never stops the other boxes from becoming parts, and gets a stated treatment without a proposal; failing tests first"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "projects/clay/src/spec/**",
+    "docs/work/records/B-011.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-28",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 88,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "bricks-adoption"
+  ]
+}

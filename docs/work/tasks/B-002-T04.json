@@ -10,7 +10,8 @@
     "A test with an invented image item states its treatment (left out, or mapped to a named Bricks part) and passes"
   ],
   "dependsOn": [
-    "bricks:F-080-T01"
+    "bricks:F-080-T01",
+    "F-025-T01"
   ],
   "resources": [
     "AGENTS.md"

@@ -10,7 +10,8 @@
   ],
   "dependsOn": [
     "F-008-T01",
-    "bricks:F-053-T02"
+    "bricks:F-053-T02",
+    "F-025-T01"
   ],
   "resources": [
     "AGENTS.md"

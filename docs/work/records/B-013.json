@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-013",
+  "kind": "bug",
+  "title": "clay:sketch leaves out a photo's orientation: a phone photo taken upright gives a board lying on its side",
+  "priority": "P3",
+  "opened": "2026-12-28",
+  "reviewed": "2026-12-28"
+}

@@ -41,6 +41,7 @@ import {
   BxIcon,
   BxIconButton,
   BxInput,
+  BxLandingBoard,
   BxLanguageSwitch,
   BxLineChart,
   BxListRow,
@@ -72,6 +73,7 @@ import {
   BxThemeSwitch,
   BxTimeline,
   BxTimelineItem,
+  BxTimelineTicks,
   BxToast,
   BxToggle,
   BxToolPalette,
@@ -133,6 +135,7 @@ export const RENDERABLE_PARTS: Readonly<Record<string, RenderablePart>> = {
   'bx-icon': { component: BxIcon, required: ['name'] },
   'bx-icon-button': { component: BxIconButton, required: ['icon', 'label'] },
   'bx-input': { component: BxInput },
+  'bx-landing-board': { component: BxLandingBoard },
   'bx-language-switch': { component: BxLanguageSwitch },
   'bx-line-chart': { component: BxLineChart, required: ['label'] },
   'bx-list-row': { component: BxListRow, required: ['label'] },
@@ -164,6 +167,7 @@ export const RENDERABLE_PARTS: Readonly<Record<string, RenderablePart>> = {
   'bx-theme-switch': { component: BxThemeSwitch },
   'bx-timeline': { component: BxTimeline },
   'bx-timeline-item': { component: BxTimelineItem, required: ['time'] },
+  'bx-timeline-ticks': { component: BxTimelineTicks, required: ['label', 'actions'] },
   'bx-toast': { component: BxToast, required: ['message'] },
   'bx-toggle': { component: BxToggle },
   'bx-tool-palette': { component: BxToolPalette, required: ['tools', 'label'] },
@@ -184,5 +188,6 @@ export const RENDERABLE_PARTS: Readonly<Record<string, RenderablePart>> = {
 
 /** The components and patterns Clay leaves out, with the reason a spec that names one shows. */
 export const NOT_RENDERABLE: Readonly<Record<string, string>> = {
+  'bx-dock': 'its panels are Angular templates, not data',
   'bx-window-layout': 'its windows are Angular templates, not data',
 };

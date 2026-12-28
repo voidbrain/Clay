@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { TestBed } from '@angular/core/testing';
 import { ClayBoard } from './clay-board';
-import { parseBoardFile } from '../spec/board';
+import { applyBoardFileOps, parseBoardFile } from '../spec/board';
 
 const source = () => readFileSync('examples/boards/relay-mesh.board.json', 'utf8');
 
@@ -9,7 +9,7 @@ async function open(text: string) {
   const fixture = TestBed.createComponent(ClayBoard);
   fixture.componentRef.setInput('source', text);
   fixture.componentRef.setInput('author', 'owner');
-  const saved: string[] = [];
+  const saved: unknown[] = [];
   fixture.componentInstance.save.subscribe((t) => saved.push(t));
   await fixture.whenStable();
   return { fixture, el: fixture.nativeElement as HTMLElement, saved };
@@ -26,25 +26,64 @@ describe('ClayBoard (F-002-T01)', () => {
     expect(el.querySelector('[data-board-id="todo"]')).not.toBeNull();
   });
 
-  it('saves the file after an edit on the surface, attributed to the author', async () => {
+  it('sends each edit on the surface as an operation, attributed to the author (B-005-T01)', async () => {
     const { fixture, el, saved } = await open(source());
     const north = el.querySelector<SVGGElement>('[data-board-id="north"]')!;
-    north.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
-    await fixture.whenStable();
-    expect(saved).toHaveLength(1);
-    const r = parseBoardFile(saved[0]!);
-    expect(r.ok).toBe(true);
-    if (!r.ok) return;
-    expect(r.file.items.find((i) => i.id === 'north')!.x).toBe(50);
-    expect(r.file.id).toBe('relay-mesh');
+    for (const key of ['ArrowRight', 'ArrowDown']) {
+      north.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+      await fixture.whenStable();
+    }
+    expect(saved).toEqual([
+      { op: 'move', by: 'owner', id: 'north', x: 50, y: 60 },
+      { op: 'move', by: 'owner', id: 'north', x: 50, y: 70 },
+    ]);
+  });
 
-    north.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+  it('keeps the boxes added in two open copies of one board apart (B-005-T01)', async () => {
+    const parsed = parseBoardFile(source());
+    if (!parsed.ok) throw new Error(parsed.errors.join());
+    const ops: unknown[] = [];
+    for (const label of ['First', 'Second']) {
+      const { fixture, el, saved } = await open(source());
+      const add = [...el.querySelectorAll('button')].find((b) =>
+        b.textContent!.includes('Add box'),
+      );
+      add!.click();
+      await fixture.whenStable();
+      const field = el.querySelector<HTMLInputElement>('input.bx-board-card-label-field')!;
+      field.value = label;
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+      field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+      await fixture.whenStable();
+      ops.push(...saved);
+    }
+    const r = applyBoardFileOps(parsed.file, ops);
+    expect(r.ok ? r.file.items.slice(4).map((i) => i.label) : r.reason).toEqual([
+      'First',
+      'Second',
+    ]);
+  });
+
+  it('names a group added on the surface in the operation that fills it (B-005-T01)', async () => {
+    const parsed = parseBoardFile(source());
+    if (!parsed.ok) throw new Error(parsed.errors.join());
+    const { fixture, el, saved } = await open(source());
+    const press = async (id: string, key: string) => {
+      el.querySelector(`[data-board-id="${id}"]`)!.dispatchEvent(
+        new KeyboardEvent('keydown', { key, bubbles: true }),
+      );
+      await fixture.whenStable();
+    };
+    await press('todo', ' ');
+    await press('north', 'c');
+    await press('todo', ' ');
+    [...el.querySelectorAll('button')].find((b) => /^\s*Group/.test(b.textContent!))!.click();
     await fixture.whenStable();
-    const second = parseBoardFile(saved[1]!);
-    expect(second.ok && second.file.items.find((i) => i.id === 'north')).toMatchObject({
-      x: 50,
-      y: 70,
-    });
+    expect(saved).toHaveLength(3);
+    const r = applyBoardFileOps(parsed.file, saved);
+    if (!r.ok) throw new Error(r.reason);
+    expect(r.file.links[1]).toMatchObject({ from: 'todo', to: 'north' });
+    expect(r.file.items.find((i) => i.id === 'todo')!.group).toBe(r.file.items[4]!.id);
   });
 
   it('shows the errors of a file that does not load instead of a board', async () => {

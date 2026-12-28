@@ -1,18 +1,13 @@
 /*
  * A board file on 🧱 Bricks' board surface (F-002-T01). The owner edits it on the surface; each edit, a Bricks
- * `BoardOp`, is applied to the file through `applyBoardFileOps` and the new file text is emitted for the host to
- * save. A file that does not load shows its errors instead.
+ * `BoardOp`, is emitted for the host to apply to the file, which others may have edited since it was loaded. A file
+ * that does not load shows its errors instead.
  */
-import { Component, computed, input, linkedSignal, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import type { BoardOp } from '@voidbrain/bricks/contract';
 import { BxAlert } from '@voidbrain/bricks/components';
 import { BxBoardCard } from '@voidbrain/bricks/surfaces';
-import {
-  BOARD_SURFACE,
-  applyBoardFileOps,
-  parseBoardFile,
-  serializeBoardFile,
-} from '../spec/board';
+import { BOARD_SURFACE, parseBoardFile } from '../spec/board';
 
 @Component({
   selector: 'clay-board',
@@ -38,8 +33,8 @@ export class ClayBoard {
   readonly source = input.required<string>();
   /** Who the owner's edits are attributed to. */
   readonly author = input.required<string>();
-  /** The new file text after each edit, for the host to write back. */
-  readonly save = output<string>();
+  /** Each edit as Bricks' board operation, for the host to apply to the file as it is then (B-005-T01). */
+  readonly save = output<BoardOp>();
 
   protected readonly parsed = computed(() => parseBoardFile(this.source()));
   /** The surface gets the file as loaded; it keeps its own edits, so the view does not reset on each one. */
@@ -53,17 +48,38 @@ export class ClayBoard {
       props: { title, readOnly, items, links },
     };
   });
-  private readonly current = linkedSignal(() => {
-    const r = this.parsed();
-    return r.ok ? r.file : null;
+  /**
+   * The file's id of each item and link added here. The surface numbers them (`box-1`), and another open copy of the
+   * board gives the same number to an item of its own.
+   */
+  private readonly added = computed(() => {
+    this.parsed();
+    return new Map<string, string>();
   });
 
   protected edit(op: BoardOp) {
-    const file = this.current();
-    if (!file) return;
-    const r = applyBoardFileOps(file, [op]);
-    if (!r.ok) return;
-    this.current.set(r.file);
-    this.save.emit(serializeBoardFile(r.file));
+    this.save.emit(this.inFile(op));
+  }
+
+  /** The surface's operation with the file's ids. */
+  private inFile(op: BoardOp): BoardOp {
+    const added = this.added();
+    const name = (id: string) => added.get(id) ?? id;
+    const add = (id: string) => {
+      added.set(id, `${id}-${crypto.randomUUID().slice(0, 8)}`);
+      return name(id);
+    };
+    switch (op.op) {
+      case 'add':
+        return { ...op, item: { ...op.item, id: add(op.item.id) } };
+      case 'connect': {
+        const { id, from, to } = op.link;
+        return { ...op, link: { ...op.link, id: add(id), from: name(from), to: name(to) } };
+      }
+      case 'group':
+        return { ...op, ids: op.ids.map(name), group: op.group && name(op.group) };
+      default:
+        return { ...op, id: name(op.id) };
+    }
   }
 }

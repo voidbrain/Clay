@@ -12,6 +12,7 @@
   "resources": [
     "package.json",
     "package-lock.json",
+    "projects/clay/package.json",
     "projects/clay/src/render/**",
     "docs/work/records/F-025.md",
     "projects/clay/src/board/**",

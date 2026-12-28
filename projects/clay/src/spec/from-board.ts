@@ -2,14 +2,17 @@
  * From a drawing to Bricks parts (F-003-T01): each box or group on a board file becomes the nearest 🧱 Bricks part,
  * judged by its shape, size and label, and the page spec is written from them in reading order (top to bottom, then
  * left to right; a group's boxes inside its part). A box no part fits becomes a proposed part, and Clay writes a
- * Bricks record proposal for the owner to open in Bricks: Clay never adds the part itself (Bricks first). Only boxes,
- * ellipses (scored like a box: an avatar or a round button; the owner's trial, B-002-T03) and groups become parts
- * (B-002): sticky notes and free text labels are remarks on the drawing, project cards point at another project, and
- * lines and any other kind are drawing aids, so they all stay out of the spec and get no proposal.
+ * Bricks record proposal for the owner to open in Bricks: Clay never adds the part itself (Bricks first). A box named
+ * after a part Bricks has keeps that part, marked as proposed because the drawing does not give its inputs, and a box
+ * without a label becomes a card that says so; neither gets a proposal (B-011). Only boxes, ellipses (scored like a
+ * box: an avatar or a round button; the owner's trial, B-002-T03) and groups become parts (B-002): sticky notes and
+ * free text labels are remarks on the drawing, project cards point at another project, and lines and any other kind
+ * are drawing aids, so they all stay out of the spec and get no proposal.
  * Framework-free: no Angular imports here.
  */
 import type { BoardItem } from '@voidbrain/bricks/contract';
 import type { BoardFile } from './board';
+import { BRICKS_PARTS } from './bricks-parts';
 import { validatePageSpec, type PageSpec, type SpecPart, type SpecValue } from './spec';
 
 /** A Bricks record for the owner to open in 🧱 Bricks, written when no part fits a drawn box. */
@@ -129,13 +132,27 @@ export function boardToSpec(board: BoardFile): BoardToSpecResult {
 
   const box = (item: BoardItem): SpecPart => {
     const id = uniqueId(item.id);
+    if (!item.label.trim()) {
+      matches.push({ item: item.id, part: 'bx-card' });
+      const label = `Box without a label (${item.w} × ${item.h})`;
+      return { id, part: 'bx-card', inputs: { label } };
+    }
     const found = nearest(item);
     if (found) {
       matches.push({ item: item.id, part: found.part });
       return { id, part: found.part, ...found.fill(item.label) };
     }
-    matches.push({ item: item.id, part: null });
     const name = kebab(item.label).slice(0, 40).replace(/-+$/, '') || id;
+    const part = `bx-${name}`;
+    if (BRICKS_PARTS.has(part)) {
+      matches.push({ item: item.id, part });
+      return {
+        id,
+        part,
+        proposed: `Bricks has ${part}, but the drawing does not give its inputs`,
+      };
+    }
+    matches.push({ item: item.id, part: null });
     const proposed = `No Bricks part fits the drawn box "${item.label}" (${item.w} × ${item.h})`;
     if (!proposals.some((p) => p.title.includes(`(bx-${name})`)))
       proposals.push({
@@ -144,7 +161,7 @@ export function boardToSpec(board: BoardFile): BoardToSpecResult {
         issue: `${proposed} on the board "${board.title}"; Clay keeps it as a proposed part until Bricks has one.`,
         check: `bx-${name} exists in @voidbrain/bricks with a test and a catalogue entry, and Clay's board "${board.id}" matches the box to it.`,
       });
-    return { id, part: `bx-${name}`, proposed };
+    return { id, part, proposed };
   };
 
   const drawn = board.items.filter((i) => PART_KINDS.has(i.kind)).sort(readingOrder);
@@ -155,7 +172,9 @@ export function boardToSpec(board: BoardFile): BoardToSpecResult {
       const id = uniqueId(item.id);
       matches.push({ item: item.id, part: 'bx-card' });
       const inside = drawn.filter((i) => i.group === item.id).map(box);
-      const inputs: Record<string, SpecValue> = { label: item.label };
+      const inputs: Record<string, SpecValue> = {
+        label: item.label.trim() ? item.label : 'Group without a label',
+      };
       return { id, part: 'bx-card', inputs, ...(inside.length ? { children: inside } : {}) };
     });
 

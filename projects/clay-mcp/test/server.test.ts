@@ -194,6 +194,15 @@ describe('dry run of page spec operations (F-004-T04)', () => {
     );
   });
 
+  it('refuses an argument the tool does not know, so a misspelt dryRun never writes', () => {
+    for (const word of ['dry_run', 'dryrun', 'constructor'])
+      refused(
+        'set_page',
+        { id: 'relay-status', title: 'Relays', [word]: true },
+        new RegExp(`${word}: set_page has no such argument`),
+      );
+  });
+
   it('every tool that writes offers dryRun, and no other', () => {
     const out = handle(folder, { jsonrpc: '2.0', id: 1, method: 'tools/list' }) as unknown as {
       result: { tools: { name: string; inputSchema: { properties: object } }[] };

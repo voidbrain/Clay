@@ -222,6 +222,7 @@ describe('board operations (F-001-T08)', () => {
     refused('edit_board', { ...args, dryRun: true }, /no item or link 'gone'/);
     assert.deepEqual(call('edit_board', { ...args, dryRun: true }), call('edit_board', args));
     refused('edit_board', { ...args, dryRun: 1 }, /dryRun: must be true or false/);
+    refused('edit_board', { ...args, dry_run: true }, /dry_run: edit_board has no such argument/);
   });
 
   it('refuses board tools when the server has no boards folder', () => {

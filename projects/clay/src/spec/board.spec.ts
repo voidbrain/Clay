@@ -121,4 +121,32 @@ describe('board file on Bricks surface version 2 (F-002-T05)', () => {
     const items = [{ ...load().items[1]!, description: 'no' }];
     expect(errors({ ...load(), items, links: [] }).join()).toContain('only a project card');
   });
+
+  it("keeps a board's colour legend and look through an edit (F-025-T01)", () => {
+    const [link] = load().links;
+    const r = validateBoardFile({
+      ...load(),
+      look: 'diagram',
+      links: [
+        { ...link!, color: 'green' },
+        { id: 'south-north', from: 'south', to: 'north', by: 'owner', color: 'red' },
+      ],
+      legend: [{ color: 'green', label: 'Works' }],
+    });
+    if (!r.ok) throw new Error(r.errors.join('; '));
+    const after = applyBoardFileOps(r.file, [
+      { op: 'legend', by: 'owner', color: 'red', label: 'Fails' },
+    ]);
+    if (!after.ok) throw new Error(after.reason);
+    expect(parseBoardFile(serializeBoardFile(after.file))).toEqual({
+      ok: true,
+      file: {
+        ...r.file,
+        legend: [
+          { color: 'green', label: 'Works' },
+          { color: 'red', label: 'Fails' },
+        ],
+      },
+    });
+  });
 });

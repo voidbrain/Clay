@@ -9,8 +9,6 @@
 import {
   applyBoardOps,
   boardProps,
-  type BoardItem,
-  type BoardLink,
   type BoardSurface,
   type BoardVersion,
 } from '@voidbrain/bricks/contract';
@@ -18,17 +16,13 @@ import {
 /** The Bricks board surface version a board file is drawn on. */
 export const BOARD_SURFACE: BoardVersion = 2;
 
-export interface BoardFile {
+/** The board's own fields are Bricks', all of them: its arrow colours' `legend` and its `look` too (F-025-T01). */
+export type BoardFile = BoardSurface['props'] & {
   version: 1;
   kind: 'board';
   /** Kebab-case; the file is named `<id>.board.json`. */
   id: string;
-  title: string;
-  /** A generated view: pan and zoom only. */
-  readOnly: boolean;
-  items: BoardItem[];
-  links: BoardLink[];
-}
+};
 
 export type BoardFileResult = { ok: true; file: BoardFile } | { ok: false; errors: string[] };
 
@@ -74,7 +68,7 @@ export function applyBoardFileOps(
   file: BoardFile,
   ops: readonly unknown[],
 ): { ok: true; file: BoardFile } | { ok: false; reason: string } {
-  const { title, readOnly, items, links } = file;
-  const r = applyBoardOps({ title, readOnly, items, links }, ops, BOARD_SURFACE);
-  return r.ok ? { ok: true, file: { ...file, ...r.props } } : r;
+  const { version, kind, id, ...board } = file;
+  const r = applyBoardOps(board, ops, BOARD_SURFACE);
+  return r.ok ? { ok: true, file: { version, kind, id, ...r.props } } : r;
 }

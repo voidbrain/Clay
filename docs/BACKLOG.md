@@ -67,9 +67,9 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 2 h | — | [B-002-T04](#b-002-t04), [F-002-T07](#f-002-t07), [F-008-T03](#f-008-t03), [F-012-T02](#f-012-t02) | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 2 h | — | [B-002-T04](#b-002-t04), [F-002-T07](#f-002-t07), [F-008-T03](#f-008-t03), [F-012-T02](#f-012-t02) | 🤖 | — | — |
 
-💻 **→** Next: F-025-T01 — Move to Bricks 0.41.0: read its breaking changes, list its new parts, compare the examples (Planned).
+💻 **→** Next: F-025-T01 — Move to Bricks 0.41.0: read its breaking changes, list its new parts, compare the examples (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -81,7 +81,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-025-t01"></a>F-025-T01 — Move to Bricks 0.41.0: read its breaking changes, list its new parts, compare the examples | — | 0 h | 2 h | Planned | — | [B-002-T04](#b-002-t04), [F-002-T07](#f-002-t07), [F-008-T03](#f-008-t03), [F-012-T02](#f-012-t02) | bricks-adoption | [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded |
+| 🟡 Medium | <a id="f-025-t01"></a>F-025-T01 — Move to Bricks 0.41.0: read its breaking changes, list its new parts, compare the examples | — | 0 h | 2 h | Implemented; verification pending | — | [B-002-T04](#b-002-t04), [F-002-T07](#f-002-t07), [F-008-T03](#f-008-t03), [F-012-T02](#f-012-t02) | bricks-adoption | [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #89](https://github.com/voidbrain/Clay/pull/89) recorded |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | | | |
 
 <details>
@@ -91,7 +91,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-025-T01: [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded. — |
+| PR / evidence | Steps: F-025-T01: [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #89](https://github.com/voidbrain/Clay/pull/89) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-28 |

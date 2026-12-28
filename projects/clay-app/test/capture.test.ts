@@ -3,7 +3,12 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, describe, it } from 'node:test';
-import { missingShots, nextManifest, parseCompareArgs, type CompareManifest } from '../cli/capture.ts';
+import {
+  missingShots,
+  nextManifest,
+  parseCompareArgs,
+  type CompareManifest,
+} from '../cli/capture.ts';
 import { parseOpenArgs, serveMock } from '../cli/server.ts';
 
 const PAGE = 'examples/pages/relay-status.page.json';

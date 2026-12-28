@@ -155,6 +155,8 @@ export function edit(current: PageSpec, name: string, args: Args): Edit {
       setOrDelete(spec as unknown as Args, 'content', args['content']);
       break;
     case 'add_part':
+      if (typeof args['part'] !== 'object' || args['part'] === null || Array.isArray(args['part']))
+        return { ok: false, reason: 'part: must be an object' };
       reason = insert(spec, structuredClone(args['part']) as SpecPart, args);
       break;
     case 'update_part': {
@@ -197,7 +199,7 @@ export function edit(current: PageSpec, name: string, args: Args): Edit {
 /** A part whose last child moved or was removed keeps no empty `children` list (the format refuses one). */
 function pruneEmptyChildren(parts: SpecPart[]) {
   for (const p of parts) {
-    if (!p.children) continue;
+    if (!p || typeof p !== 'object' || !Array.isArray(p.children)) continue;
     if (p.children.length === 0) delete p.children;
     else pruneEmptyChildren(p.children);
   }

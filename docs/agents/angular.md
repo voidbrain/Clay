@@ -1,7 +1,5 @@
 # Angular conventions
 
-You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.
-
 ## TypeScript Best Practices
 
 - Use strict type checking
@@ -21,7 +19,6 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 
 ## Accessibility Requirements
 
-- It MUST pass all AXE checks.
 - It MUST follow all WCAG AA minimums, including focus management, color contrast, and ARIA attributes.
 - The browser suite (`e2e/`, Playwright, F-001-T05) opens Clay's examples in `projects/clay-app/` and runs one axe pass per route (the page listing the sizes and each size's frame) through the harness helper `tools/axe-routes.mjs`, tagged `@axe` so CI runs it as its own step. A new example or view adds its routes there. Locally: `npm run build:app`, then `npm run test:browser`. <!-- project -->
 
@@ -30,7 +27,6 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 What `check:conventions` checks about shared parts, the UI library and where it looks: [convention checks](angular-checks.md).
 
 - Keep components small and focused on a single responsibility
-- Before a new component or view, search the shared UI library and this project's parts, and reuse or extend them, in the library first; a local copy needs a recorded reason (AGENTS.md, "Adding things")
 - A component that draws what another component already draws, or grows past one responsibility, is a finding of the audit's code area: reuse the shared one (the design system first) or split it
 - Use `input()` and `output()` functions instead of decorators
 - Use `model()` for two-way bound properties with `[(prop)]` syntax instead of pairing `input()` with `output()`
@@ -46,10 +42,8 @@ What `check:conventions` checks about shared parts, the UI library and where it 
 
 ## State Management
 
-- Use signals for local component state
 - Use `computed()` for derived state
 - Keep state transformations pure and predictable
-- Do NOT use `mutate` on signals, use `update` or `set` instead
 
 ## Templates
 

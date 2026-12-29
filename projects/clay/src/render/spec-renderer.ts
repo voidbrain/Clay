@@ -112,7 +112,10 @@ export function checkRenderable(value: unknown): Checked {
   imports: [BxAlert],
   // The parts are created here, so they carry none of this component's style marks.
   encapsulation: ViewEncapsulation.None,
-  host: { '[style.max-inline-size]': 'width()' },
+  host: {
+    '[style.max-inline-size]': 'width()',
+    '[style.grid-template-columns]': 'tracks()',
+  },
   // A margin and not a grid's gap: small parts (badges, buttons) keep sharing a line at their own width.
   styles: `
     clay-spec-renderer {
@@ -124,6 +127,16 @@ export function checkRenderable(value: unknown): Checked {
     }
     clay-spec-renderer > * + * {
       margin-block-start: var(--bx-space-4);
+    }
+    /* Columns: the page is wide enough, so a grid with a gap replaces the margins. */
+    clay-spec-renderer[style*='grid-template-columns'] {
+      display: grid;
+      gap: var(--bx-space-4);
+      align-items: start;
+    }
+    clay-spec-renderer[style*='grid-template-columns'] > * {
+      margin-block-start: 0;
+      min-inline-size: 0;
     }
   `,
   template: `
@@ -159,6 +172,15 @@ export class ClaySpecRenderer {
       : undefined;
   });
 
+  /** Whether the frame is as wide as the columns need; narrower, the parts stand one below the other. */
+  private readonly wide = signal(false);
+  /** The grid's columns, only while the frame is wide enough. */
+  protected readonly tracks = computed(() => {
+    const checked = this.checked();
+    const columns = checked.ok && checked.spec.columns;
+    return columns && this.wide() ? `repeat(${columns.count}, minmax(0, 1fr))` : undefined;
+  });
+
   private readonly env = inject(EnvironmentInjector);
   private readonly app = inject(ApplicationRef);
   private readonly doc = inject(DOCUMENT);
@@ -175,6 +197,16 @@ export class ClaySpecRenderer {
         this.loaded.emit(this.errors());
       });
     });
+    effect((onCleanup) => {
+      const checked = this.checked();
+      const columns = checked.ok ? checked.spec.columns : undefined;
+      const query = columns && this.doc.defaultView?.matchMedia(`(min-width: ${columns.from}px)`);
+      if (!query) return this.wide.set(false);
+      const update = () => this.wide.set(query.matches);
+      update();
+      query.addEventListener('change', update);
+      onCleanup(() => query.removeEventListener('change', update));
+    });
     inject(DestroyRef).onDestroy(() => this.clear(this.outlet()));
   }
 
@@ -188,6 +220,8 @@ export class ClaySpecRenderer {
           projectableNodes: prepared.content,
         });
         this.fill(ref, prepared);
+        // Read by the grid only while the page is wide; a block ignores it.
+        if (p.column) (ref.location.nativeElement as HTMLElement).style.gridColumn = `${p.column}`;
       }
       return [];
     } catch (e) {

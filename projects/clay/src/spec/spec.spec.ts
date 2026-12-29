@@ -133,4 +133,37 @@ describe('page spec format, version 1 (F-001-T01)', () => {
     Object.assign(top.parts[1]!, { slot: 'bx-card-meta' });
     expect(errors(top)).toEqual(['parts[1].slot: only a part inside another goes into a slot']);
   });
+
+  it('puts top parts in columns that stand side by side from a page width (F-024-T11)', () => {
+    const wide = (columns: unknown, column?: unknown): unknown => {
+      const spec = valid();
+      Object.assign(spec, { columns });
+      if (column !== undefined) Object.assign(spec.parts[1]!, { column });
+      return spec;
+    };
+    expect(errors(wide({ count: 2, from: 1024 }, 2))).toEqual([]);
+    expect(errors(wide({ count: 3, from: 200 }, 3))).toEqual([]);
+    expect(errors(valid())).toEqual([]);
+    expect(errors(wide(5))).toEqual(['columns: must be an object']);
+    expect(errors(wide({ count: 2, from: 1024, gap: 4 }))).toEqual(['columns.gap: unknown field']);
+    for (const count of [1, 5, 2.5, '2', undefined])
+      expect(errors(wide({ count, from: 1024 }))).toEqual([
+        'columns.count: must be a whole number from 2 to 4',
+      ]);
+    for (const from of [100, 4000, '1024', undefined])
+      expect(errors(wide({ count: 2, from }))).toEqual([
+        'columns.from: must be a number from 200 to 3840',
+      ]);
+    for (const column of [0, 3, 1.5, '1'])
+      expect(errors(wide({ count: 2, from: 1024 }, column))).toEqual([
+        'parts[1].column: must be a whole number from 1 to 2 (columns.count)',
+      ]);
+    expect(errors(wide(undefined, 1))).toEqual(['parts[1].column: the spec has no columns']);
+    const inside = valid();
+    Object.assign(inside, { columns: { count: 2, from: 1024 } });
+    Object.assign(inside.parts[0]!.children![0]!, { column: 1 });
+    expect(errors(inside)).toEqual([
+      'parts[0].children[0].column: only a part of the page goes into a column',
+    ]);
+  });
 });

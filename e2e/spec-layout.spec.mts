@@ -90,6 +90,23 @@ test("a panel's content is as wide as on its page, and a narrower frame's width 
   expect(await widths({ parts }, 1440)).toEqual([1408, 1408]);
 });
 
+test('columns stand side by side from their page width, and one below the other under it (F-024-T11)', async ({
+  page,
+}) => {
+  const parts = [card('one'), { ...card('two'), column: 2 }, { ...card('three'), column: 1 }];
+  const spec = { columns: { count: 2, from: 1000 }, parts };
+  await show(page, spec, 1440);
+  const [one, two, three] = await boxes(page);
+  expect(two!.left).toBeGreaterThanOrEqual(one!.right);
+  expect(two!.top).toBeCloseTo(one!.top);
+  expect(three!.left).toBeCloseTo(one!.left);
+  await show(page, spec, 390);
+  const [first, second, third] = await boxes(page);
+  expect(second!.top).toBeGreaterThanOrEqual(first!.bottom);
+  expect(third!.top).toBeGreaterThanOrEqual(second!.bottom);
+  expect(second!.left).toBeCloseTo(first!.left);
+});
+
 test("a card's meta stands on the line of its heading, at its end (F-024-T08)", async ({
   page,
 }) => {

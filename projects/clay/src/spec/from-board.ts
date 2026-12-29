@@ -115,7 +115,23 @@ const kebab = (s: string) =>
 /** The item kinds that become parts; every other kind stays out of the spec (B-002). */
 const PART_KINDS: ReadonlySet<BoardItem['kind']> = new Set(['box', 'ellipse', 'group']);
 
-const readingOrder = (a: BoardItem, b: BoardItem) => a.y - b.y || a.x - b.x;
+/**
+ * Orders items into rows (F-003-T03): sort by top, start a new row when an item's top is lower
+ * than the row's first top by half the shorter height or more, then sort each row left to right.
+ */
+function readingOrder(items: readonly BoardItem[]): BoardItem[] {
+  const byTop = [...items].sort((a, b) => a.y - b.y || a.x - b.x);
+  const rows: BoardItem[][] = [];
+  for (const item of byTop) {
+    const row = rows.at(-1);
+    if (!row || item.y - row[0].y >= Math.min(row[0].h, item.h) / 2) {
+      rows.push([item]);
+    } else {
+      row.push(item);
+    }
+  }
+  return rows.flatMap((row) => row.sort((a, b) => a.x - b.x || a.y - b.y));
+}
 
 /** Writes a page spec from a board's boxes and groups: the nearest Bricks parts, proposals where none fits. */
 export function boardToSpec(board: BoardFile): BoardToSpecResult {
@@ -164,19 +180,17 @@ export function boardToSpec(board: BoardFile): BoardToSpecResult {
     return { id, part, proposed };
   };
 
-  const drawn = board.items.filter((i) => PART_KINDS.has(i.kind)).sort(readingOrder);
-  const parts = drawn
-    .filter((i) => !i.group)
-    .map((item): SpecPart => {
-      if (item.kind !== 'group') return box(item);
-      const id = uniqueId(item.id);
-      matches.push({ item: item.id, part: 'bx-card' });
-      const inside = drawn.filter((i) => i.group === item.id).map(box);
-      const inputs: Record<string, SpecValue> = {
-        label: item.label.trim() ? item.label : 'Group without a label',
-      };
-      return { id, part: 'bx-card', inputs, ...(inside.length ? { children: inside } : {}) };
-    });
+  const drawn = board.items.filter((i) => PART_KINDS.has(i.kind));
+  const parts = readingOrder(drawn.filter((i) => !i.group)).map((item): SpecPart => {
+    if (item.kind !== 'group') return box(item);
+    const id = uniqueId(item.id);
+    matches.push({ item: item.id, part: 'bx-card' });
+    const inside = readingOrder(drawn.filter((i) => i.group === item.id)).map(box);
+    const inputs: Record<string, SpecValue> = {
+      label: item.label.trim() ? item.label : 'Group without a label',
+    };
+    return { id, part: 'bx-card', inputs, ...(inside.length ? { children: inside } : {}) };
+  });
 
   const checked = validatePageSpec({
     version: 1,

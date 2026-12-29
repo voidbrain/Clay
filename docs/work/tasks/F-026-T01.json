@@ -4,9 +4,10 @@
   "parent": "F-026",
   "title": "Reconcile Harness 14.14.0 to 14.16.0",
   "goal": "Reconcile Harness 14.14.0 to 14.16.0",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "check:freshness names no harness release; the reconcile follows docs/agents/maintenance.md; CI passes"
+    "check:freshness names no harness release; the reconcile follows docs/agents/maintenance.md; CI passes",
+    "2026-12-29, implemented by later steps (records only, branch coding/f-026-t01-0534f4ea): main went from Harness 14.14.0 to 15.0.0 (F-023-T03, PR #104) and 16.0.1 (F-023-T05, PR #110), past 14.16.0. Each has its maintenance review; check:maintenance and check:rules pass on 3794c40. PR #111 only names this step; it reconciled no release. Left to check, with the template's release tags and gh, neither readable in the job's sandbox: check:freshness names no harness release (here it could not read the releases, so its silence proves nothing); node tools/check-harness.mjs --strict matches v16.0.1; the adapted pages carry the template diff from 14.14.0; CI of #104 and #110 is green"
   ],
   "dependsOn": [],
   "resources": [
@@ -27,11 +28,11 @@
     "Material scope growth or effort increase goes to the owner before adoption"
   ],
   "effort": {
-    "size": "medium",
-    "estimate": "2 h agent",
-    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-28",
-    "agentHours": 2
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Re-estimated 2026-12-29: only the checks against the template's tags and the CI runs remain. Not a measurement.",
+    "reviewed": "2026-12-29",
+    "agentHours": 0.25
   },
   "category": "docs",
   "prs": [
@@ -42,6 +43,10 @@
     {
       "pr": 111,
       "note": "built"
+    },
+    {
+      "pr": 112,
+      "note": "opened by NERV from coding/f-026-t01-0534f4ea"
     }
   ],
   "areas": [

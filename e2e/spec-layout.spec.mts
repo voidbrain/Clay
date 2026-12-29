@@ -4,6 +4,7 @@ import type { Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { serveMock } from '../projects/clay-app/cli/server.ts';
+import { closed } from './closed.mts';
 
 // Where a page spec's parts stand in a frame (F-024): only a browser lays them out.
 const ROOT = join(import.meta.dirname, '..', 'dist', 'clay-app', 'browser');
@@ -15,7 +16,7 @@ test.beforeAll(() => {
   folder = mkdtempSync(join(tmpdir(), 'clay-layout-'));
 });
 test.afterEach(async () => {
-  await new Promise<void>((done) => (server ? server.close(() => done()) : done()));
+  await closed(server);
   server = undefined;
 });
 test.afterAll(() => rmSync(folder, { recursive: true, force: true }));

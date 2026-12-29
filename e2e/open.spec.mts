@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { serveMock, type OpenOptions } from '../projects/clay-app/cli/server.ts';
 // @ts-expect-error: a plain .mjs harness helper without types
 import { axeReport, axeRoutes } from '../tools/axe-routes.mjs';
+import { closed } from './closed.mts';
 
 const ROOT = join(import.meta.dirname, '..', 'dist', 'clay-app', 'browser');
 const EXAMPLES = [
@@ -39,7 +40,7 @@ test.describe('two versions side by side (F-024-T04)', () => {
       sizes: SIZES,
     });
   });
-  test.afterAll(() => new Promise<void>((done) => server.close(() => done())));
+  test.afterAll(() => closed(server));
 
   test('shows each version at each size, with its name, in one theme and mode', async ({
     page,
@@ -82,7 +83,7 @@ for (const example of EXAMPLES) {
       };
       server = await serveMock(ROOT, options);
     });
-    test.afterAll(() => new Promise<void>((done) => server.close(() => done())));
+    test.afterAll(() => closed(server));
 
     test('shows the file once per size, in its theme and mode', async ({ page }) => {
       await opener(page, base)('/');

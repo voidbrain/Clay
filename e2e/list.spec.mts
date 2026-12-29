@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { FIRST_PAGE, serveMock } from '../projects/clay-app/cli/server.ts';
 // @ts-expect-error: a plain .mjs harness helper without types
 import { axeReport, axeRoutes } from '../tools/axe-routes.mjs';
+import { closed } from './closed.mts';
 
 // The first page (F-022-T01) over an invented solution: list, open, edit, back; then with nothing named.
 const ROOT = join(import.meta.dirname, '..', 'dist', 'clay-app', 'browser');
@@ -34,7 +35,7 @@ test.beforeEach(() =>
 );
 test.afterAll(async () => {
   server.closeAllConnections();
-  await new Promise<void>((done) => server.close(() => done()));
+  await closed(server);
   rmSync(folder, { recursive: true, force: true });
 });
 

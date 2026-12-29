@@ -8,6 +8,7 @@ import { solutionBoard } from '../projects/clay-app/cli/seed.ts';
 import { serveMock } from '../projects/clay-app/cli/server.ts';
 // @ts-expect-error: a plain .mjs harness helper without types
 import { axeReport, axeRoutes } from '../tools/axe-routes.mjs';
+import { closed } from './closed.mts';
 
 // F-002-T05: a board seeded from an invented solution opens in clay:open with its project cards, is axe clean, and an
 // edit the owner makes on the surface is written back to the file.
@@ -42,7 +43,7 @@ test.beforeAll(async () => {
   });
 });
 test.afterAll(async () => {
-  await new Promise<void>((done) => server.close(() => done()));
+  await closed(server);
   rmSync(folder, { recursive: true, force: true });
 });
 

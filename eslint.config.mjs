@@ -35,6 +35,7 @@ export default tseslint.config(
       'tools/check-harness.mjs',
       'tools/check-pr-record.mjs',
       'tools/check-private.mjs',
+      'tools/check-photos.mjs', // this project's own script, a plain Node tool like them
       'tools/ci-commands.mjs',
       'tools/convention-imports.mjs',
       'tools/check-rules.mjs',

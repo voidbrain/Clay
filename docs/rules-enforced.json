@@ -1,6 +1,7 @@
 {
   "version": 1,
-  "open": 7,
+  "open": 0,
+  "note": "Survey of 2026-12-29 (F-023-T04): the seven rules that were open got a check and its proof (check:work, check:conventions, check:photos, test:mcp, proved by projects/clay-mcp/test/rules.test.ts) or, where only a person can tell (a hand-built part, a missing Bricks part), the design reviewer of the pull request. NERV's tools/ui-own.mjs, which would check hand-built parts, is not in this repository's harness yet.",
   "rules": {
     "7b8824ee": {
       "rule": "`projects/clay/` is the library: the editor and pages, built from Bricks parts. ",
@@ -9,15 +10,14 @@
     },
     "1639bec9": {
       "rule": "**Bricks first**: a generic UI part (board surface, handles, snapping, any contr",
-      "by": "open",
-      "step": "F-023-T04",
-      "note": "NERV PR 3020 tools/ui-own.mjs (deny by default: any hand-built part, look or copied piece), moved to the Harness and required in every Angular project; conventions.uiRoles set in Clay"
+      "by": "judgement",
+      "who": "the design reviewer of the pull request"
     },
     "1ada5d8a": {
       "rule": "A page spec is JSON (`validatePageSpec`, version 1): Bricks parts by selector wi",
-      "by": "open",
-      "step": "F-023-T04",
-      "note": "Harness: validate every docs/design/**/*.page.json and *.board.json with Clay's validator"
+      "by": "check",
+      "check": "test:mcp",
+      "proof": "projects/clay-mcp/test/rules.test.ts"
     },
     "550bfe02": {
       "rule": "Boards and mocks are files in Git; agents change them only through validated ope",
@@ -25,27 +25,25 @@
       "who": "the independent reviewer of the pull request"
     },
     "a93ae0f8": {
-      "rule": "**A mock starts from a brief** ([docs/brief.md](docs/brief.md)), saved beside th",
+      "rule": "**A mock starts from a brief** ([docs/brief.md](docs/brief.md)), saved beside the mock in ",
       "by": "judgement",
       "who": "the independent reviewer of the pull request"
     },
     "b0b6f9be": {
       "rule": "Framework-free folders: `projects/clay/src/spec/` (the page spec and board file ",
-      "by": "open",
-      "step": "F-023-T04",
-      "note": "checked by eslint PURE_GLOBS and check:conventions pureDirs (ci.yml check); its proof is not named"
+      "by": "check",
+      "check": "check:conventions",
+      "proof": "projects/clay-mcp/test/rules.test.ts"
     },
     "07800d58": {
       "rule": "**A Clay component or page**: its file and spec first, exported from `projects/c",
-      "by": "open",
-      "step": "F-023-T04",
-      "note": "NERV PR 3020 tools/ui-own.mjs (deny by default: any hand-built part, look or copied piece), moved to the Harness and required in every Angular project; plus the selector-has-spec test of bricks"
+      "by": "judgement",
+      "who": "the design reviewer of the pull request"
     },
     "af3ab852": {
       "rule": "**A Bricks part Clay lacks**: a record in 🧱 Bricks first (Bricks first); the Cl",
-      "by": "open",
-      "step": "F-023-T04",
-      "note": "work-items.mjs check: a dependsOn of the form repo:STEP must exist (read-only lookup); the need itself stays with review"
+      "by": "judgement",
+      "who": "the design reviewer of the pull request"
     },
     "667a1f1c": {
       "rule": "**A UI component or view**: first search the solution's shared UI library, 🧱 Br",
@@ -55,16 +53,16 @@
       "like": "31e3ebe1"
     },
     "aa4dd149": {
-      "rule": "`docs/BACKLOG.md` is generated: edit the record and step sources in `docs/work/`",
-      "by": "open",
-      "step": "F-023-T04",
-      "note": "checked by npm run check:work; its proof is not named"
+      "rule": "`docs/BACKLOG.md` is generated: edit the record and step sources in `docs/work/`, ",
+      "by": "check",
+      "check": "check:work",
+      "proof": "projects/clay-mcp/test/rules.test.ts"
     },
     "9e191b1e": {
       "rule": "The owner's sketch photos stay private: read from outside the repository, never ",
-      "by": "open",
-      "step": "F-023-T04",
-      "note": "Harness: ship NERV tools/check-device-details.mjs to every project and extend it (coordinates, Wi-Fi names, tailnet names, photo files); refuse photo files outside a listed icons folder"
+      "by": "check",
+      "check": "check:photos",
+      "proof": "projects/clay-mcp/test/rules.test.ts"
     }
   }
 }

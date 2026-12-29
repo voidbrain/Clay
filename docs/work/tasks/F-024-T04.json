@@ -4,10 +4,11 @@
   "parent": "F-024",
   "title": "Two or three versions of a mock side by side",
   "goal": "The owner chooses between proposals on one page",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "clay:open takes two or three files, or one file at an earlier commit, and shows them beside each other at the same size, theme and mode, each with its name",
-    "Axe clean at 1440 and 390 px; failing tests first"
+    "Axe clean at 1440 and 390 px; failing tests first",
+    "2026-12-28, implemented on coding/f-024-t04-69fbc823: clay:open takes one to three files, or one file with --at <commit> (shown beside its current version); each version is a frame of the same app per size, in one theme and mode, with its name above it (a server answer per version at /clay/open.json?version=N; versions are not edited). Node tests in open.test.ts and versions.test.ts failed first, then passed; check:fast passes. Not run here (browser tests run in CI only): e2e/open.spec.mts's new side-by-side block, with its axe pass at 1440 and 390 px, and a look at the page"
   ],
   "dependsOn": [],
   "resources": [
@@ -25,13 +26,18 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h agent",
-    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-23",
-    "agentHours": 2
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement. Implemented 2026-12-28.",
+    "reviewed": "2026-12-28",
+    "agentHours": 0
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 96,
+      "note": "opened by NERV from coding/f-024-t04-69fbc823"
+    }
+  ],
   "areas": [
     "app"
   ]

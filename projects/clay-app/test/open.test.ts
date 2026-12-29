@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { parseOpenArgs } from '../cli/server.ts';
 
 const PAGE = 'examples/pages/relay-status.page.json';
+const PANEL = 'examples/pages/relay-panel.page.json';
 const error = (argv: string[]) => {
   const r = parseOpenArgs(argv);
   assert.equal(r.ok, false);
@@ -39,9 +40,39 @@ describe('parseOpenArgs', () => {
     );
   });
 
+  it('opens two or three files side by side, each with its name', () => {
+    const two = parseOpenArgs([PAGE, PANEL]);
+    assert.ok(two.ok);
+    assert.deepEqual(
+      two.options.versions.map((v) => v.label),
+      ['relay-status.page.json', 'relay-panel.page.json'],
+    );
+    assert.match(two.options.file, /relay-status\.page\.json$/);
+    const three = parseOpenArgs([PAGE, PANEL, 'examples/boards/relay-mesh.board.json']);
+    assert.ok(three.ok);
+    assert.equal(three.options.versions.length, 3);
+  });
+
+  it('opens one file at an earlier commit beside its current version', () => {
+    const r = parseOpenArgs([PAGE, '--at', 'HEAD']);
+    assert.ok(r.ok);
+    assert.deepEqual(
+      r.options.versions.map((v) => v.label),
+      ['relay-status.page.json at HEAD', 'relay-status.page.json'],
+    );
+    assert.equal(r.options.versions[0]!.at, 'HEAD');
+  });
+
+  it('refuses a version list it cannot show, saying why', () => {
+    assert.match(error([PAGE, PANEL, PAGE, PANEL]), /one to three files/);
+    assert.match(error([PAGE, PANEL, '--at', 'HEAD']), /--at works with one file/);
+    assert.match(error([PAGE, '--at', 'no-such-commit']), /not in the history/);
+    assert.match(error([PAGE, '--at', '--output']), /not in the history/);
+    assert.match(error([PAGE, '--at']), /needs a value/);
+  });
+
   it('refuses anything else, saying why', () => {
-    assert.match(error([]), /exactly one file/);
-    assert.match(error([PAGE, PAGE]), /exactly one file/);
+    assert.match(error([]), /one to three files/);
     assert.match(error(['README.md']), /not a \.page\.json or \.board\.json/);
     assert.match(error(['examples/pages/missing.page.json']), /no such file/);
     assert.match(error([PAGE, '--theme', 'neon']), /not a Bricks theme/);

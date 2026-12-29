@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { serveMock } from '../projects/clay-app/cli/server.ts';
 // @ts-expect-error: a plain .mjs harness helper without types
 import { axeReport, verdict } from '../tools/axe-routes.mjs';
+import { closed } from './closed.mts';
 
 // F-001-T06: the example spec opened in its brief's theme, then switched live to another; every frame follows the
 // switch without a reload, the file is not written, and the page and each frame are axe clean in each theme.
@@ -37,7 +38,7 @@ test.beforeAll(async () => {
     port: PORT,
   });
 });
-test.afterAll(() => new Promise<void>((done) => server.close(() => done())));
+test.afterAll(() => closed(server));
 
 test('the example spec in two themes, live, axe clean in each @axe', async ({ page }) => {
   const before = readFileSync(FILE, 'utf8');

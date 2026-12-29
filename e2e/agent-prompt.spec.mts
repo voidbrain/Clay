@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { serveMock } from '../projects/clay-app/cli/server.ts';
 // @ts-expect-error: a plain .mjs harness helper without types
 import { axeReport, axeRoutes } from '../tools/axe-routes.mjs';
+import { closed } from './closed.mts';
 
 // F-004-T03: the Claude prompt on the example page, with an invented change; no agent runs.
 const ROOT = join(import.meta.dirname, '..', 'dist', 'clay-app', 'browser');
@@ -23,7 +24,7 @@ test.describe('the Claude prompt', () => {
       sizes: [1440],
     });
   });
-  test.afterAll(() => new Promise<void>((done) => server.close(() => done())));
+  test.afterAll(() => closed(server));
 
   /** Opens the example, asks for a change and waits for it. */
   const ask = async (page: Page) => {

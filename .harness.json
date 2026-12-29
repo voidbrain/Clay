@@ -302,7 +302,11 @@
     ],
     "sourceDirs": [
       "projects"
-    ]
+    ],
+    "uiReconciled": {
+      "version": "15.0.0",
+      "total": 9
+    }
   },
   "coverage": {
     "summary": "coverage/clay/coverage-summary.json",

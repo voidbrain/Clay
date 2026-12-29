@@ -4,7 +4,7 @@ Current work ledger, reviewed 28 December 2026 against main `f34c21f`. #94, reco
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 45.75 h across 31 open steps of 10 features and 7 other records. Generated from the task files.
+**Remaining effort:** 45.25 h across 31 open steps of 10 features and 7 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -554,7 +554,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-003-T02 — A photo of a paper sketch becomes a board or a spec through a vision model, evaluated first (Implemented; verification pending).
 
@@ -569,8 +569,8 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-003-t02"></a>F-003-T02 — A photo of a paper sketch becomes a board or a spec through a vision model, evaluated first | 4 h | 0 h | 0 h | Implemented; verification pending | — | [F-003-T03](#f-003-t03) | bricks-adoption | [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded; [PR #50](https://github.com/voidbrain/Clay/pull/50) owner approval recorded 2026-12-21; [PR #62](https://github.com/voidbrain/Clay/pull/62) set ready after triage; [PR #64](https://github.com/voidbrain/Clay/pull/64) implemented; [PR #68](https://github.com/voidbrain/Clay/pull/68) closing sweep 2026-12-22; [PR #71](https://github.com/voidbrain/Clay/pull/71) no paper sketch: the photo condition removed |
-| 🟢 Small | <a id="f-003-t03"></a>F-003-T03 — Read a hand-drawn row as one row in boardToSpec, test first | — | 0 h | 0.5 h | Planned | [F-003-T02](#f-003-t02) | — | mocks-and-mcp | [PR #64](https://github.com/voidbrain/Clay/pull/64) recorded (follow-up) |
-| 🟢 Small | **Total** | 8 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 0.5 h | 1 of 3 completed | | | | |
+| 🟢 Small | <a id="f-003-t03"></a>F-003-T03 — Read a hand-drawn row as one row in boardToSpec, test first | — | 0 h | 0 h | Implemented; verification pending | [F-003-T02](#f-003-t02) | — | mocks-and-mcp | [PR #64](https://github.com/voidbrain/Clay/pull/64) recorded (follow-up); [PR #100](https://github.com/voidbrain/Clay/pull/100) built |
+| 🟢 Small | **Total** | 8 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 0 h | 1 of 3 completed | | | | |
 
 <details><summary>Done steps (1)</summary>
 
@@ -587,7 +587,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-003-T01: [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded · F-003-T02: [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded; [PR #50](https://github.com/voidbrain/Clay/pull/50) owner approval recorded 2026-12-21; [PR #62](https://github.com/voidbrain/Clay/pull/62) set ready after triage; [PR #64](https://github.com/voidbrain/Clay/pull/64) implemented; [PR #68](https://github.com/voidbrain/Clay/pull/68) closing sweep 2026-12-22; [PR #71](https://github.com/voidbrain/Clay/pull/71) no paper sketch: the photo condition removed · F-003-T03: [PR #64](https://github.com/voidbrain/Clay/pull/64) recorded (follow-up). — |
+| PR / evidence | Steps: F-003-T01: [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded · F-003-T02: [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded; [PR #50](https://github.com/voidbrain/Clay/pull/50) owner approval recorded 2026-12-21; [PR #62](https://github.com/voidbrain/Clay/pull/62) set ready after triage; [PR #64](https://github.com/voidbrain/Clay/pull/64) implemented; [PR #68](https://github.com/voidbrain/Clay/pull/68) closing sweep 2026-12-22; [PR #71](https://github.com/voidbrain/Clay/pull/71) no paper sketch: the photo condition removed · F-003-T03: [PR #64](https://github.com/voidbrain/Clay/pull/64) recorded (follow-up); [PR #100](https://github.com/voidbrain/Clay/pull/100) built. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |

@@ -10,15 +10,12 @@
     "tablist",
     "toolbar"
   ],
-  "total": 5,
+  "total": 4,
   "files": {
     "projects/clay-app/src/open.ts": {
       "figcaption": 1,
       "figure": 1,
       "iframe": 1,
-      "look": 1
-    },
-    "projects/clay-app/src/styles.css": {
       "look": 1
     }
   }

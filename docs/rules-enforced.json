@@ -66,6 +66,42 @@
       "by": "check",
       "check": "check:photos",
       "proof": "projects/clay-mcp/test/rules.test.ts"
+    },
+    "3cf68074": {
+      "rule": "Code: `projects/clay/` (`@voidbrain/clay`), public API `projects/clay/src/public",
+      "by": "text",
+      "why": "It says where the code is"
+    },
+    "fb615260": {
+      "rule": "Built from Bricks parts and tokens only (AGENTS.md, \"Bricks first\"); a missing p",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "6512ac0d": {
+      "rule": "From a drawing to parts (`src/spec/from-board.ts`, F-003-T01): the nearest part ",
+      "by": "check",
+      "check": "projects/clay/src/render/spec-renderer.spec.ts",
+      "proof": "projects/clay/src/render/spec-renderer.spec.ts"
+    },
+    "54c5350f": {
+      "rule": "Verify: `npm test`, `npm run typecheck`, `npm run build`; a new example or view ",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "bdc62edf": {
+      "rule": "Code: `tools/` (copied harness tools, byte-identical with the template: never ed",
+      "by": "text",
+      "why": "It says where the code is; the harness has the rule about a copied file, and check:rules refuses a changed one"
+    },
+    "ea3cc5d3": {
+      "rule": "Verify: `npm run check:fast`, `npm run check:freshness`.",
+      "by": "text",
+      "why": "It names the commands; CI runs them"
+    },
+    "d55a38e7": {
+      "rule": "Branch protection on `main` (owner setting): a PR is required and the `check` jo",
+      "by": "text",
+      "why": "The harness says it as \"Never: merge with a failing or pending check\", and check:switches refuses a main without its required check"
     }
   }
 }

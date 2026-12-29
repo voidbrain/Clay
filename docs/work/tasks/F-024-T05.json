@@ -4,12 +4,13 @@
   "parent": "F-024",
   "title": "Compare a mock with a built panel: a ready screenshot, or one element of the page",
   "goal": "The mock of a panel is compared with the real panel, also behind a sign-in",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "clay:compare also takes a folder of screenshots at the mock's sizes instead of --url, for a page behind a sign-in; Clay never takes or stores a password or token",
     "With --url, --selector takes only that element; F-001-T04's compare stays as it is without the new options",
     "Failing tests first",
-    "2026-12-28, implemented on branch coding/f-024-t05-47fd6456: --shots <folder> takes <width>.png per size (copied as the \"after\", a missing one is named and stops the run before anything changes; no password or token is read), --selector with --url screenshots that element only, both refused together or alone as parsed by parseCompareArgs; without the options the arguments and the capture are as before. Tested in capture.test.ts (failing commit first); the capture itself with a real browser is not run in a job, CI's browser tests do not cover the new options yet"
+    "2026-12-28, implemented on branch coding/f-024-t05-47fd6456: --shots <folder> takes <width>.png per size (copied as the \"after\", a missing one is named and stops the run before anything changes; no password or token is read), --selector with --url screenshots that element only, both refused together or alone as parsed by parseCompareArgs; without the options the arguments and the capture are as before. Tested in capture.test.ts (failing commit first); the capture itself with a real browser is not run in a job, CI's browser tests do not cover the new options yet",
+    "2026-12-29, closed on main e9bd202 (CI runs 52483145801 and 52483145737 green on this tree) by a reader who built none of it. Tried in a real browser: a missing screenshot is named and no folder is made, ready ones are copied as they are, --selector takes only that element (200 px wide), at 1440 and 390 px"
   ],
   "dependsOn": [],
   "resources": [
@@ -38,7 +39,7 @@
     "size": "medium",
     "estimate": "0 remaining",
     "basis": "Estimated 2026-12-23 at agent speed. Not a measurement. Implemented 2026-12-28.",
-    "reviewed": "2026-12-28",
+    "reviewed": "2026-12-29",
     "agentHours": 0
   },
   "category": "code",

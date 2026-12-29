@@ -19,10 +19,11 @@
   "id": "F-023-T07",
   "title": "Harness 18.0.1: procedure pages and findings have answers, heavy runs wait their turn",
   "goal": "Each instruction and each finding has an answer that a check asks for",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "check:rules, check:audits, check:work and check:fast pass here and in CI",
-    "Each finding of the newest audit has its outcome in docs/audits/outcomes.json"
+    "Each finding of the newest audit has its outcome in docs/audits/outcomes.json",
+    "2026-12-30, closed (derived closing, F-034-T02): #115 merged 2026-12-29, on green CI; validation automated"
   ],
   "resources": [
     ".harness.json",
@@ -36,7 +37,7 @@
     "estimate": "1 h agent",
     "basis": "Estimated 2026-12-29. Not a measurement.",
     "reviewed": "2026-12-29",
-    "agentHours": 1
+    "agentHours": 0
   },
   "prs": [
     {

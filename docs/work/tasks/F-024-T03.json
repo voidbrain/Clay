@@ -4,14 +4,15 @@
   "parent": "F-024",
   "title": "Approve an open mock: who, when and exactly which version",
   "goal": "An approval survives and names the version it was given for",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Defines a mock's version, the hash of its file, for F-024-T02 to use too",
     "Approve writes the owner's approval beside the mock with the day and a hash of the file; a later change of the mock shows it as not approved again",
     "An approval is refused with its reason and the file on disk stays as it was, with a test for each: a request from another origin, a body over a stated size, invalid data, a path outside the open mock's own files, a mock that changed since it was shown",
     "The result fits the mock field the consuming project's record already uses (picture, source, approved, by: feature-plans.md, Approved mocks); 𖣂 NERV's own approval in its page is nerv:F-175-T04, distinct",
     "Bricks parts only, usable by keyboard, axe clean; failing tests first",
-    "2026-12-28, implemented on coding/f-024-t03-b5b04154: a mock's version is mockVersion(), the sha-256 of its file (projects/clay-app/cli/approval.ts); POST /clay/approval.json writes <id>.approval.json beside the mock ({version, source, approved: day, by, hash}) and GET reports approved only while the hash is the file's now. Refusals, each tested with the files unchanged: another origin 403, body over 1000 bytes 413, invalid data 400, a file outside the list 404 (the path never comes from the body), a changed mock 409. The page shows the status and a Bricks button (bx-card, bx-button, bx-alert) on the sizes page. Tests: approval.test.ts, failing first in its own commit; check:fast passes. Left to check: the keyboard use and the axe pass of the new card in the browser, which run in CI only."
+    "2026-12-28, implemented on coding/f-024-t03-b5b04154: a mock's version is mockVersion(), the sha-256 of its file (projects/clay-app/cli/approval.ts); POST /clay/approval.json writes <id>.approval.json beside the mock ({version, source, approved: day, by, hash}) and GET reports approved only while the hash is the file's now. Refusals, each tested with the files unchanged: another origin 403, body over 1000 bytes 413, invalid data 400, a file outside the list 404 (the path never comes from the body), a changed mock 409. The page shows the status and a Bricks button (bx-card, bx-button, bx-alert) on the sizes page. Tests: approval.test.ts, failing first in its own commit; check:fast passes. Left to check: the keyboard use and the axe pass of the new card in the browser, which run in CI only.",
+    "2026-12-29, closed on main e9bd202 (CI runs 52483145801 and 52483145737 green on this tree) by a reader who built none of it. Tried in a browser on the installed copy: approved with the keyboard alone, shown with day and name; a changed mock reads as not approved; one changed after it was shown is refused with its reason; another origin gets 403"
   ],
   "dependsOn": [],
   "resources": [
@@ -38,16 +39,20 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "0.5 h remaining",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-23 at agent speed. Not a measurement. Implemented 2026-12-28; the browser check remains.",
-    "reviewed": "2026-12-28",
-    "agentHours": 0.5
+    "reviewed": "2026-12-29",
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
     {
       "pr": 95,
       "note": "opened by NERV from coding/f-024-t03-b5b04154"
+    },
+    {
+      "pr": 102,
+      "note": "closed"
     }
   ],
   "areas": [

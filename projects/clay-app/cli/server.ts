@@ -7,16 +7,37 @@
  * file instead of a file it serves the first page (F-022-T01, library.ts): `/` lists the files of the owner's folders
  * and `?file=<key>` names the one to open or save; only a listed file has a key.
  */
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server } from 'node:http';
-import { basename, extname, join, normalize, resolve } from 'node:path';
+import { basename, dirname, extname, join, normalize, resolve } from 'node:path';
 import { isMode, isThemeName, type Mode, type ThemeName } from '@voidbrain/bricks/themes';
 import { MAX_APPROVAL, approvalState, approveMock } from './approval.ts';
 import { editBoardFile } from './board-edit.ts';
 import { pathOf, readLibrary } from './library.ts';
 
-export interface OpenOptions {
+/** One version of a mock shown beside the others (F-024-T04): a file as it is, or at an earlier commit. */
+export interface Version {
+  label: string;
   file: string;
+  at?: string;
+}
+
+/** The version's text: the file now, or `git show <commit>:<file>` from the file's own folder. */
+export function readVersion(v: Version): string {
+  if (!v.at) return readFileSync(v.file, 'utf8');
+  return execFileSync('git', ['show', `${v.at}:./${basename(v.file)}`], {
+    cwd: dirname(v.file),
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+  });
+}
+
+export interface OpenOptions {
+  /** The first version's file: the one a single-file page saves to. */
+  file: string;
+  /** One to three versions, shown beside each other at the same size, theme and mode. */
+  versions: Version[];
   theme: ThemeName;
   mode: Mode;
   sizes: number[];
@@ -26,8 +47,10 @@ export interface OpenOptions {
 }
 
 /** What is served: the one file, or with `settings` the first page and the files it lists. */
-export type ServeOptions = Omit<OpenOptions, 'file'> &
+export type ServeOptions = Omit<OpenOptions, 'file' | 'versions'> &
   ({ file: string; settings?: never } | { file?: never; settings: string }) & {
+    /** Two or three versions of `file` side by side; none for the file alone. */
+    versions?: Version[];
     /** The installed copy's version, for the health answer (F-022-T02). */
     version?: string;
   };
@@ -38,12 +61,22 @@ export const FIRST_PAGE = {
   mode: 'dark',
   sizes: [1440, 390],
   port: 4310,
-} satisfies Omit<OpenOptions, 'file'>;
+} satisfies Omit<OpenOptions, 'file' | 'versions'>;
 
 export const USAGE =
-  'Usage: npm run clay:open (the first page), or npm run clay:open -- <path to a .page.json or .board.json> [--theme base|plain|eva|simple] [--mode light|dark] [--sizes 1440,390] [--port 4310]';
+  'Usage: npm run clay:open (the first page), or npm run clay:open -- <path to a .page.json or .board.json, up to three to compare> [--at <commit>: the one file as it was then, beside now] [--theme base|plain|eva|simple] [--mode light|dark] [--sizes 1440,390] [--port 4310]';
 
-const DEFAULTS = { theme: 'base', mode: 'light', sizes: '1440,390', port: '4310' };
+const DEFAULTS = { theme: 'base', mode: 'light', sizes: '1440,390', port: '4310', at: '' };
+
+/** Each file's name; a folder's name too where two files share one. */
+function labelsOf(files: string[]): string[] {
+  const names = files.map((f) => basename(f));
+  return files.map((f, i) =>
+    names.filter((n) => n === names[i]).length > 1
+      ? `${basename(dirname(f))}/${names[i]}`
+      : names[i]!,
+  );
+}
 
 /** The command line, checked: one existing spec or board file and known flag values; otherwise an error to print. */
 export function parseOpenArgs(
@@ -63,11 +96,33 @@ export function parseOpenArgs(
     if (value === undefined) return { ok: false, error: `${a} needs a value.` };
     flags[name] = value;
   }
-  if (files.length !== 1) return { ok: false, error: 'Give exactly one file to open.' };
-  const file = resolve(files[0]!);
-  if (!/\.(page|board)\.json$/.test(file))
-    return { ok: false, error: `${files[0]}: not a .page.json or .board.json file.` };
-  if (!existsSync(file)) return { ok: false, error: `${files[0]}: no such file.` };
+  if (files.length < 1 || files.length > 3)
+    return { ok: false, error: 'Give one to three files to open.' };
+  const at = flags['at']!;
+  if (at && files.length !== 1)
+    return {
+      ok: false,
+      error: '--at works with one file: it is shown beside its current version.',
+    };
+  const paths = files.map((f) => resolve(f));
+  for (const [i, file] of paths.entries()) {
+    if (!/\.(page|board)\.json$/.test(file))
+      return { ok: false, error: `${files[i]}: not a .page.json or .board.json file.` };
+    if (!existsSync(file)) return { ok: false, error: `${files[i]}: no such file.` };
+  }
+  const file = paths[0]!;
+  const labels = labelsOf(paths);
+  const versions: Version[] = paths.map((p, i) => ({ label: labels[i]!, file: p }));
+  if (at) {
+    const earlier: Version = { label: `${labels[0]} at ${at}`, file, at };
+    try {
+      if (at.startsWith('-')) throw new Error('not a commit');
+      readVersion(earlier);
+    } catch {
+      return { ok: false, error: `${files[0]} at ${at}: not in the history.` };
+    }
+    versions.unshift(earlier);
+  }
   const { theme, mode } = flags;
   if (!isThemeName(theme)) return { ok: false, error: `--theme ${theme}: not a Bricks theme.` };
   if (!isMode(mode)) return { ok: false, error: `--mode ${mode}: use light or dark.` };
@@ -80,7 +135,7 @@ export function parseOpenArgs(
   const port = Number(flags['port']);
   if (!Number.isInteger(port) || port < 1 || port > 65535)
     return { ok: false, error: `--port ${flags['port']}: not a port.` };
-  return { ok: true, options: { file, theme, mode, sizes, port } };
+  return { ok: true, options: { file, versions, theme, mode, sizes, port } };
 }
 
 const TYPES: Record<string, string> = {
@@ -230,6 +285,15 @@ export function serveMock(root: string, o: ServeOptions): Promise<Server> {
       open = pathOf(o.settings, url.searchParams.get('file') ?? '');
       if (!open) return void refuse(404, 'This file is not in the list of mocks and boards.');
     }
+    const versions = o.settings ? [] : (o.versions ?? []);
+    if (path === '/clay/open.json' && req.method === 'PUT' && versions.length > 1)
+      return void refuse(405, 'Versions shown side by side are not edited.');
+    // An approval is for one version: with several on the page nothing says which one.
+    if (path === '/clay/approval.json' && versions.length > 1)
+      return void refuse(
+        404,
+        'Versions shown side by side are not approved: open the one to approve.',
+      );
     if (path === '/clay/approval.json') {
       if (req.method === 'POST') {
         saving++;
@@ -270,21 +334,27 @@ export function serveMock(root: string, o: ServeOptions): Promise<Server> {
       return;
     }
     if (path === '/clay/open.json') {
+      const asked = url.searchParams.get('version') ?? '0';
+      const shown: Version | undefined =
+        versions.length > 1 ? versions[/^\d$/.test(asked) ? Number(asked) : -1] : undefined;
+      if (versions.length > 1 && !shown)
+        return void refuse(404, 'This version is not in the list.');
       let text: string;
       try {
-        text = readFileSync(open!, 'utf8');
+        text = shown ? readVersion(shown) : readFileSync(open!, 'utf8');
       } catch (e) {
         res.writeHead(404, { 'content-type': 'text/plain' }).end(String(e));
         return;
       }
-      const name = basename(open!);
+      const name = shown?.label ?? basename(open!);
       const body = {
         name,
-        kind: name.endsWith('.board.json') ? 'board' : 'page',
+        kind: (shown?.file ?? open!).endsWith('.board.json') ? 'board' : 'page',
         text,
         theme: o.theme,
         mode: o.mode,
         sizes: o.sizes,
+        versions: versions.map((v) => v.label),
       };
       json(body);
       return;

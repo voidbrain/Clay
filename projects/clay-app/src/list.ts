@@ -54,13 +54,11 @@ function fileRow(file: LibraryFile, group: string): TableRow {
   imports: [BxAlert, BxBadge, BxCard, BxDataTable, BxEmptyState, BxListRow],
   styles: `
     main {
-      display: grid;
-      gap: var(--bx-space-4);
       padding: var(--bx-space-4);
     }
   `,
   template: `
-    <main>
+    <main class="bx-stack bx-gap-4">
       <h1 class="bx-sr-only">Clay</h1>
       @if (stopped()) {
         <bx-alert tone="warn" announce="polite"

@@ -719,7 +719,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-026-t01"></a>F-026-T01 — Reconcile Harness 14.14.0 to 14.16.0 | — | 0 h | 2 h | Planned | maintenance | [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded |
+| 🟡 Medium | <a id="f-026-t01"></a>F-026-T01 — Reconcile Harness 14.14.0 to 14.16.0 | — | 0 h | 2 h | Planned | maintenance | [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #111](https://github.com/voidbrain/Clay/pull/111) built |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
 
 <details>
@@ -729,7 +729,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-026-T01: [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded. — |
+| PR / evidence | Steps: F-026-T01: [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #111](https://github.com/voidbrain/Clay/pull/111) built. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-28 |

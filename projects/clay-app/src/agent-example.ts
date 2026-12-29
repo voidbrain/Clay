@@ -12,9 +12,6 @@ import { applyThemeChoice } from '@voidbrain/bricks/themes';
   imports: [BxAlert, ClayAgentPrompt, ClaySpecRenderer],
   styles: `
     main {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--bx-space-4);
       padding: var(--bx-space-4);
     }
     h1,
@@ -28,7 +25,7 @@ import { applyThemeChoice } from '@voidbrain/bricks/themes';
     }
   `,
   template: `
-    <main>
+    <main class="bx-stack bx-gap-4">
       <h1>{{ name() }} and the agent prompt</h1>
       <p>An example: no agent runs here, the change is invented and the file is not written.</p>
       @if (failed()) {

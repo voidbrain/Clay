@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "15.0.0",
+  "version": "16.0.1",
   "stacks": [
     "core",
     "angular"
@@ -93,7 +93,10 @@
     "tools/check-private.mjs": "core/tools/check-private.mjs",
     "tools/rules-enforced.json": "core/tools/rules-enforced.json",
     "tools/harness-files.json": "core/tools/harness-files.json",
-    "tools/convention-imports.mjs": "angular/tools/convention-imports.mjs"
+    "tools/convention-imports.mjs": "angular/tools/convention-imports.mjs",
+    "tools/check-unused.mjs": "core/tools/check-unused.mjs",
+    "tools/left-processes.mjs": "core/tools/left-processes.mjs",
+    "tools/literal-colours.mjs": "angular/tools/literal-colours.mjs"
   },
   "forked": {},
   "freshness": {
@@ -304,9 +307,13 @@
       "projects"
     ],
     "uiReconciled": {
-      "version": "15.0.0",
-      "total": 9
-    }
+      "version": "16.0.1",
+      "total": 5,
+      "previous": 9
+    },
+    "literalColours": [
+      "projects/clay-app/cli/sketch-cases.ts"
+    ]
   },
   "coverage": {
     "summary": "coverage/clay/coverage-summary.json",
@@ -324,5 +331,8 @@
   "sourceSize": {
     "maxLines": 600,
     "exclude": []
+  },
+  "overlap": {
+    "index": "~/.coordinator-index/index.sqlite"
   }
 }

@@ -41,8 +41,6 @@ const picture = (shot: Shot, caption: string, alt: string): MockPicture => ({
   imports: [BxAlert, BxCard, BxMockCompare],
   styles: `
     main {
-      display: grid;
-      gap: var(--bx-space-4);
       padding: var(--bx-space-4);
     }
     h1 {
@@ -62,7 +60,7 @@ const picture = (shot: Shot, caption: string, alt: string): MockPicture => ({
     }
   `,
   template: `
-    <main>
+    <main class="bx-stack bx-gap-4">
       @if (failed(); as message) {
         <bx-alert tone="danger"
           ><p>{{ message }}</p></bx-alert

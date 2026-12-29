@@ -5,11 +5,16 @@
  */
 import { spawnSync } from 'node:child_process';
 import { basename, join } from 'node:path';
-import { captureCompare, COMPARE_USAGE, parseCompareArgs } from './capture.ts';
+import { captureCompare, checkPageSpec, COMPARE_USAGE, parseCompareArgs } from './capture.ts';
 
 const parsed = parseCompareArgs(process.argv.slice(2));
 if (!parsed.ok) {
   console.error(`${parsed.error}\n${COMPARE_USAGE}`);
+  process.exit(2);
+}
+const spec = checkPageSpec(parsed.options.file);
+if (!spec.ok) {
+  console.error(`${parsed.options.file}:\n${spec.errors.join('\n')}`);
   process.exit(2);
 }
 const workspace = join(import.meta.dirname, '..', '..', '..');

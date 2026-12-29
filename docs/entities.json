@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "read": "2026-12-29, written from what two or more pages import (harness 15.0.0, F-173)",
+  "entities": [
+    {
+      "id": "spec-spec",
+      "what": "What projects/clay/src/spec/spec.ts defines for the pages that share it",
+      "file": "projects/clay/src/spec/spec.ts",
+      "names": [
+        "PageSpec",
+        "SpecPart",
+        "SpecValue"
+      ]
+    },
+    {
+      "id": "spec-board",
+      "what": "What projects/clay/src/spec/board.ts defines for the pages that share it",
+      "file": "projects/clay/src/spec/board.ts",
+      "names": [
+        "BoardFile",
+        "BoardFileResult"
+      ]
+    },
+    {
+      "id": "cli-app-install",
+      "what": "What projects/clay-app/cli/app-install.ts defines for the pages that share it",
+      "file": "projects/clay-app/cli/app-install.ts",
+      "names": [
+        "AppOptions"
+      ]
+    },
+    {
+      "id": "src-approval",
+      "what": "What projects/clay-app/src/approval.ts defines for the pages that share it",
+      "file": "projects/clay-app/src/approval.ts",
+      "names": [
+        "ApprovalState"
+      ]
+    },
+    {
+      "id": "src-library",
+      "what": "What projects/clay-app/src/library.ts defines for the pages that share it",
+      "file": "projects/clay-app/src/library.ts",
+      "names": [
+        "Library",
+        "LibraryFile"
+      ]
+    },
+    {
+      "id": "src-server",
+      "what": "What projects/clay-mcp/src/server.ts defines for the pages that share it",
+      "file": "projects/clay-mcp/src/server.ts",
+      "names": [
+        "BoardFolder",
+        "SpecFolder"
+      ]
+    },
+    {
+      "id": "src-operations",
+      "what": "What projects/clay-mcp/src/operations.ts defines for the pages that share it",
+      "file": "projects/clay-mcp/src/operations.ts",
+      "names": [
+        "Args"
+      ]
+    }
+  ],
+  "allow": []
+}

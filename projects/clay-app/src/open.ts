@@ -45,9 +45,6 @@ interface Opened {
   styles: `
     /* No wider than the frame: a wide table scrolls in its own box, as on a built page. */
     main {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--bx-space-4);
       padding: var(--bx-space-4);
     }
     h1 {
@@ -82,7 +79,7 @@ interface Opened {
   `,
   template: `
     @if (failed(); as message) {
-      <main>
+      <main class="bx-stack bx-gap-4">
         <bx-alert tone="danger"
           ><p>{{ message }}</p></bx-alert
         >
@@ -90,7 +87,7 @@ interface Opened {
     }
     @if (opened(); as o) {
       @if (size) {
-        <main>
+        <main class="bx-stack bx-gap-4">
           @if (o.kind === 'board') {
             <!-- A new board for each reading of the file: one that kept a refused edit would go on showing it. -->
             @for (reading of [o]; track reading) {
@@ -107,7 +104,7 @@ interface Opened {
           }
         </main>
       } @else {
-        <main>
+        <main class="bx-stack bx-gap-4">
           @if (stopped()) {
             <bx-alert tone="warn" announce="polite"
               ><p>

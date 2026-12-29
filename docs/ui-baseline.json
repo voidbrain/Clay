@@ -10,19 +10,9 @@
     "tablist",
     "toolbar"
   ],
-  "total": 9,
+  "total": 5,
   "files": {
-    "projects/clay-app/src/agent-example.ts": {
-      "copy": 1
-    },
-    "projects/clay-app/src/compare.ts": {
-      "copy": 1
-    },
-    "projects/clay-app/src/list.ts": {
-      "copy": 1
-    },
     "projects/clay-app/src/open.ts": {
-      "copy": 1,
       "figcaption": 1,
       "figure": 1,
       "iframe": 1,

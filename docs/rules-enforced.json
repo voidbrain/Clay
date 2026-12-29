@@ -10,8 +10,9 @@
     },
     "1639bec9": {
       "rule": "**Bricks first**: a generic UI part (board surface, handles, snapping, any contr",
-      "by": "judgement",
-      "who": "the design reviewer of the pull request"
+      "by": "check",
+      "check": "check:conventions",
+      "proof": "projects/clay-mcp/test/rules.test.ts"
     },
     "1ada5d8a": {
       "rule": "A page spec is JSON (`validatePageSpec`, version 1): Bricks parts by selector wi",
@@ -37,13 +38,15 @@
     },
     "07800d58": {
       "rule": "**A Clay component or page**: its file and spec first, exported from `projects/c",
-      "by": "judgement",
-      "who": "the design reviewer of the pull request"
+      "by": "check",
+      "check": "check:conventions",
+      "proof": "projects/clay-mcp/test/rules.test.ts"
     },
     "af3ab852": {
       "rule": "**A Bricks part Clay lacks**: a record in 🧱 Bricks first (Bricks first); the Cl",
-      "by": "judgement",
-      "who": "the design reviewer of the pull request"
+      "by": "check",
+      "check": "check:conventions",
+      "proof": "projects/clay-mcp/test/rules.test.ts"
     },
     "667a1f1c": {
       "rule": "**A UI component or view**: first search the solution's shared UI library, 🧱 Br",

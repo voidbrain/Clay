@@ -14,7 +14,7 @@
       "check": "check:conventions",
       "proof": "projects/clay-mcp/test/rules.test.ts"
     },
-    "1ada5d8a": {
+    "591c0932": {
       "rule": "A page spec is JSON (`validatePageSpec`, version 1): Bricks parts by selector wi",
       "by": "check",
       "check": "test:mcp",

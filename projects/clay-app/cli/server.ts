@@ -15,6 +15,7 @@ import { isMode, isThemeName, type Mode, type ThemeName } from '@voidbrain/brick
 import { MAX_APPROVAL, approvalState, approveMock } from './approval.ts';
 import { editBoardFile } from './board-edit.ts';
 import { pathOf, readLibrary } from './library.ts';
+import { MAX_REMARK_REQUEST, addRemark, listRemarks } from './remarks.ts';
 
 /** One version of a mock shown beside the others (F-024-T04): a file as it is, or at an earlier commit. */
 export interface Version {
@@ -238,6 +239,31 @@ async function saveApproval(
   }
 }
 
+/** The owner's remark on a part of the open mock (F-024-T02): only from this server's own page, only for a part the mock has. */
+async function saveRemark(
+  req: IncomingMessage,
+  mock: string,
+  port: number,
+): Promise<[number, string]> {
+  const origin = req.headers.origin;
+  if (origin !== undefined && !ownOrigin(origin, port))
+    return [403, 'Only the Clay page writes remarks.'];
+  const text = await readBody(req, MAX_REMARK_REQUEST);
+  if (text === null) return [413, 'The remark is too large.'];
+  let request: unknown;
+  try {
+    request = JSON.parse(text);
+  } catch {
+    return [400, 'The request is not JSON.'];
+  }
+  try {
+    const r = addRemark(mock, request, 'owner');
+    return r.ok ? [204, ''] : [r.status, r.reason];
+  } catch (e) {
+    return [500, `The remark was not saved: ${(e as NodeJS.ErrnoException).code ?? String(e)}.`];
+  }
+}
+
 /** Serves the built app from `root`, the open file at /clay/open.json and the list at /clay/list.json. Resolves once it listens. */
 export function serveMock(root: string, o: ServeOptions): Promise<Server> {
   let lastUse = new Date();
@@ -281,7 +307,12 @@ export function serveMock(root: string, o: ServeOptions): Promise<Server> {
       return void res.writeHead(302, { location: '/?list' }).end();
     if (o.settings && path === '/clay/list.json') return void json(readLibrary(o.settings));
     let open = o.file;
-    if (o.settings && (path === '/clay/open.json' || path === '/clay/approval.json')) {
+    if (
+      o.settings &&
+      (path === '/clay/open.json' ||
+        path === '/clay/approval.json' ||
+        path === '/clay/remarks.json')
+    ) {
       open = pathOf(o.settings, url.searchParams.get('file') ?? '');
       if (!open) return void refuse(404, 'This file is not in the list of mocks and boards.');
     }
@@ -314,6 +345,33 @@ export function serveMock(root: string, o: ServeOptions): Promise<Server> {
       }
       try {
         return void json(approvalState(open!));
+      } catch (e) {
+        return void res.writeHead(404, { 'content-type': 'text/plain' }).end(String(e));
+      }
+    }
+    // A remark is for one mock: with several versions on the page nothing says which one.
+    if (path === '/clay/remarks.json' && versions.length > 1)
+      return void refuse(
+        404,
+        'Versions shown side by side take no remarks: open the one to remark.',
+      );
+    if (path === '/clay/remarks.json') {
+      if (req.method === 'POST') {
+        saving++;
+        void saveRemark(req, open!, o.port)
+          .catch((e: unknown): [number, string] => [500, `The remark was not saved: ${String(e)}.`])
+          .then(([status, message]) => {
+            saving--;
+            if (res.destroyed) return;
+            if (!req.complete) res.setHeader('connection', 'close');
+            res
+              .writeHead(status, { 'content-type': 'text/plain' })
+              .end(message, () => !req.complete && req.destroy());
+          });
+        return;
+      }
+      try {
+        return void json(listRemarks(open!));
       } catch (e) {
         return void res.writeHead(404, { 'content-type': 'text/plain' }).end(String(e));
       }

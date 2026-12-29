@@ -161,6 +161,7 @@ test('one install makes a copy that runs without the checkout, on demand and on 
     source: { checkout: repo, commit: FIRST },
     address: `http://127.0.0.1:${options.port}`,
     runs: 'on-demand',
+    build: 'projects/clay-app/cli/app-build.ts',
     data: 'elsewhere',
   });
   assert.deepEqual(Object.keys(app.what), ['en', 'it']);

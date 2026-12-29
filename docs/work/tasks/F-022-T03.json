@@ -4,11 +4,12 @@
   "parent": "F-022",
   "title": "A build file, so that NERV's Update button can build Clay's next version",
   "goal": "A build file, so that NERV's Update button can build Clay's next version",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "NERV's app contract (nerv:F-265-T02, docs/decisions/app-contract.md, \"Update\") runs `<node> <version folder>/<build file> <new folder> <commit>`: it builds that commit in a temporary folder, writes nothing in the checkout and leaves a version folder like the installer's; app.json names the file in `build`",
     "Until then the owner updates Clay with `npm run app -- install`",
-    "Tests first, with a scratch checkout; the installer and the build file share the copying"
+    "Tests first, with a scratch checkout; the installer and the build file share the copying",
+    "2026-12-28, implemented on coding/job-f-022-t03-a06fa888: projects/clay-app/cli/app-build.ts builds a full commit from `git archive` in a temporary folder (the checkout's node_modules by a link, a stand-in `npm run build:app` in the test) and leaves the installer's version folder; app-copy.ts holds the copying both share; app.json names the file in `build`. Not run by NERV's Update itself yet: a node_modules that differs at the commit is not reinstalled."
   ],
   "dependsOn": [
     "F-022-T02"
@@ -20,6 +21,15 @@
     "bounded-edit"
   ],
   "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "text": "Landed in a merge train",
+      "pr": 99,
+      "train": 101,
+      "commit": "75d0e09a8d456c39f65be0a299ead075145f68c5"
+    }
+  ],
   "validation": [
     "The checks in AGENTS.md, \"Checks before you finish\"; CI"
   ],
@@ -28,16 +38,22 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "1.5 h agent",
-    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-23",
-    "agentHours": 1.5
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement. Implemented 2026-12-28.",
+    "reviewed": "2026-12-28",
+    "agentHours": 0,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5
   },
   "category": "code",
   "prs": [
     {
       "pr": 82,
       "note": "recorded"
+    },
+    {
+      "pr": 99,
+      "note": "opened by NERV from coding/f-022-t03-a06fa888"
     }
   ],
   "areas": [

@@ -143,7 +143,7 @@ interface Opened {
                 [attr.aria-label]="'The versions at ' + width + ' px'"
               >
                 @for (name of names(); track $index; let col = $index) {
-                  <bx-card [heading]="names().length > 1 ? name : ''">
+                  <bx-card [heading]="names().length > 1 ? name + ' at ' + width + ' px' : ''">
                     <iframe
                       #view
                       (load)="paint(view)"

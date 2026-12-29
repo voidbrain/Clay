@@ -47,5 +47,8 @@
   ],
   "areas": [
     "app"
+  ],
+  "externalMet": [
+    "bricks:F-080-T01"
   ]
 }

@@ -25,6 +25,7 @@ export default tseslint.config(
       'playwright-report/**',
       'test-results/**',
       'coverage/**',
+      'tools/check-photos.mjs', // this project's own script, a plain Node tool like them
       // Copied harness tools stay byte-identical with the template: the list is .harness.json's own.
       ...COPIED_TOOLS,
     ],

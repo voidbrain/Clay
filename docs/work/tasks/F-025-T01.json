@@ -4,9 +4,10 @@
   "parent": "F-025",
   "title": "Move to Bricks 0.41.0: read its breaking changes, list its new parts, compare the examples",
   "goal": "Move to Bricks 0.41.0: read its breaking changes, list its new parts, compare the examples",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "package.json and the lock are on 0.41.0; render/registry.ts lists or leaves out each new part (registry.spec.ts); the Breaking entries of 0.39 to 0.41 are read and what touches Clay is done; the examples draw as before at 1440 and 390 px; CI passes"
+    "package.json and the lock are on 0.41.0; render/registry.ts lists or leaves out each new part (registry.spec.ts); the Breaking entries of 0.39 to 0.41 are read and what touches Clay is done; the examples draw as before at 1440 and 390 px; CI passes",
+    "2026-12-29, closed (derived closing, F-034-T02): #88 merged 2026-12-28 and #89 merged 2026-12-28, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -33,7 +34,7 @@
     "estimate": "2 h agent",
     "basis": "Estimated 2026-12-28 at agent speed. Not a measurement. 2026-12-28: done in about 0.5 h agent.",
     "reviewed": "2026-12-28",
-    "agentHours": 2
+    "agentHours": 0
   },
   "category": "code",
   "prs": [

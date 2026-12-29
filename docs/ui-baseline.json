@@ -10,11 +10,9 @@
     "tablist",
     "toolbar"
   ],
-  "total": 4,
+  "total": 2,
   "files": {
     "projects/clay-app/src/open.ts": {
-      "figcaption": 1,
-      "figure": 1,
       "iframe": 1,
       "look": 1
     }

@@ -49,7 +49,7 @@ test.describe('two versions side by side (F-024-T04)', () => {
     const frames = page.locator('iframe');
     await expect(frames).toHaveCount(SIZES.length * files.length);
     for (const name of ['relay-status.page.json', 'relay-panel.page.json']) {
-      await expect(page.getByRole('figure').getByText(name).first()).toBeVisible();
+      await expect(page.getByRole('region', { name: `${name} at ${SIZES[0]} px` })).toBeVisible();
     }
     for (const [i, frame] of (await frames.all()).entries()) {
       const box = await frame.boundingBox();

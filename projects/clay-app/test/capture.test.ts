@@ -3,7 +3,12 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, describe, it } from 'node:test';
-import { nextManifest, parseCompareArgs, type CompareManifest } from '../cli/capture.ts';
+import {
+  missingShots,
+  nextManifest,
+  parseCompareArgs,
+  type CompareManifest,
+} from '../cli/capture.ts';
 import { parseOpenArgs, serveMock } from '../cli/server.ts';
 
 const PAGE = 'examples/pages/relay-status.page.json';
@@ -32,6 +37,45 @@ describe('parseCompareArgs', () => {
       /a board has no built page/,
     );
     assert.match(error([PAGE, '--url', URL_, '--mode', 'auto']), /light or dark/);
+  });
+});
+
+describe('parseCompareArgs with --shots and --selector', () => {
+  it('takes a folder of screenshots instead of --url', () => {
+    const r = parseCompareArgs([PAGE, '--shots', 'my-shots']);
+    assert.ok(r.ok);
+    assert.equal(r.url, undefined);
+    assert.equal(r.shots, 'my-shots');
+    assert.equal(r.selector, undefined);
+  });
+
+  it('takes --selector with --url, and leaves compare as it was without the options', () => {
+    const r = parseCompareArgs([PAGE, '--url', URL_, '--selector', '#panel']);
+    assert.ok(r.ok);
+    assert.equal(r.selector, '#panel');
+    const plain = parseCompareArgs([PAGE, '--url', URL_]);
+    assert.ok(plain.ok);
+    assert.equal(plain.shots, undefined);
+    assert.equal(plain.selector, undefined);
+  });
+
+  it('refuses both sources, --selector without --url, and a missing value', () => {
+    assert.match(error([PAGE, '--url', URL_, '--shots', 'd']), /not both/);
+    assert.match(error([PAGE, '--shots', 'd', '--selector', '#a']), /--selector.*--url/);
+    assert.match(error([PAGE, '--shots']), /--shots/);
+    assert.match(error([PAGE, '--url', URL_, '--selector']), /--selector/);
+  });
+});
+
+describe('missingShots', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'clay-shots-'));
+  after(() => rmSync(dir, { recursive: true }));
+
+  it('names each width without a <width>.png in the folder', () => {
+    writeFileSync(join(dir, '1440.png'), 'png');
+    assert.deepEqual(missingShots(dir, [1440, 390]), ['390.png']);
+    writeFileSync(join(dir, '390.png'), 'png');
+    assert.deepEqual(missingShots(dir, [1440, 390]), []);
   });
 });
 

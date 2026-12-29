@@ -4,7 +4,6 @@
  * where they are; nothing here writes them. The shape is 🏗️ Blueprints' installer (blueprints:F-028-T01).
  */
 import {
-  cpSync,
   existsSync,
   lstatSync,
   mkdirSync,
@@ -20,21 +19,11 @@ import { createServer } from 'node:net';
 import { join, sep } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 
+import { copyVersion, PROGRAM } from './app-copy.ts';
 import { listedPaths } from './library.ts';
 
 export const APP_LABEL = 'com.voidbrain.clay';
 export const APP_PORT = 4310;
-
-/** What launchd starts, in a version folder. */
-const PROGRAM = 'projects/clay-app/cli/serve.ts';
-/** What it needs to run beside the built page: its sources, the file formats they check and Bricks' rules. */
-const PARTS = [
-  'projects/clay-app/package.json',
-  'projects/clay-app/cli',
-  'projects/clay/package.json',
-  'projects/clay/src/spec',
-  'node_modules/@voidbrain/bricks',
-];
 
 export type AppOptions = {
   /** The checkout the copy is made from. */
@@ -195,26 +184,7 @@ function isComplete(version: string): boolean {
 function copy({ repo, port }: AppOptions, folder: string, commit: string): void {
   const next = `${folder}.new`;
   removeCopy(next);
-  mkdirSync(next, { recursive: true });
-  const { version } = JSON.parse(readFileSync(join(repo, 'package.json'), 'utf8')) as {
-    version: string;
-  };
-  const app = {
-    contract: 1,
-    id: 'clay',
-    name: 'Clay',
-    icon: '🗿',
-    what: { en: 'Mocks and boards of your projects', it: 'Bozze e lavagne dei tuoi progetti' },
-    version: `${version}+${commit.slice(0, 7)}`,
-    source: { checkout: repo, commit },
-    address: `http://127.0.0.1:${port}`,
-    runs: 'on-demand',
-    data: 'elsewhere',
-  };
-  // First: it says whose folder this is if the copy is killed.
-  writeFileSync(join(next, 'app.json'), `${JSON.stringify(app, null, 2)}\n`);
-  for (const part of PARTS) cpSync(join(repo, part), join(next, part), { recursive: true });
-  cpSync(join(repo, 'dist/clay-app/browser'), join(next, 'page'), { recursive: true });
+  copyVersion(repo, next, { checkout: repo, commit, port });
   removeCopy(folder);
   renameSync(next, folder);
 }

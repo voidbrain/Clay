@@ -135,12 +135,12 @@ describe('from a board to Bricks parts (F-003-T01)', () => {
     if (!file.ok) throw new Error(file.errors.join('; '));
     const r = boardToSpec(file.file);
     if (!r.ok) throw new Error(r.errors.join('; '));
-    // The heading and the note stay out; the round button has no Bricks part yet, so it is proposed. The signal card,
-    // drawn right of the battery card with its top a little higher, comes first in reading order (F-003-T03).
+    // The heading and the note stay out; the round button has no Bricks part yet, so it is proposed. The battery and
+    // signal cards share a hand-drawn row, so battery-card comes first even though signal-card starts higher (F-003-T03).
     expect(r.spec.parts.map((p) => [p.id, p.part, 'proposed' in p])).toEqual([
       ['sync', 'bx-sync', true],
-      ['signal-card', 'bx-card', false],
       ['battery-card', 'bx-card', false],
+      ['signal-card', 'bx-card', false],
       ['flights-table', 'bx-data-table', false],
     ]);
     expect(r.proposals.map((p) => p.item)).toEqual(['sync']);
@@ -301,5 +301,39 @@ describe('from a board to Bricks parts (F-003-T01)', () => {
       },
     ]);
     expect(r.proposals).toEqual([]);
+  });
+
+  it('orders side-by-side boxes left to right when right is 12 px higher (F-003-T03)', () => {
+    const r = convert([
+      box('left', 'Left card', 200, 100, { x: 20, y: 112 }),
+      box('right', 'Right card', 200, 100, { x: 260, y: 100 }),
+    ]);
+    expect(r.spec.parts.map((p) => p.id)).toEqual(['left', 'right']);
+  });
+
+  it('keeps boxes one below the other in top-to-bottom order (F-003-T03)', () => {
+    const r = convert([
+      box('top', 'Top card', 200, 100, { x: 260, y: 0 }),
+      box('middle', 'Middle card', 200, 60, { x: 20, y: 30 }),
+      box('bottom', 'Bottom card', 200, 100, { x: 10, y: 160 }),
+    ]);
+    expect(r.spec.parts.map((p) => p.id)).toEqual(['top', 'middle', 'bottom']);
+  });
+
+  it('gives three stepped boxes one fixed order for any input order (F-003-T03)', () => {
+    const a = box('a', 'First card', 160, 100, { x: 380, y: 100 });
+    const b = box('b', 'Second card', 160, 100, { x: 200, y: 130 });
+    const c = box('c', 'Third card', 160, 100, { x: 20, y: 160 });
+    const orders = [
+      [a, b, c],
+      [a, c, b],
+      [b, a, c],
+      [b, c, a],
+      [c, a, b],
+      [c, b, a],
+    ];
+    for (const items of orders) {
+      expect(convert(items).spec.parts.map((p) => p.id)).toEqual(['b', 'a', 'c']);
+    }
   });
 });

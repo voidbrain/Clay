@@ -22,7 +22,8 @@ if (build.status !== 0) process.exit(build.status ?? 1);
 
 const o = parsed.options;
 const dir = join(workspace, '.clay', 'compare', basename(o.file, '.page.json'));
-await captureCompare(join(workspace, 'dist', 'clay-app', 'browser'), o, parsed.url, dir);
+const source = parsed.url ?? `screenshots in ${basename(parsed.shots ?? '')}`;
+await captureCompare(join(workspace, 'dist', 'clay-app', 'browser'), o, source, dir, parsed);
 console.log(
-  `Clay: ${basename(o.file)} beside ${parsed.url} at ${o.sizes.join(' and ')} px on http://127.0.0.1:${o.port}/?compare (screenshots in ${dir}; Ctrl-C stops it)`,
+  `Clay: ${basename(o.file)} beside ${source} at ${o.sizes.join(' and ')} px on http://127.0.0.1:${o.port}/?compare (screenshots in ${dir}; Ctrl-C stops it)`,
 );

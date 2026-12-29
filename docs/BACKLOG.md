@@ -4,7 +4,7 @@ Current work ledger, reviewed 28 December 2026 against main `f34c21f`. #94, reco
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 36.25 h across 27 open steps of 10 features and 7 other records. Generated from the task files.
+**Remaining effort:** 34.5 h across 27 open steps of 10 features and 7 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -81,7 +81,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-025-t01"></a>F-025-T01 — Move to Bricks 0.41.0: read its breaking changes, list its new parts, compare the examples | — | 0 h | 2 h | Implemented; verification pending | — | [B-002-T04](#b-002-t04), [F-002-T07](#f-002-t07), [F-008-T03](#f-008-t03), [F-012-T02](#f-012-t02) | bricks-adoption | [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #89](https://github.com/voidbrain/Clay/pull/89) recorded |
+| 🟡 Medium | <a id="f-025-t01"></a>F-025-T01 — Move to Bricks 0.41.0: read its breaking changes, list its new parts, compare the examples | — | 0 h | 2 h | Implemented; verification pending | — | [B-002-T04](#b-002-t04), [F-002-T07](#f-002-t07), [F-008-T03](#f-008-t03), [F-012-T02](#f-012-t02) | bricks-adoption | [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #89](https://github.com/voidbrain/Clay/pull/89) recorded; [PR #107](https://github.com/voidbrain/Clay/pull/107) opened by NERV from coding/f-025-t01-d4882cbc |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | | | |
 
 <details>
@@ -91,7 +91,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-025-T01: [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #89](https://github.com/voidbrain/Clay/pull/89) recorded. — |
+| PR / evidence | Steps: F-025-T01: [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #89](https://github.com/voidbrain/Clay/pull/89) recorded; [PR #107](https://github.com/voidbrain/Clay/pull/107) opened by NERV from coding/f-025-t01-d4882cbc. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-28 |
@@ -122,7 +122,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-005-t01"></a>B-005-T01 — Failing test first: the open board saves its edit as an operation, so two edits at once are both kept | — | 0 h | 0.25 h | Implemented; verification pending | — | [F-002-T09](#f-002-t09) | app | [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded; [PR #87](https://github.com/voidbrain/Clay/pull/87) recorded |
+| 🟢 Small | <a id="b-005-t01"></a>B-005-T01 — Failing test first: the open board saves its edit as an operation, so two edits at once are both kept | — | 0 h | 0.25 h | Implemented; verification pending | — | [F-002-T09](#f-002-t09) | app | [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded; [PR #87](https://github.com/voidbrain/Clay/pull/87) recorded; [PR #108](https://github.com/voidbrain/Clay/pull/108) opened by NERV from coding/b-005-t01-deada45f |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | | | |
 
 <details>
@@ -132,7 +132,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-005-T01: [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded; [PR #87](https://github.com/voidbrain/Clay/pull/87) recorded. — |
+| PR / evidence | Steps: B-005-T01: [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded; [PR #87](https://github.com/voidbrain/Clay/pull/87) recorded; [PR #108](https://github.com/voidbrain/Clay/pull/108) opened by NERV from coding/b-005-t01-deada45f. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
@@ -598,6 +598,47 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 ---
 
+### <a id="f-026"></a>[✨ F-026](#top)
+
+**Reconcile Harness 14.16.0**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-026-T01 — Reconcile Harness 14.14.0 to 14.16.0 (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | check:freshness on 2026-12-28: the project is on Harness 14.14.0, the template on 14.16.0 (21 copied files and AGENTS.md's source changed). |
+| **Reproduce** | npm run check:freshness |
+| **Check** | check:freshness names no harness release; the reconcile follows docs/agents/maintenance.md; CI passes |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-026-t01"></a>F-026-T01 — Reconcile Harness 14.14.0 to 14.16.0 | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #111](https://github.com/voidbrain/Clay/pull/111) built; [PR #112](https://github.com/voidbrain/Clay/pull/112) opened by NERV from coding/f-026-t01-0534f4ea; [PR #114](https://github.com/voidbrain/Clay/pull/114) the queue's records joined |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-026.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-026-T01: [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #111](https://github.com/voidbrain/Clay/pull/111) built; [PR #112](https://github.com/voidbrain/Clay/pull/112) opened by NERV from coding/f-026-t01-0534f4ea; [PR #114](https://github.com/voidbrain/Clay/pull/114) the queue's records joined. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-29 |
+
+</details>
+
+---
+
 ### <a id="f-004"></a>[✨ F-004](#top)
 
 **Prompts in Clay: one for Misato (NERV's assistant) and one for Claude (a coding agent), each changing the mock with the owner's approval**
@@ -619,7 +660,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-004-t03"></a>F-004-T03 — The Claude prompt runs a coding agent on the mock spec and shows the diff to approve | 4 h | 0 h | 0 h | Implemented; verification pending | — | — | app | [PR #69](https://github.com/voidbrain/Clay/pull/69) implemented |
-| 🟢 Small | <a id="f-004-t04"></a>F-004-T04 — MCP server: a dry run of operations on a mock or a board returns the result without writing it | 1 h | 0 h | 0 h | Implemented; verification pending | — | [F-004-T02](#f-004-t02) | app | [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded; [PR #87](https://github.com/voidbrain/Clay/pull/87) recorded |
+| 🟢 Small | <a id="f-004-t04"></a>F-004-T04 — MCP server: a dry run of operations on a mock or a board returns the result without writing it | 1 h | 0 h | 0 h | Implemented; verification pending | — | [F-004-T02](#f-004-t02) | app | [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded; [PR #87](https://github.com/voidbrain/Clay/pull/87) recorded; [PR #109](https://github.com/voidbrain/Clay/pull/109) opened by NERV from coding/f-004-t04-9df49a80 |
 | 🟡 Medium | <a id="f-004-t02"></a>F-004-T02 — The Misato prompt edits the open mock or board through the MCP operations | 4 h | 0 h | 3 h | Planned | [F-004-T04](#f-004-t04) | — | app | [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded; [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded; [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded |
 | 🟡 Medium | **Total** | 11 h | 0 h (0 of 4 steps recorded) | 3 h | 1 of 4 completed | | | | |
 
@@ -638,7 +679,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-004-T01: [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded; [PR #48](https://github.com/voidbrain/Clay/pull/48) closing sweep 2026-12-21 · F-004-T02: [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded; [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded; [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded · F-004-T03: [PR #69](https://github.com/voidbrain/Clay/pull/69) implemented · F-004-T04: [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded; [PR #87](https://github.com/voidbrain/Clay/pull/87) recorded. — |
+| PR / evidence | Steps: F-004-T01: [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded; [PR #48](https://github.com/voidbrain/Clay/pull/48) closing sweep 2026-12-21 · F-004-T02: [PR #25](https://github.com/voidbrain/Clay/pull/25) recorded; [PR #26](https://github.com/voidbrain/Clay/pull/26) recorded; [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded · F-004-T03: [PR #69](https://github.com/voidbrain/Clay/pull/69) implemented · F-004-T04: [PR #74](https://github.com/voidbrain/Clay/pull/74) recorded; [PR #87](https://github.com/voidbrain/Clay/pull/87) recorded; [PR #109](https://github.com/voidbrain/Clay/pull/109) opened by NERV from coding/f-004-t04-9df49a80. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |
@@ -694,47 +735,6 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Opened | 2026-12-13 |
 | Verification | Pending |
 | Reviewed | 2026-12-13 |
-
-</details>
-
----
-
-### <a id="f-026"></a>[✨ F-026](#top)
-
-**Reconcile Harness 14.16.0**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-026-T01 — Reconcile Harness 14.14.0 to 14.16.0 (Planned).
-
-| | |
-|---|---|
-| **Issue** | check:freshness on 2026-12-28: the project is on Harness 14.14.0, the template on 14.16.0 (21 copied files and AGENTS.md's source changed). |
-| **Reproduce** | npm run check:freshness |
-| **Check** | check:freshness names no harness release; the reconcile follows docs/agents/maintenance.md; CI passes |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-026-t01"></a>F-026-T01 — Reconcile Harness 14.14.0 to 14.16.0 | — | 0 h | 2 h | Planned | maintenance | [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #111](https://github.com/voidbrain/Clay/pull/111) built |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-026.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-026-T01: [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #111](https://github.com/voidbrain/Clay/pull/111) built. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-28 |
-| Verification | Pending |
-| Reviewed | 2026-12-28 |
 
 </details>
 

@@ -4,11 +4,12 @@
   "parent": "F-024",
   "title": "Compare a mock with a built panel: a ready screenshot, or one element of the page",
   "goal": "The mock of a panel is compared with the real panel, also behind a sign-in",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "clay:compare also takes a folder of screenshots at the mock's sizes instead of --url, for a page behind a sign-in; Clay never takes or stores a password or token",
     "With --url, --selector takes only that element; F-001-T04's compare stays as it is without the new options",
-    "Failing tests first"
+    "Failing tests first",
+    "2026-12-28, implemented on branch coding/f-024-t05-47fd6456: --shots <folder> takes <width>.png per size (copied as the \"after\", a missing one is named and stops the run before anything changes; no password or token is read), --selector with --url screenshots that element only, both refused together or alone as parsed by parseCompareArgs; without the options the arguments and the capture are as before. Tested in capture.test.ts (failing commit first); the capture itself with a real browser is not run in a job, CI's browser tests do not cover the new options yet"
   ],
   "dependsOn": [],
   "resources": [
@@ -26,13 +27,18 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "1.5 h agent",
-    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-23",
-    "agentHours": 1.5
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement. Implemented 2026-12-28.",
+    "reviewed": "2026-12-28",
+    "agentHours": 0
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 97,
+      "note": "opened by NERV from coding/f-024-t05-47fd6456"
+    }
+  ],
   "areas": [
     "app"
   ]

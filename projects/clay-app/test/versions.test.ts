@@ -52,4 +52,18 @@ describe('versions of a mock side by side (F-024-T04)', () => {
     assert.equal((await fetch(`${base}/clay/open.json?version=2`)).status, 404);
     assert.equal((await fetch(`${base}/clay/open.json?version=x`)).status, 404);
   });
+
+  it('neither approves nor says approved while versions stand side by side', async () => {
+    const answers = await Promise.all([
+      fetch(`${base}/clay/approval.json`),
+      fetch(`${base}/clay/approval.json`, {
+        method: 'POST',
+        body: JSON.stringify({ version: '0'.repeat(64) }),
+      }),
+    ]);
+    assert.deepEqual(
+      answers.map((r) => r.status),
+      [404, 404],
+    );
+  });
 });

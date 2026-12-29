@@ -12,6 +12,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server } from 'node:http';
 import { basename, dirname, extname, join, normalize, resolve } from 'node:path';
 import { isMode, isThemeName, type Mode, type ThemeName } from '@voidbrain/bricks/themes';
+import { MAX_APPROVAL, approvalState, approveMock } from './approval.ts';
 import { editBoardFile } from './board-edit.ts';
 import { pathOf, readLibrary } from './library.ts';
 
@@ -152,13 +153,13 @@ const COMPARE_FILE = /^\/clay\/compare(\.json|\/(mock|before|after)-\d+\.png)$/;
 const MAX_EDIT = 1_000_000;
 
 /** The request's body, or null when it is over the cap (reading stops there) or the upload failed or was aborted. */
-function readBody(req: IncomingMessage): Promise<string | null> {
+function readBody(req: IncomingMessage, max = MAX_EDIT): Promise<string | null> {
   return new Promise((done) => {
     const chunks: Buffer[] = [];
     let size = 0;
     req.on('data', (c: Buffer) => {
       size += c.length;
-      if (size <= MAX_EDIT) chunks.push(c);
+      if (size <= max) chunks.push(c);
       else {
         req.removeAllListeners('data');
         req.pause();
@@ -212,6 +213,31 @@ async function saveBoard(
   }
 }
 
+/** The owner's approval of the open mock (F-024-T03): only from this server's own page, only for the version it showed. */
+async function saveApproval(
+  req: IncomingMessage,
+  mock: string,
+  port: number,
+): Promise<[number, string]> {
+  const origin = req.headers.origin;
+  if (origin !== undefined && !ownOrigin(origin, port))
+    return [403, 'Only the Clay page approves.'];
+  const text = await readBody(req, MAX_APPROVAL);
+  if (text === null) return [413, 'The request is too large.'];
+  let request: unknown;
+  try {
+    request = JSON.parse(text);
+  } catch {
+    return [400, 'The request is not JSON.'];
+  }
+  try {
+    const r = approveMock(mock, request, 'owner');
+    return r.ok ? [204, ''] : [r.status, r.reason];
+  } catch (e) {
+    return [500, `The approval was not saved: ${(e as NodeJS.ErrnoException).code ?? String(e)}.`];
+  }
+}
+
 /** Serves the built app from `root`, the open file at /clay/open.json and the list at /clay/list.json. Resolves once it listens. */
 export function serveMock(root: string, o: ServeOptions): Promise<Server> {
   let lastUse = new Date();
@@ -255,13 +281,43 @@ export function serveMock(root: string, o: ServeOptions): Promise<Server> {
       return void res.writeHead(302, { location: '/?list' }).end();
     if (o.settings && path === '/clay/list.json') return void json(readLibrary(o.settings));
     let open = o.file;
-    if (o.settings && path === '/clay/open.json') {
+    if (o.settings && (path === '/clay/open.json' || path === '/clay/approval.json')) {
       open = pathOf(o.settings, url.searchParams.get('file') ?? '');
       if (!open) return void refuse(404, 'This file is not in the list of mocks and boards.');
     }
     const versions = o.settings ? [] : (o.versions ?? []);
     if (path === '/clay/open.json' && req.method === 'PUT' && versions.length > 1)
       return void refuse(405, 'Versions shown side by side are not edited.');
+    // An approval is for one version: with several on the page nothing says which one.
+    if (path === '/clay/approval.json' && versions.length > 1)
+      return void refuse(
+        404,
+        'Versions shown side by side are not approved: open the one to approve.',
+      );
+    if (path === '/clay/approval.json') {
+      if (req.method === 'POST') {
+        saving++;
+        void saveApproval(req, open!, o.port)
+          .catch((e: unknown): [number, string] => [
+            500,
+            `The approval was not saved: ${String(e)}.`,
+          ])
+          .then(([status, message]) => {
+            saving--;
+            if (res.destroyed) return;
+            if (!req.complete) res.setHeader('connection', 'close');
+            res
+              .writeHead(status, { 'content-type': 'text/plain' })
+              .end(message, () => !req.complete && req.destroy());
+          });
+        return;
+      }
+      try {
+        return void json(approvalState(open!));
+      } catch (e) {
+        return void res.writeHead(404, { 'content-type': 'text/plain' }).end(String(e));
+      }
+    }
     if (path === '/clay/open.json' && req.method === 'PUT') {
       saving++;
       void saveBoard(req, open!, o.port)

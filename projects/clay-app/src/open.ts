@@ -18,7 +18,7 @@ import {
 import { DomSanitizer } from '@angular/platform-browser';
 import { ClayBoard, ClaySpecRenderer } from '@voidbrain/clay';
 import type { BoardOp } from '@voidbrain/bricks/contract';
-import { BxAlert, BxCard, BxThemeSwitch } from '@voidbrain/bricks/components';
+import { BxAlert, BxButton, BxCard, BxThemeSwitch } from '@voidbrain/bricks/components';
 import {
   THEME_ATTRIBUTE,
   applyThemeChoice,
@@ -26,6 +26,7 @@ import {
   type ThemeChoice,
 } from '@voidbrain/bricks/themes';
 import { clayStopped } from './in-use';
+import type { ApprovalState } from './approval';
 
 interface Opened {
   name: string;
@@ -40,7 +41,7 @@ interface Opened {
 
 @Component({
   selector: 'clay-open',
-  imports: [BxAlert, BxCard, BxThemeSwitch, ClayBoard, ClaySpecRenderer],
+  imports: [BxAlert, BxButton, BxCard, BxThemeSwitch, ClayBoard, ClaySpecRenderer],
   styles: `
     /* No wider than the frame: a wide table scrolls in its own box, as on a built page. */
     main {
@@ -123,6 +124,25 @@ interface Opened {
             another theme; the file is not changed. Reload to see the file's latest edit.
           </p>
           <bx-theme-switch [(choice)]="choice" [target]="doc.body" idPrefix="clay-theme" />
+          @if (approval(); as a) {
+            <bx-card heading="Approval">
+              <p role="status">
+                @if (a.approved) {
+                  Approved by {{ a.by }} on {{ a.day }}, for exactly this version.
+                } @else {
+                  Not approved: no approval was given for this version.
+                }
+              </p>
+              @if (!a.approved) {
+                <bx-button (pressed)="approve(a.version)">Approve this version</bx-button>
+              }
+              @if (refused()) {
+                <bx-alert tone="danger" announce="polite"
+                  ><p>{{ refused() }}</p></bx-alert
+                >
+              }
+            </bx-card>
+          }
           @for (width of o.sizes; track $index; let row = $index) {
             <bx-card [heading]="width + ' px'">
               <!-- The versions at the same width, theme and mode, each with its name; the row scrolls in its own box. -->
@@ -175,6 +195,9 @@ export class ClayOpen {
   private sending = false;
   protected readonly opened = signal<Opened | null>(null);
   protected readonly failed = signal('');
+  /** The mock's version as shown and whether it is approved (F-024-T03); none until read. */
+  protected readonly approval = signal<ApprovalState | null>(null);
+  protected readonly refused = signal('');
   /** The switch's choice: the brief's theme and mode until the owner picks another. */
   protected readonly choice = signal<Required<ThemeChoice>>(themeChoice({}));
   private readonly frames = viewChildren<ElementRef<HTMLIFrameElement>>('view');
@@ -197,6 +220,7 @@ export class ClayOpen {
           applyThemeChoice(this.doc.body, { theme: o.theme, mode: o.mode });
         this.doc.title = this.size ? `${o.name} at ${this.size} px` : `${o.name} in Clay`;
         this.opened.set(o);
+        return this.size ? undefined : this.readApproval().catch(() => undefined);
       })
       .catch((e: Error) =>
         this.failed.set(
@@ -212,6 +236,32 @@ export class ClayOpen {
       const choice = this.choice();
       for (const f of this.frames()) this.paint(f.nativeElement, choice);
     });
+  }
+
+  private get approvalSource() {
+    return this.source.replace('open.json', 'approval.json');
+  }
+
+  private async readApproval() {
+    const r = await fetch(this.approvalSource);
+    if (r.ok) this.approval.set((await r.json()) as ApprovalState);
+  }
+
+  /** Approves the version the page was shown; a refusal is shown with its reason and the mock stays as it was. */
+  protected async approve(version: string) {
+    this.refused.set('');
+    try {
+      const r = await fetch(this.approvalSource, {
+        method: 'POST',
+        body: JSON.stringify({ version }),
+      });
+      if (!r.ok) this.refused.set(`Not approved: ${await r.text()}`);
+    } catch {
+      this.refused.set(
+        'Not approved: Clay has stopped. Open it again from NERV and try once more.',
+      );
+    }
+    await this.readApproval().catch(() => undefined);
   }
 
   private async read(): Promise<Opened> {

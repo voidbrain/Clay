@@ -9,7 +9,8 @@
     "Split from F-004-T02 on 2026-12-22 (its acceptance of 2026-12-15, docs/design/prompts.md): 𖣂 NERV needs the dry run before the prompt exists",
     "The page-spec operations and edit_board take a dry run: validated as a real call, they return the resulting spec or board and the file stays byte-identical; a refused operation gives the same reason as a real call",
     "Failing tests first for a valid and a refused operation on a page spec and on a board",
-    "2026-12-26, implemented on branch coding/f-004-t04-48ce03a3: every tool that writes takes dryRun: true (the page-spec operations with create_spec, edit_board, and create_board too, so a dry run never writes on any tool); it returns what the real call returns, or the same refusal, and the file stays byte-identical; a dryRun that is not true or false is refused. Failing tests committed first in projects/clay-mcp/test/. Not tried from NERV: its side is NERV's record"
+    "2026-12-26, implemented on branch coding/f-004-t04-48ce03a3: every tool that writes takes dryRun: true (the page-spec operations with create_spec, edit_board, and create_board too, so a dry run never writes on any tool); it returns what the real call returns, or the same refusal, and the file stays byte-identical; a dryRun that is not true or false is refused. Failing tests committed first in projects/clay-mcp/test/. Not tried from NERV: its side is NERV's record",
+    "2026-12-29, checked on main (PRs 74 and 87): dryRun in projects/clay-mcp/src/operations.ts:23 and server.ts:77-193 (write skipped, non-boolean refused, unknown argument refused); tests in test/server.test.ts:169-229 and test/boards.test.ts:196-224 cover a valid and a refused operation on a page spec and a board, with the file unchanged. Branch coding/job-f-004-t04-9df49a80. Nothing is left to check."
   ],
   "dependsOn": [
     "F-001-T03",
@@ -56,6 +57,10 @@
     {
       "pr": 87,
       "note": "recorded"
+    },
+    {
+      "pr": 109,
+      "note": "opened by NERV from coding/f-004-t04-9df49a80"
     }
   ]
 }

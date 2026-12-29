@@ -64,13 +64,6 @@ interface Opened {
       gap: var(--bx-space-4);
       overflow-x: auto;
     }
-    figure {
-      margin: 0;
-    }
-    figcaption {
-      margin-block-end: var(--bx-space-2);
-      font-weight: 600;
-    }
     iframe {
       display: block;
       block-size: 80vh;
@@ -150,10 +143,7 @@ interface Opened {
                 [attr.aria-label]="'The versions at ' + width + ' px'"
               >
                 @for (name of names(); track $index; let col = $index) {
-                  <figure>
-                    @if (names().length > 1) {
-                      <figcaption>{{ name }}</figcaption>
-                    }
+                  <bx-card [heading]="names().length > 1 ? name + ' at ' + width + ' px' : ''">
                     <iframe
                       #view
                       (load)="paint(view)"
@@ -161,7 +151,7 @@ interface Opened {
                       [title]="name + ' at ' + width + ' px'"
                       [style.inline-size.px]="width"
                     ></iframe>
-                  </figure>
+                  </bx-card>
                 }
               </div>
             </bx-card>

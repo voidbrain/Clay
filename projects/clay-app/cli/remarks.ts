@@ -8,6 +8,7 @@ import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import type { Remark, RemarksState } from '../src/remarks.ts';
 import { VERSION, mockVersion } from './approval.ts';
+import { besideMock } from './beside.ts';
 
 /** The largest remark request a page sends: a part id, a version and MAX_TEXT characters, with room for escapes. */
 export const MAX_REMARK_REQUEST = 4_000;
@@ -16,9 +17,6 @@ export const MAX_TEXT = 1_000;
 
 export type RemarkResult = { ok: true } | { ok: false; status: 400 | 404; reason: string };
 export type AnswerResult = { ok: true; remark: Remark } | { ok: false; reason: string };
-
-/** The file that holds a mock's remarks, beside it: a page and a board of one name have each their own. */
-export const remarksPath = (mock: string): string => mock.replace(/\.json$/, '.remarks.json');
 
 /** The mock's parts: those of a page (at any depth), the items of a board with the words the owner knows them by. */
 function partsOf(mockText: string): RemarksState['parts'] {
@@ -51,7 +49,7 @@ const isRemark = (r: unknown): r is Remark =>
 
 /** The saved remarks. A file that is not one throws: taken as empty, the next save would write over it. */
 function readSaved(mock: string): Remark[] {
-  const path = remarksPath(mock);
+  const path = besideMock(mock, 'remarks');
   if (!existsSync(path)) return [];
   let remarks: unknown;
   try {
@@ -66,7 +64,7 @@ function readSaved(mock: string): Remark[] {
 
 /** Writes through a temporary file and a rename, so a reader never sees half a file. */
 function save(mock: string, remarks: Remark[]) {
-  const path = remarksPath(mock);
+  const path = besideMock(mock, 'remarks');
   const record = { version: 1, source: basename(mock), remarks };
   writeFileSync(`${path}.tmp`, `${JSON.stringify(record, null, 2)}\n`);
   renameSync(`${path}.tmp`, path);

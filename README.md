@@ -35,6 +35,8 @@ Other MCP clients take the same command and arguments as a stdio server. Without
 
 `npm run clay:open` builds the mock viewer (`projects/clay-app/`) and serves one page spec (`.page.json`) or board (`.board.json`) from any path, another project's repository included, in the theme, mode and sizes the mock's [brief](docs/brief.md) names. The page shows the file once per size, each in a frame of that width; reload it to see the file's latest edit. An edit you make on a board is applied to the file as it is then, so it keeps what an agent or another frame changed since. Its Theme, Mode and Accent switch (🧱 Bricks' `bx-theme-switch`) shows the page and every frame in another Bricks theme live; the brief's theme stays the default and the file is never written. Ctrl-C stops it.
 
+**Approve this version** saves your approval beside the mock, in `<id>.page.approval.json` or `<id>.board.approval.json`: the day and the version on the page. If the mock changed since you opened it, the approval is refused until you reload and see the new version; a later change shows the mock as not approved again. An approval saved earlier as `<id>.approval.json` still counts for the mock it names, until you approve a new version; Clay never changes that file.
+
 Under **Remarks** you pick a part and write what you think of it, at most 1000 characters. Remarks are kept beside the mock, in `<id>.page.remarks.json` or `<id>.board.remarks.json`, never in the mock itself; each names the part, the version you were shown, its author and its day. An agent reads and answers them through the MCP server. A remark whose part is gone from the mock stays in the list and says so. Versions shown side by side take no remarks.
 
 ```bash

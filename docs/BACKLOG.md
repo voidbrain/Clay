@@ -4,7 +4,7 @@ Current work ledger, reviewed 28 December 2026 against main `f34c21f`. #94, reco
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 24.25 h across 17 open steps of 8 features and 4 other records. Generated from the task files.
+**Remaining effort:** 24.25 h across 18 open steps of 8 features and 4 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -183,7 +183,8 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-024-t02"></a>F-024-T02 — The owner writes a remark on a part of an open mock, kept beside the mock's file | — | 0 h | 0 h | Implemented; verification pending | app | [PR #103](https://github.com/voidbrain/Clay/pull/103) opened by NERV from coding/f-024-t02-ea985456 |
-| 🟢 Small | **Total** | 0.25 h (1 of 11 steps) | 0 h (0 of 11 steps recorded) | 0 h | 10 of 11 completed | | |
+| 🟢 Small | <a id="f-024-t12"></a>F-024-T12 — An approval is for the version on the page, and a page and a board each have their own | — | 0 h | 0 h | Implemented; verification pending | app | [PR #122](https://github.com/voidbrain/Clay/pull/122) built |
+| 🟢 Small | **Total** | 0.25 h (1 of 12 steps) | 0 h (0 of 12 steps recorded) | 0 h | 10 of 12 completed | | |
 
 <details><summary>Done steps (10)</summary>
 
@@ -209,7 +210,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-024-T01: [PR #80](https://github.com/voidbrain/Clay/pull/80) recorded · F-024-T02: [PR #103](https://github.com/voidbrain/Clay/pull/103) opened by NERV from coding/f-024-t02-ea985456 · F-024-T03: [PR #95](https://github.com/voidbrain/Clay/pull/95) opened by NERV from coding/f-024-t03-b5b04154; [PR #102](https://github.com/voidbrain/Clay/pull/102) closed · F-024-T04: [PR #96](https://github.com/voidbrain/Clay/pull/96) opened by NERV from coding/f-024-t04-69fbc823; [PR #121](https://github.com/voidbrain/Clay/pull/121) read on main · F-024-T05: [PR #97](https://github.com/voidbrain/Clay/pull/97) opened by NERV from coding/f-024-t05-47fd6456; [PR #102](https://github.com/voidbrain/Clay/pull/102) closed · F-024-T06: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T07: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T08: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T09: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T10: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T11: [PR #98](https://github.com/voidbrain/Clay/pull/98) opened by NERV from coding/f-024-t11-7da24040; [PR #102](https://github.com/voidbrain/Clay/pull/102) closed. — |
+| PR / evidence | Steps: F-024-T01: [PR #80](https://github.com/voidbrain/Clay/pull/80) recorded · F-024-T02: [PR #103](https://github.com/voidbrain/Clay/pull/103) opened by NERV from coding/f-024-t02-ea985456 · F-024-T03: [PR #95](https://github.com/voidbrain/Clay/pull/95) opened by NERV from coding/f-024-t03-b5b04154; [PR #102](https://github.com/voidbrain/Clay/pull/102) closed · F-024-T04: [PR #96](https://github.com/voidbrain/Clay/pull/96) opened by NERV from coding/f-024-t04-69fbc823; [PR #121](https://github.com/voidbrain/Clay/pull/121) read on main · F-024-T05: [PR #97](https://github.com/voidbrain/Clay/pull/97) opened by NERV from coding/f-024-t05-47fd6456; [PR #102](https://github.com/voidbrain/Clay/pull/102) closed · F-024-T06: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T07: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T08: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T09: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T10: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T11: [PR #98](https://github.com/voidbrain/Clay/pull/98) opened by NERV from coding/f-024-t11-7da24040; [PR #102](https://github.com/voidbrain/Clay/pull/102) closed · F-024-T12: [PR #122](https://github.com/voidbrain/Clay/pull/122) built. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |

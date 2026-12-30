@@ -445,7 +445,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-013-t01"></a>B-013-T01 — Failing test first, then use the photo's orientation, after one run that shows what the model gets | — | 0 h | 1 h | Planned | bricks-adoption | [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded |
+| 🟢 Small | <a id="b-013-t01"></a>B-013-T01 — Failing test first, then use the photo's orientation, after one run that shows what the model gets | — | 0 h | 1 h | Planned | bricks-adoption | [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #118](https://github.com/voidbrain/Clay/pull/118) built |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
 
 <details>
@@ -455,7 +455,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-013-T01: [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded. — |
+| PR / evidence | Steps: B-013-T01: [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #118](https://github.com/voidbrain/Clay/pull/118) built. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-28 |

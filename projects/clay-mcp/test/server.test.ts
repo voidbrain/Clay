@@ -252,6 +252,7 @@ describe('dry run of page spec operations (F-004-T04)', () => {
         'remove_part',
         'create_board',
         'edit_board',
+        'answer_remark',
       ],
     );
   });
@@ -308,6 +309,8 @@ describe('MCP over stdio (F-001-T03)', () => {
             'read_board',
             'create_board',
             'edit_board',
+            'list_remarks',
+            'answer_remark',
           ],
         );
         send({

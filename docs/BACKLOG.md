@@ -472,9 +472,9 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-014-T01 — Update domutils in the lock (Planned).
+💻 **→** Next: B-014-T01 — Update domutils in the lock (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -486,7 +486,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-014-t01"></a>B-014-T01 — Update domutils in the lock | — | 0 h | 0.25 h | Planned | maintenance | [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded |
+| 🟢 Small | <a id="b-014-t01"></a>B-014-T01 — Update domutils in the lock | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #119](https://github.com/voidbrain/Clay/pull/119) built |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
 
 <details>
@@ -496,7 +496,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-014-T01: [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded. — |
+| PR / evidence | Steps: B-014-T01: [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #119](https://github.com/voidbrain/Clay/pull/119) built. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-28 |

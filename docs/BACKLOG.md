@@ -566,10 +566,10 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
-|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-016-t01"></a>B-016-T01 — Three small gaps of the audit of 2026-12-28 | — | 0 h | 0.5 h | Planned | maintenance |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-016-t01"></a>B-016-T01 — Three small gaps of the audit of 2026-12-28 | — | 0 h | 0.5 h | Planned | maintenance | [PR #117](https://github.com/voidbrain/Clay/pull/117) the lists and the comparison |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -578,7 +578,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: B-016-T01: [PR #117](https://github.com/voidbrain/Clay/pull/117) the lists and the comparison. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-29 |

@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, describe, it } from 'node:test';
 import {
+  checkPageSpec,
   missingShots,
   nextManifest,
   parseCompareArgs,
@@ -64,6 +66,59 @@ describe('parseCompareArgs with --shots and --selector', () => {
     assert.match(error([PAGE, '--shots', 'd', '--selector', '#a']), /--selector.*--url/);
     assert.match(error([PAGE, '--shots']), /--shots/);
     assert.match(error([PAGE, '--url', URL_, '--selector']), /--selector/);
+  });
+});
+
+describe('checkPageSpec', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'clay-spec-'));
+  after(() => rmSync(dir, { recursive: true, force: true }));
+
+  it('accepts a valid page spec and rejects a missing, malformed or invalid one', () => {
+    const valid = join(dir, 'orders.page.json');
+    writeFileSync(
+      valid,
+      JSON.stringify({
+        version: 1,
+        kind: 'page',
+        id: 'orders',
+        title: 'Orders',
+        parts: [{ id: 'a', part: 'bx-badge', text: 'New' }],
+      }),
+    );
+    assert.equal(checkPageSpec(valid).ok, true);
+
+    const missing = checkPageSpec(join(dir, 'missing.page.json'));
+    assert.equal(missing.ok, false);
+    if (!missing.ok) assert.match(missing.errors.join('\n'), /ENOENT/);
+
+    const badJson = join(dir, 'bad.page.json');
+    writeFileSync(badJson, '{"version":1,');
+    assert.deepEqual(checkPageSpec(badJson), { ok: false, errors: ['file: not valid JSON'] });
+
+    const invalid = join(dir, 'invalid.page.json');
+    writeFileSync(invalid, '{"version":2}');
+    const checked = checkPageSpec(invalid);
+    assert.equal(checked.ok, false);
+    if (!checked.ok) assert.ok(checked.errors.includes('version: must be 1'));
+  });
+
+  it('stops compare with exit 2 before the build on a bad spec', () => {
+    const cases: [string, string | null, RegExp][] = [
+      ['gone.page.json', null, /no such file/],
+      ['broken.page.json', '{"version":1,', /not valid JSON/],
+      ['wrong.page.json', '{"version":2}', /version: must be 1/],
+    ];
+    for (const [name, content, pattern] of cases) {
+      const file = join(dir, name);
+      if (content !== null) writeFileSync(file, content);
+      const run = spawnSync(
+        process.execPath,
+        ['projects/clay-app/cli/compare.ts', file, '--url', URL_],
+        { encoding: 'utf8', timeout: 10000 },
+      );
+      assert.equal(run.status, 2);
+      assert.match(run.stderr, pattern);
+    }
   });
 });
 

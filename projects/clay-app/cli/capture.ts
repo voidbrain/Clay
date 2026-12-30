@@ -15,6 +15,7 @@ import {
 } from 'node:fs';
 import { basename, join } from 'node:path';
 import { chromium } from '@playwright/test';
+import { validatePageSpec } from '../../clay/src/spec/spec.ts';
 import { parseOpenArgs, serveMock, type OpenOptions } from './server.ts';
 
 export const COMPARE_USAGE =
@@ -85,6 +86,23 @@ export function parseCompareArgs(
   if (!parsed.options.file.endsWith('.page.json'))
     return { ok: false, error: 'Compare takes a .page.json: a board has no built page.' };
   return { ok: true, options: parsed.options, url, shots, selector };
+}
+
+/** Checks a page spec file before building clay-app: readable JSON that passes validatePageSpec. */
+export function checkPageSpec(file: string) {
+  let text: string;
+  try {
+    text = readFileSync(file, 'utf8');
+  } catch (e) {
+    return { ok: false as const, errors: [`file: ${(e as Error).message}`] };
+  }
+  let value: unknown;
+  try {
+    value = JSON.parse(text);
+  } catch {
+    return { ok: false as const, errors: ['file: not valid JSON'] };
+  }
+  return validatePageSpec(value);
 }
 
 /** The <width>.png files a screenshot folder lacks for the sizes. */

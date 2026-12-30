@@ -22,7 +22,8 @@
   "status": "planned",
   "acceptance": [
     "Mismatched ids are not listed as readable; an invalid spec is not compared; maintenance runs on Node 24; failing tests first.",
-    "Finding C10 of docs/audits/2026-12-28-full.md."
+    "Finding C10 of docs/audits/2026-12-28-full.md.",
+    "2026-12-30: the lists and the comparison are repaired. Test: projects/clay-mcp/test/server.test.ts, projects/clay-app/test/capture.test.ts. Left: Node 24 in maintenance.yml, a file copied from the harness, comes with its next version."
   ],
   "resources": [
     ".harness.json",
@@ -37,5 +38,11 @@
     "basis": "Estimated 2026-12-29. Not a measurement.",
     "reviewed": "2026-12-29",
     "agentHours": 0.5
-  }
+  },
+  "prs": [
+    {
+      "pr": 117,
+      "note": "the lists and the comparison"
+    }
+  ]
 }

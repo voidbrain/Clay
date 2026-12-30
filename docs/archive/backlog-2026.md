@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 0 | 2 |
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 2 | 6 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 3 | 4 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 12 | 1 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
@@ -858,6 +858,224 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-12-25 |
 | Verification | 2026-12-28, by a reader who did not build it, on main f34c21f: with Bricks 0.41.0 the renderer's specs pass and draw both parts; every part of Blueprints' wiring-and-top-view pages at 1440 and 390 px is in the registry. |
 | Reviewed | 2026-12-25 |
+
+</details>
+
+---
+
+## Closed 2026-12-30
+
+### B-005
+
+**Two edits of an open board at once: the last save drops the other one**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. Test: e2e/board-together.spec.mts, projects/clay-app/test/board-edit.test.ts. B-005-T01: e2e/board-together.spec.mts:46, :54 and :61 (two size frames, the page and edit_board, an item that is gone) and projects/clay-app/test/board-edit.test.ts:39 and :49, green in main run 52655648865 (d2ff18a1).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-22 in chat: "clay board is only for human, in nerv will be too + agent chat to work together?". A person draws in `clay:open` while an agent edits the same file through the MCP server, and the last save silently drops the other's edit. The same happens between two size frames of one page (audit 2026-12-20, A3 and AUD-P1). |
+| **Reproduce** | Read from the code, not run: open a board with `npm run clay:open`, change it with `edit_board`, then move a box in the page. The page saves its whole copy, loaded before the agent's edit, and the agent's edit is gone from the file. |
+| **Check** | B-005-T01: two edits at once, from two frames or from the page and the MCP server, are both in the file; an edit that no longer applies is refused with its reason. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. Test: e2e/board-together.spec.mts, projects/clay-app/test/board-edit.test.ts. B-005-T01: e2e/board-together.spec.mts:46, :54 and :61 (two size frames, the page and edit_board, an item that is gone) and projects/clay-app/test/board-edit.test.ts:39 and :49, green in main run 52655648865 (d2ff18a1). 2026-12-28: The audit found this by running it (finding C6): after an agent's edit_board the page's next save removes the agent's item, and two saves that end out of order leave the older one. 2026-12-22: opened at the coordinator's request. AUD-P1 offered three options; B-005-T01 takes a fourth, sending the operation instead of the whole board, because it keeps both edits where the others keep one or lock a frame. The owner has not chosen among them. The live view is F-002-T09. 2026-12-26: built on branch `coding/b-005-t01-28487f13`. PR #82, which the batch named for this step, is F-022-T02's and did not change how a board is saved. The page sends one operation per edit; its server and `edit_board` both write through `projects/clay-app/cli/board-edit.ts`, which applies the edit again when the file changed after it was read. Between that last look and the rename there is no lock, so a write by the other process in that instant is still lost. An item or link added in the page gets a random end to its id, because two open copies of a board number their new items alike. Test: `projects/clay-app/test/board-together.test.ts`, `projects/clay-mcp/test/boards.test.ts`, `projects/clay/src/board/clay-board.spec.ts` and `e2e/board-together.spec.mts`, committed before the fix; `projects/clay-app/test/board-edit.test.ts` with it. The Node tests failed before the fix and pass with it. The browser tests and `clay-board.spec.ts` have not run yet: the job's sandbox starts no browser and blocks `ng`, so CI runs them first. 2026-12-29: checked on main, PR #74 and #87 merged. Operation sent, applied to the file as it is, retried when the file changed, refused with its reason: `projects/clay-app/cli/board-edit.ts:19-44`, tested in `projects/clay-app/test/board-together.test.ts` (keeps both edits; refuses an item that is gone; refuses a whole board) and `projects/clay-mcp/test/boards.test.ts`. The failing-first browser tests are in `e2e/board-together.spec.mts` (two size frames; page plus `edit_board`; gone item shown as saved). Still to check: that the browser tests and `clay-board.spec.ts` pass in CI, which this job cannot run or read; the step stays implemented until a person confirms that run.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-26 |
+
+</details>
+
+---
+
+### B-011
+
+**A drawn box without a label, or named after a part Bricks has, becomes a wrong spec**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. Test: projects/clay/src/spec/from-board.spec.ts, projects/clay/src/render/registry.spec.ts. B-011-T01: projects/clay/src/spec/from-board.spec.ts:239-290 and projects/clay/src/render/registry.spec.ts:107, green in main run 52655648865 (d2ff18a1).
+
+| | |
+|---|---|
+| **Issue** | boardToSpec (projects/clay/src/spec/from-board.ts) looks at five Bricks parts only. A box labelled Calendar, Button, Tabs, Toggle or Avatar becomes a proposed part named bx-calendar, bx-button and so on, with a Bricks record proposal, although Bricks 0.38.0 has these parts and render/registry.ts draws them since F-024-T06. A box without a label becomes a proposal for a part named after its id; a small one (up to 120 x 40) matches a badge with an empty text, the spec is refused, and the whole board gives no spec. clay:sketch writes boxes without a label when the drawing has none. |
+| **Reproduce** | Probe on 2928c49 (audit of 2026-12-28, findings C1 and C2): boardToSpec on a board with one 200 x 100 box labelled Calendar gives the part bx-calendar, proposed, and a proposal; on a board with a 60 x 30 box labelled "" beside a table it gives ok: false, parts[0].text: must be 1 to 2000 characters. |
+| **Check** | No proposal names a part the Bricks in use has; a box without a label never stops the other boxes from becoming parts, and gets a stated treatment without a proposal; failing tests first |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. Test: projects/clay/src/spec/from-board.spec.ts, projects/clay/src/render/registry.spec.ts. B-011-T01: projects/clay/src/spec/from-board.spec.ts:239-290 and projects/clay/src/render/registry.spec.ts:107, green in main run 52655648865 (d2ff18a1). 2026-12-28: opened; first step B-011-T01. 2026-12-28: B-011-T01 implemented ([#91](https://github.com/voidbrain/clay/pull/91)), failing tests first. A box or ellipse without a label becomes a `bx-card` labelled "Box without a label (w × h)", a group "Group without a label"; neither is proposed. A box named after a part Bricks has keeps that part, shown as a proposed box because the drawing does not give its inputs, with no Bricks proposal. Bricks ships no list of its parts for plain Node, so `spec/bricks-parts.ts` names them and `registry.spec.ts` holds it equal to the registry.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### B-012
+
+**add_part answers a missing or wrong part with an internal error**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. Test: projects/clay-mcp/test/server.test.ts. B-012-T01: projects/clay-mcp/test/server.test.ts:166: a missing or malformed part is refused and the file stays, green in main run 52655648865 (d2ff18a1).
+
+| | |
+|---|---|
+| **Issue** | A part that is missing or null, or whose children are a number, ends in an internal error (-32603) of the MCP server (projects/clay-mcp/src/operations.ts) instead of a refusal with its reason. The file stays as it was. The same audit found that the server leaves out an argument it does not know and answers the call as done, so a misspelt dryRun writes the file. PR #87 repairs that part for every tool, before the dry run reaches main. |
+| **Reproduce** | Probe of the audit of 2026-12-28 (finding C4) on 2928c49: add_part without part, with part: null and with children: 5 each throw a TypeError that the server answers as -32603. |
+| **Check** | add_part refuses a part that is missing, null or of the wrong shape with the reason, and the file stays as it was; failing tests first, on page specs. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. Test: projects/clay-mcp/test/server.test.ts. B-012-T01: projects/clay-mcp/test/server.test.ts:166: a missing or malformed part is refused and the file stays, green in main run 52655648865 (d2ff18a1). 2026-12-28: opened; first step B-012-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### B-015
+
+**A drawn box without a label shows as an empty card**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. Test: projects/clay/src/render/spec-renderer.spec.ts. B-015-T01: projects/clay/src/render/spec-renderer.spec.ts:358 asks for the words once as the card's own text, green in main run 52655648865 (d2ff18a1); seen at 1280 and 390 px by its builder (#92).
+
+| | |
+|---|---|
+| **Issue** | boardToSpec gives a box or ellipse without a label a bx-card whose label is "Box without a label (60 × 30)" (B-011-T01). A card's label is only its accessible name: a screen reader says it, and a sighted reader sees an empty card. |
+| **Reproduce** | Turn a board with one box without a label into a page spec and render it: the card has no visible text. |
+| **Check** | The words "Box without a label (w × h)" are visible in the card, and a screen reader hears them once; failing tests first; seen at 1280 and 390 px. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. Test: projects/clay/src/render/spec-renderer.spec.ts. B-015-T01: projects/clay/src/render/spec-renderer.spec.ts:358 asks for the words once as the card's own text, green in main run 52655648865 (d2ff18a1); seen at 1280 and 390 px by its builder (#92). 2026-12-28: opened; first step B-015-T01. 2026-12-28: B-015-T01 implemented ([#92](https://github.com/voidbrain/clay/pull/92)), failing tests first. The words are now the text of the card and no longer its label, so every reader gets them once; the card is no named region any more. Seen at 1280 and 390 px. Left as it is: a group and a box that becomes a card by its own label ("Detail panel") still have their name only for a screen reader.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### F-025
+
+**Move Clay to Bricks 0.41.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. F-025-T01: package.json and the lock are on 0.41.0; registry.spec.ts:95 and :136; the examples were compared before and after at 1440 and 390 px in two themes (#89: the pages are the same pixel for pixel); green in main run 52655648865 (d2ff18a1).
+
+| | |
+|---|---|
+| **Issue** | Clay is on @voidbrain/bricks 0.38.0; npm has 0.41.0, of 2026-12-23. Four planned steps wait for what it brings: the board's image item (F-002-T07, B-002-T04), the Blueprint theme's report and drawing styles (F-008-T03) and ui-roles.json (F-012-T02). No step moves Clay there. |
+| **Reproduce** | npm view @voidbrain/bricks version gives 0.41.0; package.json asks for ^0.38.0, which stays below 0.39 |
+| **Check** | package.json and the lock are on 0.41.0; render/registry.ts lists or leaves out each new part (registry.spec.ts); the Breaking entries of 0.39 to 0.41 are read and what touches Clay is done; the examples draw as before at 1440 and 390 px; CI passes |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. F-025-T01: package.json and the lock are on 0.41.0; registry.spec.ts:95 and :136; the examples were compared before and after at 1440 and 390 px in two themes (#89: the pages are the same pixel for pixel); green in main run 52655648865 (d2ff18a1). 2026-12-28: opened; first step F-025-T01. 2026-12-28 (F-025-T01, implemented): - Only `@voidbrain/bricks` changed in package.json and the lock, and the version the library asks for in projects/clay/package.json. The claim was refused because the step was `planned`, so none is held. - Breaking entries of 0.39 to 0.41: all four are in 0.41.0 (`bx-river` `pastBy`, `allLines` and Zoom, `bx-landing-board` `queues`). Clay sets none of them; it only lists the two parts. - New parts: `bx-landing-board` and `bx-timeline-ticks` are drawn; `bx-dock` is left out, because its panels are templates. `bx-code-view` and `bx-model-viewer` have entry points of their own, which the registry does not cover, as with the terminal. - What touched Clay: a board's colour `legend` and `look` are new. Clay passed neither on, so naming one colour dropped the others; `clay-board` now shows and keeps both, and sends the `legend` operation as it is. The description of `edit_board` does not name `legend` or `remove` yet. - Examples at 1440 and 390 px, Base light and Simple dark, before and after: the pages and the boards at 390 px are the same pixel for pixel; the boards at 1440 px differ in at most 89 pixels by 2 of 255 levels, at button corners. - The mock app's first load grows from 858 kB to 1.02 MB (185 to 221 kB compressed). 2026-12-29 (F-025-T01, verified on main, PR #88 merged): package.json:83, projects/clay/package.json:14 and package-lock.json (resolved 0.41.0) are on 0.41.0; render/registry.ts lists `bx-landing-board` (line 138) and `bx-timeline-ticks` (line 170) and leaves out `bx-dock` with its reason (line 191); the Breaking entries and the examples comparison are recorded above; CI passed on the merged PR. Nothing is left to check.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### F-026
+
+**Reconcile Harness 14.16.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. F-026-T01: .harness.json carries 18.0.1, the newest release; check:maintenance and check:freshness name no harness release today; green in main run 52655648865 (d2ff18a1).
+
+| | |
+|---|---|
+| **Issue** | check:freshness on 2026-12-28: the project is on Harness 14.14.0, the template on 14.16.0 (21 copied files and AGENTS.md's source changed). |
+| **Reproduce** | npm run check:freshness |
+| **Check** | check:freshness names no harness release; the reconcile follows docs/agents/maintenance.md; CI passes |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. F-026-T01: .harness.json carries 18.0.1, the newest release; check:maintenance and check:freshness name no harness release today; green in main run 52655648865 (d2ff18a1). 2026-12-28: opened; first step F-026-T01. 2026-12-29: main is on Harness 16.0.1 (F-023-T03 in PR #104, F-023-T05 in PR #110), past the 14.16.0 this record asks for. F-026-T01 names the checks that remain; they need the template's release tags and gh.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-29 |
 
 </details>
 

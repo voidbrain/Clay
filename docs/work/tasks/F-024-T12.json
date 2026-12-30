@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "F-024-T12",
+  "parent": "F-024",
+  "title": "An approval is for the version on the page, and a page and a board each have their own",
+  "goal": "The owner approves only what was shown",
+  "status": "planned",
+  "acceptance": [
+    "After \"Approve this version\" is refused because the mock changed, pressing it again without a reload is refused too, as often as it is pressed; after a reload it approves the version shown",
+    "The version of an approval and of a remark comes with the text the page shows, not from a later read of the file",
+    "A page and a board of one name have an approval file each, named as the remarks are; an approval saved under the old name still counts for the mock its source names, while the file is the version it was given for, and Clay does not change or remove that file",
+    "One test refuses both mistakes in Clay's sources: a name beside a mock that leaves its kind out, and a saved version the page did not send",
+    "Failing tests first; a browser test of the first line, axe clean at 1440 and 390 px"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "app"
+  ]
+}

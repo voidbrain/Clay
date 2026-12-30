@@ -252,6 +252,7 @@ describe('dry run of page spec operations (F-004-T04)', () => {
         'remove_part',
         'create_board',
         'edit_board',
+        'answer_remark',
       ],
     );
   });

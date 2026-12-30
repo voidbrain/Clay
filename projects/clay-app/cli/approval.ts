@@ -13,7 +13,7 @@ import type { ApprovalState } from '../src/approval.ts';
 /** The largest approval request a page sends: a version and nothing else. */
 export const MAX_APPROVAL = 1_000;
 
-const VERSION = /^[0-9a-f]{64}$/;
+export const VERSION = /^[0-9a-f]{64}$/;
 
 /** A mock's version: the hash of its file's text. */
 export const mockVersion = (text: string): string =>

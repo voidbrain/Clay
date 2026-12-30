@@ -260,7 +260,8 @@ async function saveRemark(
     const r = addRemark(mock, request, 'owner');
     return r.ok ? [204, ''] : [r.status, r.reason];
   } catch (e) {
-    return [500, `The remark was not saved: ${(e as NodeJS.ErrnoException).code ?? String(e)}.`];
+    const { code, message } = e as NodeJS.ErrnoException;
+    return [500, `The remark was not saved: ${code ?? message}.`];
   }
 }
 
@@ -373,7 +374,7 @@ export function serveMock(root: string, o: ServeOptions): Promise<Server> {
       try {
         return void json(listRemarks(open!));
       } catch (e) {
-        return void res.writeHead(404, { 'content-type': 'text/plain' }).end(String(e));
+        return void refuse(500, (e as Error).message);
       }
     }
     if (path === '/clay/open.json' && req.method === 'PUT') {

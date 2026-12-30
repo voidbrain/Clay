@@ -181,23 +181,32 @@ function boardTool(boards: BoardFolder | undefined, name: string, args: Args, dr
 const BOARD_NAMES: readonly string[] = BOARD_TOOLS.map((t) => t.name);
 const ALL_TOOLS = [...TOOLS, ...BOARD_TOOLS, ...REMARK_TOOLS];
 
-/** The mock file an id names: a page in the pages folder, else a board in the boards folder. */
-function mockFile(folder: SpecFolder, boards: BoardFolder | undefined, id: unknown): string {
+/** The mock file an id names: a page in the pages folder or a board in the boards folder; `kind` tells two apart. */
+function mockFile(folder: SpecFolder, boards: BoardFolder | undefined, args: Args): string {
+  const { id, kind } = args;
   if (typeof id !== 'string' || !KEBAB.test(id)) throw new Refused('id: must be kebab-case');
-  for (const path of [join(folder.dir, id + SUFFIX), boards && join(boards.dir, id + BOARD_SUFFIX)])
-    if (path && existsSync(path)) return path;
-  throw new Refused(`no mock "${id}"`);
+  if (kind !== undefined && kind !== 'page' && kind !== 'board')
+    throw new Refused('kind: must be page or board');
+  const found = [
+    ...(kind !== 'board' ? [join(folder.dir, id + SUFFIX)] : []),
+    ...(kind !== 'page' && boards ? [join(boards.dir, id + BOARD_SUFFIX)] : []),
+  ].filter((path) => existsSync(path));
+  if (found.length > 1) throw new Refused(`"${id}" is a page and a board: say which with kind`);
+  if (!found[0]) throw new Refused(`no mock "${id}"`);
+  return found[0];
 }
 
-function remarkTool(folder: SpecFolder, boards: BoardFolder | undefined, name: string, args: Args) {
-  const mock = mockFile(folder, boards, args['id']);
-  if (name === 'list_remarks') return listRemarks(mock).remarks;
+function remarkTool(mock: string, name: string, args: Args, dryRun: boolean) {
+  if (name === 'list_remarks') {
+    const { version, remarks } = listRemarks(mock);
+    return { version, remarks };
+  }
   const { remark, note } = args;
   if (typeof remark !== 'string') throw new Refused('remark: must be a remark id');
   if (note !== undefined && typeof note !== 'string') throw new Refused('note: must be text');
-  const r = answerRemark(mock, remark, 'agent', note);
+  const r = answerRemark(mock, remark, 'agent', note, dryRun);
   if (!r.ok) throw new Refused(r.reason);
-  return listRemarks(mock).remarks.find((x) => x.id === remark);
+  return r.remark;
 }
 
 /** Runs one tool; a refusal is a tool error with its reason, never a write. */
@@ -215,7 +224,7 @@ export function callTool(folder: SpecFolder, name: string, args: Args, boards?: 
     if (typeof dryRun !== 'boolean') throw new Refused('dryRun: must be true or false');
     if (BOARD_NAMES.includes(name)) return reply(boardTool(boards, name, args, dryRun));
     if (REMARK_TOOLS.some((t) => t.name === name))
-      return reply(remarkTool(folder, boards, name, args));
+      return reply(remarkTool(mockFile(folder, boards, args), name, args, dryRun));
     if (name === 'list_specs') return reply(folder.list());
     if (name === 'read_spec') return reply(folder.read(args['id']));
     if (name === 'create_spec') return reply(folder.create(args['spec'], dryRun));

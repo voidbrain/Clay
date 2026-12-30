@@ -22,7 +22,9 @@ import {
   BxAlert,
   BxButton,
   BxCard,
+  BxFormField,
   BxInput,
+  BxListRow,
   BxSelect,
   BxThemeSwitch,
 } from '@voidbrain/bricks/components';
@@ -34,7 +36,7 @@ import {
 } from '@voidbrain/bricks/themes';
 import { clayStopped } from './in-use';
 import type { ApprovalState } from './approval';
-import type { RemarksState } from './remarks';
+import type { ListedRemark, RemarksState } from './remarks';
 
 interface Opened {
   name: string;
@@ -53,7 +55,9 @@ interface Opened {
     BxAlert,
     BxButton,
     BxCard,
+    BxFormField,
     BxInput,
+    BxListRow,
     BxSelect,
     BxThemeSwitch,
     ClayBoard,
@@ -71,6 +75,13 @@ interface Opened {
     p {
       margin: 0;
       color: var(--bx-text-muted);
+    }
+    ul {
+      display: grid;
+      gap: var(--bx-space-2);
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
     a {
       justify-self: start;
@@ -150,39 +161,35 @@ interface Opened {
               }
             </bx-card>
           }
-          @if (remarks(); as r) {
+          @if (remarksFailed(); as message) {
             <bx-card heading="Remarks">
+              <bx-alert tone="danger"
+                ><p>{{ message }}</p></bx-alert
+              >
+            </bx-card>
+          } @else if (remarks(); as r) {
+            <bx-card heading="Remarks">
+              <p role="status">
+                {{
+                  r.remarks.length
+                    ? r.remarks.length + (r.remarks.length > 1 ? ' remarks.' : ' remark.')
+                    : 'No remarks yet.'
+                }}
+              </p>
               @if (r.remarks.length) {
                 <ul>
                   @for (remark of r.remarks; track remark.id) {
-                    <li>
-                      <strong>{{ remark.part }}</strong>: {{ remark.text }}
-                      <small
-                        >({{ remark.by }}, {{ remark.day }}
-                        @if (remark.gone) {
-                          , its part is gone from the mock
-                        }
-                        @if (remark.answered; as a) {
-                          , answered by {{ a.by }} on {{ a.day }}
-                          @if (a.note) {
-                            : {{ a.note }}
-                          }
-                        }
-                        )</small
-                      >
-                    </li>
+                    <li><bx-list-row [label]="remark.text" [detail]="about(remark)" /></li>
                   }
                 </ul>
-              } @else {
-                <p>No remarks yet.</p>
               }
-              <label for="remark-part">Part</label>
-              <bx-select selectId="remark-part" [options]="partOptions()" [(value)]="remarkPart" />
-              <label for="remark-text">Remark</label>
-              <bx-input inputId="remark-text" [max]="1000" [(value)]="remarkText" />
-              <bx-button (pressed)="remark()" [disabled]="!remarkPart() || !remarkText().trim()"
-                >Add remark</bx-button
-              >
+              <bx-form-field label="Part" [error]="partMissing()">
+                <bx-select [options]="partOptions()" [(value)]="remarkPart" />
+              </bx-form-field>
+              <bx-form-field label="Remark" [error]="textMissing()">
+                <bx-input [(value)]="remarkText" />
+              </bx-form-field>
+              <bx-button (pressed)="remark()">Add remark</bx-button>
               @if (remarkRefused()) {
                 <bx-alert tone="danger" announce="polite"
                   ><p>{{ remarkRefused() }}</p></bx-alert
@@ -244,9 +251,21 @@ export class ClayOpen {
   protected readonly refused = signal('');
   /** The owner's remarks on the mock's parts (F-024-T02); none until read. */
   protected readonly remarks = signal<RemarksState | null>(null);
+  /** Why the remarks are not shown: their file is damaged. */
+  protected readonly remarksFailed = signal('');
   protected readonly remarkPart = signal('');
   protected readonly remarkText = signal('');
   protected readonly remarkRefused = signal('');
+  /** The button was pressed: what is still missing is said until it is filled in. */
+  private readonly remarkTried = signal(false);
+  protected readonly partMissing = computed(() =>
+    this.remarkTried() && !this.remarkPart() ? 'Pick the part first.' : '',
+  );
+  protected readonly textMissing = computed(() =>
+    this.remarkTried() && !this.remarkText().trim() ? 'Write the remark first.' : '',
+  );
+  /** The version the page showed when it opened: what a remark is about, whatever the file is by now. */
+  private shown = '';
   /** The switch's choice: the brief's theme and mode until the owner picks another. */
   protected readonly choice = signal<Required<ThemeChoice>>(themeChoice({}));
   private readonly frames = viewChildren<ElementRef<HTMLIFrameElement>>('view');
@@ -293,38 +312,48 @@ export class ClayOpen {
     return this.source.replace('open.json', 'remarks.json');
   }
 
+  /** Side by side versions have none (404); a damaged file is said. */
   private async readRemarks() {
     const r = await fetch(this.remarksSource);
-    if (r.ok) this.remarks.set((await r.json()) as RemarksState);
+    this.remarksFailed.set(r.status === 500 ? `The remarks are not shown: ${await r.text()}.` : '');
+    if (!r.ok) return;
+    const state = (await r.json()) as RemarksState;
+    this.shown ||= state.version;
+    this.remarks.set(state);
   }
 
-  /** The parts a remark may name: a page's parts at any depth, a board's items. */
-  protected readonly partOptions = computed(() => {
-    const ids: string[] = [];
-    const walk = (list: unknown) => {
-      if (!Array.isArray(list)) return;
-      for (const p of list as { id?: unknown; children?: unknown }[]) {
-        if (typeof p?.id === 'string') ids.push(p.id);
-        walk(p?.children);
-      }
-    };
-    const s = this.spec();
-    const file = (s?.ok ? s.value : null) as { parts?: unknown; items?: unknown } | null;
-    walk(file?.parts);
-    walk(file?.items);
-    return ids.map((id) => ({ value: id, label: id }));
-  });
+  /** The parts a remark may name, after a first line that is none: the list shows a pick only when there is one. */
+  protected readonly partOptions = computed(() => [
+    { value: '', label: 'Pick a part' },
+    ...(this.remarks()?.parts ?? []).map(({ id, label }) => ({ value: id, label })),
+  ]);
+
+  /** The line under a remark: its part, who wrote it and when, and what became of it. */
+  protected about(r: ListedRemark): string {
+    const part = this.remarks()?.parts.find((p) => p.id === r.part)?.label ?? r.part;
+    const { answered: a } = r;
+    return [
+      r.gone ? `${part}, gone from the mock` : part,
+      `${r.by}, ${r.day}`,
+      ...(a ? [`answered by ${a.by}, ${a.day}${a.note ? `: ${a.note}` : ''}`] : []),
+    ].join(' · ');
+  }
 
   /** Writes the remark beside the mock; a refusal is shown with its reason and nothing is written. */
   protected async remark() {
     this.remarkRefused.set('');
+    this.remarkTried.set(true);
+    if (this.partMissing() || this.textMissing()) return;
+    const [part, text] = [this.remarkPart(), this.remarkText()];
     try {
       const r = await fetch(this.remarksSource, {
         method: 'POST',
-        body: JSON.stringify({ part: this.remarkPart(), text: this.remarkText() }),
+        body: JSON.stringify({ part, text, version: this.shown }),
       });
-      if (r.ok) this.remarkText.set('');
-      else this.remarkRefused.set(`Not saved: ${await r.text()}`);
+      if (r.ok) {
+        this.remarkTried.set(false);
+        this.remarkText.set('');
+      } else this.remarkRefused.set(`Not saved: ${await r.text()}`);
     } catch {
       this.remarkRefused.set(
         'Not saved: Clay has stopped. Open it again from NERV and try once more.',

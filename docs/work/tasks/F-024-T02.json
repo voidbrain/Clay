@@ -11,7 +11,8 @@
     "An agent lists the remarks and marks one answered through the MCP server; a remark on a part that is gone stays readable",
     "A remark is refused with its reason and the file on disk stays as it was, with a test for each: a request from another origin, a body over a stated size, invalid data, a path outside the open mock's own files, a part the mock doesn't have when the remark is written",
     "Bricks parts only, usable by keyboard, axe clean at 1440 and 390 px; failing tests first",
-    "2026-12-29, implemented on the job branch coding/f-024-t02-ea985456: remarks are <id>.remarks.json beside the mock ({id, part, version: mockVersion(), by, day, text, answered?}), written by POST /clay/remarks.json and read by GET (a remark whose part is gone is listed with gone: true); refusals, each tested with the files unchanged: another origin 403, body over 4000 bytes 413, invalid data or text over 1000 characters 400, a path from the request is never used (the file is the open mock's), a part the mock lacks 404. MCP tools list_remarks and answer_remark (projects/clay-mcp/src/remark-tools.ts). The sizes page shows a Remarks card (bx-card, bx-select for the part, bx-input for the text since Bricks has no multi-line field, bx-button). Tests: remarks.test.ts in clay-app and clay-mcp, failing first in their own commit. Left to check: keyboard use and the axe pass at 1440 and 390 px, which run in CI only; a multi-line field needs a Bricks part."
+    "2026-12-29, implemented on coding/f-024-t02-ea985456 (#103): POST and GET /clay/remarks.json, the MCP tools list_remarks and answer_remark, the Remarks card on the page",
+    "2026-12-30, read and repaired by a reader who did not build it (#103), tests first: remarks are <id>.page.remarks.json or <id>.board.remarks.json, so a page and a board of one name do not share them; a remark keeps the version the owner was shown, not the file's at the save; a damaged remarks file is said and never written over; list_remarks gives the mock's version now; answer_remark takes dryRun, as every tool that writes; `kind` tells a page and a board of one id apart. The card is on bx-form-field and bx-list-row; nothing is picked for the owner, and the button keeps the focus. Refusals: projects/clay-app/test/remarks.test.ts (origin, size, invalid data, a path, an outside link and an unknown key on the first page, a part the mock lacks). Keyboard use and axe at 1440 and 390 px: e2e/remarks.spec.mts, passed on a Mac with a headless shell. The remark is one line: Bricks has no field of several lines without a preview"
   ],
   "dependsOn": [
     "F-024-T03"
@@ -33,8 +34,8 @@
   "effort": {
     "size": "medium",
     "estimate": "0 remaining",
-    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement. Implemented 2026-12-29; the browser check remains.",
-    "reviewed": "2026-12-29",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement. Implemented 2026-12-29, repaired 2026-12-30.",
+    "reviewed": "2026-12-30",
     "agentHours": 0
   },
   "category": "code",

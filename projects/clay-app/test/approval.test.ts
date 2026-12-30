@@ -13,8 +13,9 @@ import {
 import type { Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { after, before, beforeEach, describe, it } from 'node:test';
+import { after, afterEach, before, beforeEach, describe, it } from 'node:test';
 import { mockVersion } from '../cli/approval.ts';
+import { readLibrary } from '../cli/library.ts';
 import { serveMock } from '../cli/server.ts';
 
 // F-024-T03: the owner approves the open mock; the approval names the version, the hash of the file.
@@ -39,7 +40,7 @@ describe('approving an open mock (F-024-T03)', () => {
   before(async () => {
     folder = mkdtempSync(join(tmpdir(), 'clay-approval-'));
     mock = join(folder, 'relay-status.page.json');
-    approval = join(folder, 'relay-status.approval.json');
+    approval = join(folder, 'relay-status.page.approval.json');
     const look = { theme: 'base', mode: 'light', sizes: [1440, 390] } as const;
     server = await serveMock(folder, { ...look, sizes: [...look.sizes], file: mock, port: PORT });
   });
@@ -86,6 +87,41 @@ describe('approving an open mock (F-024-T03)', () => {
     assert.equal(now['version'], mockVersion(text()));
   });
 
+  // Before F-024-T12 a page and a board of one name shared `<id>.approval.json`.
+  describe('an approval saved under the old name', () => {
+    const old = () => join(folder, 'relay-status.approval.json');
+    const save = (source: string, version = mockVersion(text())) =>
+      writeFileSync(
+        old(),
+        JSON.stringify({ version: 1, source, approved: '2026-12-29', by: 'owner', hash: version }),
+      );
+    afterEach(() => rmSync(old(), { force: true }));
+
+    it('still counts for the mock and the version it was given for', async () => {
+      save('relay-status.page.json');
+      const now = await state();
+      assert.deepEqual([now['approved'], now['day']], [true, '2026-12-29']);
+      writeFileSync(mock, text().replace('Relay', 'Relays'));
+      assert.equal((await state())['approved'], false);
+    });
+
+    it('does not count for a mock its source does not name', async () => {
+      save('relay-status.board.json');
+      assert.equal((await state())['approved'], false);
+    });
+
+    it('stays as it is after a new approval, which then decides alone', async () => {
+      save('relay-status.page.json');
+      const [first, before] = [text(), readFileSync(old(), 'utf8')];
+      writeFileSync(mock, text().replace('Relay', 'Relays'));
+      assert.equal((await approve({ version: mockVersion(text()) })).status, 204);
+      assert.equal(readFileSync(old(), 'utf8'), before);
+      assert.equal((await state())['approved'], true);
+      writeFileSync(mock, first);
+      assert.equal((await state())['approved'], false);
+    });
+  });
+
   it('refuses a request from another origin, and writes nothing', async () => {
     const res = await approve(
       { version: mockVersion(text()) },
@@ -124,7 +160,7 @@ describe('approving an open mock (F-024-T03)', () => {
     try {
       const res = await approve({ version: mockVersion(text()) }, {}, '?file=../../etc/x');
       assert.equal(res.status, 204);
-      assert.deepEqual(files(), ['relay-status.approval.json', 'relay-status.page.json']);
+      assert.deepEqual(files(), ['relay-status.page.approval.json', 'relay-status.page.json']);
       assert.deepEqual(readdirSync(outside), []);
     } finally {
       rmSync(outside, { recursive: true, force: true });
@@ -177,5 +213,30 @@ describe('approving a mock the first page lists (F-024-T03)', () => {
     );
     assert.equal(res.status, 404);
     assert.deepEqual(readdirSync(join(folder, 'docs', 'design')), ['relay-status.page.json']);
+  });
+  it('keeps the approvals of a page and a board of one name apart', async () => {
+    const design = join(folder, 'docs', 'design');
+    const mocks = {
+      page: join(design, 'relay-status.page.json'),
+      board: join(design, 'relay-status.board.json'),
+    };
+    copyFileSync('examples/boards/relay-mesh.board.json', mocks.board);
+    const keys = Object.fromEntries(
+      readLibrary(join(folder, 'settings.json')).groups.flatMap((g) =>
+        g.files.map((f) => [f.kind, f.key]),
+      ),
+    );
+    const at = (kind: string) => `http://127.0.0.1:${PORT}/clay/approval.json?file=${keys[kind]}`;
+    for (const [kind, path] of Object.entries(mocks)) {
+      const version = mockVersion(readFileSync(path, 'utf8'));
+      const res = await fetch(at(kind), { method: 'POST', body: JSON.stringify({ version }) });
+      assert.equal(res.status, 204);
+    }
+    for (const kind of Object.keys(mocks))
+      assert.equal(
+        ((await (await fetch(at(kind))).json()) as { approved: boolean }).approved,
+        true,
+        kind,
+      );
   });
 });

@@ -53,6 +53,24 @@ describe('board operations (F-001-T08)', () => {
     assert.equal(ok('read_board', { id: 'relay-mesh' }).items.length, 4);
   });
 
+  it('lists a board whose id differs from its file name as an error', () => {
+    const board = {
+      version: 1,
+      kind: 'board',
+      id: 'orders',
+      title: 'Orders',
+      readOnly: false,
+      items: [],
+      links: [],
+    };
+    writeFileSync(join(dir, 'other.board.json'), JSON.stringify(board));
+    assert.deepEqual(ok('list_boards', {}), [
+      { file: 'other.board.json', errors: ['the file names id "orders"'] },
+      { id: 'relay-mesh', title: 'Relay mesh' },
+    ]);
+    refused('read_board', { id: 'other' }, /the file names id "orders"/);
+  });
+
   it('applies Bricks board operations as the agent and writes the result', () => {
     const board = ok('edit_board', {
       id: 'relay-mesh',

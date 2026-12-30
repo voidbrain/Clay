@@ -4,7 +4,7 @@ Current work ledger, reviewed 28 December 2026 against main `f34c21f`. #94, reco
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 27.25 h across 17 open steps of 8 features and 4 other records. Generated from the task files.
+**Remaining effort:** 24.25 h across 17 open steps of 8 features and 4 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -162,6 +162,64 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 ---
 
+### <a id="f-024"></a>[✨ F-024](#top)
+
+**A mock the owner can judge in Clay: remarks, an approval, versions side by side and the built panel**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-024-T02 — The owner writes a remark on a part of an open mock, kept beside the mock's file (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-23 in chat, about mocks: "time to start saving them in clay?". The first is 𖣂 NERV's host usage panel (nerv:F-215-T03; docs/design/F-215/host-usage.page.json on its branch feat/f-215-t03-host-panel, not on main yet). Making it showed what the owner cannot do yet on an open mock. |
+| **Reproduce** | Open a page spec with npm run clay:open on main 2d79945: a spec draws only the 6 parts in render/registry.ts, always at the full width of the frame; the page has no place for a remark or an approval and shows one version of one file; clay:compare opens only an address that needs no sign-in and takes the whole page. |
+| **Check** | The owner opens a mock, writes a remark on a part, sees two versions side by side and approves one, and later compares the built panel with it, without leaving Clay. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-024-t02"></a>F-024-T02 — The owner writes a remark on a part of an open mock, kept beside the mock's file | — | 0 h | 0 h | Implemented; verification pending | app | [PR #103](https://github.com/voidbrain/Clay/pull/103) opened by NERV from coding/f-024-t02-ea985456 |
+| 🟢 Small | **Total** | 0.25 h (1 of 11 steps) | 0 h (0 of 11 steps recorded) | 0 h | 10 of 11 completed | | |
+
+<details><summary>Done steps (10)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-024-t01"></a>F-024-T01 — The spec renderer draws a Bricks meter and sparkline | 0.25 h | 0 h | Completed | [PR #80](https://github.com/voidbrain/Clay/pull/80) recorded |
+| — | <a id="f-024-t03"></a>F-024-T03 — Approve an open mock: who, when and exactly which version | — | 0 h | Completed | [PR #95](https://github.com/voidbrain/Clay/pull/95) opened by NERV from coding/f-024-t03-b5b04154; [PR #102](https://github.com/voidbrain/Clay/pull/102) closed |
+| — | <a id="f-024-t04"></a>F-024-T04 — Two or three versions of a mock side by side | — | 0 h | Completed | [PR #96](https://github.com/voidbrain/Clay/pull/96) opened by NERV from coding/f-024-t04-69fbc823; [PR #121](https://github.com/voidbrain/Clay/pull/121) read on main |
+| — | <a id="f-024-t05"></a>F-024-T05 — Compare a mock with a built panel: a ready screenshot, or one element of the page | — | 0 h | Completed | [PR #97](https://github.com/voidbrain/Clay/pull/97) opened by NERV from coding/f-024-t05-47fd6456; [PR #102](https://github.com/voidbrain/Clay/pull/102) closed |
+| — | <a id="f-024-t06"></a>F-024-T06 — A page spec draws every Bricks part whose inputs are data | — | 0 h | Completed | [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed |
+| — | <a id="f-024-t07"></a>F-024-T07 — A page spec names the width its content has on the real page | — | 0 h | Completed | [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed |
+| — | <a id="f-024-t08"></a>F-024-T08 — A page spec puts parts in a Bricks part's named slot | — | 0 h | Completed | [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed |
+| — | <a id="f-024-t09"></a>F-024-T09 — A page spec refuses a meter value that isn't a number and an empty label | — | 0 h | Completed | [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed |
+| — | <a id="f-024-t10"></a>F-024-T10 — Space between the top parts of a page spec | — | 0 h | Completed | [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed |
+| — | <a id="f-024-t11"></a>F-024-T11 — A page spec places parts side by side, also per width | — | 0 h | Completed | [PR #98](https://github.com/voidbrain/Clay/pull/98) opened by NERV from coding/f-024-t11-7da24040; [PR #102](https://github.com/voidbrain/Clay/pull/102) closed |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-024.md) · [Notes](work/notes/F-024/)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-024-T01: [PR #80](https://github.com/voidbrain/Clay/pull/80) recorded · F-024-T02: [PR #103](https://github.com/voidbrain/Clay/pull/103) opened by NERV from coding/f-024-t02-ea985456 · F-024-T03: [PR #95](https://github.com/voidbrain/Clay/pull/95) opened by NERV from coding/f-024-t03-b5b04154; [PR #102](https://github.com/voidbrain/Clay/pull/102) closed · F-024-T04: [PR #96](https://github.com/voidbrain/Clay/pull/96) opened by NERV from coding/f-024-t04-69fbc823; [PR #121](https://github.com/voidbrain/Clay/pull/121) read on main · F-024-T05: [PR #97](https://github.com/voidbrain/Clay/pull/97) opened by NERV from coding/f-024-t05-47fd6456; [PR #102](https://github.com/voidbrain/Clay/pull/102) closed · F-024-T06: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T07: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T08: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T09: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T10: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T11: [PR #98](https://github.com/voidbrain/Clay/pull/98) opened by NERV from coding/f-024-t11-7da24040; [PR #102](https://github.com/voidbrain/Clay/pull/102) closed. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
 ### <a id="f-006"></a>[✨ F-006](#top)
 
 **Trace view: page spec and mock for a run's steps as a tree and a waterfall**
@@ -198,64 +256,6 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Opened | 2026-12-11 |
 | Verification | Pending |
 | Reviewed | 2026-12-11 |
-
-</details>
-
----
-
-### <a id="f-024"></a>[✨ F-024](#top)
-
-**A mock the owner can judge in Clay: remarks, an approval, versions side by side and the built panel**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-024-T02 — The owner writes a remark on a part of an open mock, kept beside the mock's file (Planned).
-
-| | |
-|---|---|
-| **Issue** | Owner 2026-12-23 in chat, about mocks: "time to start saving them in clay?". The first is 𖣂 NERV's host usage panel (nerv:F-215-T03; docs/design/F-215/host-usage.page.json on its branch feat/f-215-t03-host-panel, not on main yet). Making it showed what the owner cannot do yet on an open mock. |
-| **Reproduce** | Open a page spec with npm run clay:open on main 2d79945: a spec draws only the 6 parts in render/registry.ts, always at the full width of the frame; the page has no place for a remark or an approval and shows one version of one file; clay:compare opens only an address that needs no sign-in and takes the whole page. |
-| **Check** | The owner opens a mock, writes a remark on a part, sees two versions side by side and approves one, and later compares the built panel with it, without leaving Clay. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-024-t02"></a>F-024-T02 — The owner writes a remark on a part of an open mock, kept beside the mock's file | — | 0 h | 3 h | Planned | app | — |
-| 🟡 Medium | **Total** | 0.25 h (1 of 11 steps) | 0 h (0 of 11 steps recorded) | 3 h | 10 of 11 completed | | |
-
-<details><summary>Done steps (10)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-024-t01"></a>F-024-T01 — The spec renderer draws a Bricks meter and sparkline | 0.25 h | 0 h | Completed | [PR #80](https://github.com/voidbrain/Clay/pull/80) recorded |
-| — | <a id="f-024-t03"></a>F-024-T03 — Approve an open mock: who, when and exactly which version | — | 0 h | Completed | [PR #95](https://github.com/voidbrain/Clay/pull/95) opened by NERV from coding/f-024-t03-b5b04154; [PR #102](https://github.com/voidbrain/Clay/pull/102) closed |
-| — | <a id="f-024-t04"></a>F-024-T04 — Two or three versions of a mock side by side | — | 0 h | Completed | [PR #96](https://github.com/voidbrain/Clay/pull/96) opened by NERV from coding/f-024-t04-69fbc823; [PR #121](https://github.com/voidbrain/Clay/pull/121) read on main |
-| — | <a id="f-024-t05"></a>F-024-T05 — Compare a mock with a built panel: a ready screenshot, or one element of the page | — | 0 h | Completed | [PR #97](https://github.com/voidbrain/Clay/pull/97) opened by NERV from coding/f-024-t05-47fd6456; [PR #102](https://github.com/voidbrain/Clay/pull/102) closed |
-| — | <a id="f-024-t06"></a>F-024-T06 — A page spec draws every Bricks part whose inputs are data | — | 0 h | Completed | [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed |
-| — | <a id="f-024-t07"></a>F-024-T07 — A page spec names the width its content has on the real page | — | 0 h | Completed | [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed |
-| — | <a id="f-024-t08"></a>F-024-T08 — A page spec puts parts in a Bricks part's named slot | — | 0 h | Completed | [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed |
-| — | <a id="f-024-t09"></a>F-024-T09 — A page spec refuses a meter value that isn't a number and an empty label | — | 0 h | Completed | [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed |
-| — | <a id="f-024-t10"></a>F-024-T10 — Space between the top parts of a page spec | — | 0 h | Completed | [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed |
-| — | <a id="f-024-t11"></a>F-024-T11 — A page spec places parts side by side, also per width | — | 0 h | Completed | [PR #98](https://github.com/voidbrain/Clay/pull/98) opened by NERV from coding/f-024-t11-7da24040; [PR #102](https://github.com/voidbrain/Clay/pull/102) closed |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-024.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-024-T01: [PR #80](https://github.com/voidbrain/Clay/pull/80) recorded · F-024-T03: [PR #95](https://github.com/voidbrain/Clay/pull/95) opened by NERV from coding/f-024-t03-b5b04154; [PR #102](https://github.com/voidbrain/Clay/pull/102) closed · F-024-T04: [PR #96](https://github.com/voidbrain/Clay/pull/96) opened by NERV from coding/f-024-t04-69fbc823; [PR #121](https://github.com/voidbrain/Clay/pull/121) read on main · F-024-T05: [PR #97](https://github.com/voidbrain/Clay/pull/97) opened by NERV from coding/f-024-t05-47fd6456; [PR #102](https://github.com/voidbrain/Clay/pull/102) closed · F-024-T06: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T07: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T08: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T09: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T10: [PR #86](https://github.com/voidbrain/Clay/pull/86) recorded; [PR #93](https://github.com/voidbrain/Clay/pull/93) closed · F-024-T11: [PR #98](https://github.com/voidbrain/Clay/pull/98) opened by NERV from coding/f-024-t11-7da24040; [PR #102](https://github.com/voidbrain/Clay/pull/102) closed. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-23 |
-| Verification | Pending |
-| Reviewed | 2026-12-23 |
 
 </details>
 

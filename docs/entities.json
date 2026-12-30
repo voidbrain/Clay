@@ -38,6 +38,14 @@
       ]
     },
     {
+      "id": "src-remarks",
+      "what": "What projects/clay-app/src/remarks.ts defines for the pages that share it",
+      "file": "projects/clay-app/src/remarks.ts",
+      "names": [
+        "RemarksState"
+      ]
+    },
+    {
       "id": "src-library",
       "what": "What projects/clay-app/src/library.ts defines for the pages that share it",
       "file": "projects/clay-app/src/library.ts",

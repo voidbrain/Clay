@@ -18,7 +18,16 @@ import {
 import { DomSanitizer } from '@angular/platform-browser';
 import { ClayBoard, ClaySpecRenderer } from '@voidbrain/clay';
 import type { BoardOp } from '@voidbrain/bricks/contract';
-import { BxAlert, BxButton, BxCard, BxThemeSwitch } from '@voidbrain/bricks/components';
+import {
+  BxAlert,
+  BxButton,
+  BxCard,
+  BxFormField,
+  BxInput,
+  BxListRow,
+  BxSelect,
+  BxThemeSwitch,
+} from '@voidbrain/bricks/components';
 import {
   THEME_ATTRIBUTE,
   applyThemeChoice,
@@ -27,6 +36,7 @@ import {
 } from '@voidbrain/bricks/themes';
 import { clayStopped } from './in-use';
 import type { ApprovalState } from './approval';
+import type { ListedRemark, RemarksState } from './remarks';
 
 interface Opened {
   name: string;
@@ -41,7 +51,18 @@ interface Opened {
 
 @Component({
   selector: 'clay-open',
-  imports: [BxAlert, BxButton, BxCard, BxThemeSwitch, ClayBoard, ClaySpecRenderer],
+  imports: [
+    BxAlert,
+    BxButton,
+    BxCard,
+    BxFormField,
+    BxInput,
+    BxListRow,
+    BxSelect,
+    BxThemeSwitch,
+    ClayBoard,
+    ClaySpecRenderer,
+  ],
   styles: `
     /* No wider than the frame: a wide table scrolls in its own box, as on a built page. */
     main {
@@ -54,6 +75,13 @@ interface Opened {
     p {
       margin: 0;
       color: var(--bx-text-muted);
+    }
+    ul {
+      display: grid;
+      gap: var(--bx-space-2);
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
     a {
       justify-self: start;
@@ -133,6 +161,42 @@ interface Opened {
               }
             </bx-card>
           }
+          @if (remarksFailed(); as message) {
+            <bx-card heading="Remarks">
+              <bx-alert tone="danger"
+                ><p>{{ message }}</p></bx-alert
+              >
+            </bx-card>
+          } @else if (remarks(); as r) {
+            <bx-card heading="Remarks">
+              <p role="status">
+                {{
+                  r.remarks.length
+                    ? r.remarks.length + (r.remarks.length > 1 ? ' remarks.' : ' remark.')
+                    : 'No remarks yet.'
+                }}
+              </p>
+              @if (r.remarks.length) {
+                <ul>
+                  @for (remark of r.remarks; track remark.id) {
+                    <li><bx-list-row [label]="remark.text" [detail]="about(remark)" /></li>
+                  }
+                </ul>
+              }
+              <bx-form-field label="Part" [error]="partMissing()">
+                <bx-select [options]="partOptions()" [(value)]="remarkPart" />
+              </bx-form-field>
+              <bx-form-field label="Remark" [error]="textMissing()">
+                <bx-input [(value)]="remarkText" />
+              </bx-form-field>
+              <bx-button (pressed)="remark()">Add remark</bx-button>
+              @if (remarkRefused()) {
+                <bx-alert tone="danger" announce="polite"
+                  ><p>{{ remarkRefused() }}</p></bx-alert
+                >
+              }
+            </bx-card>
+          }
           @for (width of o.sizes; track $index; let row = $index) {
             <bx-card [heading]="width + ' px'">
               <!-- The versions at the same width, theme and mode, each with its name; the row scrolls in its own box. -->
@@ -185,6 +249,23 @@ export class ClayOpen {
   /** The mock's version as shown and whether it is approved (F-024-T03); none until read. */
   protected readonly approval = signal<ApprovalState | null>(null);
   protected readonly refused = signal('');
+  /** The owner's remarks on the mock's parts (F-024-T02); none until read. */
+  protected readonly remarks = signal<RemarksState | null>(null);
+  /** Why the remarks are not shown: their file is damaged. */
+  protected readonly remarksFailed = signal('');
+  protected readonly remarkPart = signal('');
+  protected readonly remarkText = signal('');
+  protected readonly remarkRefused = signal('');
+  /** The button was pressed: what is still missing is said until it is filled in. */
+  private readonly remarkTried = signal(false);
+  protected readonly partMissing = computed(() =>
+    this.remarkTried() && !this.remarkPart() ? 'Pick the part first.' : '',
+  );
+  protected readonly textMissing = computed(() =>
+    this.remarkTried() && !this.remarkText().trim() ? 'Write the remark first.' : '',
+  );
+  /** The version the page showed when it opened: what a remark is about, whatever the file is by now. */
+  private shown = '';
   /** The switch's choice: the brief's theme and mode until the owner picks another. */
   protected readonly choice = signal<Required<ThemeChoice>>(themeChoice({}));
   private readonly frames = viewChildren<ElementRef<HTMLIFrameElement>>('view');
@@ -207,7 +288,9 @@ export class ClayOpen {
           applyThemeChoice(this.doc.body, { theme: o.theme, mode: o.mode });
         this.doc.title = this.size ? `${o.name} at ${this.size} px` : `${o.name} in Clay`;
         this.opened.set(o);
-        return this.size ? undefined : this.readApproval().catch(() => undefined);
+        if (this.size) return undefined;
+        void this.readRemarks().catch(() => undefined);
+        return this.readApproval().catch(() => undefined);
       })
       .catch((e: Error) =>
         this.failed.set(
@@ -223,6 +306,60 @@ export class ClayOpen {
       const choice = this.choice();
       for (const f of this.frames()) this.paint(f.nativeElement, choice);
     });
+  }
+
+  private get remarksSource() {
+    return this.source.replace('open.json', 'remarks.json');
+  }
+
+  /** Side by side versions have none (404); a damaged file is said. */
+  private async readRemarks() {
+    const r = await fetch(this.remarksSource);
+    this.remarksFailed.set(r.status === 500 ? `The remarks are not shown: ${await r.text()}.` : '');
+    if (!r.ok) return;
+    const state = (await r.json()) as RemarksState;
+    this.shown ||= state.version;
+    this.remarks.set(state);
+  }
+
+  /** The parts a remark may name, after a first line that is none: the list shows a pick only when there is one. */
+  protected readonly partOptions = computed(() => [
+    { value: '', label: 'Pick a part' },
+    ...(this.remarks()?.parts ?? []).map(({ id, label }) => ({ value: id, label })),
+  ]);
+
+  /** The line under a remark: its part, who wrote it and when, and what became of it. */
+  protected about(r: ListedRemark): string {
+    const part = this.remarks()?.parts.find((p) => p.id === r.part)?.label ?? r.part;
+    const { answered: a } = r;
+    return [
+      r.gone ? `${part}, gone from the mock` : part,
+      `${r.by}, ${r.day}`,
+      ...(a ? [`answered by ${a.by}, ${a.day}${a.note ? `: ${a.note}` : ''}`] : []),
+    ].join(' · ');
+  }
+
+  /** Writes the remark beside the mock; a refusal is shown with its reason and nothing is written. */
+  protected async remark() {
+    this.remarkRefused.set('');
+    this.remarkTried.set(true);
+    if (this.partMissing() || this.textMissing()) return;
+    const [part, text] = [this.remarkPart(), this.remarkText()];
+    try {
+      const r = await fetch(this.remarksSource, {
+        method: 'POST',
+        body: JSON.stringify({ part, text, version: this.shown }),
+      });
+      if (r.ok) {
+        this.remarkTried.set(false);
+        this.remarkText.set('');
+      } else this.remarkRefused.set(`Not saved: ${await r.text()}`);
+    } catch {
+      this.remarkRefused.set(
+        'Not saved: Clay has stopped. Open it again from NERV and try once more.',
+      );
+    }
+    await this.readRemarks().catch(() => undefined);
   }
 
   private get approvalSource() {

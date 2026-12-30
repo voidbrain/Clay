@@ -9,6 +9,7 @@
 import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { editBoardFile } from '../../clay-app/cli/board-edit.ts';
+import { answerRemark, listRemarks } from '../../clay-app/cli/remarks.ts';
 import {
   parseBoardFile,
   serializeBoardFile,
@@ -18,6 +19,7 @@ import {
 import { validatePageSpec, type PageSpec } from '../../clay/src/spec/spec.ts';
 import { BOARD_TOOLS, byAgent } from './board-tools.ts';
 import { edit, TOOLS, type Args } from './operations.ts';
+import { REMARK_TOOLS } from './remark-tools.ts';
 
 const PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -177,6 +179,35 @@ function boardTool(boards: BoardFolder | undefined, name: string, args: Args, dr
 }
 
 const BOARD_NAMES: readonly string[] = BOARD_TOOLS.map((t) => t.name);
+const ALL_TOOLS = [...TOOLS, ...BOARD_TOOLS, ...REMARK_TOOLS];
+
+/** The mock file an id names: a page in the pages folder or a board in the boards folder; `kind` tells two apart. */
+function mockFile(folder: SpecFolder, boards: BoardFolder | undefined, args: Args): string {
+  const { id, kind } = args;
+  if (typeof id !== 'string' || !KEBAB.test(id)) throw new Refused('id: must be kebab-case');
+  if (kind !== undefined && kind !== 'page' && kind !== 'board')
+    throw new Refused('kind: must be page or board');
+  const found = [
+    ...(kind !== 'board' ? [join(folder.dir, id + SUFFIX)] : []),
+    ...(kind !== 'page' && boards ? [join(boards.dir, id + BOARD_SUFFIX)] : []),
+  ].filter((path) => existsSync(path));
+  if (found.length > 1) throw new Refused(`"${id}" is a page and a board: say which with kind`);
+  if (!found[0]) throw new Refused(`no mock "${id}"`);
+  return found[0];
+}
+
+function remarkTool(mock: string, name: string, args: Args, dryRun: boolean) {
+  if (name === 'list_remarks') {
+    const { version, remarks } = listRemarks(mock);
+    return { version, remarks };
+  }
+  const { remark, note } = args;
+  if (typeof remark !== 'string') throw new Refused('remark: must be a remark id');
+  if (note !== undefined && typeof note !== 'string') throw new Refused('note: must be text');
+  const r = answerRemark(mock, remark, 'agent', note, dryRun);
+  if (!r.ok) throw new Refused(r.reason);
+  return r.remark;
+}
 
 /** Runs one tool; a refusal is a tool error with its reason, never a write. */
 export function callTool(folder: SpecFolder, name: string, args: Args, boards?: BoardFolder) {
@@ -186,12 +217,14 @@ export function callTool(folder: SpecFolder, name: string, args: Args, boards?: 
   });
   try {
     // An argument the tool does not know is refused: a misspelt dryRun would write (F-004-T04).
-    const known = [...TOOLS, ...BOARD_TOOLS].find((t) => t.name === name)?.inputSchema.properties;
+    const known = ALL_TOOLS.find((t) => t.name === name)?.inputSchema.properties;
     const unknown = Object.keys(args).find((key) => !Object.hasOwn(known ?? {}, key));
     if (unknown) throw new Refused(`${unknown}: ${name} has no such argument`);
     const { dryRun = false } = args;
     if (typeof dryRun !== 'boolean') throw new Refused('dryRun: must be true or false');
     if (BOARD_NAMES.includes(name)) return reply(boardTool(boards, name, args, dryRun));
+    if (REMARK_TOOLS.some((t) => t.name === name))
+      return reply(remarkTool(mockFile(folder, boards, args), name, args, dryRun));
     if (name === 'list_specs') return reply(folder.list());
     if (name === 'read_spec') return reply(folder.read(args['id']));
     if (name === 'create_spec') return reply(folder.create(args['spec'], dryRun));
@@ -257,10 +290,10 @@ export function handle(folder: SpecFolder, m: Message, boards?: BoardFolder) {
     case 'ping':
       return answer({ result: {} });
     case 'tools/list':
-      return answer({ result: { tools: [...TOOLS, ...BOARD_TOOLS] } });
+      return answer({ result: { tools: ALL_TOOLS } });
     case 'tools/call': {
       const name = String(params['name']);
-      if (![...TOOLS, ...BOARD_TOOLS].some((t) => t.name === name))
+      if (!ALL_TOOLS.some((t) => t.name === name))
         return answer({ error: { code: -32602, message: `unknown tool ${name}` } });
       return answer({
         result: callTool(folder, name, (params['arguments'] ?? {}) as Args, boards),

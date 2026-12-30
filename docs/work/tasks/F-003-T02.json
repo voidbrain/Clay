@@ -4,7 +4,7 @@
   "parent": "F-003",
   "title": "A photo of a paper sketch becomes a board or a spec through a vision model, evaluated first",
   "goal": "Start a mock from paper",
-  "status": "implemented",
+  "status": "planned",
   "acceptance": [
     "Owner 2026-12-10 in chat: Clay plans mocks and boards before pages are built, used by NERV (a page) and later by Blueprints; \"plan but dont change priority\": planned at the bottom of the solution order",
     "A vision model is evaluated first on invented sketches (method, cases and results recorded) before the conversion is wired",
@@ -16,7 +16,8 @@
     "2026-12-21, implemented on branch feat/f003-t02-sketch (claude-clay-1221). Evaluation first, on six invented sketches rendered as pencil drawings (method, cases and results in docs/design/sketch-evaluation.md; rerun with npm run clay:sketch-eval). gemma4:26b: 24/24 items found, 23 right kind, 24 right group, 24 placed, 45 s. gemma4:12b: 24/24 found, 23 kind, 22 group, 24 placed, 64 s. No hosted model needed. Assumption, cheap to undo: gemma4:26b is the default (better grouping, faster here; 16 GB) and --model gemma4:12b is the lighter fallback. Wired: npm run clay:sketch -- <photo.png|.jpg> <path>/<id>.board.json writes a board that validates (examples/boards/fleet-sketch.board.json, from a JPEG of an invented sketch); boardToSpec turns it into parts (from-board.spec.ts). The photo is only read, never copied. Tests: projects/clay-app/test/sketch.test.ts and from-board.spec.ts. Still to do: the first real test, the owner's photo of NERV's river, read from outside the repository (the owner names the file; an agent runs clay:sketch on it)",
     "2026-12-22, kept implemented (closing sweep): the evaluation and clay:sketch are on main (#64, APPROVE at 416c1b7, CI green); missing: the first real test on the owner's sketch of NERV's river. Owner: photograph the sketch, keep it outside every repository and give an agent its path; the agent runs clay:sketch on it",
     "2026-12-22, correction, owner in chat (via the coordinator): \"a photo of your hand-drawn River sketch? u did it\". The owner has no paper sketch: the River drawings were made on screen by the coordinator session. No step waits for a photo from the owner. The test left is one npm run clay:sketch on that on-screen drawing, read from outside the repository and never committed; it shows how a clean drawing is read, not a photo of paper. A real paper photo is a later check, only if the owner ever sends one",
-    "2026-12-26, read on main: the step stays open. Left: The first real test, one clay:sketch run on the on-screen River drawing, has not been done (an agent can do it)."
+    "2026-12-26, read on main: the step stays open. Left: The first real test, one clay:sketch run on the on-screen River drawing, has not been done (an agent can do it).",
+    "2026-12-30, read on main by a reader who did not build it, back to planned. Missing: one run of npm run clay:sketch on NERV's on-screen River drawing, read from outside the repository, with its result in docs/design/sketch-evaluation.md. An agent can do it; no photo from the owner is needed"
   ],
   "dependsOn": [
     "F-002-T01",
@@ -43,11 +44,11 @@
     "A missing Bricks part is a Bricks record first (Bricks first), never a Clay-only part"
   ],
   "effort": {
-    "size": "medium",
-    "estimate": "0 h agent left but one clay:sketch run on the on-screen River drawing, when the Mac is free",
-    "basis": "Estimated 2026-12-10 from the owner's chat; not a measurement.",
-    "reviewed": "2026-12-21",
-    "agentHours": 0,
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-10 from the owner's chat; not a measurement. 2026-12-30: what is left, estimated at agent speed. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0.25,
     "baselineAgentHours": 4,
     "estimateAgentHours": 4
   },
@@ -79,6 +80,10 @@
     {
       "pr": 71,
       "note": "no paper sketch: the photo condition removed"
+    },
+    {
+      "pr": 121,
+      "note": "read on main"
     }
   ]
 }

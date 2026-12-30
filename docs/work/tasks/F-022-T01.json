@@ -4,7 +4,7 @@
   "parent": "F-022",
   "title": "First page: the boards and mocks of the owner's folders, each opens",
   "goal": "First page: the boards and mocks of the owner's folders, each opens",
-  "status": "implemented",
+  "status": "planned",
   "acceptance": [
     "Opened without a file, the app shows the mocks and boards (`*.page.json`, `*.board.json`) under `docs/design/` of each project of the solution, and those of the folders the owner added, all named in a local settings file: title, project with its icon, mock or board, last change and the feature's folder; a tap opens one; `npm run clay:open -- <file>` keeps working as today",
     "Only files of those folders open or are saved: another path, a link out of them or a name with .. is refused, with a test for each; an edit is saved to its own file only when it passes the board rules, as today",
@@ -12,7 +12,8 @@
     "Coordinator 2026-12-23: the projects' rule puts mocks in `docs/design/<feature>/`, not in `clay/pages`; Clay's own examples are listed only when their folder is added to the settings",
     "2026-12-23, implemented: a file that cannot be read says so in its row and the others stay; only a loopback Host and this server's own page are answered. The mock is docs/design/F-022/ (one file per width), the owner said yes to the page on 2026-12-23. No small preview: Clay keeps no pictures of its files, and drawing each one live is not cheap",
     "Choice: the list shows what is on the disk, so a project whose checkout is behind its main shows the mocks of that older day",
-    "2026-12-26, read on main: the step stays open. Left: No side-by-side picture of the built first page and the approved mock is saved or named in the step."
+    "2026-12-26, read on main: the step stays open. Left: No side-by-side picture of the built first page and the approved mock is saved or named in the step.",
+    "2026-12-30, read on main by a reader who did not build it, back to planned. Missing: a picture of the built first page beside the approved mock (docs/design/F-022/), at 1440 and 390 px. The rest is proven by projects/clay-app/test/library.test.ts:65-182"
   ],
   "dependsOn": [],
   "resources": [
@@ -35,11 +36,11 @@
     "Material scope growth or effort increase goes to the owner before adoption"
   ],
   "effort": {
-    "size": "medium",
-    "estimate": "1.5 h agent",
-    "basis": "Estimated 2026-12-22 at agent speed. The server and the viewer exist; the list and the folder check are new. Not a measurement.",
-    "reviewed": "2026-12-22",
-    "agentHours": 1.5,
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. The server and the viewer exist; the list and the folder check are new. Not a measurement. 2026-12-30: what is left, estimated at agent speed. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0.25,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 1.5
   },
@@ -52,6 +53,10 @@
     {
       "pr": 81,
       "note": "recorded"
+    },
+    {
+      "pr": 121,
+      "note": "read on main"
     }
   ],
   "areas": [

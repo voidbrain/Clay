@@ -97,7 +97,7 @@ interface Opened {
     iframe {
       display: block;
       block-size: 80vh;
-      border: 1px solid var(--bx-border);
+      border: 0; /* its card is the frame */
     }
   `,
   template: `

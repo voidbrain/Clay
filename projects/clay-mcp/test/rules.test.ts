@@ -121,7 +121,12 @@ describe('a part starts in Bricks (AGENTS, "Architecture" and "Adding things")',
     const page = (template: string) =>
       `import { Component } from '@angular/core';\n@Component({ selector: 'app-page', template: '${template}' })\nexport class Page {}\n`;
     try {
-      for (const f of ['check-conventions.mjs', 'convention-imports.mjs', 'literal-colours.mjs'])
+      for (const f of [
+        'check-conventions.mjs',
+        'convention-imports.mjs',
+        'library-styles.mjs',
+        'literal-colours.mjs',
+      ])
         put(`tools/${f}`, readFileSync(join(root, 'tools', f), 'utf8'));
       symlinkSync(join(root, 'node_modules'), join(dir, 'node_modules'));
       put(

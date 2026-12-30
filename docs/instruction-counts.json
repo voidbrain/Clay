@@ -1,0 +1,33 @@
+{
+  "audit-baseline": {},
+  "axe-per-route": {},
+  "bounded-tests": {
+    "package.json": 2
+  },
+  "broad-claim": {
+    "docs/work/tasks/F-002-T04.json": 1,
+    "docs/work/tasks/F-003-T02.json": 1,
+    "docs/work/tasks/F-004-T02.json": 1
+  },
+  "doc-length": {},
+  "doc-shipped-only": {},
+  "effect-reads-first": {},
+  "full-marker": {},
+  "impact-page": {},
+  "length-unit": {},
+  "mock-named": {},
+  "mock-owner-check": {},
+  "one-run-per-head": {},
+  "outside-skill-command": {},
+  "own-folder-path": {},
+  "page-after-code": {},
+  "planner-step": {},
+  "printed-token": {},
+  "record-links": {},
+  "record-size": {},
+  "root-service": {},
+  "skill-source": {},
+  "step-area": {},
+  "template-forms": {},
+  "two-way-model": {}
+}

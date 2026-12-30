@@ -98,6 +98,46 @@ describe('imageSize', () => {
     assert.deepEqual(imageSize(jpeg), { width: 4032, height: 3024 });
     assert.equal(imageSize(new TextEncoder().encode('GIF89a not a photo')), null);
   });
+
+  it('swaps width and height for EXIF orientations 5 to 8 in both byte orders', () => {
+    // Baseline SOF0 frame: height 3024, width 4032.
+    const sof = [0xff, 0xc0, 0x00, 0x11, 0x08, 0x0b, 0xd0, 0x0f, 0xc0, 0x03];
+    const jpegWithExif = (exif?: Uint8Array) => {
+      if (!exif) return Uint8Array.from([0xff, 0xd8, ...sof]);
+      const len = exif.length + 2;
+      return Uint8Array.from([0xff, 0xd8, 0xff, 0xe1, len >> 8, len & 0xff, ...exif, ...sof]);
+    };
+    const exifPayload = (orientation: number | null, le: boolean) => {
+      const buf = new Uint8Array(16 + (orientation === null ? 0 : 12));
+      const view = new DataView(buf.buffer);
+      buf.set([0x45, 0x78, 0x69, 0x66, 0x00, 0x00], 0);
+      view.setUint16(6, le ? 0x4949 : 0x4d4d);
+      view.setUint16(8, 42, le);
+      view.setUint32(10, 8, le);
+      if (orientation !== null) {
+        view.setUint16(14, 1, le);
+        view.setUint16(16, 0x0112, le);
+        view.setUint16(18, 3, le);
+        view.setUint32(20, 1, le);
+        view.setUint16(24, orientation, le);
+      }
+      return buf;
+    };
+
+    const lying = { width: 4032, height: 3024 };
+    const upright = { width: 3024, height: 4032 };
+    assert.deepEqual(imageSize(jpegWithExif(exifPayload(6, true))), upright);
+    assert.deepEqual(imageSize(jpegWithExif(exifPayload(6, false))), upright);
+    assert.deepEqual(imageSize(jpegWithExif(exifPayload(5, true))), upright);
+    assert.deepEqual(imageSize(jpegWithExif(exifPayload(8, false))), upright);
+    assert.deepEqual(imageSize(jpegWithExif(exifPayload(1, true))), lying);
+    assert.deepEqual(imageSize(jpegWithExif(exifPayload(4, true))), lying);
+    assert.deepEqual(imageSize(jpegWithExif(exifPayload(null, true))), lying);
+    assert.deepEqual(imageSize(jpegWithExif()), lying);
+    // A cut-off Exif part leaves the dimensions unswapped and never throws.
+    assert.deepEqual(imageSize(jpegWithExif(exifPayload(6, true).subarray(0, 20))), lying);
+    assert.equal(imageSize(jpegWithExif(exifPayload(6, true)).subarray(0, 16)), null);
+  });
 });
 
 describe('the sketch evaluation cases', () => {

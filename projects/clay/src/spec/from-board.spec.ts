@@ -182,6 +182,28 @@ describe('from a board to Bricks parts (F-003-T01)', () => {
     expect(r.proposals).toEqual([]);
   });
 
+  it('leaves an image item out of the spec, with no proposal (B-002-T04)', () => {
+    const r = convert([
+      {
+        id: 'sketch',
+        kind: 'image',
+        x: 0,
+        y: 0,
+        w: 320,
+        h: 200,
+        label: '',
+        imageUrl: '/images/orders-sketch.png',
+        alt: 'Orders reference sketch',
+      },
+      box('orders', 'Orders table', 640, 300, { y: 240 }),
+    ]);
+    expect(r.spec.parts).toEqual([
+      expect.objectContaining({ id: 'orders', part: 'bx-data-table' }),
+    ]);
+    expect(r.matches.map((m) => m.item)).toEqual(['orders']);
+    expect(r.proposals).toEqual([]);
+  });
+
   it("scores a drawn ellipse like a box and leaves a line out (B-002-T03, the owner's trial b)", () => {
     const r = convert([
       { id: 'avatar', kind: 'ellipse', x: 0, y: 0, w: 48, h: 48, label: 'Avatar' },

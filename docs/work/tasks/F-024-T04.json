@@ -4,11 +4,12 @@
   "parent": "F-024",
   "title": "Two or three versions of a mock side by side",
   "goal": "The owner chooses between proposals on one page",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "clay:open takes two or three files, or one file at an earlier commit, and shows them beside each other at the same size, theme and mode, each with its name",
     "Axe clean at 1440 and 390 px; failing tests first",
-    "2026-12-28, implemented on coding/f-024-t04-69fbc823: clay:open takes one to three files, or one file with --at <commit> (shown beside its current version); each version is a frame of the same app per size, in one theme and mode, with its name above it (a server answer per version at /clay/open.json?version=N; versions are not edited). Node tests in open.test.ts and versions.test.ts failed first, then passed; check:fast passes. Not run here (browser tests run in CI only): e2e/open.spec.mts's new side-by-side block, with its axe pass at 1440 and 390 px, and a look at the page"
+    "2026-12-28, implemented on coding/f-024-t04-69fbc823: clay:open takes one to three files, or one file with --at <commit> (shown beside its current version); each version is a frame of the same app per size, in one theme and mode, with its name above it (a server answer per version at /clay/open.json?version=N; versions are not edited). Node tests in open.test.ts and versions.test.ts failed first, then passed; check:fast passes. Not run here (browser tests run in CI only): e2e/open.spec.mts's new side-by-side block, with its axe pass at 1440 and 390 px, and a look at the page",
+    "2026-12-30, read on main by a reader who did not build it, closed: projects/clay-app/test/open.test.ts:43-66, versions.test.ts:38-56 and e2e/open.spec.mts:25-61 (each version at each size with its name, axe), green in main run 52655648865 (d2ff18a1)"
   ],
   "dependsOn": [],
   "resources": [
@@ -27,8 +28,8 @@
   "effort": {
     "size": "medium",
     "estimate": "0 remaining",
-    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement. Implemented 2026-12-28.",
-    "reviewed": "2026-12-28",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement. Implemented 2026-12-28. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
     "agentHours": 0
   },
   "category": "code",
@@ -36,6 +37,10 @@
     {
       "pr": 96,
       "note": "opened by NERV from coding/f-024-t04-69fbc823"
+    },
+    {
+      "pr": 121,
+      "note": "read on main"
     }
   ],
   "areas": [

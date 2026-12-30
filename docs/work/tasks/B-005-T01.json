@@ -4,13 +4,14 @@
   "parent": "B-005",
   "title": "Failing test first: the open board saves its edit as an operation, so two edits at once are both kept",
   "goal": "No edit on an open board is lost to another one",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner 2026-12-22 in chat: \"clay board is only for human, in nerv will be too + agent chat to work together?\"",
     "Cause: clay-board applies the owner's operation to the copy it loaded and the page PUTs the whole board (projects/clay/src/board/clay-board.ts, projects/clay-app/src/open.ts), so it overwrites what anybody else saved since. Audit 2026-12-20: A3, proposal AUD-P1",
     "The page sends the operation (Bricks' BoardOp) and the server applies it to the file as it is now, all or nothing, as the MCP server's edit_board already does; both writers check that the file did not change between their read and their write, and try again when it did",
     "An operation that no longer applies (its item was deleted) is refused with its reason, and the page then shows the file as saved",
-    "Committed failing first: a browser test edits in two size frames, and another edits in the page while edit_board changes the same file; the file keeps every edit"
+    "Committed failing first: a browser test edits in two size frames, and another edits in the page while edit_board changes the same file; the file keeps every edit",
+    "2026-12-30, read on main by a reader who did not build it, closed: e2e/board-together.spec.mts:46, :54 and :61 (two size frames, the page and edit_board, an item that is gone) and projects/clay-app/test/board-edit.test.ts:39 and :49, green in main run 52655648865 (d2ff18a1)"
   ],
   "dependsOn": [],
   "resources": [
@@ -38,10 +39,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent",
-    "basis": "What remains on 2026-12-26: read the PR's CI, where the browser tests and the clay-board specs run for the first time. Not a measurement.",
-    "reviewed": "2026-12-26",
-    "agentHours": 0.25
+    "estimate": "0 remaining",
+    "basis": "What remains on 2026-12-26: read the PR's CI, where the browser tests and the clay-board specs run for the first time. Not a measurement. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0
   },
   "areas": [
     "app"
@@ -59,6 +60,10 @@
     {
       "pr": 108,
       "note": "opened by NERV from coding/b-005-t01-deada45f"
+    },
+    {
+      "pr": 121,
+      "note": "read on main"
     }
   ]
 }

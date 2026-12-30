@@ -4,9 +4,10 @@
   "parent": "B-015",
   "title": "Show the words of a box without a label in its card",
   "goal": "Show the words of a box without a label in its card",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "The words \"Box without a label (w × h)\" are visible in the card, and a screen reader hears them once; failing tests first; seen at 1280 and 390 px."
+    "The words \"Box without a label (w × h)\" are visible in the card, and a screen reader hears them once; failing tests first; seen at 1280 and 390 px.",
+    "2026-12-30, read on main by a reader who did not build it, closed: projects/clay/src/render/spec-renderer.spec.ts:358 asks for the words once as the card's own text, green in main run 52655648865 (d2ff18a1); seen at 1280 and 390 px by its builder (#92)"
   ],
   "dependsOn": [],
   "resources": [
@@ -26,16 +27,20 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent",
-    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-28",
-    "agentHours": 0.25
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
     {
       "pr": 92,
       "note": "implemented"
+    },
+    {
+      "pr": 121,
+      "note": "read on main"
     }
   ],
   "areas": [

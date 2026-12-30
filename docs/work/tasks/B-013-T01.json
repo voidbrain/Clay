@@ -6,7 +6,8 @@
   "goal": "Failing test first, then use the photo's orientation, after one run that shows what the model gets",
   "status": "planned",
   "acceptance": [
-    "An invented upright photo stored with orientation 6 gives an upright board, with a failing test first; one run with the local model on an invented picture says whether the server turns it"
+    "An invented upright photo stored with orientation 6 gives an upright board, with a failing test first; one run with the local model on an invented picture says whether the server turns it",
+    "2026-12-30: imageSize reads the EXIF orientation in both byte orders and swaps width and height for 5 to 8; a broken part swaps nothing. Test: projects/clay-app/test/sketch.test.ts, failing without the repair. Written by Antigravity (Gemini 4 Neon), reviewed and tested by Claude. Left: one run with the local model on an invented picture, to see whether its server turns the photo"
   ],
   "dependsOn": [],
   "resources": [

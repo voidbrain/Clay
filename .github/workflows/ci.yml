@@ -103,6 +103,20 @@ jobs:
 
       - name: Safety rules in AGENTS, procedures on demand
         run: npm run check:rules
+
+      - name: main and the published versions are protected
+        run: npm run check:switches
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: No secret, personal data or real place in a tracked file
+        run: npm run check:private
+
+      - name: No export or file that nothing uses
+        run: npm run check:unused
+
+      - name: Source sizes (a file over the budget only gets shorter)
+        run: npm run check:source-sizes
       - name: Rule load budgets (warnings only)
         run: npm run check:rule-load
 
@@ -117,6 +131,9 @@ jobs:
 
       - name: No merge conflict markers in tracked files
         run: npm run check:conflict-markers
+
+      - name: No photo file of the owner's sketches (F-023-T04)
+        run: npm run check:photos
 
       - name: Archive blocks and closure index (F-135, B-160)
         run: npm run check:archive-recap

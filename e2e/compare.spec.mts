@@ -15,6 +15,7 @@ import { captureCompare, type CompareManifest } from '../projects/clay-app/cli/c
 import { parseOpenArgs, type OpenOptions } from '../projects/clay-app/cli/server.ts';
 // @ts-expect-error: a plain .mjs harness helper without types
 import { axeReport, axeRoutes } from '../tools/axe-routes.mjs';
+import { closed } from './closed.mts';
 
 // F-001-T04: screenshots of the mock and of a built page (here the mock frame itself, an invented page), taken twice
 // as before and after a build, then the compare view on Bricks' bx-mock-compare.
@@ -58,7 +59,7 @@ test.describe('compare with the built page', () => {
   });
   test.afterAll(async () => {
     server.closeAllConnections();
-    await new Promise<void>((done) => server.close(() => done()));
+    await closed(server);
     rmSync(dir, { recursive: true });
   });
 

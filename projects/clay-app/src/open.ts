@@ -62,9 +62,6 @@ interface Opened {
   styles: `
     /* No wider than the frame: a wide table scrolls in its own box, as on a built page. */
     main {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--bx-space-4);
       padding: var(--bx-space-4);
     }
     h1 {
@@ -84,13 +81,6 @@ interface Opened {
       gap: var(--bx-space-4);
       overflow-x: auto;
     }
-    figure {
-      margin: 0;
-    }
-    figcaption {
-      margin-block-end: var(--bx-space-2);
-      font-weight: 600;
-    }
     iframe {
       display: block;
       block-size: 80vh;
@@ -99,7 +89,7 @@ interface Opened {
   `,
   template: `
     @if (failed(); as message) {
-      <main>
+      <main class="bx-stack bx-gap-4">
         <bx-alert tone="danger"
           ><p>{{ message }}</p></bx-alert
         >
@@ -107,7 +97,7 @@ interface Opened {
     }
     @if (opened(); as o) {
       @if (size) {
-        <main>
+        <main class="bx-stack bx-gap-4">
           @if (o.kind === 'board') {
             <!-- A new board for each reading of the file: one that kept a refused edit would go on showing it. -->
             @for (reading of [o]; track reading) {
@@ -124,7 +114,7 @@ interface Opened {
           }
         </main>
       } @else {
-        <main>
+        <main class="bx-stack bx-gap-4">
           @if (stopped()) {
             <bx-alert tone="warn" announce="polite"
               ><p>
@@ -210,10 +200,7 @@ interface Opened {
                 [attr.aria-label]="'The versions at ' + width + ' px'"
               >
                 @for (name of names(); track $index; let col = $index) {
-                  <figure>
-                    @if (names().length > 1) {
-                      <figcaption>{{ name }}</figcaption>
-                    }
+                  <bx-card [heading]="names().length > 1 ? name + ' at ' + width + ' px' : ''">
                     <iframe
                       #view
                       (load)="paint(view)"
@@ -221,7 +208,7 @@ interface Opened {
                       [title]="name + ' at ' + width + ' px'"
                       [style.inline-size.px]="width"
                     ></iframe>
-                  </figure>
+                  </bx-card>
                 }
               </div>
             </bx-card>

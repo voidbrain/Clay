@@ -29,6 +29,7 @@ const BOARD_SUFFIX = '.board.json';
 const MAX_LINE_BYTES = 1024 * 1024;
 
 class Refused extends Error {}
+const wrongId = (id: string) => `the file names id "${id}"`;
 
 /** The spec store: one folder, a file per spec, named by its id. */
 export class SpecFolder {
@@ -48,7 +49,9 @@ export class SpecFolder {
       .sort()
       .map((f) => {
         const r = this.load(join(this.dir, f));
-        return r.ok ? { id: r.spec.id, title: r.spec.title } : { file: f, errors: r.errors };
+        if (!r.ok) return { file: f, errors: r.errors };
+        if (f !== r.spec.id + SUFFIX) return { file: f, errors: [wrongId(r.spec.id)] };
+        return { id: r.spec.id, title: r.spec.title };
       });
   }
 
@@ -65,7 +68,7 @@ export class SpecFolder {
     if (!existsSync(path)) throw new Refused(`no spec "${String(id)}"`);
     const r = this.load(path);
     if (!r.ok) throw new Refused(`the file does not load: ${r.errors.join('; ')}`);
-    if (r.spec.id !== id) throw new Refused(`the file names id "${r.spec.id}"`);
+    if (r.spec.id !== id) throw new Refused(wrongId(r.spec.id));
     return r.spec;
   }
 
@@ -118,7 +121,9 @@ export class BoardFolder {
       .sort()
       .map((f) => {
         const r = this.load(join(this.dir, f));
-        return r.ok ? { id: r.file.id, title: r.file.title } : { file: f, errors: r.errors };
+        if (!r.ok) return { file: f, errors: r.errors };
+        if (f !== r.file.id + BOARD_SUFFIX) return { file: f, errors: [wrongId(r.file.id)] };
+        return { id: r.file.id, title: r.file.title };
       });
   }
 
@@ -127,7 +132,7 @@ export class BoardFolder {
     if (!existsSync(path)) throw new Refused(`no board "${String(id)}"`);
     const r = this.load(path);
     if (!r.ok) throw new Refused(`the file does not load: ${r.errors.join('; ')}`);
-    if (r.file.id !== id) throw new Refused(`the file names id "${r.file.id}"`);
+    if (r.file.id !== id) throw new Refused(wrongId(r.file.id));
     return r.file;
   }
 

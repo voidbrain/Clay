@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "open": 0,
+  "note": "Survey of 2026-12-29 (F-023-T04): the seven rules that were open got a check and its proof (check:work, check:conventions, check:photos, test:mcp, proved by projects/clay-mcp/test/rules.test.ts) or, where only a person can tell (a hand-built part, a missing Bricks part), the design reviewer of the pull request. NERV's tools/ui-own.mjs, which would check hand-built parts, is not in this repository's harness yet.",
+  "rules": {
+    "7b8824ee": {
+      "rule": "`projects/clay/` is the library: the editor and pages, built from Bricks parts. ",
+      "by": "text",
+      "why": "a map; public-api.spec.ts checks the exports"
+    },
+    "1639bec9": {
+      "rule": "**Bricks first**: a generic UI part (board surface, handles, snapping, any contr",
+      "by": "check",
+      "check": "check:conventions",
+      "proof": "projects/clay-mcp/test/rules.test.ts"
+    },
+    "591c0932": {
+      "rule": "A page spec is JSON (`validatePageSpec`, version 1): Bricks parts by selector wi",
+      "by": "check",
+      "check": "test:mcp",
+      "proof": "projects/clay-mcp/test/rules.test.ts"
+    },
+    "550bfe02": {
+      "rule": "Boards and mocks are files in Git; agents change them only through validated ope",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "a93ae0f8": {
+      "rule": "**A mock starts from a brief** ([docs/brief.md](docs/brief.md)), saved beside the mock in ",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "b0b6f9be": {
+      "rule": "Framework-free folders: `projects/clay/src/spec/` (the page spec and board file ",
+      "by": "check",
+      "check": "check:conventions",
+      "proof": "projects/clay-mcp/test/rules.test.ts"
+    },
+    "07800d58": {
+      "rule": "**A Clay component or page**: its file and spec first, exported from `projects/c",
+      "by": "check",
+      "check": "check:conventions",
+      "proof": "projects/clay-mcp/test/rules.test.ts"
+    },
+    "af3ab852": {
+      "rule": "**A Bricks part Clay lacks**: a record in 🧱 Bricks first (Bricks first); the Cl",
+      "by": "check",
+      "check": "check:conventions",
+      "proof": "projects/clay-mcp/test/rules.test.ts"
+    },
+    "667a1f1c": {
+      "rule": "**A UI component or view**: first search the solution's shared UI library, 🧱 Br",
+      "by": "check",
+      "check": "check:conventions",
+      "proof": "harness",
+      "like": "31e3ebe1"
+    },
+    "aa4dd149": {
+      "rule": "`docs/BACKLOG.md` is generated: edit the record and step sources in `docs/work/`, ",
+      "by": "check",
+      "check": "check:work",
+      "proof": "projects/clay-mcp/test/rules.test.ts"
+    },
+    "9e191b1e": {
+      "rule": "The owner's sketch photos stay private: read from outside the repository, never ",
+      "by": "check",
+      "check": "check:photos",
+      "proof": "projects/clay-mcp/test/rules.test.ts"
+    },
+    "3cf68074": {
+      "rule": "Code: `projects/clay/` (`@voidbrain/clay`), public API `projects/clay/src/public",
+      "by": "text",
+      "why": "It says where the code is"
+    },
+    "fb615260": {
+      "rule": "Built from Bricks parts and tokens only (AGENTS.md, \"Bricks first\"); a missing p",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "6512ac0d": {
+      "rule": "From a drawing to parts (`src/spec/from-board.ts`, F-003-T01): the nearest part ",
+      "by": "check",
+      "check": "projects/clay/src/render/spec-renderer.spec.ts",
+      "proof": "projects/clay/src/render/spec-renderer.spec.ts"
+    },
+    "54c5350f": {
+      "rule": "Verify: `npm test`, `npm run typecheck`, `npm run build`; a new example or view ",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "bdc62edf": {
+      "rule": "Code: `tools/` (copied harness tools, byte-identical with the template: never ed",
+      "by": "text",
+      "why": "It says where the code is; the harness has the rule about a copied file, and check:rules refuses a changed one"
+    },
+    "ea3cc5d3": {
+      "rule": "Verify: `npm run check:fast`, `npm run check:freshness`.",
+      "by": "text",
+      "why": "It names the commands; CI runs them"
+    },
+    "d55a38e7": {
+      "rule": "Branch protection on `main` (owner setting): a PR is required and the `check` jo",
+      "by": "text",
+      "why": "The harness says it as \"Never: merge with a failing or pending check\", and check:switches refuses a main without its required check"
+    }
+  },
+  "procedures": {
+    "59c2c42e": {
+      "by": "text",
+      "why": "says where the rules stand"
+    },
+    "4dcc90e3": {
+      "by": "text",
+      "why": "says where the rules stand"
+    },
+    "7c028f14": {
+      "by": "text",
+      "why": "describes the project, asks nothing"
+    },
+    "f3e6dfda": {
+      "by": "judgement",
+      "who": "the pull request reviewer"
+    },
+    "fef87844": {
+      "by": "text",
+      "why": "says where the rules stand"
+    }
+  }
+}

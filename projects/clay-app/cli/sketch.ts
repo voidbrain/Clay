@@ -167,18 +167,52 @@ export async function askSketchModel(
   return body.message?.content ?? '';
 }
 
-/** A PNG's or JPEG's size in pixels, read from its header; null for any other format. */
+/** EXIF orientation tag (0x0112) from an APP1 Exif payload, or 0 if missing or malformed. */
+function exifOrientation(v: DataView, start: number, end: number): number {
+  if (start + 14 > end) return 0;
+  if (v.getUint32(start) !== 0x45786966 || v.getUint16(start + 4) !== 0) return 0;
+  const tiff = start + 6;
+  const order = v.getUint16(tiff);
+  if (order !== 0x4949 && order !== 0x4d4d) return 0;
+  const le = order === 0x4949;
+  if (v.getUint16(tiff + 2, le) !== 42) return 0;
+  const ifd = tiff + v.getUint32(tiff + 4, le);
+  if (ifd < tiff + 8 || ifd + 2 > end) return 0;
+  const count = v.getUint16(ifd, le);
+  for (let i = 0, entry = ifd + 2; i < count && entry + 12 <= end; i++, entry += 12) {
+    if (v.getUint16(entry, le) === 0x0112) return v.getUint16(entry + 8, le);
+  }
+  return 0;
+}
+
+/** A PNG's or JPEG's size in pixels, read from its header (with EXIF orientation); null otherwise. */
 export function imageSize(bytes: Uint8Array): { width: number; height: number } | null {
   const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   if (bytes.length >= 24 && v.getUint32(0) === 0x89504e47)
     return { width: v.getUint32(16), height: v.getUint32(20) };
   if (bytes.length < 4 || v.getUint16(0) !== 0xffd8) return null;
-  for (let at = 2; at + 9 < bytes.length;) {
+  let orientation = 0;
+  let at = 2;
+  while (at + 4 <= bytes.length) {
     const marker = v.getUint16(at);
+    if (marker === 0xffff) {
+      at++;
+      continue;
+    }
+    if ((marker & 0xff00) !== 0xff00 || marker === 0xffd9 || marker === 0xffda) break;
     // A start-of-frame segment (C0 to CF, except C4, C8 and CC) holds the height, then the width.
-    if (marker >= 0xffc0 && marker <= 0xffcf && ![0xffc4, 0xffc8, 0xffcc].includes(marker))
-      return { width: v.getUint16(at + 7), height: v.getUint16(at + 5) };
-    at += 2 + v.getUint16(at + 2);
+    if (marker >= 0xffc0 && marker <= 0xffcf && ![0xffc4, 0xffc8, 0xffcc].includes(marker)) {
+      if (at + 9 > bytes.length) return null;
+      const width = v.getUint16(at + 7);
+      const height = v.getUint16(at + 5);
+      if (orientation >= 5 && orientation <= 8) return { width: height, height: width };
+      return { width, height };
+    }
+    const len = v.getUint16(at + 2);
+    if (len < 2) break;
+    if (marker === 0xffe1 && !orientation)
+      orientation = exifOrientation(v, at + 4, Math.min(at + 2 + len, bytes.length));
+    at += 2 + len;
   }
   return null;
 }

@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "kinds": [
+    "combobox",
+    "dialog",
+    "disclosure",
+    "listbox",
+    "menu",
+    "switch",
+    "tablist",
+    "toolbar"
+  ],
+  "total": 2,
+  "files": {
+    "projects/clay-app/src/open.ts": {
+      "iframe": 1,
+      "look": 1
+    }
+  }
+}

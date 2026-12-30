@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { FIRST_PAGE, serveMock } from '../projects/clay-app/cli/server.ts';
 import { BoardFolder } from '../projects/clay-mcp/src/server.ts';
+import { closed } from './closed.mts';
 
 // An open board edited from two places at once (B-005-T01): two size frames, or the page and the agent's edit_board.
 const ROOT = join(import.meta.dirname, '..', 'dist', 'clay-app', 'browser');
@@ -38,7 +39,7 @@ test.beforeEach(async ({ page }) => {
 });
 test.afterAll(async () => {
   server.closeAllConnections();
-  await new Promise<void>((done) => server.close(() => done()));
+  await closed(server);
   rmSync(folder, { recursive: true, force: true });
 });
 

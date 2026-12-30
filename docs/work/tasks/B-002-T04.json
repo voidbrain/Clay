@@ -4,10 +4,11 @@
   "parent": "B-002",
   "title": "Test the image item kind in boardToSpec once Bricks has it",
   "goal": "Test the image item kind in boardToSpec once Bricks has it",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Fresh-context review of Clay #51-#54 (2026-12-21, via the coordinator), should-fix: from-board.spec.ts (the B-002 test, lines 133-167) covers every kind but image; Bricks 0.38.0 has no image kind yet (bricks:F-080-T01, also F-002-T07)",
-    "A test with an invented image item states its treatment (left out, or mapped to a named Bricks part) and passes"
+    "A test with an invented image item states its treatment (left out, or mapped to a named Bricks part) and passes",
+    "2026-12-30, implemented: images stay out of the spec, with no proposal. Test: projects/clay/src/spec/from-board.spec.ts. Nothing is left to check."
   ],
   "dependsOn": [
     "bricks:F-080-T01",
@@ -41,6 +42,13 @@
     {
       "pr": 56,
       "note": "recorded (review follow-up)"
+    },
+    {
+      "pr": 120,
+      "note": "built"
     }
+  ],
+  "externalMet": [
+    "bricks:F-080-T01"
   ]
 }

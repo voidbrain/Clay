@@ -51,6 +51,22 @@ describe('page spec operations (F-001-T03)', () => {
     assert.equal(ok('read_spec', { id: 'relay-status' }).parts.length, 3);
   });
 
+  it('lists a spec whose id differs from its file name as an error', () => {
+    const spec = {
+      version: 1,
+      kind: 'page',
+      id: 'orders',
+      title: 'Orders',
+      parts: [{ id: 'a', part: 'bx-badge', text: 'New' }],
+    };
+    writeFileSync(join(dir, 'other.page.json'), JSON.stringify(spec));
+    assert.deepEqual(ok('list_specs', {}), [
+      { file: 'other.page.json', errors: ['the file names id "orders"'] },
+      { id: 'relay-status', title: 'Relay status' },
+    ]);
+    refused('read_spec', { id: 'other' }, /the file names id "orders"/);
+  });
+
   it('adds, updates, moves and removes parts, writing each valid result', () => {
     ok('add_part', {
       id: 'relay-status',

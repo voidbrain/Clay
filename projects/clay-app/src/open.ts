@@ -42,6 +42,8 @@ interface Opened {
   name: string;
   kind: 'page' | 'board';
   text: string;
+  /** The version of `text` (the hash of F-024-T03). */
+  version: string;
   theme: string;
   mode: string;
   sizes: number[];
@@ -145,14 +147,14 @@ interface Opened {
           @if (approval(); as a) {
             <bx-card heading="Approval">
               <p role="status">
-                @if (a.approved) {
+                @if (a.approved && a.version === shown()) {
                   Approved by {{ a.by }} on {{ a.day }}, for exactly this version.
                 } @else {
                   Not approved: no approval was given for this version.
                 }
               </p>
-              @if (!a.approved) {
-                <bx-button (pressed)="approve(a.version)">Approve this version</bx-button>
+              @if (!a.approved || a.version !== shown()) {
+                <bx-button (pressed)="approve()">Approve this version</bx-button>
               }
               @if (refused()) {
                 <bx-alert tone="danger" announce="polite"
@@ -246,7 +248,7 @@ export class ClayOpen {
   private sending = false;
   protected readonly opened = signal<Opened | null>(null);
   protected readonly failed = signal('');
-  /** The mock's version as shown and whether it is approved (F-024-T03); none until read. */
+  /** The mock's version by now and whether it is approved (F-024-T03); none until read. */
   protected readonly approval = signal<ApprovalState | null>(null);
   protected readonly refused = signal('');
   /** The owner's remarks on the mock's parts (F-024-T02); none until read. */
@@ -264,8 +266,8 @@ export class ClayOpen {
   protected readonly textMissing = computed(() =>
     this.remarkTried() && !this.remarkText().trim() ? 'Write the remark first.' : '',
   );
-  /** The version the page showed when it opened: what a remark is about, whatever the file is by now. */
-  private shown = '';
+  /** The version on the page, whatever the file is by now: what an approval and a remark are for (F-024-T12). */
+  protected readonly shown = computed(() => this.opened()?.version ?? '');
   /** The switch's choice: the brief's theme and mode until the owner picks another. */
   protected readonly choice = signal<Required<ThemeChoice>>(themeChoice({}));
   private readonly frames = viewChildren<ElementRef<HTMLIFrameElement>>('view');
@@ -317,9 +319,7 @@ export class ClayOpen {
     const r = await fetch(this.remarksSource);
     this.remarksFailed.set(r.status === 500 ? `The remarks are not shown: ${await r.text()}.` : '');
     if (!r.ok) return;
-    const state = (await r.json()) as RemarksState;
-    this.shown ||= state.version;
-    this.remarks.set(state);
+    this.remarks.set((await r.json()) as RemarksState);
   }
 
   /** The parts a remark may name, after a first line that is none: the list shows a pick only when there is one. */
@@ -348,7 +348,7 @@ export class ClayOpen {
     try {
       const r = await fetch(this.remarksSource, {
         method: 'POST',
-        body: JSON.stringify({ part, text, version: this.shown }),
+        body: JSON.stringify({ part, text, version: this.shown() }),
       });
       if (r.ok) {
         this.remarkTried.set(false);
@@ -371,13 +371,13 @@ export class ClayOpen {
     if (r.ok) this.approval.set((await r.json()) as ApprovalState);
   }
 
-  /** Approves the version the page was shown; a refusal is shown with its reason and the mock stays as it was. */
-  protected async approve(version: string) {
+  /** Approves the version on the page; once the mock changed it is refused, with its reason, until a reload. */
+  protected async approve() {
     this.refused.set('');
     try {
       const r = await fetch(this.approvalSource, {
         method: 'POST',
-        body: JSON.stringify({ version }),
+        body: JSON.stringify({ version: this.shown() }),
       });
       if (!r.ok) this.refused.set(`Not approved: ${await r.text()}`);
     } catch {

@@ -12,7 +12,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server } from 'node:http';
 import { basename, dirname, extname, join, normalize, resolve } from 'node:path';
 import { isMode, isThemeName, type Mode, type ThemeName } from '@voidbrain/bricks/themes';
-import { MAX_APPROVAL, approvalState, approveMock } from './approval.ts';
+import { MAX_APPROVAL, approvalState, approveMock, mockVersion } from './approval.ts';
 import { editBoardFile } from './board-edit.ts';
 import { pathOf, readLibrary } from './library.ts';
 import { MAX_REMARK_REQUEST, addRemark, listRemarks } from './remarks.ts';
@@ -410,6 +410,7 @@ export function serveMock(root: string, o: ServeOptions): Promise<Server> {
         name,
         kind: (shown?.file ?? open!).endsWith('.board.json') ? 'board' : 'page',
         text,
+        version: mockVersion(text),
         theme: o.theme,
         mode: o.mode,
         sizes: o.sizes,

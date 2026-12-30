@@ -1,14 +1,15 @@
 /*
  * The owner's approval of an open mock (F-024-T03). A mock's version is the sha-256 of its file: an approval names the
  * version it was given for, so a later change of the mock shows it as not approved again. The approval is a file beside
- * the mock (`<id>.approval.json`), never part of the spec; its fields are those of a consuming project's mock record:
+ * the mock (`<id>.page.approval.json` or `<id>.board.approval.json`, beside.ts), never part of the spec; its fields are those of a consuming project's mock record:
  * `source` (the mock's file), `approved` (the day) and `by`, with the `hash` it was given for. The remarks of F-024-T02
  * use the same version.
  */
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import type { ApprovalState } from '../src/approval.ts';
+import { besideMock, oldApprovalPath } from './beside.ts';
 
 /** The largest approval request a page sends: a version and nothing else. */
 export const MAX_APPROVAL = 1_000;
@@ -19,16 +20,18 @@ export const VERSION = /^[0-9a-f]{64}$/;
 export const mockVersion = (text: string): string =>
   createHash('sha256').update(text).digest('hex');
 
-/** The file that holds a mock's approval, beside it. */
-export const approvalPath = (mock: string): string =>
-  mock.replace(/\.(page|board)\.json$/, '.approval.json');
-
-/** The mock's version now and whether an approval was given for it. */
+/**
+ * The mock's version now and whether an approval was given for it. Without an approval of its own, one saved under the
+ * old name counts when its source is this mock (F-024-T12).
+ */
 export function approvalState(mock: string): ApprovalState {
   const version = mockVersion(readFileSync(mock, 'utf8'));
   try {
-    const saved = JSON.parse(readFileSync(approvalPath(mock), 'utf8')) as Record<string, unknown>;
+    const own = besideMock(mock, 'approval');
+    const path = existsSync(own) ? own : oldApprovalPath(mock);
+    const saved = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>;
     if (
+      (path === own || saved['source'] === basename(mock)) &&
       saved['hash'] === version &&
       typeof saved['approved'] === 'string' &&
       typeof saved['by'] === 'string'
@@ -73,6 +76,6 @@ export function approveMock(
     by,
     hash: shown,
   };
-  writeFileSync(approvalPath(mock), `${JSON.stringify(record, null, 2)}\n`);
+  writeFileSync(besideMock(mock, 'approval'), `${JSON.stringify(record, null, 2)}\n`);
   return { ok: true };
 }

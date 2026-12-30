@@ -149,9 +149,9 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0.5 h | [F-025-T01](#f-025-t01) | — | ⏳ | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.5 h | [F-025-T01](#f-025-t01) | — | 🤖 | — | — |
 
-💻 **→** Next: B-002-T04 — Test the image item kind in boardToSpec once Bricks has it (Planned).
+💻 **→** Next: B-002-T04 — Test the image item kind in boardToSpec once Bricks has it (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -163,7 +163,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="b-002-t04"></a>B-002-T04 — Test the image item kind in boardToSpec once Bricks has it | — | 0 h | 0.5 h | Planned | [F-025-T01](#f-025-t01) | — | mocks-and-mcp | ⏳ 🤖 | [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up) |
+| 🟢 Small | <a id="b-002-t04"></a>B-002-T04 — Test the image item kind in boardToSpec once Bricks has it | — | 0 h | 0.5 h | Implemented; verification pending | [F-025-T01](#f-025-t01) | — | mocks-and-mcp | 🤖 | [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #120](https://github.com/voidbrain/Clay/pull/120) built |
 | 🟢 Small | **Total** | 0.5 h (1 of 5 steps) | 0 h (0 of 5 steps recorded) | 0.5 h | 4 of 5 completed | | | | | |
 
 <details><summary>Done steps (4)</summary>
@@ -184,7 +184,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-002-T01: [PR #47](https://github.com/voidbrain/Clay/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/voidbrain/Clay/pull/49) ready (repo lane triage 2026-12-21); [PR #53](https://github.com/voidbrain/Clay/pull/53) implemented; [PR #68](https://github.com/voidbrain/Clay/pull/68) closing sweep 2026-12-22 · B-002-T02: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #59](https://github.com/voidbrain/Clay/pull/59) closed: owner answer recorded · B-002-T03: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #59](https://github.com/voidbrain/Clay/pull/59) ready; [PR #61](https://github.com/voidbrain/Clay/pull/61) implemented; [PR #68](https://github.com/voidbrain/Clay/pull/68) closing sweep 2026-12-22 · B-002-T04: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up) · B-002-T05: [PR #62](https://github.com/voidbrain/Clay/pull/62) recorded and ready; [PR #63](https://github.com/voidbrain/Clay/pull/63) implemented; [PR #66](https://github.com/voidbrain/Clay/pull/66) closed. — |
+| PR / evidence | Steps: B-002-T01: [PR #47](https://github.com/voidbrain/Clay/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/voidbrain/Clay/pull/49) ready (repo lane triage 2026-12-21); [PR #53](https://github.com/voidbrain/Clay/pull/53) implemented; [PR #68](https://github.com/voidbrain/Clay/pull/68) closing sweep 2026-12-22 · B-002-T02: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #59](https://github.com/voidbrain/Clay/pull/59) closed: owner answer recorded · B-002-T03: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #59](https://github.com/voidbrain/Clay/pull/59) ready; [PR #61](https://github.com/voidbrain/Clay/pull/61) implemented; [PR #68](https://github.com/voidbrain/Clay/pull/68) closing sweep 2026-12-22 · B-002-T04: [PR #56](https://github.com/voidbrain/Clay/pull/56) recorded (review follow-up); [PR #120](https://github.com/voidbrain/Clay/pull/120) built · B-002-T05: [PR #62](https://github.com/voidbrain/Clay/pull/62) recorded and ready; [PR #63](https://github.com/voidbrain/Clay/pull/63) implemented; [PR #66](https://github.com/voidbrain/Clay/pull/66) closed. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-20 |

@@ -6,8 +6,8 @@
  * after a part Bricks has keeps that part, marked as proposed because the drawing does not give its inputs, and a box
  * without a label becomes a card that says so; neither gets a proposal (B-011). Only boxes, ellipses (scored like a
  * box: an avatar or a round button; the owner's trial, B-002-T03) and groups become parts (B-002): sticky notes and
- * free text labels are remarks on the drawing, project cards point at another project, and lines and any other kind
- * are drawing aids, so they all stay out of the spec and get no proposal.
+ * free text labels are remarks on the drawing, project cards point at another project, and lines, images (B-002-T04)
+ * and any other kind are drawing aids, so they all stay out of the spec and get no proposal.
  * Framework-free: no Angular imports here.
  */
 import type { BoardItem } from '@voidbrain/bricks/contract';

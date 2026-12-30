@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 2 | 6 |
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 5 | 6 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 3 | 4 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 12 | 1 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
@@ -1076,6 +1076,114 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-12-28 |
 | Verification | Pending |
 | Reviewed | 2026-12-29 |
+
+</details>
+
+---
+
+### F-006
+
+**Trace view: page spec and mock for a run's steps as a tree and a waterfall**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: superseded by bricks:F-050, which drew the draft page itself (bricks PR #787); what this record added moved into bricks:F-050-T01.
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-12 in chat, after reading Agno AgentOS (docs.agno.com/agent-os): "Their trace view ... the trace view, a draft before? ... using Clay?". NERV will show each coding job and Misato turn as a trace (nerv:F-211), drawn by a new 🧱 Bricks part (bricks:F-050); the owner wants the view drafted in Clay first |
+| **Reproduce** | No page spec or mock exists for the trace view |
+| **Check** | A page spec under examples/pages (validatePageSpec passes) and a mock at 1440 and 390 px: nested steps (planner, tools, model calls, child processes) on a time axis, model, tokens in and out, duration, the slowest step marked, a step's detail; which Bricks parts exist and the one to propose (bx-trace); invented data; the owner reviews the mock before Bricks builds |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: superseded by bricks:F-050, which drew the draft page itself (bricks PR #787); what this record added moved into bricks:F-050-T01. 2026-12-11: opened; first step F-006-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-11 |
+| Verification | Pending |
+| Reviewed | 2026-12-11 |
+
+</details>
+
+---
+
+### F-008
+
+**Draft 🏗️ Blueprints' blueprint page in Clay, in Bricks' Blueprint theme**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: the brief, the page spec and the approved mock are done (F-008-T01, F-008-T02); the Blueprint theme is shown on the built page by blueprints:F-004-T05, which took F-008-T03 over.
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-13 ~21:45 in chat: 'use clay to draft blueprints?' and 'blueprint style like paper, report, typewriter, technical drawings'. 🏗️ Blueprints:F-004-T01 builds the blueprint page with no mock to agree on first; Clay has no draft of it. |
+| **Reproduce** | Look for a brief, page spec or mock of the blueprint page in Clay's examples or in 🏗️ Blueprints' docs/design/: none |
+| **Check** | A brief (F-007-T01) and a page spec for the blueprint page (BOM rows, Markdown notes, drop zone and preview slot, the board slot of F-002-T04), with invented data, rendered by F-001-T05 in 🧱 Bricks' Blueprint theme (bricks:F-053) light and dark at 1440 and 390 px; saved in 🏗️ Blueprints' repository under docs/design/F-004/ (never in Clay's); the owner approves it before 🏗️ Blueprints:F-004-T01 is built and compares the built page with it (F-001-T04) |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: the brief, the page spec and the approved mock are done (F-008-T01, F-008-T02); the Blueprint theme is shown on the built page by blueprints:F-004-T05, which took F-008-T03 over. 2026-12-13: opened; first step F-008-T01. 2026-12-15: F-008-T01 implemented (Clay PR #39, 🏗️ Blueprints PR voidbrain/Blueprints#63): brief and page spec in Blueprints' docs/design/F-004/, rendered in Bricks' base theme because bricks:F-053-T02 (Blueprint theme) is still planned; F-008-T03 renders it in the Blueprint theme once Bricks publishes it. Next: the owner opens and approves the mock (F-008-T02). 2026-12-16: F-008-T02 closed: owner ~00:15 "blueprint draft ok" (the base-theme mock, from its screenshots). Next: F-008-T03, the Blueprint theme render, after bricks:F-053-T02.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-13 |
+| Verification | Pending |
+| Reviewed | 2026-12-13 |
+
+</details>
+
+---
+
+### F-012
+
+**Reconcile Harness v14.1.0 (hand-built UI baseline)**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: the UI baseline and its reconcile record are on main and check:conventions holds them in CI; Harness 14.1.0 is long passed (18.0.1).
+
+| | |
+|---|---|
+| **Issue** | Harness v14.1.0 (2026-12-14) is a minor: check:conventions can report hand-built UI the shared library's role map lists (conventions.uiRoles) and hold it to docs/ui-baseline.json, which every reconcile lowers; copied tools and procedure pages changed (procedure pages split by trigger, work:close outcome fix). This repository is on 14.0.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update and the adapted pages to reconcile |
+| **Check** | check-harness --strict matches v14.1.0; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: the UI baseline and its reconcile record are on main and check:conventions holds them in CI; Harness 14.1.0 is long passed (18.0.1). 2026-12-14: opened; first step F-012-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
 
 </details>
 

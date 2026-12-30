@@ -4,9 +4,11 @@
   "parent": "B-014",
   "title": "Update domutils in the lock",
   "goal": "Update domutils in the lock",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "npm audit names nothing; the lock changes only for domutils and what needs it; CI passes"
+    "npm audit names nothing; the lock changes only for domutils and what needs it; CI passes",
+    "2026-12-30: domutils 4.1.2, with dom-serializer 3.2.0 and entities 9.0.0. Nothing else in the lock changed. Nothing is left to check but the alerts on GitHub after the merge.",
+    "No test: only the list of known advisories shows it; npm audit on the new lock names nothing (2026-12-30)."
   ],
   "dependsOn": [],
   "resources": [
@@ -35,6 +37,10 @@
     {
       "pr": 88,
       "note": "recorded"
+    },
+    {
+      "pr": 119,
+      "note": "built"
     }
   ],
   "areas": [

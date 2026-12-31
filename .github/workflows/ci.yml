@@ -130,6 +130,9 @@ jobs:
       - name: No photo file of the owner's sketches (F-023-T04)
         run: npm run check:photos
 
+      - name: check:fast runs every light check of this workflow (F-173)
+        run: npm run check:fast-parts
+
       - name: Archive blocks and closure index (F-135, B-160)
         run: npm run check:archive-recap
 

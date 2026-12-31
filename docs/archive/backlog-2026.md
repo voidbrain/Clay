@@ -1271,7 +1271,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 |:---:|---|---|---|
 | 🔵 | ◻️ P3 | Closed | 🟢 Small |
 
-💻 **→ Human action required: No**<br />Closed 2026-12-31: Closed 2026-12-31. Proof seen: 2026-12-31, npm audit of main's lock names nothing and GitHub shows no open alert (Clay, after #123). Looked for elsewhere: open Dependabot alerts of 3 projects (NERV, openbando, Clay), 2 more found, both with an update that is landing. Kept away by: the check of Dependabot's alerts, which opens an update for each advisory.
+💻 **→ Human action required: No**<br />Closed 2026-12-31: Closed 2026-12-31. No test: only the list of known advisories shows it. Proof seen: 2026-12-31, npm audit of main's lock names nothing and GitHub shows no open alert (Clay, after #123). Looked for elsewhere: open Dependabot alerts of 3 projects (NERV, openbando, Clay), 2 more found, both with an update that is landing. Kept away by: the check of Dependabot's alerts, which opens an update for each advisory.
 
 | | |
 |---|---|
@@ -1282,7 +1282,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-**Next action / closure evidence:** Closed 2026-12-31: Closed 2026-12-31. Proof seen: 2026-12-31, npm audit of main's lock names nothing and GitHub shows no open alert (Clay, after #123). Looked for elsewhere: open Dependabot alerts of 3 projects (NERV, openbando, Clay), 2 more found, both with an update that is landing. Kept away by: the check of Dependabot's alerts, which opens an update for each advisory. 2026-12-28: opened; first step B-014-T01.
+**Next action / closure evidence:** Closed 2026-12-31: Closed 2026-12-31. No test: only the list of known advisories shows it. Proof seen: 2026-12-31, npm audit of main's lock names nothing and GitHub shows no open alert (Clay, after #123). Looked for elsewhere: open Dependabot alerts of 3 projects (NERV, openbando, Clay), 2 more found, both with an update that is landing. Kept away by: the check of Dependabot's alerts, which opens an update for each advisory. 2026-12-28: opened; first step B-014-T01.
 
 **Estimates:** No remaining effort.
 

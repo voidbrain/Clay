@@ -4,7 +4,7 @@ Current work ledger, reviewed 28 December 2026 against main `f34c21f`. #94, reco
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 23.5 h across 13 open steps of 5 features and 3 other records. Generated from the task files.
+**Remaining effort:** 23.6 h across 13 open steps of 5 features and 3 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -108,9 +108,9 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.1 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-014-T01 — Update domutils in the lock (Implemented; verification pending).
+💻 **→** Next: B-014-T01 — Update domutils in the lock (Planned).
 
 | | |
 |---|---|
@@ -122,8 +122,8 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-014-t01"></a>B-014-T01 — Update domutils in the lock | — | 0 h | 0 h | Implemented; verification pending | maintenance | [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #119](https://github.com/voidbrain/Clay/pull/119) built; [PR #129](https://github.com/voidbrain/Clay/pull/129) read on main |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="b-014-t01"></a>B-014-T01 — Update domutils in the lock | — | 0 h | 0.1 h | Planned | maintenance | [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #119](https://github.com/voidbrain/Clay/pull/119) built; [PR #129](https://github.com/voidbrain/Clay/pull/129) read on main; [PR #130](https://github.com/voidbrain/Clay/pull/130) back to planned |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.1 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -132,7 +132,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-014-T01: [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #119](https://github.com/voidbrain/Clay/pull/119) built; [PR #129](https://github.com/voidbrain/Clay/pull/129) read on main. — |
+| PR / evidence | Steps: B-014-T01: [PR #88](https://github.com/voidbrain/Clay/pull/88) recorded; [PR #119](https://github.com/voidbrain/Clay/pull/119) built; [PR #129](https://github.com/voidbrain/Clay/pull/129) read on main; [PR #130](https://github.com/voidbrain/Clay/pull/130) back to planned. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-28 |

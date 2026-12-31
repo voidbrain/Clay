@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 6 | 7 |
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 6 | 8 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 3 | 4 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 12 | 1 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
@@ -1258,6 +1258,42 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-12-23 |
 | Verification | Pending |
 | Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+### B-014
+
+**An advisory for domutils in the build chain**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-31: Closed 2026-12-31. No test: only the list of known advisories shows it. Proof seen: 2026-12-31, npm audit of main's lock names nothing and GitHub shows no open alert (Clay, after #123). Looked for elsewhere: open Dependabot alerts of 3 projects (NERV, openbando, Clay), 2 more found, both with an update that is landing. Kept away by: the check of Dependabot's alerts, which opens an update for each advisory.
+
+| | |
+|---|---|
+| **Issue** | npm audit names one package, domutils 4.0.2, through @angular/build and beasties. Clay uses it only when it builds, on its own pages; the production dependencies have no finding. |
+| **Reproduce** | npm audit on 2928c49 (audit of 2026-12-28, finding C9) |
+| **Check** | npm audit names nothing; the lock changes only for domutils and what needs it; CI passes |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-31: Closed 2026-12-31. No test: only the list of known advisories shows it. Proof seen: 2026-12-31, npm audit of main's lock names nothing and GitHub shows no open alert (Clay, after #123). Looked for elsewhere: open Dependabot alerts of 3 projects (NERV, openbando, Clay), 2 more found, both with an update that is landing. Kept away by: the check of Dependabot's alerts, which opens an update for each advisory. 2026-12-28: opened; first step B-014-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
 
 </details>
 

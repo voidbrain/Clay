@@ -4,7 +4,7 @@ Current work ledger, reviewed 28 December 2026 against main `f34c21f`. #94, reco
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 24.25 h across 17 open steps of 6 features and 4 other records. Generated from the task files.
+**Remaining effort:** 24.25 h across 18 open steps of 6 features and 4 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -398,7 +398,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 ### <a id="f-027"></a>[✨ F-027](#top)
 
-**This project follows the harness: releases 18.4.0 and 18.5.0**
+**This project follows the harness: releases 18.4.0 to 18.6.0**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
@@ -418,16 +418,17 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 |---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-027-t01"></a>F-027-T01 — Harness 18.4.0 and 18.5.0: dropped errors, fixed waits and names that do not exist are counted, a repair answers eight lines | — | 0 h | 0 h | Implemented; verification pending | maintenance | [PR #127](https://github.com/voidbrain/Clay/pull/127) built |
 | 🟡 Medium | <a id="f-027-t02"></a>F-027-T02 — The page check runs: pageCheck and its browser test | — | 0 h | 3 h | Planned | maintenance | — |
-| 🟡 Medium | **Total** | — | 0 h (0 of 2 steps recorded) | 3 h | 0 of 2 completed | | |
+| 🟢 Small | <a id="f-027-t03"></a>F-027-T03 — Harness 18.6.0: every pull request says what it repairs, check:fast is complete, and the tests run once a week on another day | — | 0 h | 0 h | Implemented; verification pending | maintenance | [PR #128](https://github.com/voidbrain/Clay/pull/128) recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 3 steps recorded) | 3 h | 0 of 3 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-027.md)
+[Full notes & evidence](work/records/F-027.md) · [Notes](work/notes/F-027/)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-027-T01: [PR #127](https://github.com/voidbrain/Clay/pull/127) built. — |
+| PR / evidence | Steps: F-027-T01: [PR #127](https://github.com/voidbrain/Clay/pull/127) built · F-027-T03: [PR #128](https://github.com/voidbrain/Clay/pull/128) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-31 |

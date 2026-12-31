@@ -1,0 +1,54 @@
+{
+  "audit-baseline": {},
+  "axe-per-route": {},
+  "bounded-tests": {
+    "package.json": 2
+  },
+  "broad-claim": {
+    "docs/work/tasks/F-002-T04.json": 1,
+    "docs/work/tasks/F-003-T02.json": 1,
+    "docs/work/tasks/F-004-T02.json": 1
+  },
+  "doc-length": {},
+  "doc-shipped-only": {},
+  "effect-reads-first": {},
+  "fixed-wait": {
+    "projects/clay-app/test/app-install.test.ts": 1,
+    "projects/clay-app/test/health.test.ts": 1
+  },
+  "full-marker": {},
+  "impact-page": {},
+  "length-unit": {},
+  "lost-error": {
+    "projects/clay-app/cli/remarks.ts": 1,
+    "projects/clay-app/src/open.ts": 4
+  },
+  "mock-named": {},
+  "mock-owner-check": {},
+  "one-run-per-head": {},
+  "outside-skill-command": {},
+  "own-folder-path": {},
+  "page-after-code": {},
+  "page-names-exist": {
+    "AGENTS.md": 3,
+    "docs/agents/angular-checks.md": 2,
+    "docs/backlog/closure.md": 1,
+    "docs/backlog/documentation.md": 4,
+    "docs/backlog/ordering.md": 2,
+    "docs/backlog/records-json.md": 1,
+    "docs/backlog/step-fields.md": 1
+  },
+  "pages-checked": {},
+  "planner-step": {},
+  "printed-token": {},
+  "record-links": {},
+  "record-size": {},
+  "root-service": {},
+  "routes-read": {
+    "projects/clay-app/src/main.ts": 1
+  },
+  "skill-source": {},
+  "step-area": {},
+  "template-forms": {},
+  "two-way-model": {}
+}

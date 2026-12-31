@@ -84,8 +84,29 @@ describe('docs/BACKLOG.md is generated (AGENTS, "Known pitfalls")', () => {
   it('check:work builds it from the sources: an edit by hand does not last', () => {
     const copy = mkdtempSync(join(tmpdir(), 'clay-ledger-'));
     try {
-      for (const f of ['docs', '.harness.json', 'package.json'])
+      for (const f of ['docs', '.gitignore', '.harness.json', 'package.json'])
         cpSync(join(root, f), join(copy, f), { recursive: true });
+      // The copy is its own main: check:work asks its questions of the steps a branch changes, and none is changed here.
+      const git = (...args: string[]) => {
+        const r = spawnSync(
+          'git',
+          [
+            '-c',
+            'user.name=t',
+            '-c',
+            'user.email=t@example.org',
+            '-c',
+            'commit.gpgsign=false',
+            ...args,
+          ],
+          { cwd: copy, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+        );
+        assert.equal(r.status, 0, r.stderr);
+      };
+      git('init', '-q');
+      git('add', '-A');
+      git('commit', '-q', '--no-verify', '-m', 'main');
+      git('update-ref', 'refs/remotes/origin/main', 'HEAD');
       assert.doesNotThrow(() => checkWorkItems(copy));
       const ledger = join(copy, 'docs/BACKLOG.md');
       assert.ok(existsSync(ledger));
@@ -121,7 +142,12 @@ describe('a part starts in Bricks (AGENTS, "Architecture" and "Adding things")',
     const page = (template: string) =>
       `import { Component } from '@angular/core';\n@Component({ selector: 'app-page', template: '${template}' })\nexport class Page {}\n`;
     try {
-      for (const f of ['check-conventions.mjs', 'convention-imports.mjs', 'literal-colours.mjs'])
+      for (const f of [
+        'check-conventions.mjs',
+        'convention-imports.mjs',
+        'library-styles.mjs',
+        'literal-colours.mjs',
+      ])
         put(`tools/${f}`, readFileSync(join(root, 'tools', f), 'utf8'));
       symlinkSync(join(root, 'node_modules'), join(dir, 'node_modules'));
       put(

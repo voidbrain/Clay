@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "F-023-T08",
+  "parent": "F-023",
+  "title": "Harness 18.2.0 and 18.3.0: written instructions are counted, the lander can ask first, the switches have their own job",
+  "goal": "This project runs harness 18.3.0",
+  "status": "closed",
+  "acceptance": [
+    "Every copied file is the one of v18.3.0 (check:freshness), and what broke a rule before is counted once in docs/instruction-counts.json",
+    "check:fast, the tests and the build pass here and in CI; the job switches runs on the pull request",
+    "2026-12-31, read on main by a reader who did not build it, closed: #125 is merged; at that merge each of the 102 copied files is the one of v18.3.0 (compared by hash), docs/instruction-counts.json is there and the job switches passed on its head; main run 52927920255 is green, and the unit, server, axe and browser tests ran on the same tree in run 52923888307 of #128."
+  ],
+  "dependsOn": [],
+  "resources": [
+    ".harness.json",
+    "AGENTS.md",
+    ".github/workflows/ci.yml",
+    "docs/instruction-counts.json"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md; CI"
+  ],
+  "escalation": [
+    "A finding of the private scan that is real is told to the owner, not described in Git"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-30. Not a measurement. No actual: closed by a reader who did not build it and had no start time. Closed 2026-12-31.",
+    "reviewed": "2026-12-31",
+    "agentHours": 0
+  },
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "prs": [
+    {
+      "pr": 125,
+      "note": "built"
+    },
+    {
+      "pr": 129,
+      "note": "read on main"
+    }
+  ]
+}

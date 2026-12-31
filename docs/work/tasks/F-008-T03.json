@@ -4,9 +4,10 @@
   "parent": "F-008",
   "title": "The blueprint page mock in 🧱 Bricks' Blueprint theme, light and dark, at 1440 and 390 px",
   "goal": "The blueprint page mock in 🧱 Bricks' Blueprint theme, light and dark, at 1440 and 390 px",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
-    "2026-12-15 (F-008-T01 drew the mock in Bricks' base theme because bricks:F-053-T02 was still planned): once Bricks publishes the Blueprint theme and Clay moves to that release (Clay takes Bricks' theme names), open 🏗️ Blueprints' docs/design/F-004/blueprint-page.page.json with npm run clay:open -- <path> --theme blueprint --mode light and --mode dark, screenshot 1440 and 390 px, and show the owner again; the spec changes only if a part looks wrong in the theme"
+    "2026-12-15 (F-008-T01 drew the mock in Bricks' base theme because bricks:F-053-T02 was still planned): once Bricks publishes the Blueprint theme and Clay moves to that release (Clay takes Bricks' theme names), open 🏗️ Blueprints' docs/design/F-004/blueprint-page.page.json with npm run clay:open -- <path> --theme blueprint --mode light and --mode dark, screenshot 1440 and 390 px, and show the owner again; the spec changes only if a part looks wrong in the theme",
+    "2026-12-30, closed, overtaken by blueprints:F-004-T05: the page the mock was for is built, so the theme is shown to the owner on the page itself. That he sees it in the theme, light and dark, at 1440 and 390 px, moved there"
   ],
   "dependsOn": [
     "F-008-T01",
@@ -28,13 +29,18 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
-    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-15",
-    "agentHours": 0.5
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement. Closed 2026-12-30. No actual: no job time was recorded for it.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0
   },
   "category": "docs",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 124,
+      "note": "read against newer work, closed"
+    }
+  ],
   "areas": [
     "mocks-and-mcp"
   ]

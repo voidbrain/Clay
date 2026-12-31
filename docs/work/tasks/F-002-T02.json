@@ -13,12 +13,14 @@
     "2026-12-13 ~22:30 (owner via the coordinator: \"a Bricks parts panel in Clay: a floating panel listing Bricks elements to drag onto the board\"): this step is that panel, not a second one: the palette lives in a 🧱 Bricks:F-056-T01 bx-floating-panel (drag, minimise, position kept). Re-estimated 4 h → 5 h",
     "2026-12-20 (full audit, finding A5): the Bricks parts this step waits for are released (0.35.0, 0.37.0); Clay still pins 0.34.0, so it now waits on F-002-T08",
     "2026-12-21 (repo lane triage): bricks:F-056-T01 recorded as met: implemented in Bricks (voidbrain/bricks#459) and released on npm in 0.37.0; this step still waits on F-002-T08",
-    "2026-12-22, not started, a Bricks step comes first: bx-board-card takes a change from outside only as a new surface, which resets zoom, pan and selection, and gives no board point for a drop. Asked of Bricks: the board card applies its host's operations and keeps the view, and turns a pointer place into a board point. dependsOn gets the Bricks ID once it is on Bricks' main"
+    "2026-12-22, not started, a Bricks step comes first: bx-board-card takes a change from outside only as a new surface, which resets zoom, pan and selection, and gives no board point for a drop. Asked of Bricks: the board card applies its host's operations and keeps the view, and turns a pointer place into a board point. dependsOn gets the Bricks ID once it is on Bricks' main",
+    "2026-12-30, the Bricks step asked for on 2026-12-22 exists: bricks:F-054-T09 (planned). This step waits for it"
   ],
   "dependsOn": [
     "F-002-T01",
     "bricks:F-056-T01",
-    "F-002-T08"
+    "F-002-T08",
+    "bricks:F-054-T09"
   ],
   "externalMet": [
     "bricks:F-056-T01"
@@ -46,7 +48,7 @@
     "size": "medium",
     "estimate": "5 h agent",
     "basis": "Estimated 2026-12-10 from the owner's chat; not a measurement.",
-    "reviewed": "2026-12-13",
+    "reviewed": "2026-12-30",
     "agentHours": 5,
     "baselineAgentHours": 4,
     "estimateAgentHours": 5
@@ -71,6 +73,10 @@
     {
       "pr": 69,
       "note": "what Bricks lacks, named"
+    },
+    {
+      "pr": 124,
+      "note": "read against newer work"
     }
   ]
 }

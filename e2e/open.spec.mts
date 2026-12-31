@@ -53,7 +53,7 @@ test.describe('two versions side by side (F-024-T04)', () => {
     }
     for (const [i, frame] of (await frames.all()).entries()) {
       const box = await frame.boundingBox();
-      expect(Math.round(box!.width)).toBe(SIZES[Math.floor(i / files.length)]! + 2);
+      expect(Math.round(box!.width)).toBe(SIZES[Math.floor(i / files.length)]!);
       await expect(frame.contentFrame().locator('body')).toHaveAttribute('data-bx-mode', 'dark');
     }
   });
@@ -93,7 +93,7 @@ for (const example of EXAMPLES) {
       await expect(frames).toHaveCount(SIZES.length);
       for (const [i, size] of SIZES.entries()) {
         const box = await frames.nth(i).boundingBox();
-        expect(Math.round(box!.width)).toBe(size + 2); // the frame's 1 px border on each side
+        expect(Math.round(box!.width)).toBe(size); // the card around it draws the border
         await expect(
           page
             .frameLocator('iframe')

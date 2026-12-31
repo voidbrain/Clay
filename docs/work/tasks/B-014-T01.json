@@ -4,11 +4,13 @@
   "parent": "B-014",
   "title": "Update domutils in the lock",
   "goal": "Update domutils in the lock",
-  "status": "implemented",
+  "status": "planned",
   "acceptance": [
     "npm audit names nothing; the lock changes only for domutils and what needs it; CI passes",
     "2026-12-30: domutils 4.1.2, with dom-serializer 3.2.0 and entities 9.0.0. Nothing else in the lock changed. Nothing is left to check but the alerts on GitHub after the merge.",
-    "No test: only the list of known advisories shows it; npm audit on the new lock names nothing (2026-12-30)."
+    "No test: only the list of known advisories shows it; npm audit on the new lock names nothing (2026-12-30).",
+    "2026-12-31, read on main by a reader who did not build it, stays implemented. Missing: an npm audit that names nothing. domutils is 4.1.2 and no longer named (#119); on 2026-12-31 npm audit names minimatch, a newer advisory, which Dependabot's #123 updates. Read it again when #123 is merged.",
+    "2026-12-31, back to planned: an agent's work is left and no other step holds it. Dependabot's #123 (minimatch 11.0.10 to 11.0.31) is open and can be merged. Once it is on main, npm audit is read on main's lock: when it names nothing, this step and B-014 close; when it names another package, that one gets a record of its own and this step closes on domutils."
   ],
   "dependsOn": [],
   "resources": [
@@ -27,10 +29,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent",
-    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-28",
-    "agentHours": 0.25
+    "estimate": "0.1 h agent",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement. Read 2026-12-31: nothing left for a builder. 2026-12-31: 0.1 h to land the update and read npm audit again.",
+    "reviewed": "2026-12-31",
+    "agentHours": 0.1
   },
   "category": "code",
   "prs": [
@@ -41,6 +43,14 @@
     {
       "pr": 119,
       "note": "built"
+    },
+    {
+      "pr": 129,
+      "note": "read on main"
+    },
+    {
+      "pr": 130,
+      "note": "back to planned"
     }
   ],
   "areas": [

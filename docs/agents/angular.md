@@ -21,6 +21,7 @@
 
 - It MUST follow all WCAG AA minimums, including focus management, color contrast, and ARIA attributes.
 - The browser suite (`e2e/`, Playwright, F-001-T05) opens Clay's examples in `projects/clay-app/` and runs one axe pass per route (the page listing the sizes and each size's frame) through the harness helper `tools/axe-routes.mjs`, tagged `@axe` so CI runs it as its own step. A new example or view adds its routes there. Locally: `npm run build:app`, then `npm run test:browser`. <!-- project -->
+- Every page passes the page check, `tools/page-check.mjs` (F-173-T48), in the browser suite: 390, 768 and 1440 px, light and dark, every language, long words, the keyboard, the colours and the words a person reads. A new route is added to `pageCheck.routes` in `.harness.json` in the same change. How to run it and what an exception needs: [convention checks](angular-checks.md), "Every page".
 
 ### Components
 

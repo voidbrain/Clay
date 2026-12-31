@@ -10,10 +10,6 @@
     "tablist",
     "toolbar"
   ],
-  "total": 1,
-  "files": {
-    "projects/clay-app/src/open.ts": {
-      "iframe": 1
-    }
-  }
+  "total": 0,
+  "files": {}
 }

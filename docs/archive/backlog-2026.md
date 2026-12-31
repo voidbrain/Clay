@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 5 | 6 |
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 6 | 7 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 3 | 4 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 12 | 1 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 1 | 0 |
@@ -1184,6 +1184,80 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+## Closed 2026-12-31
+
+### B-002
+
+**boardToSpec turns text labels and project cards into proposed Bricks parts**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-31: every step is closed; each kind of board item has its stated treatment and its test. Test: projects/clay/src/spec/from-board.spec.ts.
+
+| | |
+|---|---|
+| **Issue** | Found by the 2026-12-20 full audit (docs/audits/2026-12-20-full.md, finding A1). Clay's boards are on Bricks' board surface version 2 since F-002-T05, which adds free text labels (kind text) and project cards (kind project); boardToSpec (projects/clay/src/spec/from-board.ts) leaves out only sticky notes, so every text label and project card is scored as a drawn box: one with no part word in its label becomes a proposed part (bx-<label>) and a Bricks record proposal for the owner, although F-003-T01's acceptance covers boxes and groups only. Bricks 0.35.0 adds ellipse and line items, which would go the same way once Clay moves to it (F-002-T08) |
+| **Reproduce** | A valid board with { kind: 'text', label: 'Settings' } and { kind: 'project', label: 'Relay' }: boardToSpec returns parts bx-settings and bx-relay, both proposed, and two Bricks proposals (probe run on 23232090) |
+| **Check** | boardToSpec writes no proposed part and no Bricks proposal for a text label or a project card (each kind gets a stated treatment: left out, or mapped to a named Bricks part); a test with invented version 2 boards covers each item kind |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-31: every step is closed; each kind of board item has its stated treatment and its test. Test: projects/clay/src/spec/from-board.spec.ts. 2026-12-20: opened; first step B-002-T01. 2026-12-21: decision for the owner (B-002-T02). Since #53, boardToSpec leaves the Bricks 0.35.0 ellipse and line items out of the spec; a review notes a drawn ellipse often means an avatar or a round button, and leaving it out writes no part and no proposal. Options: a, leave both out as now; b, score an ellipse like a box (nearest part or a proposal) and leave a line out; c, another treatment the owner names. 2026-12-21: owner answered B-002-T02 in chat, "dunno try b": an ellipse is scored like a box and a line stays out, as a trial cheap to undo (B-002-T03). 2026-12-22: B-002-T01 and B-002-T03 closed; B-002 stays open for B-002-T04 (the image kind, after bricks:F-080-T01).
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-20 |
+| Verification | Pending |
+| Reviewed | 2026-12-20 |
+
+</details>
+
+---
+
+### F-024
+
+**A mock the owner can judge in Clay: remarks, an approval, versions side by side and the built panel**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-31: every step is closed: a remark, versions side by side, an approval and the comparison with a built panel each have their page and browser test (e2e/remarks, open, approval and compare), green on the tree of main (run 52923888307).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-23 in chat, about mocks: "time to start saving them in clay?". The first is 𖣂 NERV's host usage panel (nerv:F-215-T03; docs/design/F-215/host-usage.page.json on its branch feat/f-215-t03-host-panel, not on main yet). Making it showed what the owner cannot do yet on an open mock. |
+| **Reproduce** | Open a page spec with npm run clay:open on main 2d79945: a spec draws only the 6 parts in render/registry.ts, always at the full width of the frame; the page has no place for a remark or an approval and shows one version of one file; clay:compare opens only an address that needs no sign-in and takes the whole page. |
+| **Check** | The owner opens a mock, writes a remark on a part, sees two versions side by side and approves one, and later compares the built panel with it, without leaving Clay. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-31: every step is closed: a remark, versions side by side, an approval and the comparison with a built panel each have their page and browser test (e2e/remarks, open, approval and compare), green on the tree of main (run 52923888307). 2026-12-30: 2026-12-30, F-024-T02 in #103: the approval of F-024-T03 is one file for a page and a board of one name (<id>.approval.json), where the remarks have one each. The hash in it keeps a wrong approval from showing, but approving one of the two takes the other's approval away. Also seen there, not changed: when the mock changed since it was shown, "Approve this version" is refused and the page then reads the new version. Pressed once more without a reload, the button approves that new version, which the owner has not seen. Both are F-024-T12. 2026-12-23: opened; first step F-024-T01. 2026-12-27: F-024-T06 to T10 implemented in one PR, evidence in each step; examples/pages/relay-panel.page.json uses all of it. The size and the space of a mock change for every spec with more than one top part (16 px per part): a comparison with a screenshot taken before shows it.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
 
 </details>
 

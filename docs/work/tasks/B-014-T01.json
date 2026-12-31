@@ -56,6 +56,10 @@
     {
       "pr": 123,
       "note": "minimatch updated"
+    },
+    {
+      "pr": 131,
+      "note": "closed"
     }
   ],
   "areas": [

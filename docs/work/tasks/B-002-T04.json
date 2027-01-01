@@ -4,11 +4,15 @@
   "parent": "B-002",
   "title": "Test the image item kind in boardToSpec once Bricks has it",
   "goal": "Test the image item kind in boardToSpec once Bricks has it",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Fresh-context review of Clay #51-#54 (2026-12-21, via the coordinator), should-fix: from-board.spec.ts (the B-002 test, lines 133-167) covers every kind but image; Bricks 0.38.0 has no image kind yet (bricks:F-080-T01, also F-002-T07)",
     "A test with an invented image item states its treatment (left out, or mapped to a named Bricks part) and passes",
-    "2026-12-30, implemented: images stay out of the spec, with no proposal. Test: projects/clay/src/spec/from-board.spec.ts. Nothing is left to check."
+    "2026-12-30, implemented: images stay out of the spec, with no proposal. Test: projects/clay/src/spec/from-board.spec.ts. Nothing is left to check.",
+    "2026-12-31, read on main by a reader who did not build it, closed: #120 is merged. projects/clay/src/spec/from-board.spec.ts, \"leaves an image item out of the spec, with no proposal\": an invented image leaves no part, no match and no proposal; main run 52927920255 is green, and the unit, server, axe and browser tests ran on the same tree in run 52923888307 of #128.",
+    "Proof seen: 2026-12-31, the treatment of each kind of item in from-board.spec.ts read beside from-board.ts: note, text, project, image and line stay out, a box and an ellipse become a part, a group a card, and nothing is proposed for a label or a project card",
+    "Looked for elsewhere: boardToSpec in 13 projects; none has it but Clay",
+    "Kept away by: the check npm test in CI, with one test for each kind"
   ],
   "dependsOn": [
     "bricks:F-080-T01",
@@ -29,10 +33,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
-    "basis": "Estimated 2026-12-21 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-21",
-    "agentHours": 0.5
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-21 at agent speed. Not a measurement. No actual: closed by a reader who did not build it and had no start time. Closed 2026-12-31.",
+    "reviewed": "2026-12-31",
+    "agentHours": 0
   },
   "category": "code",
   "areas": [
@@ -46,6 +50,10 @@
     {
       "pr": 120,
       "note": "built"
+    },
+    {
+      "pr": 129,
+      "note": "read on main"
     }
   ],
   "externalMet": [

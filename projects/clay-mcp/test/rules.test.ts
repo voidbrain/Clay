@@ -84,8 +84,29 @@ describe('docs/BACKLOG.md is generated (AGENTS, "Known pitfalls")', () => {
   it('check:work builds it from the sources: an edit by hand does not last', () => {
     const copy = mkdtempSync(join(tmpdir(), 'clay-ledger-'));
     try {
-      for (const f of ['docs', '.harness.json', 'package.json'])
+      for (const f of ['docs', '.gitignore', '.harness.json', 'package.json'])
         cpSync(join(root, f), join(copy, f), { recursive: true });
+      // The copy is its own main: check:work asks its questions of the steps a branch changes, and none is changed here.
+      const git = (...args: string[]) => {
+        const r = spawnSync(
+          'git',
+          [
+            '-c',
+            'user.name=t',
+            '-c',
+            'user.email=t@example.org',
+            '-c',
+            'commit.gpgsign=false',
+            ...args,
+          ],
+          { cwd: copy, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+        );
+        assert.equal(r.status, 0, r.stderr);
+      };
+      git('init', '-q');
+      git('add', '-A');
+      git('commit', '-q', '--no-verify', '-m', 'main');
+      git('update-ref', 'refs/remotes/origin/main', 'HEAD');
       assert.doesNotThrow(() => checkWorkItems(copy));
       const ledger = join(copy, 'docs/BACKLOG.md');
       assert.ok(existsSync(ledger));

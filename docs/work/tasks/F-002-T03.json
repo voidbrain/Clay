@@ -50,6 +50,10 @@
     {
       "pr": 35,
       "note": "skipped"
+    },
+    {
+      "pr": 126,
+      "note": "its prerequisite in another repository is met"
     }
   ],
   "externalMet": [

@@ -77,6 +77,7 @@ const COMMON: Record<string, SpecValue> = {
   pictures: [{ src: 'data:,', alt: 'A relay', caption: 'Mock' }],
   columns: [{ id: 'name', key: 'name', label: 'Name', type: 'text' }],
   actions: [{ id: 'a', kind: 'read', title: 'relay.md', time: '10:00' }],
+  level: { value: 2, label: 'Two of three' },
   rows: [{ id: 'a', cells: { name: 'North' } }],
   filters: [{ ...item, kind: 'text' }],
 };

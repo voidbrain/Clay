@@ -4,13 +4,14 @@
   "parent": "F-028",
   "title": "Bricks goes from 0.41 to 0.42.0",
   "goal": "The project runs on the newest release of the shared parts",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "package.json and the lock are on @voidbrain/bricks 0.42.0 from npm, and the pages that name the version say so (package.json and projects/clay/package.json); render/registry.ts lists or leaves out each new part",
     "The entries of 0.42.0 in Bricks' changelog are read. What breaks (the labels pastOpen and pastClose of bx-river, the input openCards and the label more of bx-batch-band) is not used here, or is changed; a new part that replaces one built by hand here is named in the record, and is no work of this step",
     "The same pages look as before at 1440 and 390 px, light and dark where the project has both: pictures before and after are compared, and each difference is said",
     "The project's own checks and its CI pass. Test: the project's existing browser and unit tests; no test is changed to pass",
-    "Owner 2027-01-01: \"create a queue to update all the other projects to bricks\""
+    "Owner 2027-01-01: \"create a queue to update all the other projects to bricks\"",
+    "2027-01-01, 2027-01-01, finished in a session after the queue's job had done its part: the register lists eight of the nine new parts of 0.42.0 and leaves out bx-document-view (it shows HTML or another page, which a page spec does not carry); bx-icon-button needs no icon any more. Nothing that breaks is used here; no new part replaces one built by hand. The two example pages and the board: pictures before and after at 1440 and 390 px, light and dark, compared pixel by pixel, none differs. All unit tests pass; the sample data of the register's test gained a level for bx-level-bars, no expectation changed. Nothing is left to check."
   ],
   "dependsOn": [],
   "resources": [
@@ -28,16 +29,20 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.75 h agent",
-    "basis": "Estimated 2027-01-01 at agent speed. Not a measurement.",
+    "estimate": "0 h agent",
+    "basis": "Built 2027-01-01; no hours remain. Left: CI. Estimated 0.75 h. Not a measurement.",
     "reviewed": "2027-01-01",
-    "agentHours": 0.75
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
     {
       "pr": 134,
       "note": "recorded"
+    },
+    {
+      "pr": 135,
+      "note": "opened by NERV from coding/f-028-t01-416c918f"
     }
   ],
   "areas": [

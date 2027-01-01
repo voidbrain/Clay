@@ -99,6 +99,61 @@ describe('ClayBoard (F-002-T01)', () => {
     expect(saved).toEqual([{ op: 'legend', by: 'owner', color: 'green', label: 'Works well' }]);
   });
 
+  it('saves a stroke close to a rectangle as a box of that size and place (F-002-T03)', async () => {
+    const { fixture, saved } = await open(source());
+    const corners = [
+      [10, 10],
+      [210, 10],
+      [210, 110],
+      [10, 110],
+      [10, 10],
+    ] as const;
+    const points = corners.slice(0, 4).flatMap(([x0, y0], c) => {
+      const [x1, y1] = corners[c + 1]!;
+      return Array.from({ length: 10 }, (_, k) => ({
+        x: x0 + ((x1 - x0) * k) / 10,
+        y: y0 + ((y1 - y0) * k) / 10,
+      }));
+    });
+    points.push({ x: 10, y: 10 });
+    const stroke = {
+      id: 'stroke-1',
+      kind: 'stroke',
+      x: 300,
+      y: 400,
+      w: 200,
+      h: 100,
+      label: '',
+      points,
+    };
+    (fixture.componentInstance as unknown as { edit(op: unknown): void }).edit({
+      op: 'add',
+      by: 'owner',
+      item: stroke,
+    });
+    expect(saved).toHaveLength(1);
+    expect(saved[0]).toMatchObject({
+      op: 'add',
+      by: 'owner',
+      item: { kind: 'box', x: 310, y: 410, w: 200, h: 100, label: '' },
+    });
+  });
+
+  it('saves a stroke that is no rectangle as the stroke (F-002-T03)', async () => {
+    const { fixture, saved } = await open(source());
+    const points = [
+      { x: 0, y: 0 },
+      { x: 100, y: 0 },
+      { x: 200, y: 0 },
+    ];
+    (fixture.componentInstance as unknown as { edit(op: unknown): void }).edit({
+      op: 'add',
+      by: 'owner',
+      item: { id: 'stroke-1', kind: 'stroke', x: 5, y: 5, w: 200, h: 0, label: '', points },
+    });
+    expect(saved[0]).toMatchObject({ op: 'add', item: { kind: 'stroke', points } });
+  });
+
   it('shows the errors of a file that does not load instead of a board', async () => {
     const { el } = await open('{ "version": 2 }');
     expect(el.querySelector('bx-board-card')).toBeNull();

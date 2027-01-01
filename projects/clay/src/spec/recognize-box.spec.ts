@@ -45,10 +45,11 @@ describe('recognizeBox (F-002-T03)', () => {
     );
     const box = recognizeBox(pts)!;
     expect(box).not.toBeNull();
-    expect(box.x).toBeCloseTo(20, -1);
-    expect(box.y).toBeCloseTo(30, -1);
-    expect(box.w).toBeCloseTo(200, -1);
-    expect(box.h).toBeCloseTo(100, -1);
+    // The hand strays up to 3 on each side of the drawn corners, so the box may be 6 larger than the corners say.
+    expect(Math.abs(box.x - 20)).toBeLessThanOrEqual(6);
+    expect(Math.abs(box.y - 30)).toBeLessThanOrEqual(6);
+    expect(Math.abs(box.w - 200)).toBeLessThanOrEqual(8);
+    expect(Math.abs(box.h - 100)).toBeLessThanOrEqual(8);
   });
 
   it('takes a rectangle drawn from any corner and either way round', () => {

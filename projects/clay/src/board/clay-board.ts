@@ -4,10 +4,11 @@
  * that does not load shows its errors instead.
  */
 import { Component, computed, input, output } from '@angular/core';
-import type { BoardOp } from '@voidbrain/bricks/contract';
+import type { BoardItem, BoardOp } from '@voidbrain/bricks/contract';
 import { BxAlert } from '@voidbrain/bricks/components';
 import { BxBoardCard } from '@voidbrain/bricks/surfaces';
 import { BOARD_SURFACE, parseBoardFile } from '../spec/board';
+import { recognizeBox } from '../spec/recognize-box';
 
 @Component({
   selector: 'clay-board',
@@ -61,6 +62,14 @@ export class ClayBoard {
     this.save.emit(this.inFile(op));
   }
 
+  /** A freehand stroke close to a rectangle, as a box of that size and place (F-002-T03); any other stroke as it is. */
+  private snapped(stroke: BoardItem): BoardItem {
+    const box = recognizeBox(stroke.points ?? []);
+    if (!box) return stroke;
+    const { points: _points, ...rest } = stroke;
+    return { ...rest, kind: 'box', x: stroke.x + box.x, y: stroke.y + box.y, w: box.w, h: box.h };
+  }
+
   /** The surface's operation with the file's ids. */
   private inFile(op: BoardOp): BoardOp {
     const added = this.added();
@@ -70,8 +79,10 @@ export class ClayBoard {
       return name(id);
     };
     switch (op.op) {
-      case 'add':
-        return { ...op, item: { ...op.item, id: add(op.item.id) } };
+      case 'add': {
+        const item = op.item.kind === 'stroke' ? this.snapped(op.item) : op.item;
+        return { ...op, item: { ...item, id: add(item.id) } };
+      }
       case 'connect': {
         const { id, from, to } = op.link;
         return { ...op, link: { ...op.link, id: add(id), from: name(from), to: name(to) } };

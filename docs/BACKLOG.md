@@ -4,7 +4,7 @@ Current work ledger, reviewed 28 December 2026 against main `f34c21f`. #94, reco
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 23.5 h across 12 open steps of 5 features and 2 other records. Generated from the task files.
+**Remaining effort:** 24.25 h across 13 open steps of 6 features and 2 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -188,6 +188,47 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 | Opened | 2026-12-10 |
 | Verification | Pending |
 | Reviewed | 2026-12-10 |
+
+</details>
+
+---
+
+### <a id="f-028"></a>[✨ F-028](#top)
+
+**Clay runs on the newest Bricks**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.75 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-028-T01 — Bricks goes from 0.41 to 0.42.0 (Planned).
+
+| | |
+|---|---|
+| **Issue** | Clay is on Bricks 0.41 and its range keeps it there; 0.42.0 is out since 2026-12-31. |
+| **Reproduce** | Read @voidbrain/bricks in package.json and projects/clay/package.json. |
+| **Check** | Both name 0.42.0, the examples draw as before, and CI passes. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-028-t01"></a>F-028-T01 — Bricks goes from 0.41 to 0.42.0 | — | 0 h | 0.75 h | Planned | bricks-adoption | [PR #134](https://github.com/voidbrain/Clay/pull/134) recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.75 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-028.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-028-T01: [PR #134](https://github.com/voidbrain/Clay/pull/134) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2027-01-01 |
+| Verification | Pending |
+| Reviewed | 2027-01-01 |
 
 </details>
 

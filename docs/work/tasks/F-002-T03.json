@@ -54,6 +54,10 @@
     {
       "pr": 126,
       "note": "its prerequisite in another repository is met"
+    },
+    {
+      "pr": 136,
+      "note": "opened by NERV from coding/f-002-t03-aabb382e"
     }
   ],
   "externalMet": [

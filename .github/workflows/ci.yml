@@ -121,6 +121,9 @@ jobs:
       - name: Steps added or reworded are not near-copies of open steps (F-129)
         run: npm run check:overlap
 
+      - name: A fact stands in one page of the instructions, not two (F-173-T78)
+        run: npm run check:facts
+
       - name: The PR names itself in a record (skips pushes and bots)
         run: npm run check:pr-record
 
@@ -174,6 +177,11 @@ jobs:
       - name: Gauntlet pack validates against the pinned gauntlet-protocol (F-001-T07)
         run: npm run check:gauntlet
 
+      # F-174-T19: what the tests left (a server, a browser, a folder), also when they failed; check:rules asks for this step.
+      - name: Nothing of the tests is left
+        if: always()
+        run: node tools/nothing-left.mjs .
+
       - name: Code coverage table (optional enforcement)
         if: steps.plan.outputs.records_only != 'true' && steps.tree.outputs.tree_passed != 'true'
         run: node tools/coverage-table.mjs --check --github
@@ -207,6 +215,11 @@ jobs:
       - name: Browser tests
         if: steps.plan.outputs.records_only != 'true' && steps.tree.outputs.tree_passed != 'true'
         run: npx playwright test --grep-invert @axe --pass-with-no-tests --workers=1
+
+      # F-174-T19: a browser or a server the tests left, also when they failed.
+      - name: Nothing of the tests is left
+        if: always()
+        run: node tools/nothing-left.mjs .
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()

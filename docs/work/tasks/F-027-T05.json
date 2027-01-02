@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "F-027-T05",
+  "parent": "F-027",
+  "title": "Harness 18.12.1: the guard also reads a line with its own variables as it stands",
+  "goal": "This project runs harness 18.12.1",
+  "status": "implemented",
+  "acceptance": [
+    "Every copied file is the one of v18.12.1 (check:freshness)",
+    "check:fast passes here, the tests and the build in CI"
+  ],
+  "dependsOn": [],
+  "resources": [
+    ".harness.json",
+    "tools/guard.mjs",
+    "tools/harness-files.json",
+    "tools/rules-enforced.json"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md; CI"
+  ],
+  "escalation": [
+    "A finding of the private scan that is real is told to the owner, not described in Git"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 h left",
+    "basis": "Built 2027-01-02; what is left is CI. Not a measurement.",
+    "reviewed": "2027-01-02",
+    "agentHours": 0
+  },
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "prs": [
+    {
+      "pr": 139,
+      "note": "recorded"
+    }
+  ]
+}

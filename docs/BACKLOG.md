@@ -4,7 +4,7 @@ Current work ledger, reviewed 28 December 2026 against main `f34c21f`. #94, reco
 Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 23.5 h across 14 open steps of 6 features and 2 other records. Generated from the task files.
+**Remaining effort:** 23.5 h across 15 open steps of 6 features and 2 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -287,7 +287,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 ### <a id="f-027"></a>[✨ F-027](#top)
 
-**This project follows the harness: releases 18.4.0 to 18.12.0**
+**This project follows the harness: releases 18.4.0 to 18.12.1**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
@@ -307,7 +307,8 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 |---|---|---|---|---|---|---|---|
 | 🟡 Medium | <a id="f-027-t02"></a>F-027-T02 — The page check runs: pageCheck and its browser test | — | 0 h | 3 h | Planned | maintenance | — |
 | 🟢 Small | <a id="f-027-t04"></a>F-027-T04 — Harness 18.12.0: the tests are looked after in CI, a fact stands in one page, and a record closes with its proof | — | 0 h | 0 h | Implemented; verification pending | maintenance | [PR #138](https://github.com/voidbrain/Clay/pull/138) recorded |
-| 🟡 Medium | **Total** | — | 0 h (0 of 4 steps recorded) | 3 h | 2 of 4 completed | | |
+| 🟢 Small | <a id="f-027-t05"></a>F-027-T05 — Harness 18.12.1: the guard also reads a line with its own variables as it stands | — | 0 h | 0 h | Implemented; verification pending | maintenance | [PR #139](https://github.com/voidbrain/Clay/pull/139) recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 5 steps recorded) | 3 h | 2 of 5 completed | | |
 
 <details><summary>Done steps (2)</summary>
 
@@ -325,7 +326,7 @@ Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-027-T01: [PR #127](https://github.com/voidbrain/Clay/pull/127) built; [PR #129](https://github.com/voidbrain/Clay/pull/129) read on main · F-027-T03: [PR #128](https://github.com/voidbrain/Clay/pull/128) recorded; [PR #129](https://github.com/voidbrain/Clay/pull/129) read on main · F-027-T04: [PR #138](https://github.com/voidbrain/Clay/pull/138) recorded. — |
+| PR / evidence | Steps: F-027-T01: [PR #127](https://github.com/voidbrain/Clay/pull/127) built; [PR #129](https://github.com/voidbrain/Clay/pull/129) read on main · F-027-T03: [PR #128](https://github.com/voidbrain/Clay/pull/128) recorded; [PR #129](https://github.com/voidbrain/Clay/pull/129) read on main · F-027-T04: [PR #138](https://github.com/voidbrain/Clay/pull/138) recorded · F-027-T05: [PR #139](https://github.com/voidbrain/Clay/pull/139) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-31 |

@@ -105,6 +105,18 @@
     }
   },
   "procedures": {
+    "26befdd3": {
+      "by": "check",
+      "check": "tools/check-conventions.mjs",
+      "proof": "harness",
+      "like": "a667def5"
+    },
+    "6fd514f2": {
+      "by": "check",
+      "check": "tools/fact-twice.mjs",
+      "proof": "harness",
+      "like": "1f035bd6"
+    },
     "59c2c42e": {
       "by": "text",
       "why": "says where the rules stand"

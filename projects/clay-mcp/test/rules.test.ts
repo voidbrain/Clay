@@ -145,6 +145,7 @@ describe('a part starts in Bricks (AGENTS, "Architecture" and "Adding things")',
       for (const f of [
         'check-conventions.mjs',
         'convention-imports.mjs',
+        'hand-built.mjs',
         'library-styles.mjs',
         'literal-colours.mjs',
       ])
